@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=READ-COOP:name=PyLaia@TranskribusPlatform:version=2.18.0:model_id=39995:lm=none:date=01_10_2024_23:47</Creator>
+        <Created>2024-08-30T21:01:13.184+02:00</Created>
+        <LastChange>2025-02-10T20:46:30.824+01:00</LastChange>
+        <TranskribusMetadata docId="3926004" pageId="77342800" pageNr="73" tsid="227841984" status="GT" userId="126334" imgUrl="https://files.transkribus.eu/Get?fileType=view&amp;id=PRYXDFBTFRXWZLWZKSVNNSKQ" xmlUrl="https://files.transkribus.eu/Get?id=EZDQAUPJWPRASWXBNVLEJJYR" imageId="62981577">
+            <PageLabel labelId="101" color="#708090">Printed</PageLabel>
+            <PageLabel labelId="106" color="#B0C4DE">1-Column</PageLabel>
+        </TranskribusMetadata>
+    </Metadata>
+    <Page imageFilename="0073_p073.jpg" imageWidth="2479" imageHeight="3508">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1797543051058" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="r"/>
+                <RegionRefIndexed index="1" regionRef="r_71"/>
+                <RegionRefIndexed index="2" regionRef="tr_1"/>
+                <RegionRefIndexed index="3" regionRef="r_14"/>
+                <RegionRefIndexed index="4" regionRef="r_15"/>
+                <RegionRefIndexed index="5" regionRef="r_16"/>
+                <RegionRefIndexed index="6" regionRef="r_17"/>
+                <RegionRefIndexed index="7" regionRef="r_18"/>
+                <RegionRefIndexed index="8" regionRef="r_19"/>
+                <RegionRefIndexed index="9" regionRef="r_20"/>
+                <RegionRefIndexed index="10" regionRef="r_13"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="r" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="603,503 724,503 724,594 603,594"/>
+            <TextLine id="tr_1_tl_5" custom="readingOrder {index:0;}">
+                <Coords points="607,609 616,609 637,593 653,588 672,605 707,603 705,499 685,497 660,507 653,501 624,507 616,501 605,503"/>
+                <Baseline points="615,570 646,570 678,570 710,573"/>
+                <TextEquiv>
+                    <Unicode>24</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_71" custom="readingOrder {index:1;} structure {type:header;}">
+            <Coords points="1134,484 1627,484 1627,586 1134,586"/>
+            <TextLine id="tr_1_tl_4" custom="readingOrder {index:0;}">
+                <Coords points="1148,588 1306,574 1346,595 1465,563 1509,584 1603,584 1605,474 1503,459 1455,478 1402,461 1363,476 1336,457 1252,457 1217,490 1150,468"/>
+                <Baseline points="1161,558 1187,558 1213,558 1240,556 1266,555 1292,555 1319,555 1345,555 1371,555 1398,555 1424,555 1450,555 1477,555 1503,555 1529,555 1556,555 1582,555 1609,555"/>
+                <TextEquiv>
+                    <Unicode>Prolegomena</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion orientation="0.0" id="tr_1" custom="readingOrder {index:2;} structure {type:new-paragraph;}">
+            <Coords points="619,614 623,832 2169,823 2157,599"/>
+            <TextLine id="tr_1_tl_7" custom="readingOrder {index:0;} textStyle {offset:11; length:24;italic:true;}">
+                <Coords points="739,689 2135,689 2135,626 2037,618 739,632"/>
+                <Baseline points="749,680 818,677 888,677 957,677 1027,674 1096,675 1166,676 1235,676 1305,675 1374,677 1444,674 1514,674 1583,674 1653,677 1722,675 1792,674 1861,676 1931,674 2000,674 2070,674 2140,671"/>
+                <TextEquiv>
+                    <Unicode>Octavus de cultu et invocatione DEI, ceu Conditoris et con¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_8" custom="readingOrder {index:1;}">
+                <Coords points="612,787 1217,747 1615,749 1757,801 2127,774 2127,685 2089,680 766,712 612,662"/>
+                <Baseline points="623,752 698,746 773,744 849,743 924,743 1000,743 1075,742 1150,737 1226,737 1301,741 1377,743 1452,743 1527,743 1603,743 1678,743 1754,743 1829,743 1904,740 1980,740 2055,740 2131,740"/>
+                <TextEquiv>
+                    <Unicode>servatoris rerum, â quo omnia dependebant, quique sui obsequi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_9" custom="readingOrder {index:2;}">
+                <Coords points="618,851 755,818 1544,828 1544,772 1438,749 618,778"/>
+                <Baseline points="629,815 675,814 721,810 767,809 813,807 859,808 905,809 951,807 997,806 1043,806 1089,806 1135,804 1181,803 1227,803 1273,803 1319,803 1365,803 1411,803 1457,803 1503,806 1549,806"/>
+                <TextEquiv>
+                    <Unicode>um et honorem exigebat. Gen. II. v.17.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_14" custom="readingOrder {index:3;} structure {type:paragraph;}">
+            <Coords points="604,819 2170,819 2170,1446 604,1446"/>
+            <TextLine id="tr_1_tl_10" custom="readingOrder {index:0;} textStyle {offset:9; length:23;italic:true;}">
+                <Coords points="747,879 2150,883 2150,812 2031,799 1519,841 747,818"/>
+                <Baseline points="758,871 827,868 897,868 967,868 1037,868 1107,865 1177,868 1246,868 1316,868 1386,868 1456,868 1526,868 1596,870 1666,868 1735,868 1805,868 1875,868 1945,868 2015,868 2085,868 2155,868"/>
+                <TextEquiv>
+                    <Unicode>Nonus de Sabbati fanctificatione, quam etsi ante legem vi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_11" custom="readingOrder {index:1;} textStyle {offset:24; length:41;italic:true;}">
+                <Coords points="632,979 973,933 1486,970 2129,943 2129,881 2072,872 632,883"/>
+                <Baseline points="643,943 717,937 792,934 866,935 941,933 1015,934 1090,934 1164,931 1239,931 1313,932 1388,931 1463,931 1537,933 1612,933 1686,934 1761,931 1835,931 1910,931 1984,933 2059,931 2134,925"/>
+                <TextEquiv>
+                    <Unicode>guisse negare videantur Justinus, Irenaeus, Tertullianus, Eusebi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_12" custom="readingOrder {index:2;} textStyle {offset:0; length:29;italic:true;} textStyle {offset:51; length:14;italic:true;}">
+                <Coords points="624,1033 2133,1006 2133,958 2052,941 739,947 624,985"/>
+                <Baseline points="635,1009 710,1006 785,1001 860,1000 935,997 1010,995 1085,995 1160,994 1235,994 1310,994 1386,994 1461,994 1536,997 1611,994 1686,994 1761,994 1836,994 1911,994 1986,994 2061,994 2137,997"/>
+                <TextEquiv>
+                    <Unicode>us, Damasc: Tostat: Abulensis etc: idque nuperrimè Franc: Gomarus</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_13" custom="readingOrder {index:3;}">
+                <Coords points="628,1092 2133,1089 2133,1006 628,1035"/>
+                <Baseline points="638,1071 716,1065 795,1065 874,1060 953,1057 1032,1059 1111,1059 1190,1056 1269,1058 1348,1059 1426,1059 1505,1059 1584,1059 1663,1056 1742,1056 1821,1056 1900,1059 1979,1059 2058,1059 2137,1062"/>
+                <TextEquiv>
+                    <Unicode>prolixè contenderit, vero tamen magis affinis videtur eorum</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_14" custom="readingOrder {index:4;}">
+                <Coords points="618,1156 2143,1133 2070,1068 618,1091"/>
+                <Baseline points="629,1131 704,1129 780,1127 856,1125 932,1125 1008,1123 1084,1122 1159,1119 1235,1122 1311,1122 1387,1125 1463,1124 1539,1124 1615,1122 1690,1122 1766,1122 1842,1123 1918,1125 1994,1125 2070,1122 2146,1119"/>
+                <TextEquiv>
+                    <Unicode>sententia, qui sabbatum â prima creatione statim institutum fu¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_15" custom="readingOrder {index:5;} textStyle {offset:31; length:37;italic:true;}">
+                <Coords points="624,1212 2133,1200 2133,1150 2035,1131 624,1156"/>
+                <Baseline points="635,1197 710,1194 785,1191 860,1190 935,1188 1010,1185 1085,1185 1160,1185 1235,1185 1310,1185 1386,1185 1461,1185 1536,1185 1611,1185 1686,1185 1761,1185 1836,1186 1911,1185 1986,1188 2061,1187 2137,1185"/>
+                <TextEquiv>
+                    <Unicode>isse asserunt, quanè Veteribus Philo, Chrysostomus, Tbeodoretus, Au¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_16" custom="readingOrder {index:6;} textStyle {offset:0; length:8;italic:true;}">
+                <Coords points="628,1296 904,1258 2122,1279 2135,1196 630,1208"/>
+                <Baseline points="638,1262 713,1256 788,1254 863,1250 938,1250 1013,1247 1088,1247 1163,1247 1238,1247 1313,1250 1389,1250 1464,1247 1539,1250 1614,1249 1689,1247 1764,1250 1839,1250 1914,1253 1989,1250 2064,1250 2140,1247"/>
+                <TextEquiv>
+                    <Unicode>gustinus, aliique propugnarunt, è recentioribus plerique omnes</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_17" custom="readingOrder {index:7;} textStyle {offset:20; length:10;italic:true;}">
+                <Coords points="628,1348 1571,1311 2139,1338 2139,1279 1980,1256 628,1296"/>
+                <Baseline points="638,1319 713,1319 788,1316 863,1314 939,1313 1014,1311 1089,1312 1164,1310 1240,1310 1315,1310 1390,1310 1465,1310 1541,1311 1616,1310 1691,1313 1766,1313 1842,1316 1917,1313 1992,1313 2067,1313 2143,1313"/>
+                <TextEquiv>
+                    <Unicode>tùm Calviniani, tùm Orthodoxi tuentur è Gen. II.2,3. Videatur</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_18" custom="readingOrder {index:8;} textStyle {offset:0; length:7;italic:true;} textStyle {offset:52; length:8;italic:true;}">
+                <Coords points="628,1419 1346,1377 2008,1382 2135,1419 2135,1338 2083,1321 628,1346"/>
+                <Baseline points="638,1382 713,1382 788,1379 863,1376 938,1376 1013,1376 1088,1376 1163,1373 1238,1373 1313,1374 1389,1374 1464,1376 1539,1376 1614,1376 1689,1376 1764,1379 1839,1382 1914,1379 1989,1377 2064,1377 2140,1379"/>
+                <TextEquiv>
+                    <Unicode>Rivetus in c.20. Exod: contra Gomarum disputans, et Antonius</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_19" custom="readingOrder {index:9;} textStyle {offset:0; length:7;italic:true;}">
+                <Coords points="630,1480 818,1448 854,1467 1043,1444 1098,1476 1162,1453 1213,1471 1210,1382 1064,1413 1021,1384 797,1409 768,1386 630,1417"/>
+                <Baseline points="641,1447 669,1445 698,1443 727,1442 756,1442 785,1442 814,1442 842,1442 871,1442 900,1442 929,1440 958,1439 987,1439 1016,1439 1044,1439 1073,1437 1102,1436 1131,1436 1160,1436 1189,1439 1218,1444"/>
+                <TextEquiv>
+                    <Unicode>Walaeus in LL. CC. p.567.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_15" custom="readingOrder {index:4;} structure {type:paragraph;}">
+            <Coords points="619,1441 2173,1441 2173,1664 619,1664"/>
+            <TextLine id="tr_1_tl_20" custom="readingOrder {index:0;} textStyle {offset:11; length:24;italic:true;}">
+                <Coords points="762,1521 2133,1526 2133,1446 2095,1442 762,1453"/>
+                <Baseline points="773,1501 841,1504 909,1504 977,1501 1045,1501 1114,1501 1182,1501 1250,1501 1318,1501 1386,1503 1455,1503 1523,1503 1591,1504 1659,1504 1727,1504 1796,1504 1864,1507 1932,1507 2000,1507 2068,1507 2137,1504"/>
+                <TextEquiv>
+                    <Unicode>Decimus de peccato et poena peccati, cuius quidem articuli</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_21" custom="readingOrder {index:1;}">
+                <Coords points="636,1599 2131,1588 2106,1511 636,1524"/>
+                <Baseline points="647,1570 721,1570 795,1567 870,1568 944,1567 1018,1564 1093,1564 1167,1564 1241,1564 1316,1566 1390,1567 1464,1567 1539,1570 1613,1569 1687,1570 1762,1570 1836,1570 1910,1570 1985,1570 2059,1570 2134,1564"/>
+                <TextEquiv>
+                    <Unicode>cognitio practica in statu integro locum non habuisset, Theore¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_22" custom="readingOrder {index:2;}">
+                <Coords points="639,1663 1457,1640 1457,1588 1377,1576 680,1582 639,1605"/>
+                <Baseline points="650,1636 690,1636 731,1634 771,1633 812,1633 853,1632 893,1630 934,1629 974,1627 1015,1630 1056,1627 1096,1627 1137,1627 1177,1627 1218,1627 1259,1628 1299,1629 1340,1627 1380,1627 1421,1630 1462,1633"/>
+                <TextEquiv>
+                    <Unicode>tica tamen colligitur è Gen. II.17.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_16" custom="readingOrder {index:5;} structure {type:paragraph;}">
+            <Coords points="622,1632 2173,1632 2173,1847 622,1847"/>
+            <TextLine id="tr_1_tl_23" custom="readingOrder {index:0;} textStyle {offset:13; length:8;italic:true;}">
+                <Coords points="760,1705 2147,1707 2112,1628 760,1653"/>
+                <Baseline points="770,1692 839,1693 908,1692 977,1692 1046,1692 1115,1692 1184,1692 1253,1692 1322,1692 1391,1692 1461,1695 1530,1695 1599,1695 1668,1695 1737,1697 1806,1695 1875,1698 1944,1698 2013,1698 2082,1701 2152,1698"/>
+                <TextEquiv>
+                    <Unicode>Undecimus de Ecclesia et omnium hominum sanctorum,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_24" custom="readingOrder {index:1;}">
+                <Coords points="636,1784 1642,1764 2141,1799 2141,1718 2008,1703 636,1711"/>
+                <Baseline points="647,1764 725,1761 804,1758 883,1758 962,1758 1041,1758 1120,1756 1199,1756 1278,1755 1357,1755 1435,1758 1514,1758 1593,1761 1672,1761 1751,1763 1830,1764 1909,1764 1988,1761 2067,1764 2146,1767"/>
+                <TextEquiv>
+                    <Unicode>cognitione, quia omnes DEO servituri fuissent vera iustitia et</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_25" custom="readingOrder {index:2;}">
+                <Coords points="636,1853 678,1839 716,1859 776,1837 876,1853 893,1836 920,1851 958,1832 1037,1853 1110,1836 1148,1859 1171,1849 1171,1786 1066,1768 943,1789 891,1764 831,1789 636,1784"/>
+                <Baseline points="647,1830 673,1828 699,1826 726,1824 752,1824 779,1824 805,1822 832,1821 858,1821 885,1821 911,1821 937,1821 964,1820 990,1818 1017,1818 1043,1818 1070,1818 1096,1819 1123,1820 1149,1821 1176,1821"/>
+                <TextEquiv>
+                    <Unicode>Sanctitate Eph. IV.23.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_17" custom="readingOrder {index:6;} structure {type:paragraph;}">
+            <Coords points="624,1821 2167,1821 2167,2091 624,2091"/>
+            <TextLine id="tr_1_tl_26" custom="readingOrder {index:0;} textStyle {offset:14; length:24;italic:true;}">
+                <Coords points="747,1893 2097,1920 2141,1910 2139,1809 2089,1845 745,1832"/>
+                <Baseline points="758,1886 827,1883 896,1883 966,1881 1035,1883 1105,1883 1174,1883 1243,1886 1313,1886 1382,1886 1452,1888 1521,1889 1590,1889 1660,1889 1729,1889 1799,1889 1868,1889 1937,1892 2007,1892 2076,1892 2146,1889"/>
+                <TextEquiv>
+                    <Unicode>Duodecimus de Ministerio Ecclesiastico, quod singulariter</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_27" custom="readingOrder {index:1;}">
+                <Coords points="634,1968 2141,1976 2141,1926 2070,1901 634,1899"/>
+                <Baseline points="644,1952 719,1952 794,1948 869,1949 944,1949 1019,1949 1094,1946 1169,1949 1244,1949 1319,1949 1395,1951 1470,1951 1545,1952 1620,1952 1695,1952 1770,1955 1845,1955 1920,1955 1995,1955 2070,1955 2146,1958"/>
+                <TextEquiv>
+                    <Unicode>commissum erat Adamo, utpote, cui lex data erat, ut eam Con¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_28" custom="readingOrder {index:2;} textStyle {offset:65; length:2;italic:true;}">
+                <Coords points="641,2047 1279,2014 2141,2070 2139,1978 639,1968"/>
+                <Baseline points="650,2015 724,2013 799,2009 873,2009 948,2009 1023,2009 1097,2009 1172,2012 1247,2012 1321,2015 1396,2015 1471,2015 1545,2018 1620,2017 1695,2018 1769,2018 1844,2021 1919,2021 1993,2024 2068,2021 2143,2024"/>
+                <TextEquiv>
+                    <Unicode>iugi et Soboli inculcaret, Vid: Gen. II.17. C.III.10,11. &amp; conf. 1.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_29" custom="readingOrder {index:3;} textStyle {offset:0; length:33;italic:true;}">
+                <Coords points="636,2118 764,2083 920,2104 1192,2085 1313,2112 1382,2091 1382,2037 1311,2020 1254,2041 783,2022 636,2049"/>
+                <Baseline points="647,2080 684,2077 721,2077 758,2077 795,2075 832,2074 869,2074 906,2074 943,2074 980,2074 1017,2074 1054,2074 1091,2074 1128,2074 1165,2074 1202,2074 1239,2074 1276,2076 1313,2077 1350,2077 1388,2077"/>
+                <TextEquiv>
+                    <Unicode>Corinth. XI.3. 1.Tim. II.1. seqq.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_18" custom="readingOrder {index:7;} structure {type:paragraph;}">
+            <Coords points="633,2071 2170,2071 2170,2292 633,2292"/>
+            <TextLine id="tr_1_tl_30" custom="readingOrder {index:0;} textStyle {offset:19; length:20;italic:true;}">
+                <Coords points="753,2148 2135,2166 2133,2093 2060,2085 753,2100"/>
+                <Baseline points="764,2137 832,2136 901,2137 969,2134 1038,2134 1107,2134 1175,2140 1244,2140 1313,2140 1381,2140 1450,2143 1519,2143 1587,2143 1656,2143 1725,2143 1793,2143 1862,2146 1931,2149 1999,2149 2068,2146 2137,2143"/>
+                <TextEquiv>
+                    <Unicode>Decimus tertius de Magistratu Politico, cuius officium col¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_31" custom="readingOrder {index:1;}">
+                <Coords points="630,2225 2072,2246 2141,2237 2141,2168 628,2135"/>
+                <Baseline points="641,2203 716,2201 791,2201 866,2200 942,2200 1017,2203 1092,2203 1167,2203 1243,2203 1318,2206 1393,2206 1468,2206 1544,2209 1619,2206 1694,2209 1769,2210 1845,2212 1920,2211 1995,2212 2070,2212 2146,2215"/>
+                <TextEquiv>
+                    <Unicode>ligebatur è dominio super creaturas et proeminentia Viri supra</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_32" custom="readingOrder {index:2;}">
+                <Coords points="636,2300 674,2294 682,2302 710,2283 758,2292 791,2275 835,2291 895,2273 914,2279 914,2220 868,2210 803,2229 760,2212 714,2231 689,2231 670,2216 636,2221"/>
+                <Baseline points="647,2269 674,2264 701,2263 728,2265 755,2266 783,2266 810,2266 837,2266 864,2266 891,2266 919,2266"/>
+                <TextEquiv>
+                    <Unicode>Mulierem.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_19" custom="readingOrder {index:8;} structure {type:paragraph;}">
+            <Coords points="622,2271 2175,2271 2175,2684 622,2684"/>
+            <TextLine id="tr_1_tl_33" custom="readingOrder {index:0;} textStyle {offset:19; length:8;italic:true;} textStyle {offset:42; length:11;italic:true;}">
+                <Coords points="760,2346 2147,2352 2147,2283 2097,2268 760,2279"/>
+                <Baseline points="770,2325 839,2325 908,2328 977,2328 1046,2329 1115,2331 1184,2331 1253,2331 1322,2332 1391,2334 1461,2334 1530,2334 1599,2334 1668,2334 1737,2336 1806,2340 1875,2340 1944,2340 2013,2340 2082,2340 2152,2340"/>
+                <TextEquiv>
+                    <Unicode>Decimus quartus de Coniugio, cuius causam efficientem</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_34" custom="readingOrder {index:1;} textStyle {offset:16; length:8;italic:true;}">
+                <Coords points="630,2404 2147,2419 2120,2350 630,2331"/>
+                <Baseline points="641,2391 716,2391 792,2391 867,2391 943,2391 1018,2394 1094,2394 1169,2394 1245,2394 1320,2394 1396,2397 1472,2397 1547,2397 1623,2397 1698,2399 1774,2400 1849,2403 1925,2403 2000,2403 2076,2403 2152,2406"/>
+                <TextEquiv>
+                    <Unicode>Deum Creatorem, formalem, quod sit coniunctio Viri et Uxoris</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_35" custom="readingOrder {index:2;} textStyle {offset:44; length:10;italic:true;}">
+                <Coords points="628,2471 2168,2469 2168,2419 1914,2404 628,2415"/>
+                <Baseline points="638,2457 714,2457 791,2457 868,2457 945,2457 1021,2459 1098,2457 1175,2457 1252,2459 1328,2460 1405,2460 1482,2463 1559,2463 1635,2463 1712,2463 1789,2466 1866,2466 1942,2466 2019,2466 2096,2469 2173,2469"/>
+                <TextEquiv>
+                    <Unicode>indissolubilis, qua duo sunt incarnem unam, materialem, quod</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_36" custom="readingOrder {index:3;} textStyle {offset:50; length:7;italic:true;}">
+                <Coords points="628,2538 2147,2573 2135,2473 833,2494 760,2463 628,2498"/>
+                <Baseline points="638,2519 713,2522 789,2522 865,2519 940,2521 1016,2520 1092,2522 1167,2521 1243,2522 1319,2522 1395,2522 1470,2525 1546,2525 1622,2528 1697,2528 1773,2531 1849,2531 1924,2531 2000,2531 2076,2534 2152,2537"/>
+                <TextEquiv>
+                    <Unicode>consistat inter duas personas, Marem et foeminam, finalem, quod</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_37" custom="readingOrder {index:4;}">
+                <Coords points="634,2594 2141,2611 2100,2548 1922,2540 634,2550"/>
+                <Baseline points="644,2585 719,2583 794,2582 869,2582 944,2582 1019,2583 1094,2582 1169,2584 1244,2585 1319,2585 1395,2588 1470,2588 1545,2591 1620,2590 1695,2592 1770,2594 1845,2594 1920,2594 1995,2594 2070,2597 2146,2594"/>
+                <TextEquiv>
+                    <Unicode>uxor sit adiutorium Viri, et utriusque coniunctione propagan¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_38" custom="readingOrder {index:5;}">
+                <Coords points="634,2682 2150,2676 2133,2604 634,2596"/>
+                <Baseline points="644,2651 719,2651 795,2650 870,2648 946,2648 1021,2648 1097,2651 1172,2650 1248,2651 1323,2651 1399,2654 1475,2654 1550,2655 1626,2654 1701,2657 1777,2658 1852,2660 1928,2660 2003,2660 2079,2663 2155,2660"/>
+                <TextEquiv>
+                    <Unicode>dum sit genus humanum, è Gen. II.24. et 18. c.I.28. colligimus.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_20" custom="readingOrder {index:9;} structure {type:paragraph;}">
+            <Coords points="624,2646 2184,2646 2184,2855 624,2855"/>
+            <TextLine id="tr_1_tl_39" custom="readingOrder {index:0;} textStyle {offset:19; length:5;italic:true;} textStyle {offset:44; length:7;italic:true;}">
+                <Coords points="760,2715 1000,2748 2141,2726 2141,2667 760,2665"/>
+                <Baseline points="770,2710 838,2710 907,2710 975,2710 1044,2710 1113,2713 1181,2713 1250,2713 1319,2715 1387,2713 1456,2716 1525,2716 1593,2716 1662,2719 1731,2719 1799,2722 1868,2724 1937,2725 2005,2723 2074,2725 2143,2725"/>
+                <TextEquiv>
+                    <Unicode>Decimus quintus de Morte tùm corporali, tùm aeterna, mor¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_40" custom="readingOrder {index:1;}">
+                <Coords points="628,2792 1634,2784 2145,2842 2145,2746 2110,2736 628,2730"/>
+                <Baseline points="638,2773 713,2776 789,2776 864,2776 940,2776 1015,2779 1091,2779 1166,2778 1242,2779 1317,2779 1393,2779 1469,2779 1544,2779 1620,2782 1695,2782 1771,2785 1846,2788 1922,2788 1997,2789 2073,2791 2149,2797"/>
+                <TextEquiv>
+                    <Unicode>tis enim notitiam è comminatione divina habebant Gen. II.17.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1_tl_41" custom="readingOrder {index:2;}">
+                <Coords points="634,2892 1217,2855 1379,2892 1465,2855 1876,2878 1876,2811 1759,2801 634,2813"/>
+                <Baseline points="644,2845 705,2845 767,2845 829,2845 891,2842 953,2845 1014,2845 1076,2845 1138,2845 1200,2845 1262,2845 1323,2848 1385,2848 1447,2848 1509,2848 1571,2848 1632,2848 1694,2851 1756,2853 1818,2855 1880,2857"/>
+                <TextEquiv>
+                    <Unicode>etiamsi eidem obnoxii non fuissent extra peccatum.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_13" custom="readingOrder {index:10;} structure {type:catch-word;}">
+            <Coords points="1999,2859 2170,2859 2170,2939 1999,2939"/>
+            <TextLine id="tr_1_tl_42" custom="readingOrder {index:0;}">
+                <Coords points="1995,2941 2012,2936 2022,2943 2047,2943 2085,2970 2112,2963 2148,2966 2145,2851 2127,2855 2091,2840 2045,2863 1993,2874"/>
+                <Baseline points="2006,2916 2035,2918 2064,2919 2093,2919 2122,2921 2152,2922"/>
+                <TextEquiv>
+                    <Unicode>Deci¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

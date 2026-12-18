@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=READ-COOP:name=PyLaia@TranskribusPlatform:version=2.20.0:model_id=276049:lm=none:date=07_02_2025_23:01</Creator>
+        <Created>2025-02-06T23:57:29.007258</Created>
+        <LastChange>2025-04-09T20:31:41.933+02:00</LastChange>
+        <TranskribusMetadata docId="3926004" pageId="77623460" pageNr="315" tsid="240282908" status="GT" userId="126334" imgUrl="https://files.transkribus.eu/Get?fileType=view&amp;id=YFOTZAQCJBIPKBYTUCVGHYLA" xmlUrl="https://files.transkribus.eu/Get?id=KMXIZGRXNDGVVLLEVEADRBOL" imageId="63235852">
+            <PageLabel labelId="101" color="#708090">Printed</PageLabel>
+            <PageLabel labelId="106" color="#B0C4DE">1-Column</PageLabel>
+        </TranskribusMetadata>
+    </Metadata>
+    <Page imageFilename="0315_Systema Vol 1_Page_0315.jpg" imageWidth="1736" imageHeight="2152">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1797543107911" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="tr_1738882677"/>
+                <RegionRefIndexed index="1" regionRef="tr_1738882681"/>
+                <RegionRefIndexed index="2" regionRef="tr_1738882675"/>
+                <RegionRefIndexed index="3" regionRef="tr_1738882678"/>
+                <RegionRefIndexed index="4" regionRef="tr_1738882679"/>
+                <RegionRefIndexed index="5" regionRef="tr_1738882680"/>
+                <RegionRefIndexed index="6" regionRef="tr_1738882676"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="tr_1738882677" custom="readingOrder {index:0;} structure {score:0.99; type:page-number;}">
+            <Coords points="450,188 561,188 561,248 450,248"/>
+            <TextLine id="tr_1738882677_tl_1" custom="readingOrder {index:0;}">
+                <Coords points="456,262 465,264 495,253 507,264 523,257 548,261 551,183 544,183 530,194 521,188 508,188 490,201 458,203"/>
+                <Baseline points="464,238 492,236 522,236 552,234"/>
+                <TextEquiv>
+                    <Unicode>266</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="tr_1738882681" custom="readingOrder {index:1;} structure {score:0.98; type:header;}">
+            <Coords points="797,180 1160,180 1160,247 797,247"/>
+            <TextLine id="tr_1738882681_tl_1" custom="readingOrder {index:0;}">
+                <Coords points="792,262 844,249 890,261 903,249 1148,255 1157,179 1123,166 1092,179 1058,162 1042,179 988,184 958,166 866,194 791,164"/>
+                <Baseline points="800,230 830,230 860,230 890,232 920,232 950,232 980,232 1010,232 1040,232 1070,232 1100,232 1130,232 1160,230"/>
+                <TextEquiv>
+                    <Unicode>De Calvinianis</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="tr_1738882675" custom="readingOrder {index:2;} structure {score:0.99; type:paragraph-continued;}">
+            <Coords points="461,273 1498,273 1498,768 461,768"/>
+            <TextLine id="tr_1738882675_tl_2" custom="readingOrder {index:0;}">
+                <Coords points="461,326 1499,331 1499,296 1284,274 461,290"/>
+                <Baseline points="468,318 498,320 528,318 558,318 588,318 618,318 648,318 678,318 708,316 738,318 768,318 798,318 828,318 858,316 888,318 918,318 948,318 978,318 1008,318 1038,318 1068,316 1098,316 1128,316 1158,316 1188,318 1218,316 1248,318 1278,318 1308,318 1338,318 1368,320 1398,320 1428,322 1458,324 1488,326 1502,328"/>
+                <TextEquiv>
+                    <Unicode>dissensum prodit Reformatorum ab August. Confessione.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_3" custom="readingOrder {index:1;} greek {offset:28; length:6;}">
+                <Coords points="458,374 1496,384 1496,332 1327,322 458,334"/>
+                <Baseline points="466,364 496,364 526,364 556,362 586,362 616,364 646,362 676,362 706,362 736,362 766,362 796,362 826,362 856,362 886,362 916,362 946,364 976,364 1006,362 1036,362 1066,362 1096,362 1126,362 1156,362 1186,362 1216,360 1246,360 1276,362 1306,362 1336,362 1366,364 1396,364 1426,366 1456,366 1486,368 1500,368"/>
+                <TextEquiv>
+                    <Unicode>Sed non praetermittenda hîc κυβεία confessionis istius, in quâ</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_4" custom="readingOrder {index:2;} textStyle {offset:23; length:40;italic:true;}">
+                <Coords points="457,418 1499,427 1499,387 1433,373 457,375"/>
+                <Baseline points="464,410 482,410 512,408 542,408 572,408 602,408 632,408 662,408 692,408 722,406 752,406 782,406 812,406 842,408 872,408 902,406 932,406 962,406 992,406 1022,404 1052,404 1082,404 1112,404 1142,404 1172,406 1202,406 1232,406 1262,406 1292,404 1322,406 1352,406 1382,406 1412,408 1442,408 1472,408 1502,408"/>
+                <TextEquiv>
+                    <Unicode>fatebantur inter alia: ipsam carnis Christi substantiam exhibe¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_5" custom="readingOrder {index:3;} textStyle {offset:0; length:68;italic:true;}">
+                <Coords points="461,462 1492,473 1494,413 462,431"/>
+                <Baseline points="468,454 498,454 528,452 558,452 588,452 618,452 648,452 678,452 708,452 738,450 768,450 798,450 828,450 858,450 888,450 918,450 948,448 978,448 1008,448 1038,448 1068,448 1098,448 1128,448 1158,448 1188,450 1218,450 1248,450 1278,450 1308,450 1338,450 1368,450 1398,452 1428,452 1458,452 1488,456 1494,456"/>
+                <TextEquiv>
+                    <Unicode>ri in S. coenâ, et dissensionem inter Theologos non esse de re ipsâ,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_6" custom="readingOrder {index:4;} textStyle {offset:0; length:30;italic:true;}">
+                <Coords points="461,512 1501,513 1501,469 1414,457 461,462"/>
+                <Baseline points="468,502 484,500 514,498 544,496 574,496 604,496 634,496 664,496 694,496 724,494 754,494 784,496 814,494 844,494 874,494 904,492 934,492 964,492 994,492 1024,492 1054,492 1084,492 1114,492 1144,492 1174,494 1204,494 1234,492 1264,494 1294,492 1324,492 1354,492 1384,494 1414,494 1444,496 1474,496 1504,494"/>
+                <TextEquiv>
+                    <Unicode>sed tantùm de modo praesentiae, et erant sanè pleraque in confessio¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_7" custom="readingOrder {index:5;}">
+                <Coords points="458,547 1496,556 1496,512 1352,497 458,521"/>
+                <Baseline points="466,544 480,542 510,542 540,540 570,540 600,540 630,540 660,540 690,540 720,540 750,538 780,538 810,538 840,538 870,538 900,538 930,538 960,538 990,536 1020,536 1050,538 1080,536 1110,536 1140,538 1170,536 1200,536 1230,536 1260,536 1290,536 1320,536 1350,536 1380,538 1410,538 1440,538 1470,540 1500,542"/>
+                <TextEquiv>
+                    <Unicode>ne illâ sic posita, ut non Calviniana, sed Lutherana viderentur:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_8" custom="readingOrder {index:6;}">
+                <Coords points="462,599 1495,591 1495,557 1358,543 462,551"/>
+                <Baseline points="470,588 478,588 508,586 538,586 568,584 598,584 628,584 658,582 688,582 718,582 748,582 778,582 808,582 838,582 868,582 898,582 928,582 958,582 988,582 1018,582 1048,582 1078,580 1108,580 1138,580 1168,580 1198,580 1228,580 1258,580 1288,582 1318,582 1348,580 1378,582 1408,582 1438,582 1468,584 1498,580"/>
+                <TextEquiv>
+                    <Unicode>At cum Helvetii postmodum eam, ut nimis Lutheranam, re¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_9" custom="readingOrder {index:7;} textStyle {offset:24; length:39;italic:true;}">
+                <Coords points="469,651 1496,635 1452,586 469,605"/>
+                <Baseline points="476,630 480,630 510,630 540,630 570,630 600,628 630,628 660,628 690,628 720,628 750,628 780,628 810,628 840,626 870,626 900,626 930,626 960,628 990,626 1020,626 1050,626 1080,624 1110,624 1140,624 1170,624 1200,624 1230,624 1260,624 1290,626 1320,626 1350,626 1380,626 1410,626 1440,626 1470,626 1500,628"/>
+                <TextEquiv>
+                    <Unicode>prehenderent, respondit Beza et Farellus: opus sibi fuisse BONO</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_10" custom="readingOrder {index:8;} textStyle {offset:0; length:66;italic:true;}">
+                <Coords points="461,686 1499,692 1482,631 461,653"/>
+                <Baseline points="468,676 482,674 512,674 542,674 572,674 602,674 632,674 662,674 692,672 722,672 752,672 782,672 812,672 842,672 872,670 902,670 932,672 962,670 992,670 1022,672 1052,670 1082,670 1112,668 1142,670 1172,670 1202,668 1232,668 1262,668 1292,668 1322,668 1352,670 1382,670 1412,670 1442,670 1472,672 1502,668"/>
+                <TextEquiv>
+                    <Unicode>DOLO ad liberandos fratres: seque in illâ confessione clàm apud se</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_11" custom="readingOrder {index:9;} textStyle {offset:0; length:60;italic:true;}">
+                <Coords points="462,723 1268,714 1491,748 1492,690 1425,674 464,690"/>
+                <Baseline points="470,720 476,718 506,718 536,718 566,718 596,718 626,718 656,718 686,716 716,716 746,716 776,716 806,716 836,716 866,716 896,714 926,714 956,714 986,714 1016,714 1046,714 1076,712 1106,712 1136,714 1166,714 1196,712 1226,712 1256,712 1286,714 1316,714 1346,714 1376,714 1406,714 1436,716 1466,716 1496,718"/>
+                <TextEquiv>
+                    <Unicode>in scrinio pectoris sui duas has voces PERTIDEM et Spiritua¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882675_tl_12" custom="readingOrder {index:10;} textStyle {offset:0; length:17;italic:true;}">
+                <Coords points="461,795 573,766 1279,775 1266,716 461,726"/>
+                <Baseline points="468,764 472,764 502,764 532,764 562,764 592,762 622,762 652,762 682,762 712,762 742,760 772,760 802,760 832,760 862,760 892,760 922,760 952,758 982,758 1012,758 1042,758 1072,758 1102,758 1132,758 1162,758 1192,758 1222,758 1252,758 1282,758"/>
+                <TextEquiv>
+                    <Unicode>LITER retinuisse: En exemplum fidei Calvinianae!</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="tr_1738882678" custom="readingOrder {index:3;} structure {score:0.99; type:paragraph;}">
+            <Coords points="449,768 1510,768 1510,994 449,994"/>
+            <TextLine id="tr_1738882678_tl_1" custom="readingOrder {index:0;} textStyle {offset:21; length:19;italic:true;}">
+                <Coords points="553,830 1500,823 1500,752 1395,736 1252,779 553,769"/>
+                <Baseline points="560,814 572,812 602,812 632,810 662,806 692,804 722,804 752,804 782,804 812,804 842,804 872,804 902,804 932,804 962,804 992,802 1022,802 1052,802 1082,802 1112,802 1142,802 1172,802 1202,802 1232,802 1262,802 1292,802 1322,802 1352,802 1382,804 1412,804 1442,804 1472,804 1502,808"/>
+                <TextEquiv>
+                    <Unicode>(3) Adhibitus quidem Bucerus et Calvinus in colloquiis</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882678_tl_2" custom="readingOrder {index:1;} textStyle {offset:14; length:4;italic:true;} textStyle {offset:49; length:5;italic:true;}">
+                <Coords points="461,871 1495,866 1495,825 1352,804 796,831 461,795"/>
+                <Baseline points="468,850 478,850 508,850 538,852 568,850 598,850 628,850 658,850 688,850 718,848 748,848 778,848 808,848 838,848 868,848 898,848 928,848 958,848 988,848 1018,846 1048,846 1078,846 1108,846 1138,846 1168,846 1198,846 1228,846 1258,846 1288,844 1318,846 1348,846 1378,846 1408,848 1438,848 1468,846 1498,846"/>
+                <TextEquiv>
+                    <Unicode>publicis, sed ille sese orthodoxè declarârat, de huius verò hetero¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882678_tl_3" custom="readingOrder {index:2;}">
+                <Coords points="462,901 1500,913 1500,865 1430,852 462,874"/>
+                <Baseline points="470,896 482,896 512,894 542,894 572,894 602,894 632,894 662,894 692,894 722,892 752,892 782,892 812,894 842,894 872,894 902,894 932,892 962,892 992,892 1022,892 1052,892 1082,890 1112,892 1142,892 1172,892 1202,890 1232,890 1262,890 1292,890 1322,890 1352,892 1382,892 1412,892 1442,892 1472,892 1502,890"/>
+                <TextEquiv>
+                    <Unicode>doxiâ nondum ita tùm constabat publicè omnibus; nec iniis</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882678_tl_4" custom="readingOrder {index:3;} textStyle {offset:20; length:10;italic:true;}">
+                <Coords points="461,948 1495,955 1478,903 461,903"/>
+                <Baseline points="468,940 478,940 508,940 538,938 568,938 598,938 628,938 658,938 688,938 718,938 748,938 778,938 808,938 838,938 868,938 898,936 928,936 958,938 988,936 1018,936 1048,936 1078,936 1108,936 1138,936 1168,936 1198,936 1228,936 1258,936 1288,936 1318,936 1348,936 1378,936 1408,936 1438,936 1468,936 1498,932"/>
+                <TextEquiv>
+                    <Unicode>adhibiti fuêre, quà Zvingliani, sed in quantum in illis, quae agi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882678_tl_5" custom="readingOrder {index:4;}">
+                <Coords points="465,995 1325,986 1325,953 1127,940 465,948"/>
+                <Baseline points="472,986 488,984 518,984 548,984 578,984 608,982 638,982 668,982 698,982 728,982 758,980 788,980 818,982 848,982 878,982 908,982 938,982 968,982 998,980 1028,980 1058,980 1088,980 1118,980 1148,980 1178,980 1208,980 1238,980 1268,982 1298,982 1328,980"/>
+                <TextEquiv>
+                    <Unicode>tabantur in colloquiis, cum nostris consentiebant.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="tr_1738882679" custom="readingOrder {index:4;} structure {score:0.99; type:paragraph;}">
+            <Coords points="461,982 1512,982 1512,1402 461,1402"/>
+            <TextLine id="tr_1738882679_tl_1" custom="readingOrder {index:0;} textStyle {offset:13; length:12;italic:true;}">
+                <Coords points="555,1038 1495,1038 1495,996 1401,961 1323,1001 555,1005"/>
+                <Baseline points="562,1034 568,1030 598,1028 628,1030 658,1026 688,1026 718,1026 748,1026 778,1026 808,1026 838,1026 868,1026 898,1026 928,1026 958,1026 988,1026 1018,1024 1048,1024 1078,1026 1108,1026 1138,1026 1168,1026 1198,1026 1228,1026 1258,1026 1288,1026 1318,1026 1348,1026 1378,1026 1408,1026 1438,1026 1468,1026 1498,1026"/>
+                <TextEquiv>
+                    <Unicode>(4) Conventu Svinfurtensi argentinenses, et coniunctae</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_2" custom="readingOrder {index:1;}">
+                <Coords points="461,1075 1492,1086 1492,1036 461,1040"/>
+                <Baseline points="468,1072 498,1072 528,1072 558,1070 588,1070 618,1070 648,1070 678,1070 708,1070 738,1070 768,1070 798,1070 828,1070 858,1070 888,1070 918,1070 948,1070 978,1070 1008,1070 1038,1070 1068,1070 1098,1070 1128,1070 1158,1068 1188,1070 1218,1070 1248,1070 1278,1070 1308,1070 1338,1070 1368,1070 1398,1070 1428,1072 1458,1070 1488,1070 1494,1072"/>
+                <TextEquiv>
+                    <Unicode>civitates non receptae sunt, nisi reprobato Zvingliano dogma¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_3" custom="readingOrder {index:2;} textStyle {offset:23; length:12;italic:true;} textStyle {offset:57; length:3;italic:true;}">
+                <Coords points="462,1123 1501,1127 1501,1084 1457,1075 462,1079"/>
+                <Baseline points="470,1118 484,1116 514,1116 544,1116 574,1116 604,1114 634,1114 664,1114 694,1114 724,1114 754,1114 784,1114 814,1114 844,1114 874,1114 904,1114 934,1116 964,1114 994,1114 1024,1114 1054,1114 1084,1116 1114,1116 1144,1114 1174,1114 1204,1114 1234,1114 1264,1114 1294,1116 1324,1114 1354,1114 1384,1114 1414,1116 1444,1114 1474,1114 1504,1110"/>
+                <TextEquiv>
+                    <Unicode>te, teste historiâ: In Naumburgensi, quomodo et quousque va¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_4" custom="readingOrder {index:3;} textStyle {offset:0; length:5;italic:true;} textStyle {offset:62; length:2;italic:true;}">
+                <Coords points="465,1168 1496,1162 1471,1126 465,1122"/>
+                <Baseline points="472,1160 478,1160 508,1160 538,1160 568,1160 598,1158 628,1158 658,1158 688,1160 718,1158 748,1158 778,1158 808,1158 838,1160 868,1160 898,1160 928,1160 958,1158 988,1160 1018,1160 1048,1158 1078,1160 1108,1160 1138,1158 1168,1160 1198,1158 1228,1158 1258,1160 1288,1160 1318,1158 1348,1158 1378,1160 1408,1158 1438,1158 1468,1158 1498,1156"/>
+                <TextEquiv>
+                    <Unicode>riata confessio admissa, declaràrunt sese status protestantes in</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_5" custom="readingOrder {index:4;} textStyle {offset:0; length:29;italic:true;}">
+                <Coords points="462,1223 1496,1223 1496,1168 462,1169"/>
+                <Baseline points="470,1206 500,1204 530,1204 560,1204 590,1204 620,1204 650,1204 680,1202 710,1204 740,1204 770,1202 800,1204 830,1204 860,1204 890,1204 920,1204 950,1204 980,1204 1010,1202 1040,1204 1070,1202 1100,1202 1130,1202 1160,1202 1190,1202 1220,1202 1250,1202 1280,1202 1310,1202 1340,1202 1370,1204 1400,1202 1430,1202 1460,1202 1490,1202 1500,1206"/>
+                <TextEquiv>
+                    <Unicode>praefat. Formulae Concordiae. Et ubi fortè in Comitiis Palatinus</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_6" custom="readingOrder {index:5;}">
+                <Coords points="461,1257 1488,1253 1465,1207 461,1221"/>
+                <Baseline points="468,1248 472,1248 502,1248 532,1248 562,1248 592,1246 622,1248 652,1248 682,1248 712,1248 742,1248 772,1248 802,1248 832,1248 862,1248 892,1248 922,1248 952,1248 982,1248 1012,1248 1042,1248 1072,1248 1102,1248 1132,1248 1162,1248 1192,1248 1222,1250 1252,1248 1282,1248 1312,1248 1342,1248 1372,1248 1402,1248 1432,1246 1462,1246 1492,1244"/>
+                <TextEquiv>
+                    <Unicode>Elector à pace publicâ non exclusus, non receptus tamen in so¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_7" custom="readingOrder {index:6;}">
+                <Coords points="469,1296 1496,1299 1496,1249 469,1253"/>
+                <Baseline points="476,1294 506,1292 536,1292 566,1292 596,1292 626,1292 656,1292 686,1294 716,1292 746,1294 776,1292 806,1292 836,1292 866,1292 896,1292 926,1292 956,1292 986,1292 1016,1292 1046,1292 1076,1292 1106,1294 1136,1294 1166,1294 1196,1292 1226,1292 1256,1292 1286,1292 1316,1292 1346,1294 1376,1294 1406,1292 1436,1292 1466,1290 1496,1292 1500,1294"/>
+                <TextEquiv>
+                    <Unicode>cietatem Augustanae Confessionis fuit, quod ad dogmatum</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_8" custom="readingOrder {index:7;}">
+                <Coords points="465,1340 1492,1360 1492,1296 1460,1291 1181,1320 820,1296 774,1327 465,1296"/>
+                <Baseline points="472,1338 476,1338 506,1338 536,1338 566,1338 596,1338 626,1336 656,1336 686,1336 716,1338 746,1336 776,1338 806,1340 836,1338 866,1338 896,1338 926,1336 956,1338 986,1336 1016,1338 1046,1338 1076,1338 1106,1338 1136,1338 1166,1336 1196,1338 1226,1336 1256,1338 1286,1336 1316,1336 1346,1336 1376,1336 1406,1336 1436,1336 1466,1334 1496,1336"/>
+                <TextEquiv>
+                    <Unicode>communionem. Quod nec fieri poterat ob dissensum ab eâ¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882679_tl_9" custom="readingOrder {index:8;}">
+                <Coords points="461,1386 1408,1399 1408,1349 461,1346"/>
+                <Baseline points="468,1382 480,1382 510,1382 540,1382 570,1382 600,1380 630,1380 660,1382 690,1380 720,1382 750,1380 780,1380 810,1380 840,1382 870,1380 900,1382 930,1382 960,1380 990,1380 1020,1382 1050,1382 1080,1380 1110,1382 1140,1382 1170,1382 1200,1382 1230,1382 1260,1382 1290,1382 1320,1382 1350,1382 1380,1380 1410,1380"/>
+                <TextEquiv>
+                    <Unicode>dem in doctrinâ. Confunduntur ergò diversae quaestiones.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="tr_1738882680" custom="readingOrder {index:5;} structure {score:0.99; type:paragraph;}">
+            <Coords points="442,1383 1508,1383 1508,1799 442,1799"/>
+            <TextLine id="tr_1738882680_tl_1" custom="readingOrder {index:0;} textStyle {offset:15; length:31;italic:true;}">
+                <Coords points="553,1438 1487,1439 1487,1399 1355,1384 553,1386"/>
+                <Baseline points="560,1434 590,1432 620,1428 650,1426 680,1426 710,1426 740,1426 770,1426 800,1426 830,1426 860,1428 890,1426 920,1426 950,1426 980,1426 1010,1426 1040,1426 1070,1426 1100,1424 1130,1426 1160,1426 1190,1426 1220,1426 1250,1426 1280,1426 1310,1426 1340,1426 1370,1426 1400,1426 1430,1426 1460,1426 1490,1424"/>
+                <TextEquiv>
+                    <Unicode>(5) Lutheranos discessisse ab Aug. Confessione, sine impu¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_2" custom="readingOrder {index:1;} greek {offset:39; length:9;}">
+                <Coords points="458,1470 1491,1475 1491,1440 1369,1429 891,1451 458,1417"/>
+                <Baseline points="466,1470 474,1470 504,1470 534,1470 564,1470 594,1470 624,1470 654,1470 684,1470 714,1468 744,1470 774,1470 804,1470 834,1470 864,1470 894,1472 924,1470 954,1470 984,1470 1014,1470 1044,1470 1074,1470 1104,1470 1134,1472 1164,1472 1194,1472 1224,1472 1254,1472 1284,1470 1314,1470 1344,1470 1374,1468 1404,1468 1434,1468 1464,1468 1494,1466"/>
+                <TextEquiv>
+                    <Unicode>dentiâ asseri nequit: Jungunt se in eo ἐγκλήματι Jesuitis, et im¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_3" custom="readingOrder {index:2;} textStyle {offset:7; length:14;italic:true;}">
+                <Coords points="465,1529 1491,1520 1461,1471 465,1478"/>
+                <Baseline points="472,1516 474,1514 504,1514 534,1514 564,1514 594,1514 624,1514 654,1514 684,1514 714,1514 744,1514 774,1514 804,1514 834,1514 864,1514 894,1514 924,1514 954,1514 984,1514 1014,1514 1044,1514 1074,1514 1104,1514 1134,1512 1164,1514 1194,1512 1224,1512 1254,1514 1284,1514 1314,1514 1344,1514 1374,1514 1404,1514 1434,1512 1464,1512 1494,1508"/>
+                <TextEquiv>
+                    <Unicode>primis Thomae Henrici in Anatom. A. C. Calvinistae; sed uti il¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_4" custom="readingOrder {index:3;} textStyle {offset:35; length:26;italic:true;}">
+                <Coords points="461,1566 1492,1573 1492,1518 461,1525"/>
+                <Baseline points="468,1560 476,1560 506,1558 536,1558 566,1558 596,1558 626,1558 656,1558 686,1558 716,1558 746,1558 776,1558 806,1558 836,1558 866,1558 896,1558 926,1558 956,1558 986,1558 1016,1558 1046,1558 1076,1558 1106,1558 1136,1558 1166,1558 1196,1558 1226,1558 1256,1558 1286,1558 1316,1558 1346,1558 1376,1558 1406,1558 1436,1556 1466,1556 1496,1552"/>
+                <TextEquiv>
+                    <Unicode>lius calumniam confutavimus abundè Tom. I. super August. Con¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_5" custom="readingOrder {index:4;} textStyle {offset:0; length:11;italic:true;} textStyle {offset:16; length:8;italic:true;}">
+                <Coords points="455,1623 1487,1610 1453,1569 455,1568"/>
+                <Baseline points="462,1606 470,1606 500,1606 530,1604 560,1604 590,1602 620,1602 650,1604 680,1602 710,1602 740,1602 770,1602 800,1602 830,1602 860,1602 890,1602 920,1602 950,1602 980,1602 1010,1602 1040,1602 1070,1602 1100,1602 1130,1602 1160,1602 1190,1602 1220,1602 1250,1602 1280,1604 1310,1604 1340,1604 1370,1604 1400,1602 1430,1602 1460,1600 1490,1598"/>
+                <TextEquiv>
+                    <Unicode>fess. v.61. Ita Altingii criminatio scipsam confundit. Ab articu¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_6" custom="readingOrder {index:5;}">
+                <Coords points="457,1652 1482,1652 1482,1612 457,1620"/>
+                <Baseline points="464,1650 494,1648 524,1648 554,1648 584,1646 614,1646 644,1646 674,1646 704,1646 734,1646 764,1646 794,1646 824,1646 854,1646 884,1646 914,1646 944,1646 974,1646 1004,1646 1034,1646 1064,1646 1094,1646 1124,1646 1154,1646 1184,1646 1214,1646 1244,1646 1274,1646 1304,1648 1334,1648 1364,1648 1394,1646 1424,1646 1454,1646 1484,1642"/>
+                <TextEquiv>
+                    <Unicode>lo III. non nostros defecisse, sed Calvinianos per plurima capi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_7" custom="readingOrder {index:6;} textStyle {offset:15; length:50;italic:true;}">
+                <Coords points="461,1697 1492,1713 1492,1648 461,1660"/>
+                <Baseline points="468,1692 476,1692 506,1690 536,1690 566,1690 596,1690 626,1690 656,1690 686,1692 716,1692 746,1692 776,1690 806,1690 836,1692 866,1692 896,1692 926,1690 956,1690 986,1690 1016,1690 1046,1690 1076,1690 1106,1690 1136,1690 1166,1690 1196,1690 1226,1690 1256,1692 1286,1692 1316,1692 1346,1692 1376,1692 1406,1690 1436,1690 1466,1688 1496,1686"/>
+                <TextEquiv>
+                    <Unicode>ta discrepare, coronide Examin. doctrin. Reform. de persona Chri¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_8" custom="readingOrder {index:7;} textStyle {offset:0; length:3;italic:true;} textStyle {offset:28; length:34;italic:true;}">
+                <Coords points="458,1757 1483,1734 1483,1701 1390,1694 458,1694"/>
+                <Baseline points="466,1740 496,1736 526,1736 556,1736 586,1736 616,1734 646,1736 676,1734 706,1736 736,1736 766,1736 796,1736 826,1736 856,1736 886,1738 916,1738 946,1736 976,1736 1006,1736 1036,1736 1066,1736 1096,1736 1126,1736 1156,1734 1186,1734 1216,1736 1246,1736 1276,1736 1306,1738 1336,1736 1366,1736 1396,1736 1426,1736 1456,1732 1486,1730"/>
+                <TextEquiv>
+                    <Unicode>sti luculenter probatum. De efficaciâ Ministerii, praedestina¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="tr_1738882680_tl_9" custom="readingOrder {index:8;} textStyle {offset:0; length:27;italic:true;}">
+                <Coords points="457,1818 1488,1800 1488,1734 457,1760"/>
+                <Baseline points="464,1786 472,1784 502,1784 532,1784 562,1784 592,1784 622,1784 652,1784 682,1786 712,1786 742,1786 772,1786 802,1786 832,1786 862,1786 892,1786 922,1786 952,1784 982,1784 1012,1784 1042,1786 1072,1786 1102,1784 1132,1784 1162,1784 1192,1784 1222,1784 1252,1786 1282,1786 1312,1784 1342,1784 1372,1782 1402,1780 1432,1778 1462,1778 1492,1772"/>
+                <TextEquiv>
+                    <Unicode>tione, et usu Sacramentorum, nullum ab Aug. Confessione di¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="tr_1738882676" custom="readingOrder {index:6;} structure {score:0.99; type:catch-word;}">
+            <Coords points="1410,1791 1499,1791 1499,1842 1410,1842"/>
+            <TextLine id="tr_1738882676_tl_1" custom="readingOrder {index:0;}">
+                <Coords points="1413,1851 1423,1851 1427,1855 1442,1843 1453,1851 1475,1842 1491,1843 1492,1803 1484,1803 1479,1797 1473,1800 1466,1794 1447,1803 1434,1795 1414,1795"/>
+                <Baseline points="1420,1830 1434,1828 1464,1826 1494,1828"/>
+                <TextEquiv>
+                    <Unicode>vor¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>
