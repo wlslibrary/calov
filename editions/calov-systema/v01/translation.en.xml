@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="calov-systema-v1-en" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Systema locorum theologicorum, Volume I · Selected pages in English</title>
+        <author>Abraham Calov</author>
+        <respStmt xml:id="translator">
+          <resp>AI-generated English translation and notes, pending editorial review</resp>
+          <name>OpenAI Codex (GPT-6)</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition n="0.1.0">English working translation</edition>
+      </editionStmt>
+      <publicationStmt>
+        <p>Wisconsin Lutheran Seminary Library. Internal editorial pilot. Reuse terms pending.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>Systema locorum theologicorum</title>
+          <ptr target="source.xml" />
+          <idno type="snapshot">calov-v01-pilot-1</idno>
+          <idno type="masterSHA256">3c1ee91777bbda4dd13745241a07120f691ecc57d67efb7227a1419bc22c82bd</idno>
+          <idno type="readingSHA256">677b6e791edb443c9f78cb29d7a56aa9fd635f0f77e01485a02d5d7960cd2197</idno>
+          <idno type="taskSHA256">ea6bcc71133d448e646cf736c5ea169014a47e7ea5920560df7eb85127b7b2ba</idno>
+          <idno type="glossarySHA256">e114d24531bebde22ecafb02389a601e07b21e01adbf2e2365c87696bfa2106a</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <p>Each block corresponds to the continuous reading at the linked source ID. The source attribute gives the SHA-256 of its reading and location. Notes belong to the translator. Original marginalia have block type note.</p>
+    </encodingDesc>
+    <revisionDesc status="draft">
+      <change when="2026-12-18" who="#translator">English draft for comparison with the transcription.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="page" corresp="source.xml#cal-v1-pb0010">
+        <ab type="invocation" corresp="source.xml#cal-v1-b000001" source="urn:sha256:f13ea4a0b1616461bbcde4eee74bdcc7b33b5ddae1843615f5ed1ac9840ca181" resp="#translator" xml:id="en-cal-v1-b000001">In the name of Jesus.</ab>
+        <note type="translator" target="#en-cal-v1-b000001" resp="#translator">The initials I. N. J. are read as In nomine Jesu.</note>
+        <ab type="author" corresp="source.xml#cal-v1-b000002" source="urn:sha256:86d244277e3a4bb2d545721961e20d2493cc10a51f3c0e102cfa51545070b977" resp="#translator" xml:id="en-cal-v1-b000002">By Dr. Abraham Calov, public professor at the University of Wittenberg and superintendent general of Electoral Saxony</ab>
+        <ab type="title" corresp="source.xml#cal-v1-b000003" source="urn:sha256:f5f2ea50a47ab89e02363d47949ef99217c897332fbdde00a4dc589e22fc4fa8" resp="#translator" xml:id="en-cal-v1-b000003">A System of Theological Commonplaces
+Drawing chiefly on Holy Scripture and on the testimony of antiquity, as well as on the admissions of our opponents, this work sets forth doctrine and practice and offers a clear treatment of ancient and especially recent controversies over the faith.
+Volume I. General Topics
+On the nature of theology, religion, divine revelation, Holy Scripture, and the articles of faith in general.
+With an examination of the new theology of Calixtus.
+At the end are indexes of chapters, questions, and topics, of Scripture passages, of authors, and of subjects and words.</ab>
+        <note type="translator" target="#en-cal-v1-b000003" resp="#translator">Theological commonplaces (loci theologici) are the principal topics under which the teaching of theology is arranged.</note>
+        <ab type="credit" corresp="source.xml#cal-v1-b000004" source="urn:sha256:03437ce4b4da71b8760d5a0b95a4dabae56ddf3b1f7e6c1bb83aa5f4985d5bba" resp="#translator" xml:id="en-cal-v1-b000004">Wittenberg, 1655. Published at the expense of the bookseller Andreas Hartmann and printed by Johann Röhner, printer to the university.</ab>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0050">
+        <ab type="fw" corresp="source.xml#cal-v1-b000005" source="urn:sha256:d03cc76ddd8a1b136f8d5dffc835341ce781004fdd5e2d305dea51285d78b1cc" resp="#translator" xml:id="en-cal-v1-b000005">1</ab>
+        <ab type="prefix" corresp="source.xml#cal-v1-b000006" source="urn:sha256:2da5780b5c94a6c2b9c3122fd4b6c5d2efc396d3ef0bdf6c900219467d74bd5a" resp="#translator" xml:id="en-cal-v1-b000006">In the name of Jesus.</ab>
+        <ab type="prefix" corresp="source.xml#cal-v1-b000007" source="urn:sha256:8d5bb478db8b1c9845745db25dbb1a14d4c34cbe1af219e8341c6314ce14d488" resp="#translator" xml:id="en-cal-v1-b000007">By Dr. Abraham Calov, public professor and superintendent general at Wittenberg</ab>
+        <ab type="prefix" corresp="source.xml#cal-v1-b000008" source="urn:sha256:02dc44441916b13c973de249e9bf22663bf5558a029f64e69edfa41a3f91df9c" resp="#translator" xml:id="en-cal-v1-b000008">Prolegomena to the System of Theology</ab>
+        <note type="translator" target="#en-cal-v1-b000008" resp="#translator">The Greek heading Τὰ Προλεγόμενα means “preliminary remarks.” The transcription of the Greek differs slightly from the scan.</note>
+        <ab type="chapter" corresp="source.xml#cal-v1-b000009" source="urn:sha256:d873ce6d1a0459c7e6b8a1454535c48fb788818e3b03d3ddd102f0186f93c11e" resp="#translator" xml:id="en-cal-v1-b000009">Chapter I. The Nature of Theology</ab>
+        <ab type="section" corresp="source.xml#cal-v1-b000010" source="urn:sha256:db85f5a1c857be813dd2f3cae1b48956c814d500d559987674a68274efcccecb" resp="#translator" xml:id="en-cal-v1-b000010">First Section. Didactic Propositions</ab>
+        <ab type="definition" corresp="source.xml#cal-v1-p000001" source="urn:sha256:af6c8813f1cb23fc92ae10605a4f956a01b198eb340f2125ad1ebf71b6609a82" resp="#translator" xml:id="en-cal-v1-p000001">Theology is a practical habit of knowledge drawn from divine revelation concerning the true religion, through which fallen humanity is to be led by faith to eternal salvation.</ab>
+        <note type="translator" target="#en-cal-v1-p000001" resp="#translator">Calov uses “habit” (habitus) in the scholastic sense of a settled disposition that equips a person to act. He calls this habit practical because the knowledge has a definite end in view, namely, leading people to eternal salvation.</note>
+        <ab type="note" corresp="source.xml#cal-v1-n000001" source="urn:sha256:3b873ccceda67d8d98c33a6e8cd825cbb6656527d6502ad02ebd23f487a930ec" resp="#translator" xml:id="en-cal-v1-n000001">The definition of theology.</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000013" source="urn:sha256:f82c2290bd7dd3e143f8e5745465c9357d8b1bf9cbbb31217308cb46b39bd035" resp="#translator" xml:id="en-cal-v1-b000013">The question whether theology exists calls for no laborious inquiry (ἐξέτασις). That theology really exists is clear both from divine revelation, its cause already at work (Matthew 16:16–17 and 1 Corinthians 2:2, 6 and following), and from the agreement of all people. For everyone agrees that there is such a thing as theology, however sharply people disagree about which theology is true. And since there are people who possess some measure of this theological habit, that is, theologians, how can anyone doubt that theology exists?
+Both its distinctive object and its proper end make it abundantly clear that theology is a discipline in its own right. Its object is the sinner considered as one who can attain eternal blessedness. Its end is to lead human beings to eternal salvation, an end no other discipline can claim for itself.
+What theology is, however, we shall learn from its definition and an explanation of its causes.</ab>
+        <ab type="note" corresp="source.xml#cal-v1-b000014" source="urn:sha256:4d492f7342c59bfebebba6f8ca97cbca966d227ece0b4641e36b047e545bbc0d" resp="#translator" xml:id="en-cal-v1-b000014">Does theology exist?</ab>
+        <ab type="paragraph-fragment" corresp="source.xml#cal-v1-b000015" source="urn:sha256:dbad980f9779f9993d5eea85e7d3309138e8f2e887f7fbdaa6f44351aa041e9c" resp="#translator" xml:id="en-cal-v1-b000015">Let us begin with the name. The term to be defined is θεολογία, “theology.” According to Lactantius, the pagans were the first to use it. Later the holy fathers applied it to this most sacred doctrine. The corresponding concrete noun,</ab>
+        <ab type="note" corresp="source.xml#cal-v1-b000016" source="urn:sha256:3a04754291191cf411a7026cfaa3a5d2473127786ef67b98e7261d410b149a2d" resp="#translator" xml:id="en-cal-v1-b000016">The term to be defined.</ab>
+        <ab type="note" corresp="source.xml#cal-v1-b000017" source="urn:sha256:18a0b26dbe936f0f3751e18de432c5f25526274c47fdf2f46f66d757ce209dce" resp="#translator" xml:id="en-cal-v1-b000017">The etymology of the word “theology.”</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000018" source="urn:sha256:ca9eaddfe24f4b72405fa9e202a4cf0f7474d929f9ba82bce676d899ef504a34" resp="#translator" xml:id="en-cal-v1-b000018">θεόλο–</ab>
+        <note type="translator" target="#en-cal-v1-b000018" resp="#translator">The catchword anticipates θεόλογος, “theologian,” on the next page.</note>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0051">
+        <ab type="fw" corresp="source.xml#cal-v1-b000019" source="urn:sha256:9b8841e23f81e8e2070dd8cf5254155ad0a5d2265c98e352e2c342f1ba011fa2" resp="#translator" xml:id="en-cal-v1-b000019">2</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000020" source="urn:sha256:a12c778778002660128105ec716dae85222f623075147800674bf55b8c9a1ef6" resp="#translator" xml:id="en-cal-v1-b000020">Prolegomena</ab>
+        <ab type="paragraph-fragment" corresp="source.xml#cal-v1-b000021" source="urn:sha256:7477fabe98d59f52cf0778d88e24d73eb9bfcecbd3575abff269219beb4570ce" resp="#translator" xml:id="en-cal-v1-b000021">θεόλογος, “theologian,” also occurs in the title of the book of Revelation.
+As for its etymology, the word “theology” derives from λόγῳ περὶ τοῦ θεοῦ, “discourse about God,” since God is the principal object of its study. It does not derive from λόγῳ τοῦ θεοῦ, “the word of God,” as though theology were itself the Word of God. That Word is the principle of theology, and Sohnius wrongly confuses it with theology itself.
+Consider also ὀντολογία, the study of being, πνευματολογία, the study of spirits, and φυσιολογία, the study of nature. What gives each discipline its name is the object of study, not the efficient cause. Astrology is discourse about the stars, not the speech of the stars themselves. Hence the Greeks customarily used θεολογεῖν to mean “to discourse about God.” Some render the term Dei-loquium, “speech of God,” but it is better to retain the name Theologia, “theology,” already in common use among Latin writers.</ab>
+        <note type="translator" target="#en-cal-v1-b000021" resp="#translator">The English follows the Greek names of the disciplines visible in the scan. The transcription has ὀντολοία and πνεuματο λογία. Greek accents have been regularized in this translation.</note>
+        <ab type="note" corresp="source.xml#cal-v1-b000022" source="urn:sha256:a3d95269edd104514bb0dbac0c3c03576a9896f8069bbec08de93b6d61c822fc" resp="#translator" xml:id="en-cal-v1-b000022">Synonyms.</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000023" source="urn:sha256:7c9a2350dedc6b73c7551e1280db1bf439e1c40c25ba1d00e0452c663c700fd2" resp="#translator" xml:id="en-cal-v1-b000023">II. As for synonyms, in the Old Testament theology is called דַרְכֵי יְהוַה, “the ways of the Lord,” and עֵדתַיו, “his testimonies,” from Psalm 119, as well as אַמְרַת יְהוָה, “the word of the Lord.” The Hebrews call it חָכְמַת אֱמוּנָה, “the wisdom of faith,” or even simply אֱמוּנֶה, “faith,” as Rabbi Don Ben. Abarbinel calls it. Supply the word סֶפֶר, “book,” so that the expression means “book of faith.”
+In the New Testament we find γνῶσις τῆς σωτηρίας, “knowledge of salvation” (Luke 1:77), and ἐπίγνωσις ἀληθείας τῆς κατ’ εὐσέβειαν, “knowledge of the truth that accords with godliness” (Titus 1:1). Other expressions are “the way of the Lord” or κατήχησις, “catechesis,” and instruction in the way of the Lord (Acts 18:26), “the pattern of teaching” (Romans 6:17), and “the pattern of sound words” (2 Timothy 1:13).
+Some also call it “the oracles of God” (Romans 3:2, 1 Peter 4:11, Hebrews 5:12). Others call it Theosophia, “divine wisdom,” or Theognosia, “knowledge of God,” or θεοδιδασκαλία, “instruction from God” (1 Thessalonians 4:9), θεοσέβεια, “reverence for God” (1 Timothy 2:10), θεοφροσύνη, “a mind set on God,” and so forth. Ames calls it θεοζοῒαν, “living to God,” and θεουργίαν, “working for God” (The Marrow of Theology, chap. 1, §13).
+Latin writers commonly use such terms as “faith,” “religion” (from the object of theology), “instruction in the faith,” “sacred study,” and “system of theology.”</ab>
+        <note type="translator" target="#en-cal-v1-b000023" resp="#translator">The Hebrew forms follow the transcription, including uncertain vowel points. The Greek θεοφροσύνη follows the scan where the transcription has θεοφροσλύνη. The two expressions attributed to Ames are given tentative English glosses. The chapter number XIIX in the reference to Acts is read as 18.</note>
+        <ab type="note" corresp="source.xml#cal-v1-b000024" source="urn:sha256:dcdad3c5dafb9fd5d2ded61fb93a89d65a3df7ab7517a65a08f5291549165ec2" resp="#translator" xml:id="en-cal-v1-b000024">Different senses of the same word.</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000025" source="urn:sha256:a08e634620d313616d6900759dd305992472489091b047a9f6183ff1cc419da0" resp="#translator" xml:id="en-cal-v1-b000025">III. We turn to the different senses of the word “theology.”
+(1) In a loose sense it denotes the false theology of pagans or heretics. In its proper sense it denotes true theology.
+(2) True theology is either archetypal (ἀρχέτυπος) or ectypal (ἔκτυπος). Archetypal theology is substantial, infinite, and exemplary. It is in God (Matthew 11:26 and 1 Corinthians 2:11). Ectypal theology is accidental, finite, and patterned after the archetype. It is found in creatures endowed with intellect.
+(3) This latter theology, in turn, takes one form in Christ, another in angels,</ab>
+        <note type="translator" target="#en-cal-v1-b000025" resp="#translator">“Substantial” and “accidental” are scholastic terms. They distinguish what belongs to the very being of a thing from a quality it possesses. “Exemplary” means that the archetype serves as the model. The enumeration continues beyond this selection.</note>
+        <ab type="fw" corresp="source.xml#cal-v1-b000026" source="urn:sha256:2c1f97ae0674d24b7e276a3765e421345fe77d5105deacbfd57321320a16655a" resp="#translator" xml:id="en-cal-v1-b000026">another</ab>
+        <note type="translator" target="#en-cal-v1-b000026" resp="#translator">The catchword anticipates the next member of the series.</note>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0198">
+        <ab type="fw" corresp="source.xml#cal-v1-b000027" source="urn:sha256:4975471781b6c30b970356490bfca72aea78474b3096d79ea7ed764721a0eb62" resp="#translator" xml:id="en-cal-v1-b000027">Jewish [Religion]</ab>
+        <note type="translator" target="#en-cal-v1-b000027" resp="#translator">Judaicâ completes the running title De Religione Judaicâ, “On the Jewish Religion.”</note>
+        <ab type="fw" corresp="source.xml#cal-v1-b000028" source="urn:sha256:0efd4ea6b383e0e0b6d75bfc39ac28731469e98a2303708d3767914866b72b5a" resp="#translator" xml:id="en-cal-v1-b000028">149</ab>
+        <ab type="paragraph-fragment" corresp="source.xml#cal-v1-b000029" source="urn:sha256:c34864ec6788a4e68bb2a184925693d4cf66bcdc11baec16711faf32493d2bc9" resp="#translator" xml:id="en-cal-v1-b000029">… Sanhedrin, chapter Helec.) Compare Matt. 21:5.
+(18) He endured much suffering, contempt, insults, mockery and blows. See Isa. 53 (Rabbi Mos. Hardasch. on Gen. 1:3 and 24:67, and the book Sanhedrin, chapter Helec. Rabbi Aben Ezr, commenting on Isa. 52:13, acknowledges that the Hebrew teachers interpret chapter 53 as referring to the Messiah). See also Ps. 22:7 (Midrash Tillim) and Ps. 69:10. Compare the many Gospel accounts of Christ’s sufferings, including Luke 18:32.
+(19) He willingly let himself be struck with fists, flogged and spat upon. See Isa. 50:6–7. Compare Luke 18:32.
+(20) They pierced his hands and feet, crucified him and ran him through. See Ps. 22:17 and following, and Zech. 12:10. (See the book Sulla, chapter Hachahil charnischa, and Bereshith Rabbah on Gen. 28:10.) Compare Matt. 27 and John 19.
+(21) During his passion they divided his garments and cast lots for his cloak. See Ps. 22:10. Compare Matt. 27:35 and John 19:23.
+(22) On the cross he was numbered among robbers. See Isa. 53:12. Compare Mark 15:28.
+(23) During his passion they gave him vinegar and gall to drink. See Ps. 69:22. (See Midrash Ruth on 2:14.) Compare Matt. 27:48.
+(14) He cried out, “My God, my God, why have you forsaken me?” See Ps. 22:1. Compare Matt. 27:46.
+(25) As he was about to die on the cross, he commended his spirit to God. See Isa. 53:8, 10, Dan. 9:26 and Ps. 31:6. Compare Luke 23:46.
+(26) In his day great signs appeared in heaven and on earth, in the sun and the moon. See Joel 2:28 (Rabbi David Kimchi on this passage). Compare Matt. 27, Mark 15 and Luke 23 on the earthquake, the opening of the tombs, the splitting of the rocks, the tearing of the curtain of its own accord and the universal eclipse of the sun. For testimony to these events from Thallus, Phlegon of Tralles and the Roman archives, see also Tertullian’s Apology, Origen’s Tractate 35 on Matthew and his Against Celsus, Eusebius’s Chronicle and Jerome on Habakkuk 3.
+(27) Though buried, he saw no decay. See Isa. 53:9 and Ps. 16:9–10. (Rabbi Moses Hadarsch., commenting on Ps. 49:10, says, “This verse speaks of the King Messiah, who will die to redeem the fathers and afterward live forever and see no decay.”) Compare Matt. 27:60 and Acts 2:27 and 13:36.
+(28) By his death he atoned for sins and became a sacrifice for sins. See Isa. 53:10 and Dan. 9:24. Compare Eph. 5:2 and 1 Pet. 2:24.
+(29) He rose from the dead on the third day. See Hos. 6:2. (This passage is interpreted as referring to the Messiah</ab>
+        <note type="translator" target="#en-cal-v1-b000029" resp="#translator">The transcription has “Aben Ezr” and numbers the cry from the cross (14). The scan appears to read “Aben Ezra” and (24). The English keeps the transcribed forms for review. The reference to Sulla is uncertain. The translation takes “Phlegonte, Traliano” as one name and reads torruptionem in the sense of corruptionem, “decay.” Calov’s verse numbers are retained, including Ps. 22:10 in (21). Item (29) continues on page 150.</note>
+        <ab type="fw" corresp="source.xml#cal-v1-b000030" source="urn:sha256:a3a2d6ea3aecf05848f36752af71093b62d0e090a5548ac02d050a581e162e0b" resp="#translator" xml:id="en-cal-v1-b000030">nitur</ab>
+        <note type="translator" target="#en-cal-v1-b000030" resp="#translator">This catchword repeats the last syllables of exponitur, “is interpreted.” The continuous text translates the word once on page 149.</note>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0199">
+        <ab type="fw" corresp="source.xml#cal-v1-b000031" source="urn:sha256:35faa5dda10f4ac610a96541c59485bb5bde294bddff30aa9146d01be23573b3" resp="#translator" xml:id="en-cal-v1-b000031">150</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000032" source="urn:sha256:14dc4135d2443425f89b3f7ab72e4f0b8054c6c5b046b546e8a960dc61c2c1be" resp="#translator" xml:id="en-cal-v1-b000032">On Religion</ab>
+        <ab type="paragraph-fragment" corresp="source.xml#cal-v1-b000033" source="urn:sha256:09ef4b43a34e28c00f69b1e92cc22addbc49b77c4f3e70768690e2aeddfb34fa" resp="#translator" xml:id="en-cal-v1-b000033">in the book Mechilt. on Ps. 30:6 and by Rabbi Moses Hadarschan on Gen. 22:4.) Compare Matt. 28, Mark 16, Luke 24 and John 20, as well as Josephus, book 18, chapter 4, who bears witness to Christ’s resurrection.
+(30) He ascended into heaven. See Ps. 68:9. Compare Eph. 4:8.
+(31) He sat down at the right hand of God. See Ps. 110:1. (Rabbi Moses Hadarsch., commenting on Gen. 18:1, cites Rabbi Berachin, who interprets this passage as referring to the Messiah. See also Midrash Tillim on Ps. 18:36 and 2:7.) Compare Mark 16.
+(32) He then received gifts for mankind so that the Holy Spirit might be poured out. See Ps. 28:9, Joel 2:28–29 and Zech. 11:10. Compare Acts 2 and Eph. 4:8.
+(33) He then instituted baptism for the forgiveness of sins. See Ezek. 36:25 (Bereshith Ketannah on Gen. 49:11 interprets this passage as referring to the Messiah) and Zech. 13:1. Compare Matt. 28:19.
+(34) He was a stumbling block to his own people. See Isa. 8:17, 52:13 and 53:1. Compare Matt. 13:35, Mark 6:3, Luke 4:22 and 1 Cor. 1:23.
+(35) And the spiritual builders rejected him. See Ps. 118:22. (The Targum and Rashi on Mic. 5:2 interpret this passage as referring to the Messiah.) Compare Matt. 22:44 and Acts 4:11.
+(36) The Gentiles were called to share in his blessings and his kingdom. See Isa. 2:2 and 11:10, Ps. 117:1 and Hos. 2:23. See also Gen. 17:5 and Zech. 2:2. (In Bikkurim the Talmud interprets these passages, together with Jer. 31:27, Ezek. 34:31, Zech. 8:10, Isa. 57:19, Zech. 9:10 and Prov. 14:34, as referring to the conversion of the Gentiles.) See Isa. 67:3, Isa. 45:12 and 49:6, Jer. 23:6 and Zeph. 3:9. (Bereshith Rabbah on Gen. 42:44 explains these passages as referring to the conversion of the Gentiles.) Add Ps. 110 and Midrash Tillim on that passage. Compare Rom. 15 and other passages. Rabbi Levi ben Gerson acknowledges that the stone in Dan. 2:45 is the Messiah. Rabbi Solomon, Rabbi Aben Ezra and Rabbi Saadin acknowledge that by his kingdom he will bring all the other kingdoms to an end.
+(37) Finally, he is both true man and God in one person, the Redeemer and Savior of mankind. Elsewhere these truths about the Messiah are demonstrated from the Old Testament. Compare John 1:1, Rom. 9:5, 1 Tim. 3:16 and other passages.
+The passages we have asked the reader to compare establish all these things about Jesus of Nazareth. Even the Jews themselves cannot deny that most of these things are true of him unless they are willing to call all history into question. It follows incontrovertibly that JESUS is the Messiah and consequently that the Jewish religion …</ab>
+        <note type="translator" target="#en-cal-v1-b000033" resp="#translator">The opening continues item (29) from page 149. Calov’s attributions to Jewish and other writers are presented as he makes them. The printed errata direct the reader to replace Isaiah with Psalms on page 150, line 22. Thus “Esai. LXVII.3.” in (36) would become Ps. 67:3. The translation preserves the uncorrected citation and other unusual locators, including Ps. 28:9 and Gen. 42:44. The final sentence continues beyond this selection.</note>
+        <ab type="fw" corresp="source.xml#cal-v1-b000034" source="urn:sha256:cded5910e5eb756d7596423a20a3d35bcf346e6eae59e79ba400be2f693983f0" resp="#translator" xml:id="en-cal-v1-b000034">mo¬</ab>
+        <note type="translator" target="#en-cal-v1-b000034" resp="#translator">A catchword gives the beginning of the next Latin word. The following page is outside the pilot.</note>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0275">
+        <ab type="fw" corresp="source.xml#cal-v1-b000035" source="urn:sha256:137b041ea0813e06c433da782320bd94f92112fb85ddd19e789c49912b127d24" resp="#translator" xml:id="en-cal-v1-b000035">226</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000036" source="urn:sha256:db8c7834b80acdee93957e936aae9bfca089ebf86ffbb8345faecf006da08a14" resp="#translator" xml:id="en-cal-v1-b000036">On Syncretism</ab>
+        <ab type="note" corresp="source.xml#cal-v1-b000037" source="urn:sha256:a74eae2a972cbe0c4baa69ebdd59be705d0cae476c7f79aebec3bb697577be88" resp="#translator" xml:id="en-cal-v1-b000037">On the Leipzig Colloquy.</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000038" source="urn:sha256:d3f1d38936ebfeb19933081b387408a68c2d4f7643344028e252678f585be96c" resp="#translator" xml:id="en-cal-v1-b000038">… [the Picards declared that] they too wholeheartedly embraced [the confession presented to Rudolf] in 1575. At the time they had all but buried their own confession so that they might enjoy religious liberty along with our people. Even so, the orthodox did not admit them to fellowship in the faith. Indeed, in their German confession the orthodox declared that they rejected all Sacramentarians, old and new, and had no wish to unite with them in the faith. The Picards, for their part, soon broke their word and spread contrary teachings that very year, 1575. Once they had found safe havens, they had their confession printed in Germany. Consequently, a sharp distinction between the two groups on religious grounds was maintained in Bohemia, both in the ministry and in the consistory. Dr. Hoë attests to this in chapter 18 of Hutter’s Irenicum.
+At the Leipzig Colloquy the Calvinists took the initiative in seeking concord, but the attempt failed. Although the Reformed professed agreement with the Augsburg Confession on most articles, the chief disagreements persisted in the articles on the person of Christ, predestination, and the Lord’s Supper. Bergius’s Unterscheid und Vergleich, question 45, no. 3, shows that the Reformed were content to seek something short of full agreement. They aimed only at a kind of syncretism in which the two sides would retain their differences of opinion while refraining from condemning one another. They never won our churches over to such an arrangement. Nor did our representatives at the colloquy have the slightest intention of prejudging the matter for our churches. See Dr. Hoë, oracul. Dudon.
+On the Marburg Colloquy, the Wittenberg Concord, and the Consensus of Sandomierz, compare Dr. Hutter’s Irenicum Anti-Par. and Dr. Sigwart’s admonition against Pareus. See also the History of the Augsburg Confession by Kirchner, Chemnitz, and Selnecker, as well as Criticus sacer, p. 113 and following.</ab>
+        <note type="translator" target="#en-cal-v1-b000038" resp="#translator">The opening sentence begins on p. 225. Brackets supply its subject and object from that page. The scan on p. 226 reads “Sigwart.” where the transcription has “Sigmart.” The abbreviated reference “oracul. Dudon.” awaits identification.</note>
+        <ab type="note" corresp="source.xml#cal-v1-b000039" source="urn:sha256:00829e94e4482ec71872c411c6bf2e936e61e81175b071e6fdfb4ac5c8059932" resp="#translator" xml:id="en-cal-v1-b000039">On Luther’s letter to the Swiss.</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000040" source="urn:sha256:ae88c898a4b4ed11b94b1f4bafdf56b7c1ac0505bdf0edba9ad677f3f773aaeb" resp="#translator" xml:id="en-cal-v1-b000040">(3) Luther’s letter to the Swiss shows that concord with them was still incomplete, for he asks them to devote their efforts to bringing it to the desired conclusion. See Criticus sacer, p. 132 and following. Luther treated them so cordially at the time because Bucer had made an orthodox declaration on their behalf. But when the Swiss refused to accept Bucer’s declaration and persisted in their errors, Luther could no longer treat enemies of the truth as friends.</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000041" source="urn:sha256:2a69fe158c977b5d9980ebdbec4b62cc748962551cd6cec6c022c1440af191a0" resp="#translator" xml:id="en-cal-v1-b000041">(4) Sub-</ab>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0276">
+        <ab type="fw" corresp="source.xml#cal-v1-b000042" source="urn:sha256:468a17677c241db1b57102abb194fa8e715f1e37b60fae6dae5b0aafed6066ed" resp="#translator" xml:id="en-cal-v1-b000042">with the Calvinists</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000043" source="urn:sha256:2a58314028bdff5761fc4b5869b3bf7318f364dcc5bc5da279780fa153cf4209" resp="#translator" xml:id="en-cal-v1-b000043">227</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000044" source="urn:sha256:118639357e27943be9b24d3d0bd884e6c9a976bad818b6a8a3e649682b1b9fad" resp="#translator" xml:id="en-cal-v1-b000044">(4) Subscription to the Augsburg Confession by the Reformed is fraudulent and insincere, as we showed in our farewell address delivered at Königsberg in 1643. For they have in mind either the Altered Confession, which Philip Melanchthon corrupted on his own authority, or the Unaltered Confession, which even Bergius does not hesitate to sign. In the latter case, they take it in the sense Philip gave it. They pass over the view he held when the Confession was presented and adopt the one he came to hold later, when he began to lean toward the Calvinists. In doing so they disregard the understanding of our churches, in whose name the Confession was presented. Thus Theodore Beza wrote to Dudith that he was prepared to subscribe to the Augsburg Confession as Philip interpreted it.
+Or they subscribe according to their own interpretation, insofar as they themselves judge the Confession to be godly and in harmony with Holy Scripture. Calvin, in his letter to Mart. Scalish., and Ludwig Crocius, in his Apology for the Augsburg Confession, disputation 1, thesis 11, profess their willingness to subscribe on these terms. Crocius teaches in disputation 2, thesis 13, that the churches of the Palatinate, Hesse, the Wetterau, and Bremen receive the Confession in this sense.
+But such a subscription is a mockery. Much the same can be said of Girolamo Zanchi’s declaration in his Miscellanea. He would accept the Augsburg Confession only in the manner and sense in which he recognized it as godly. And he recognized it as godly provided that it was understood as he himself explained it.</ab>
+        <note type="translator" target="#en-cal-v1-b000044" resp="#translator">The Latin distinguishes the Variata and the Invariata. Calov reports Beza’s willingness to subscribe on stated terms. He does not say here that Beza signed. The name of Calvin’s correspondent is left as printed.</note>
+        <ab type="note" corresp="source.xml#cal-v1-b000045" source="urn:sha256:5e1bfe09a55d331726b4f75a96a5baeec96baf17ed91a5d675ad2965ef19f5bf" resp="#translator" xml:id="en-cal-v1-b000045">How the Reformed subscribe to the Augsburg Confession.</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000046" source="urn:sha256:525caf96629b7b4d5886bac4870da6d006f5d299c68831cfa9f09818fb0a789c" resp="#translator" xml:id="en-cal-v1-b000046">(5) A comparison of the Reformed confessions with the Augsburg Confession reveals disagreement where agreement is claimed. We demonstrated this clearly in the dedicatory preface to our Criticus sacer by examining ten articles of the Augsburg Confession and thirty-one controversies. To this day Johannes Crocius, against whom we made that comparison, has been unable to offer any reply.</ab>
+        <note type="translator" target="#en-cal-v1-b000046" resp="#translator">The number (5) appears in the scan but is absent from the Latin transcription.</note>
+        <ab type="note" corresp="source.xml#cal-v1-b000047" source="urn:sha256:07331c5ad8359f075dd90aaa5afeb836ddac3f70b03ac3f4cec4d736fc4c402c" resp="#translator" xml:id="en-cal-v1-b000047">Does the Augsburg Confession agree with the Reformed confessions?</ab>
+        <ab type="p" corresp="source.xml#cal-v1-b000048" source="urn:sha256:6b4bd9d063b0bd606798e8ef88b7af037026bf4f1aa4127e143e3dc952b8caf8" resp="#translator" xml:id="en-cal-v1-b000048">(6) Those Calvinists who make St. Augustine a champion of an absolute decree of predestination do him an injustice. So too do Calixtus, Drejerus (Erörterung, p. 347), and Latermannus (Exercit. de praedest., thesis 15), who join them in this. Augustine did exclude faith from consideration in predestination, but the faith he excluded was faith as the Pelagians understood it, springing from free will. Nor did he deny the universality of God’s grace when he spoke of a particular kind of grace that, by his consequent will, God denies to some. When he speaks of particular cases in the dispensation …</ab>
+        <note type="translator" target="#en-cal-v1-b000048" resp="#translator">“Consequent will” translates voluntas consequens. Calov distinguishes the denial of a particular kind of grace from the denial that God’s grace is universal. The sentence continues on p. 228, outside this selection.</note>
+        <ab type="note" corresp="source.xml#cal-v1-b000049" source="urn:sha256:08c89cf4b633529c34947d163fc364e537e3ad743a8d1a1fe62e26e8858355ac" resp="#translator" xml:id="en-cal-v1-b000049">Was Augustine a champion of absolute predestination?</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000050" source="urn:sha256:83bc122d2b7472a410757ef331723ae7a1506b94f66a775d5fddf8a1c585f624" resp="#translator" xml:id="en-cal-v1-b000050">-tion</ab>
+        <note type="translator" target="#en-cal-v1-b000050" resp="#translator">The catchword completes dispensa- at the foot of the page and anticipates the opening syllables of p. 228.</note>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb0929">
+        <space unit="page" quantity="1" />
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb1296">
+        <ab type="fw" corresp="source.xml#cal-v1-b000051" source="urn:sha256:e31eb9d349bc57f1b8c44ca97b586eb7230808e5e95cce71742484593daee3e7" resp="#translator" xml:id="en-cal-v1-b000051">Scripture passages</ab>
+        <ab type="index-column" corresp="source.xml#cal-v1-b000052" source="urn:sha256:395655e5cdf7e4f7a2b3ac582936f2f7886aa2c717c669e5be95de43f17e827d" resp="#translator" xml:id="en-cal-v1-b000052">1 Corinthians 12:10 · To another, prophecy … — p. 399
+2 Corinthians 3:3 · Written on the heart — p. 533
+2 Corinthians 3:6 · The letter kills — p. 533
+2 Corinthians 6:14 · Do not be yoked together — p. 1000
+2 Corinthians 11:6 · Untrained in speaking — p. 575
+2 Corinthians 12:2 · Whether he was in the body … — p. 298
+Galatians 1:7 · To distort the gospel — p. 797
+Galatians 1:8 · Other than what was preached — p. 613
+Galatians 2:2 · That I might discuss the gospel … — p. 398
+Galatians 2:21 · If righteousness comes through the law, Christ died in vain — p. 1063
+Galatians 5:9 · A little leaven — pp. 799, 883
+Ephesians 5:11 · Awake, you who sleep … — p. 1054
+Philippians 3:1 · To write the same things to you — p. 537
+Colossians 2:8 · Lead you astray through philosophy — p. 72
+Colossians 4:16 · From Laodicea — p. 723
+2 Thessalonians 2:15 · Hold fast to the traditions — p. 313
+1 Timothy 3:15 · Pillar and foundation — p. 418
+1 Timothy 6:3–5 · If anyone teaches a different doctrine … — p. 882</ab>
+        <note type="translator" target="#en-cal-v1-b000052" resp="#translator">The opening entry continues 1 Corinthians from the preceding page. The index gives Ephesians 5:11. On p. 1054 Calov cites 5:14 for “Awake, you who sleep.” The transcription has a stray “e” after “Firmamentum” in the entry for 1 Timothy 3:15. The scan shows no clear letter there.</note>
+        <ab type="index-column" corresp="source.xml#cal-v1-b000053" source="urn:sha256:485fa8bc7471a231c3b6835dd037203a8eece936112700b92130196065046ac4" resp="#translator" xml:id="en-cal-v1-b000053">2 Timothy 1:13 · What has been entrusted — p. 314
+2 Timothy 2:2 · What you heard from me — p. 314
+2 Timothy 3:15 · To instruct for salvation — p. 318
+2 Timothy 3:16 · All Scripture is inspired by God … — pp. 563, 617
+2 Timothy 4:13 · Bring the cloak — p. 560
+Titus 1:12 · A prophet of their own — p. 275
+Hebrews 1:1 · In the last days, through the Son — p. 347
+Hebrews 4:12 · The word of God is living — pp. 686, 708
+Hebrews 5:2 · The foundation of repentance … — pp. 247, 248, 249
+2 Peter 1:20 · No prophecy is a matter of private interpretation — pp. 470, 664
+2 Peter 1:21 · Moved by the Holy Spirit — pp. 545, 555
+2 Peter 3:16 · Some things hard to understand — p. 639
+1 John 2:23 · Anointing — p. 357
+1 John 4:1 · Test the spirits — p. 399
+1 John 4:3 · It is Antichrist — p. 292
+Verse 9 · Everyone who departs … — p. 882 and following
+2 John, verse 12 · I would have much to write — p. 315
+Jude, verse 14 · Enoch prophesied — p. 721
+Revelation 22:18 · If anyone adds … — p. 613</ab>
+        <note type="translator" target="#en-cal-v1-b000053" resp="#translator">The index’s references are retained even where the words and verse numbers appear to disagree. It places “Verse 9” before the heading for 2 John. On p. 882 Calov explicitly identifies the passage as 2 John 9 and following.</note>
+        <ab type="chapter-heading" corresp="source.xml#cal-v1-b000054" source="urn:sha256:22517b548a5a680381ba799fc89cdb570b46c51fec165c3aee7df8620e8ee935" resp="#translator" xml:id="en-cal-v1-b000054">Index III. Authors whose views are cited</ab>
+        <ab type="index-column" corresp="source.xml#cal-v1-b000055" source="urn:sha256:93dceb72e0fe9f3722b0aaadf374e19ab65e0df81d9a7a451ac608b570d8dd68" resp="#translator" xml:id="en-cal-v1-b000055">A
+Aben Ezra · On the Messiah — p. 149
+Abrabanaël · On the term “theology” — p. 2
+Abrabanaël · On Daniel’s weeks — p. 146</ab>
+        <ab type="index-column" corresp="source.xml#cal-v1-b000056" source="urn:sha256:b64b788eecda34d03856e3e1524026bf8f2f5ce3f979140937f9c7d4dd3d5221" resp="#translator" xml:id="en-cal-v1-b000056">Jac. Acontius · On the articles of faith — p. 123
+Jac. Acontius · On the common creed — pp. 207, 853
+Jac. Acontius · On what must be believed — p. 780
+Jac. Acontius · On Christian concord — pp. 858, 907</ab>
+        <ab type="fw" corresp="source.xml#cal-v1-b000057" source="urn:sha256:83cb969ba427e2be7e52c4722486119d373d4ae570e8cf285380033c1ac05201" resp="#translator" xml:id="en-cal-v1-b000057">Josephus</ab>
+        <note type="translator" target="#en-cal-v1-b000057" resp="#translator">The catchword anticipates the name Josephus Acosta on the next page.</note>
+      </div>
+      <div type="page" corresp="source.xml#cal-v1-pb1340">
+        <ab type="chapter-heading" corresp="source.xml#cal-v1-b000058" source="urn:sha256:c79bb176409f5be0a0128f3accc835fab58a5a425b2acb8edb4753e806d1ee48" resp="#translator" xml:id="en-cal-v1-b000058">Errata
+Please correct the errors that immediately caught my eye as follows.</ab>
+        <ab type="errata-column" corresp="source.xml#cal-v1-b000059" source="urn:sha256:fde8a60672c4408620bd4e4126cb450deb82ea9589f3ba6b27b88405bc9d65a6" resp="#translator" xml:id="en-cal-v1-b000059">P. 9, near the end · Read “ἀνώτερα” (higher).
+P. 18, line 26 · For “soli” read “coli” (to be worshiped).
+P. 19, last line · Read “deturpata” (disfigured).
+P. 25, line 20 · For “ut” read “aut” (or).
+P. 35, line 5 · Read “et frui” (and to enjoy).
+P. 37, line 10 · Read “absurdus” (absurd).
+P. 39, line 9 · Read “terminorum praescriptione et” (the setting of limits and).
+P. 43, in the margin · Read “genus Theologiae” (the genus of theology).
+P. 57, line 7 · Delete “Thomas”.
+P. 57, line 7 · Read “Toletanus”.
+P. 66, line 12 · For “corpus” (body) read “opus” (work).
+P. 74, line 7 · For “liberationem” (liberation) read “libidinum” (of lusts).
+P. 82, line 5 · Read “Chrastovius”.
+P. 82, line 21 · For “Pontificiorum” (of the papal party) read “Pontificum” (of the popes).
+P. 90, line 18 · Read “telis” (weapons).
+P. 150, line 22 · For “Esa.” (Isaiah) read “Ps.” (Psalms).
+P. 151, third line from the end · Read “illi”.
+P. 155, line 16 · Read “Protrept.”
+P. 229, line 4 · Read “quem profligavit”.
+P. 307, line 30 · Read “quo publicatur” (by which it is made public).
+P. 313, line 1 · Read “Joh. XXI.25.” (John 21:25).
+P. 313, line 15 · Read “non praecisè” (not strictly).
+P. 320, line 26 · Read “sensu intellectis” (understood in the sense).
+P. 344, line 4 · Read “l.10. Alcor. edit. Schweiger.”
+P. 350, line 27 · Read “quin adhuc”.</ab>
+        <note type="translator" target="#en-cal-v1-b000059" resp="#translator">The Latin and Greek readings are retained so that the corrections can be applied to the original. The brief English glosses give the sense where clear. On p. 344 “Alcor. edit. Schweiger.” refers to Schweiger’s edition of the Qur’an. The abbreviation “l.10.” is left as transcribed. The page marker at the foot of this column belongs to the entry for p. 366 in the next column.</note>
+        <ab type="errata-column" corresp="source.xml#cal-v1-b000060" source="urn:sha256:8b01dcc5d8bd8f72578274213b51a6bacd7c5193a547cb70f452ea36fceea56c" resp="#translator" xml:id="en-cal-v1-b000060">P. 366, line 16 · Some words were omitted and others misprinted. The entire passage should read as follows.
+“τὰ τῆς ἡμετέρας παιδεὶας ἐστιν ἀνωτὲρω τῆς κοσμικῆς καταλήψεως” (“What we teach is beyond the world’s grasp”), says Tatian in Against the Greeks.
+“ὐπὲρ νοῦν ὑπὲρ λόγον υπὲρ κατάληψιν κτιστῆς φύσεως τὰ ἡμέτερα” (“What we teach is beyond the mind, the reason, and the grasp of any created being”), says Justin.
+P. 382, line 1 · Read “siquidem ipsum Christum” (since Christ himself).
+P. 415, line 27 · Read “de Labigne”.
+P. 417, line 26 · Read “Es. LIX.21.” (Isaiah 59:21).
+P. 575, line 30 · Read “2.Cor. XI.” (2 Corinthians 11).
+P. 629, line 13 · Read “vel totus” (either the whole).
+P. 632, line 2 · Read “Ps. XIX.9.” (Psalm 19:9).
+P. 633, line 24 · Read “Bellarminus sermonem esse” (Bellarmine says the subject is).
+P. 722, next-to-last line · Read “2.Par. IX.29.” (2 Chronicles 9:29).
+P. 823, line 1 · Read “Marc. XVI.” (Mark 16).
+P. 654, line 1 · Read “sententiam” (opinion).
+P. 695, line 5 · Read “Embdenses” (the people of Emden).
+P. 783, line 16 · Read “Pragens.” (of Prague).
+I trust the reader will kindly correct any remaining errors, for I had no time to reread the whole work.</ab>
+        <note type="translator" target="#en-cal-v1-b000060" resp="#translator">The Greek reproduces the transcription, including its unusual accents. The English follows the sense of the two quotations. Calov’s Latin title for Tatian’s work is “advers. gentes.” The entries after p. 823 follow the printed sequence.</note>
+        <ab type="closing" corresp="source.xml#cal-v1-b000061" source="urn:sha256:f17a52c5a02c535ad7cf948d3a64976f2e35bb33498862193bbfcd97c26d4f23" resp="#translator" xml:id="en-cal-v1-b000061">To God alone be the glory!</ab>
+        <note type="translator" target="#en-cal-v1-b000061" resp="#translator">S.D.G. stands for Soli Deo gloria.</note>
+      </div>
+    </body>
+  </text>
+</TEI>

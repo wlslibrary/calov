@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import quote
 from intake import audit
 from enrich import attach
+import english
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / 'editions/calov-systema'
@@ -158,10 +159,6 @@ def project(cfg, xml):
                         for a,b,*flags in second['styles'] if b>shift]
     for line in second['lines']:
         line[0] = max(0,line[0]-shift)
-    blocks = {b['id']:b for b in records}
-    for alignment in cfg['translations']:
-        if not alignment['ids'] or any(id_ not in blocks for id_ in alignment['ids']):
-            raise ValueError('Missing translation alignment target')
     for b in records:
         if b['target'] and b['target'] not in by_id:
             raise ValueError('Missing note anchor')
@@ -180,6 +177,15 @@ def fallback(data):
             if b['seq'] == p['seq'] and b['role'] != 'fw':
                 label = 'Margin · ' if b['role']=='note' else ''
                 chunks.append(f'<p lang="{escape(work["language"])}" id="{b["id"]}">{label}{escape(b["text"])}</p>')
+        translations = [t for t in work['translations'] if t['seq']==p['seq']]
+        if translations:
+            en = work['english']
+            chunks.append(f'<details><summary>English translation · {escape(en["version"])} · {escape(en["agent"])}</summary>')
+            for t in translations:
+                chunks.append(f'<p id="{t["id"]}">{escape(t["text"])}</p><small>{escape(t["status"])}</small>')
+                if t['note']:
+                    chunks.append('<aside>Translator’s note · '+escape(t['note'])+'</aside>')
+            chunks.append('</details>')
     return ''.join(chunks)
 
 
@@ -187,11 +193,12 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def render(data, xml, images, output):
+def render(data, xml, translation, images, output):
     script = '\n'.join(read(ROOT/'reader'/f) for f in ('search.js','app.js'))
     template = read(ROOT/'reader/index.html')
     values = dict(style=read(ROOT/'reader/style.css'), script=script, data=dumps(data),
                   title=escape(data['work']['title']), fallback=fallback(data),
+                  translation=base64.b64encode(translation).decode('ascii'),
                   source=base64.b64encode(xml).decode('ascii'), images=dumps(images))
     for key in ('author','year','imprint','provider','volumeLabel','language','languageName'):
         values[key.lower()] = escape(str(data['work'][key]))
@@ -207,7 +214,13 @@ def build(out, offline=False, audit_files=False, reviewed_only=False):
     xml = (VOLUME/'source.xml').read_bytes()
     result = project(cfg, xml)
     decisions = json.loads(read(VOLUME/'decisions.json'))
+    translation = (VOLUME/'translation.en.xml').read_bytes()
+    reviews = json.loads(read(VOLUME/'translation-decisions.json'))
+    english.attach(result,xml,translation,reviews,reviewed_only)
     attach(result,xml,annotations,decisions,reviewed_only)
+    # Never embed rejected, deferred or unreviewed units in a filtered build.
+    if reviewed_only or len(cfg['translations']) != len(result['passages']):
+        translation = b''
     seqs = [p['seq'] for p in cfg['pages']]
     images = {}
     if audit_files or offline:
@@ -228,14 +241,24 @@ def build(out, offline=False, audit_files=False, reviewed_only=False):
     # Keep the site and the private review copy in separate directories.
     (out/'passages.json').write_bytes(dumps(result).encode())
     (out/'source.xml').write_bytes(xml)
-    render(result,xml,{},out/'index.html')
+    render(result,xml,translation,{},out/'index.html')
     files = ['source.xml','passages.json','index.html']
+    en = out/'translation.en.xml'
+    if translation:
+        en.write_bytes(translation)
+        files.append(en.name)
+    else:
+        en.unlink(missing_ok=True)
     manifest = {k:cfg[k] for k in ('snapshot','sourceCommit','edition','reader')}
+    manifest['english'] = dict(version=cfg.get('english',{}).get('version'),blocks=len(cfg['translations']),
+                               accepted=cfg.get('english',{}).get('accepted',0))
     manifest['reviewedOnly'] = reviewed_only
     manifest['annotationRun'] = result['annotationRun']['id']
     manifest['sha256'] = {f:digest((out/f).read_bytes()) for f in files}
     manifest['inputs'] = {str(f.relative_to(ROOT)):digest(f.read_bytes())
-                          for f in (PROJECT/'work.json',VOLUME/'annotations.json',VOLUME/'intake.json',
+                          for f in (PROJECT/'work.json',VOLUME/'translation.en.xml',
+                                    VOLUME/'translation-decisions.json',english.GLOSSARY,english.TASK,
+                                    ROOT/'publisher/english.py',VOLUME/'annotations.json',VOLUME/'intake.json',
                                     ROOT/'publisher/intake.py',VOLUME/'decisions.json',
                                     ROOT/'publisher/annotation-task.md',ROOT/'publisher/enrich.py',
                                     ROOT/'publisher/build.py',ROOT/'reader/index.html',
@@ -245,7 +268,7 @@ def build(out, offline=False, audit_files=False, reviewed_only=False):
         private = ROOT/'build-private'
         private.mkdir(exist_ok=True)
         path = private/'Calov-Volume-1.html'
-        render(result,xml,images,path)
+        render(result,xml,translation,images,path)
         print(f'Local image review only: {path}')
     print(f'Text reader: {out/"index.html"}')
     return result
@@ -255,6 +278,6 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--offline',action='store_true',help='Also build private local image comparison HTML.')
     parser.add_argument('--audit',action='store_true',help='Check the original package alongside the pilot master.')
-    parser.add_argument('--reviewed-only',action='store_true',help='Omit AI proposals without a matching human acceptance.')
+    parser.add_argument('--reviewed-only',action='store_true',help='Omit AI proposals and translations without human acceptance.')
     args=parser.parse_args()
     build(ROOT/'dist',args.offline,args.audit,args.reviewed_only)

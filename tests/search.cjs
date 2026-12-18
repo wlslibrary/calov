@@ -107,5 +107,15 @@ if (require("node:fs").existsSync(require("node:path").resolve(__dirname, "../di
     const q=query(corpus,{entity:a.id,review:"all"});
     assert.equal(q.hits,a.terms.length,a.label);
   }
-  console.log("Pilot joins, names, coverage, topics and reference ranges verified.");
+  const byId = new Map(pilot.passages.map(b=>[b.id,b]));
+  const en = {passages:pilot.work.translations.map(t=>({
+    id:t.ids[0],part:byId.get(t.ids[0]).part,volume:1,text:t.text
+  })).filter(b=>b.part!=='furniture')};
+  assert.deepEqual(query(en,{form:'practical habit'}).passages,['cal-v1-p000001']);
+  assert.equal(query(en,{form:'predestination'}).hits,4);
+  assert.equal(query(en,{form:'predestination',part:'margin'}).hits,1);
+  assert.equal(query(en,{form:'knowledge of salvation'}).hits,1);
+  assert.equal(query(en,{form:'theologian',part:'body'}).hits,1);
+  assert.equal(query(corpus,{form:'practical habit'}).hits,0);
+  console.log("Pilot joins, Latin and English search, names, coverage, topics and reference ranges verified.");
 }

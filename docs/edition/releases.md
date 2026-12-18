@@ -33,6 +33,10 @@ Use major numbers for incompatible changes, minor numbers for added coverage or 
 
 Version the [post-transcription AI work](enrichment.md) separately. Keep the input fingerprints, instructions, tool, date, candidate records and human decisions together. Recheck the batch after any source or reading change. A routine rebuild reuses the recorded output. Verify that only accepted annotations appear in the reviewed public layer.
 
+## Translation during initial production
+
+Prepare English alongside the AI annotation run. Verify the [separate TEI and ledger](translation.md) independently. Retain the exact translator, source and glossary versions. Test the reader with an accepted subset and with zero acceptances. Confirm the filtered bundle cannot expose the draft TEI, even after a previous unfiltered build in the same directory. Check language-specific citations and the page furniture toggle in both panes.
+
 ## Later AI-assisted transcription review
 
 Schedule after the initial edition baseline. Preserve the earlier text as a citable version. For this distinct correction pass, ask the model to **propose a bounded difference** that a person can inspect.

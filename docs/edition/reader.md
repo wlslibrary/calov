@@ -18,19 +18,23 @@ A seminarian following an argument should be able to read for twenty minutes wit
 | --- | --- | --- |
 | Latin transcription | Default, readable on its own | Switch between continuous and line-aware display. Show edited readings, original forms and uncertainties on demand. Copy the selected reading with its mode identified. |
 | Facsimile | Beside the Latin when delivery is verified | Zoom, pan, fit width, reset and go to the original record. Highlight a line only when coordinates are reliable. Otherwise indicate the page. |
-| Translation | No translation available yet | Offer once there is a credited, released text. Show language, translator, revision, editorial status and uncovered passages. Never fill gaps automatically. |
+| English | [AI draft for all pilot passages](translation.md) | Keep accepted and draft readings distinguishable. Show language, translator, revision, editorial status and uncovered passages. Never fill gaps automatically. |
 
 Allow **any one, any pair, or all three simultaneously** on a sufficiently wide display. Allow reordering, resizing with keys or pointer, equal widths and reset. Offer each pane a follow switch and a single “Bring panes together” action. A pinned image must stay put while the user reads ahead. On narrow screens use named tabs with the same passage and an optional stacked comparison. Keep controls available at high zoom.
 
 Use the passage ID as shared position. On explicit navigation or a change of leading passage, update following panes once without stealing focus. For a paragraph crossing pages, follow the visible page milestone or selected line. Let the image pane select the first corresponding passage, with a choice at ambiguous boundaries. For a blank page keep the previous text position and say why. A translation can cover parts of several paragraphs or leave a gap. Use an explicit many-to-many alignment with review status. Never align by scroll percentage.
 
-Build the three-pane test with clearly marked dummy text outside production. Reading, copying, citing and normal navigation must continue to work during a failure of image delivery, search or JavaScript.
+The local review reader opens Latin and English together on wider screens. **View → All three** adds the facsimile. Choose **English** to switch on a phone. On page 1, **Show opening lines and page furniture** and **Hide opening lines and page furniture** control both readings. **Aa** keeps the same state. Test the round trip from each pane, including after a search for an opening line. Use the actual English for the three-pane test. Reading, copying, citing and normal navigation must continue to work during a failure of image delivery, search or JavaScript.
 
 ## WLS visual and accessibility practice
 
 Carry forward the temporary Essay File's midnight blue `#002140`, paper `#f7f6f0`, ink `#193640` and underlined teal links `#105f5b`. Use light gamboge `#f6c979` for selection with dark text and brilliant orange `#f7941e` for restrained accents. Start with a Georgia-like text face, an Inter-like interface, generous margins, roughly 65 characters per line and adjustable type size, leading and contrast. Test actual polytonic Greek, Hebrew points and early printed Latin glyphs. Supply licensed fallback fonts and mark language and direction on the relevant runs.
 
 Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Give panes named landmarks, visible focus, skip links, a logical focus order and buttons as alternatives to dragging. Announce results without reading every scroll update. Include text equivalents for significant image content and an adjacent transcription link. Check contrast, keyboard-only use, a screen reader, reduced motion, a narrow phone, 200% zoom and reflow at 320 CSS pixels. Verify bidirectional copy/paste. Print a clean passage or section with notes, source pagination, citation and release. Label any pagination added by the print layout separately.
+
+## Translation and usage
+
+Open a dagger for a translator’s note and a superscript number for a printed marginal note. The English pane shows a full page. Selecting a block aligns the other text and the source block’s first line. Use the Latin for exact line positioning. The language selector in Search keeps English phrase results separate from source-language indexes. Choose **Cite → English** for a versioned translation reference.
 
 ## Two kinds of links
 

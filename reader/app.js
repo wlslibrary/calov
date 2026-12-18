@@ -8,6 +8,11 @@ const data = JSON.parse($('records').textContent);
 const images = JSON.parse($('pictures').textContent);
 const {work:w,passages,authorities} = data;
 const pages = w.pages;
+const english = w.english;
+const translations = new Map(w.translations.map(t=>[t.ids[0],t]));
+const draft = t => t?.status==='accepted'?'editor reviewed':'AI draft, pending editorial review';
+let focusLang='la', hitLang='la', lastMode='tf';
+const defaultMode = () => phone()?'t':(english?'te':(hasScans?'tf':'t'));
 const run = data.annotationRun;
 const countBy = key => passages.reduce((count,b)=>count+(b[key]?.length||0),0);
 const reviewLabel = item => item.review==='accepted'?'Editor accepted':'AI proposal · awaiting review';
@@ -101,22 +106,39 @@ function showMode(m){
   if(!hasScans&&m==='tf') m='t';
   mode=m||'t';
   for (const [k,v] of Object.entries({t:'latin',f:'fac',e:'translation'})) $(v).hidden=!mode.includes(k);
-  $('panes').className=mode.length===3?'triple':(mode==='tf'?'split':'');
+  $('panes').className=mode.length===3?'triple':(mode==='tf'||mode==='te'?'split':'');
+  if(mode!=='f')lastMode=mode;
+  if(!shown('e'))focusLang='la';
+  if(!shown('t')&&shown('e'))focusLang='en';
+  $('englishSwitch').setAttribute('aria-pressed',String(shown('e')));
+  $('englishSwitch').title=shown('e')?'Hide English':'Show English';
+  if(mode==='tfe'&&!small()&&innerWidth<1390)contents(false);
+  if(selected){
+    updateCitation();
+    for(const lang of ['la','en'])if(shown(lang==='en'?'e':'t'))reveal(selected,lang);
+  }
   if(shown('f')) scale(zoom,false);
   $('reading').tabIndex=shown('t')?0:-1;
   $('sync').textContent=pinned?'Image pinned':(hasScans&&shown('f')?'Linked to scan '+page.scan:w.provider+' scan '+page.scan);
 }
 function chooseMode(){
-  const choices=[['t','Transcription'],['f',hasScans?'Facsimile':w.provider+' link'],['tf',phone()?'Stack both':'Side by side']];
-  if(w.translations.length) choices.push(['e','Translation'],['te',w.languageName+' and translation'],['fe','Image and translation'],['tfe','All three']);
+  const choices=[['t','Transcription'],['f',hasScans?'Facsimile':w.provider+' link']];
+  if(hasScans)choices.push(['tf','Latin and facsimile']);
+  if(english){
+    choices.push(['e','English only'],['te',w.languageName+' and English']);
+    if(hasScans)choices.push(['fe','Facsimile and English'],['tfe','All three']);
+  }
   dialog('Reading panes','<div class="options">'+choices.filter(a=>hasScans||a[0]!=='tf').map(([k,l])=>
     '<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+l+'</button>').join('')+'</div>'+
-    (w.translations.length?'':'<p class="weak">An English translation has not yet been prepared.</p>')+
+    (english?'<p class="weak">English '+esc(english.version)+' · '+(english.accepted===english.total?'Editor reviewed':'AI translation for editorial review')+'</p>':'<p class="weak">No English passages are available in this build.</p>')+
     '<div class="options"><button id="resetView">Reset layout</button></div>');
   all('[data-mode]').forEach(e=>e.onclick=()=>{showMode(e.dataset.mode);close()});
-  $('resetView').onclick=()=>{resize(52);pinned=false;showMode(phone()?'t':'tf');setImage(page);scale(100);close()};
+  $('resetView').onclick=()=>{resize(52);pinned=false;showMode(defaultMode());setImage(page);scale(100);close()};
 }
 $('layout').onclick=chooseMode;
+$('englishSwitch').hidden=!english;
+$('englishSwitch').onclick=()=>showMode(shown('e')?(mode.replace('e','')||'t'):(phone()?'e':mode+'e'));
+
 function resize(r) {
   ratio=Math.round(Math.min(70,Math.max(30,r)));
   $('panes').style.setProperty('--ratio',ratio);
@@ -148,7 +170,7 @@ $('fit').onclick=()=>{
   scale(Math.min(100,100*($('canvas').clientHeight-92)*imagePage.width/imagePage.height/($('canvas').clientWidth-36)),false);
   $('canvas').scrollTo(0,0);
 };
-$('large').onclick=()=>showMode(mode==='f'?'tf':'f');
+$('large').onclick=()=>showMode(mode==='f'?lastMode:'f');
 let drag=null;
 $('canvas').onpointerdown=e=>{
   if(e.pointerType==='touch'||e.button!==0)return;
@@ -207,7 +229,7 @@ function readingSettings(){
     if(!$('showNotes'))return;
     notes=$('showNotes').checked;links=$('tags').checked;italic=$('style').checked;
     prefixes=$('details').checked;lined=$('lineOpt').checked;
-    draw();
+    reconcileVisibility();draw();
   };
   $('done').onclick=close;
 }
@@ -215,8 +237,8 @@ $('display').onclick=readingSettings;
 $('lines').onclick=()=>{lined=!lined;draw();reveal(selected)};
 // Resolve ranges against the same reading that the search function receives.
 function rich(b){
-  const ranges=results?.results.find(r=>r.id===b.id)?.ranges||[];
-  const active=found===b.id;
+  const active=found===b.id&&hitLang==='la';
+  const ranges=active?results?.results.find(r=>r.id===b.id)?.ranges||[]:[];
   const cuts=new Set([0,b.text.length]);
   const styles=b.styles;
   const mentions=links?b.mentions:[];
@@ -257,6 +279,88 @@ function rich(b){
   }
   return html+'</span>';
 }
+function visibleBlock(b){
+  return b.role==='note'?notes:!['fw','prefix'].includes(b.role)||prefixes;
+}
+function reconcileVisibility(){
+  if(found&&!visibleBlock(byId(found)))found=null;
+  const block=byId(selected);
+  if(block&&!visibleBlock(block)){
+    selected=block.target||(page.seq===w.opening?w.openingPassage:onPage(page).find(visibleBlock)?.id)||page.id;
+    $('highlight').hidden=true;
+    updateHash(false);
+    updateCitation();
+  }
+}
+function openingControl(blocks,html,id){
+  const hasOpening=blocks.some(b=>b.role==='prefix');
+  if(!hasOpening&&!blocks.some(b=>b.role==='fw'))return html;
+  const name=(prefixes?'Hide ':'Show ')+(hasOpening?'opening lines and page furniture':'page furniture');
+  const ctrl='<div class="special furniture-control" lang="en"><button id="'+id+'" aria-expanded="'+prefixes+'">'+name+'</button></div>';
+  return prefixes?ctrl+html:html+ctrl;
+}
+function toggleFurniture(e){
+  const id=e.currentTarget.id;
+  prefixes=!prefixes;
+  reconcileVisibility();
+  draw();
+  $('reading').scrollTop=$('englishScroll').scrollTop=0;
+  if(prefixes)$(id).focus({preventScroll:true});
+  else $(id==='opening'?'reading':'englishScroll').focus({preventScroll:true});
+}
+function enMarkup(t,sourceID){
+  const ranges=hitLang==='en'&&found===sourceID?results?.results.find(r=>r.id===sourceID)?.ranges||[]:[];
+  let html='',cursor=0;
+  for(const [start,end] of ranges){
+    html+=esc(t.text.slice(cursor,start))+'<mark'+(start===hitOffset?' class="current-hit"':'')+'>'+esc(t.text.slice(start,end))+'</mark>';
+    cursor=end;
+  }
+  return (html+esc(t.text.slice(cursor))).replace(/[\u0591-\u05f4]+(?: [\u0591-\u05f4]+)*/gu,'<bdi lang="he" dir="rtl">$&</bdi>')
+    .replace(/[\u0370-\u03ff\u1f00-\u1fff]+(?: [\u0370-\u03ff\u1f00-\u1fff]+)*/gu,'<bdi lang="grc">$&</bdi>');
+}
+function drawEnglish(blocks,margin){
+  if(!english)return;
+  let html='';
+  if(!blocks.length)html='<h1 class="heading">'+esc(page.label)+'</h1><div class="special">'+esc(page.description)+'</div>';
+  if(page.indexHeading)html+='<h1 class="heading">'+esc(page.indexHeading)+' <em>· continued</em></h1>';
+  for(const b of blocks){
+    if(!visibleBlock(b))continue;
+    const t=translations.get(b.id);
+    let role=b.role==='note'?'margin':b.role==='chapter-heading'?'entry':b.role;
+    const tag=role==='chapter'?'h1':['section','entry'].includes(role)?'h2':'p';
+    let inner=t?enMarkup(t,b.id):'<em>Translation unavailable for this passage.</em>';
+    if(role==='chapter'&&t&&found!==b.id){
+      const i=t.text.indexOf('.');
+      if(i>0)inner='<span class="cap">'+esc(t.text.slice(0,i+1))+'</span>'+esc(t.text.slice(i+1).trim());
+    }
+    if(!notes)for(const [j,n] of margin.entries()){
+      if(n.target===b.id&&translations.has(n.id))inner+='<button class="fn" data-margin="'+n.id+'" aria-label="English marginal note '+(j+1)+'">'+(j+1)+'</button>';
+    }
+    if(t&&english.accepted&&english.accepted<translations.size)inner+='<small class="reviewState">'+esc(draft(t))+'</small>';
+    if(t?.note)inner+='<button class="tn" data-tn="'+b.id+'" aria-label="Translator’s note" title="Translator’s note">†</button>';
+    html+='<'+tag+' data-en="'+b.id+'" tabindex="0" class="'+role+'">'+inner+'</'+tag+'>';
+  }
+  $('translated').innerHTML=openingControl(blocks,html,'enOpening');
+  if($('enOpening'))$('enOpening').onclick=toggleFurniture;
+}
+function pickEnglish(e){
+  const el=e.target.closest('[data-en]');
+  if(!el||!getSelection().isCollapsed)return;
+  const b=byId(el.dataset.en);
+  focusLang='en';
+  selectBlock(b,0,true,'en');
+  const n=e.target.dataset.margin;
+  if(n){
+    flash(byId(n).lines[0][2],b.seq);
+    dialog('Printed marginal note','<p class="latin">'+esc(translations.get(n).text)+'</p><p lang="la">'+esc(byId(n).text)+'</p><button id="inline">Show notes in the text</button>');
+    $('inline').onclick=()=>{notes=true;close();draw();reveal(n,'en');reveal(n)};
+  }else if(e.target.dataset.tn){
+    const t=translations.get(b.id);
+    dialog('Translator’s note','<p>'+esc(t.note)+'</p><p class="weak">'+esc(folio(page))+' · '+esc(t.id)+' · '+esc(draft(t))+'</p>');
+  }
+}
+$('translated').onclick=pickEnglish;
+$('translated').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[data-en]')){e.preventDefault();pickEnglish(e)}};
 function draw(){
   $('lines').setAttribute('aria-pressed',String(lined));
   const blocks=onPage(page), margin=blocks.filter(b=>b.role==='note');
@@ -269,7 +373,7 @@ function draw(){
   const divided=blocks.find(b=>b.preceding);
   if(divided)html+='<div class="turn" lang="en"><button data-turn="'+divided.preceding+'">← Page '+esc(bySeq(divided.preceding).printed)+'</button> · The first letters here complete <em>'+esc(w.display.joinParts.join(''))+'</em> on the preceding page.</div>';
   for(const b of blocks){
-    if((b.role==='note'&&!notes || ['fw','prefix'].includes(b.role)&&!prefixes)&&b.id!==found)continue;
+    if(!visibleBlock(b))continue;
     let tag='p', cls=b.role, inner=rich(b);
     if(cls==='chapter'){
       tag='h1';
@@ -286,8 +390,8 @@ function draw(){
   const split=blocks.find(b=>b.continuation);
   if(split)html+='<div class="turn" lang="en">The last word continues across the page break. <button data-turn="'+split.continuation[0]+'">See '+esc(split.continuation[1])+' on page '+esc(bySeq(split.continuation[0]).printed)+' →</button></div>';
   if(blocks.some(b=>b.role!=='fw'&&b.text.endsWith('¬')))html+='<div class="turn" lang="en">The last word continues beyond this selection.</div>';
-  if(!prefixes&&blocks.some(b=>b.role==='prefix'))html+='<div class="special" lang="en"><button id="opening">Show opening lines and page furniture</button></div>';
-  $('article').innerHTML=html;
+  $('article').innerHTML=openingControl(blocks,html,'opening');
+  drawEnglish(blocks,margin);
   for (const button of all('[data-turn]'))button.onclick=()=>{
     const to=bySeq(button.dataset.turn);
     go(to);
@@ -297,28 +401,31 @@ function draw(){
       selectBlock(block,block.continuation?block.lines.length-1:0);
     }
   };
-  if($('opening'))$('opening').onclick=()=>{prefixes=true;draw();$('reading').scrollTop=0};
-  const tr=w.translations.filter(t=>t.ids?.includes(selected));
-  $('translated').textContent=tr.map(t=>t.text).join('\n')||'No aligned translation for this passage.';
+  if($('opening'))$('opening').onclick=toggleFurniture;
 }
 function lineAt(b,offset=0){
   return b.lines.reduce((n,l,i)=>l[0]<=offset?i:n,0);
 }
-function reveal(id){
-  const el=one('[data-b="'+id+'"]');
-  if(el){
-    const target=el.querySelector('.current-hit')||el.querySelector('mark')||el;
-    const box=$('reading').getBoundingClientRect(), pos=target.getBoundingClientRect();
-    if(pos.top<box.top||pos.top>box.bottom-80)$('reading').scrollTop+=pos.top-box.top-65;
-  }
+function reveal(id,lang='la'){
+  const en=lang==='en',pane=$(en?'englishScroll':'reading');
+  if(!pane.clientHeight)return;
+  const el=one('[data-'+(en?'en':'b')+'="'+id+'"]');
+  if(!el)return;
+  const target=el.querySelector('.current-hit')||el.querySelector('mark')||el;
+  const box=pane.getBoundingClientRect(),pos=target.getBoundingClientRect();
+  if(pos.top<box.top||pos.top>box.bottom-65)pane.scrollTop+=pos.top-box.top-40;
 }
-function selectBlock(b,line=0,indicate=true){
+function markSelected(indicate){
+  for(const el of all('[data-b],[data-en]'))el.classList.toggle('chosen',indicate&&(el.dataset.b||el.dataset.en)===selected);
+}
+function selectBlock(b,line=0,indicate=true,lang='la'){
   if(!b)return;
+  focusLang=lang;
   selected=b.id;
-  for(const el of all('[data-b]'))el.classList.toggle('chosen',indicate&&el.dataset.b===selected);
+  markSelected(indicate);
   if(indicate)flash(b.lines[line]?.[2],b.seq);
-  if(w.translations.length)$('translated').textContent=w.translations.filter(t=>t.ids.includes(selected)).map(t=>t.text).join('\n')||'No aligned translation for this passage.';
-  $('article').dataset.cite=citation();
+  reveal(selected,lang==='en'?'la':'en');
+  updateCitation();
   updateHash(false);
 }
 function chooseText(el,e){
@@ -367,6 +474,8 @@ function go(p, target='', push=true, match=null){
   page=p;
   selected=target || (p.seq===w.opening?w.openingPassage:first?.id)||p.id;
   found=match?.id||null;
+  hitLang=match?.language||'la';
+  focusLang=found?hitLang:(shown('e')&&!shown('t')?'en':'la');
   hitOffset=match?.offset??match?.ranges[0]?.[0]??0;
   if(['note','prefix','fw'].includes(byId(target)?.role)) {
     if(byId(target).role==='note')notes=true;
@@ -383,20 +492,23 @@ function go(p, target='', push=true, match=null){
   if(!pinned)setImage(p);
   if(match&&byId(target)?.continuation)lined=false;
   draw();
-  $('reading').scrollTop=0;
+  $('reading').scrollTop=$('englishScroll').scrollTop=0;
   if(target&&byId(target)){
     const b=byId(target);
     reveal(target);
-    flash(b.lines[lineAt(b,hitOffset)][2],b.seq);
-    one('[data-b="'+target+'"]')?.classList.add('chosen');
+    reveal(target,'en');
+    flash(b.lines[lineAt(b,hitLang==='en'?0:hitOffset)][2],b.seq);
+    markSelected(true);
   }
-  $('article').dataset.cite=citation();
+  updateCitation();
   $('return').hidden=!returnAction;
 
   updateHash(push);
 }
 function visit(id,match=null){
-  if(!shown('t'))showMode('t');
+  if(match?.language==='en'){
+    if(!shown('e'))showMode(phone()?'e':mode+'e');
+  }else if(!shown('t'))showMode(shown('e')&&!phone()?'te':'t');
   go(pageOf(id),id,true,match);
 }
 function step(direction){go(pages[pages.indexOf(page)+direction])}
@@ -404,10 +516,11 @@ $('prev').onclick=()=>step(-1);
 $('next').onclick=()=>step(1);
 $('home').onclick=e=>{e.preventDefault();go(bySeq(w.opening))};
 $('location').onclick=()=>{
-  const blocks=onPage(page).filter(b=>b.role!=='fw');
+  const en=focusLang==='en';
+  const blocks=onPage(page).filter(b=>b.role!=='fw'&&(!en||translations.has(b.id)));
   if(!blocks.length){cite();return}
-  dialog('Select a passage',blocks.map(b=>'<button class="row result" data-pick="'+b.id+'"><small>'+esc(b.id)+' · '+esc(b.role)+'</small>'+esc(b.text.slice(0,95))+(b.text.length>95?'…':'')+'</button>').join(''));
-  all('[data-pick]').forEach(btn=>btn.onclick=()=>visit(btn.dataset.pick));
+  dialog('Select a passage',blocks.map(b=>'<button class="row result" data-pick="'+b.id+'"><small>'+esc(b.id)+' · '+esc(b.role)+'</small>'+esc((en?translations.get(b.id):b).text.slice(0,95))+(b.text.length>95?'…':'')+'</button>').join(''));
+  all('[data-pick]').forEach(btn=>btn.onclick=()=>visit(btn.dataset.pick,en?{id:btn.dataset.pick,language:'en',ranges:[]}:null));
 };
 function loadAddress(){
   const id=location.hash.slice(1), p=pageOf(id);
@@ -420,36 +533,72 @@ function save(name,text,type){
   const a=document.createElement('a');a.href=url;a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
-function citation(){
+function updateCitation(){
+  if(english){
+    const t=translations.get(selected);
+    $('enInfo').querySelector('span').textContent=t?(t.status==='accepted'?'Reviewed':'AI draft'):'Status';
+  }
+  $('article').dataset.cite=citation(false);
+  $('translated').dataset.cite=citation(true);
+  $('app').classList.toggle('print-en',focusLang==='en'&&translations.has(selected));
+}
+function citation(en=focusLang==='en'){
+  const t=en&&translations.get(selected);
+  const credit=t?' English translation by '+english.agent+', v'+english.version+
+    ' ('+draft(t)+'), '+t.id+'. ': ' ';
   return w.author+', '+w.title+', vol. '+w.volume+' ('+w.imprint+'), '+page.group+', '+page.chapter+
     (page.printed?', p. '+page.printed:', unnumbered')+'. Wisconsin Lutheran Seminary Library, pilot '+w.edition+
-    ', '+(selected||page.id)+'. '+w.institution+', '+w.shelfmark+', scan '+page.scan+'. '+page.href;
+    ', '+(selected||page.id)+'.'+credit+w.institution+', '+w.shelfmark+', scan '+page.scan+'. '+page.href;
 }
 function cite(){
-  const b=byId(selected);
-  dialog('Cite this passage','<p class="weak">Select a paragraph in the transcription to change the citation. This pilot has no permanent public URL.</p>'+
-    (b?'<blockquote lang="'+esc(w.language)+'">'+esc(b.text.slice(0,155))+(b.text.length>155?'…':'')+'</blockquote>':'')+
+  const t=translations.get(selected);
+  const en=t&&focusLang==='en';
+  const b=en?t:byId(selected);
+  dialog('Cite this passage','<p class="weak">Select a paragraph in either language to change the citation. This pilot has no permanent public URL.</p>'+
+    (t?'<div class="options"><button id="citeLatin" aria-pressed="'+!en+'">Latin</button><button id="citeEn" aria-pressed="'+!!en+'">English</button></div>':'')+
+    (b?'<blockquote lang="'+(en?'en':esc(w.language))+'">'+esc(b.text.slice(0,155))+(b.text.length>155?'…':'')+'</blockquote>':'')+
     '<textarea rows="7" readonly id="citation" aria-label="Citation">'+esc(citation())+'</textarea>'+
     '<div class="options"><button class="primary" id="copy">Copy citation</button><button id="csl">CSL-JSON</button><button id="print">Print page</button></div>'+
     '<p class="weak">Local reference in this file</p><input id="ref" type="text" readonly aria-label="Local passage reference" value="#'+esc(selected)+'">');
+  if(t){
+    $('citeLatin').onclick=()=>{focusLang='la';updateCitation();cite()};
+    $('citeEn').onclick=()=>{focusLang='en';updateCitation();cite()};
+  }
   $('ref').onclick=e=>e.target.select();
   $('copy').onclick=async()=>{
     $('citation').select();
     try{await navigator.clipboard.writeText(citation());$('copy').textContent='Copied'}
     catch{$('copy').textContent=document.execCommand('copy')?'Copied':'Select and copy'}
   };
-  $('csl').onclick=()=>save(selected+'.json',JSON.stringify([{id:selected,type:'book',title:w.title,
+  $('csl').onclick=()=>save((b?.id||selected)+'.json',JSON.stringify([{id:b?.id||selected,type:'book',title:w.title,
+    language:en?'en':w.language,translator:en?[{literal:english.agent}]:undefined,
     author:[w.authorName],issued:{'date-parts':[[w.year]]},volume:w.volume,page:page.printed||undefined,
-    URL:page.href,edition:w.edition,note:citation()}],null,2),'application/json');
+    URL:page.href,edition:en?english.version:w.edition,note:citation()}],null,2),'application/json');
   $('print').onclick=()=>{close();window.print()};
 }
 $('cite').onclick=cite;
+function translationInfo(){
+  if(!english)return '';
+  return '<p>English '+esc(english.version)+' · '+esc(english.agent)+' · '+esc(english.date)+'</p>'+
+    '<p>AI generated this translation from the human transcription during file processing and entity linking. '+
+    english.accepted+' of '+english.total+' blocks have received editorial approval. '+
+    (data.reviewedOnly?'This build shows only accepted blocks.':'Unreviewed blocks are drafts.')+'</p>'+
+    '<p>Select a paragraph to compare languages. Numbers open printed marginal notes. A dagger (†) opens a translator’s note. The Latin is the reference text.</p>';
+}
+function glossary(){
+  const list=english.glossary;
+  dialog('English translation',translationInfo()+(list?'<h3>Working glossary · '+esc(list.version)+'</h3><dl>'+
+    list.terms.map(x=>'<dt><i>'+esc(x.term)+'</i> · '+esc(x.english)+'</dt><dd>'+esc(x.note)+'</dd>').join('')+'</dl>':''));
+}
+$('enInfo').onclick=glossary;
 function about(){
   dialog('About this edition',
     '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>'+esc(w.volumeLabel)+' · '+pages.length+' selected pages · Pilot '+esc(w.edition)+'</p>'+
-    '<div class="options"><button class="primary" id="xml">Download TEI</button><button id="json">Reading data</button><button id="help">Reader guide</button></div>'+
+    '<div class="options"><button class="primary" id="xml">Latin TEI</button>'+
+    ($('englishXML').textContent?'<button id="downloadEnglish">English TEI</button>':'')+'<button id="json">Reading data</button><button id="help">Reader guide</button></div>'+
     '<h3>Text and responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. AI processed the exported files, helped encode the text, identified named entities and theological terms, and proposed links to passages, Scripture and the printed indexes. These annotations are separate from the human transcription. A later AI check for transcription errors and editorial decisions on any corrections are still planned.</p>'+
-    '<p>Continuous reading rejoins words and hides running heads and catchwords. The printed abbreviation is preferred to its expansion. Marginal notes retain their own anchors. Individual credits and reuse terms are pending. No translation has been released.</p>'+
+    '<p>Continuous reading rejoins words and hides running heads and catchwords. The printed abbreviation is preferred to its expansion. Marginal notes retain their own anchors. Individual credits and reuse terms are pending.</p>'+
+    (english?'<h3>English translation</h3>'+translationInfo()+'<button id="terms">Translation and glossary</button>':'')+
     '<h3>AI annotations</h3><p>'+esc(run.agent)+' · '+esc(run.date)+'<br>'+esc(run.id)+'</p>'+
     '<p>This view includes '+authorities.length+' index records, '+countBy('mentions')+' marked occurrences, '+countBy('topics')+' subject assignments and '+countBy('links')+' cross-references. '+
     (data.reviewedOnly?'Only accepted annotations are shown.':'Proposals are labeled for review. Use the Index to inspect them.')+' Coverage is selective. Reading data includes the evidence and run identifiers.</p>'+
@@ -459,12 +608,18 @@ function about(){
     '<p>Opening an external source sends a request to that site. The reader itself requires no network, analytics or account.</p>'+
     '<p><a href="'+esc(w.handbook)+'" target="_blank" rel="noopener">Editorial handbook ↗</a></p>');
   if($('notice'))$('notice').src=notice;
-  $('xml').onclick=()=>save(fileBase+'-pilot.xml',Uint8Array.from(atob($('master').textContent),c=>c.charCodeAt(0)),'application/xml');
+  if($('terms'))$('terms').onclick=glossary;
+  if($('downloadEnglish'))$('downloadEnglish').onclick=()=>save('translation.en.xml',Uint8Array.from(atob($('englishXML').textContent),c=>c.charCodeAt(0)),'application/xml');
+  $('xml').onclick=()=>save('source.xml',Uint8Array.from(atob($('master').textContent),c=>c.charCodeAt(0)),'application/xml');
   $('json').onclick=()=>save(fileBase+'-reading-data.json',JSON.stringify(data,null,2),'application/json');
-  $('help').onclick=()=>dialog('Reader guide','<p>Use Contents to select a leaf. The arrows move between sample pages, which are sometimes far apart in the book. Use View to compare panes or read one at a time.</p><p>Select a word to locate its source line. Highlighted words open proposed identifications. Superscript numbers reveal the printed marginalia. Use Aa to show the opening lines and change display settings.</p><p>Use / to search, the left and right arrow keys to move between samples, and Escape to close dialogs. Drag the divider or use its arrow keys. Zoom is relative to the available width. Drag or scroll a magnified scan to pan it.</p><p>Report corrections to the WLS Library with the passage ID shown under Cite.</p>');
+  $('help').onclick=()=>dialog('Reader guide','<p>Use Contents to select a leaf. The arrows move between sample pages, which are sometimes far apart in the book. Use View to compare panes or read one at a time.</p><p>Select a word to locate its source line. Highlighted words open proposed identifications. Superscript numbers reveal the printed marginalia. Use Show or Hide at the edge of the text to toggle opening lines and page furniture. Aa also controls both readings. Choose the search language before entering a query.</p><p>Use / to search, the left and right arrow keys to move between samples, and Escape to close dialogs. Drag the divider or use its arrow keys. Zoom is relative to the available width. Drag or scroll a magnified scan to pan it.</p><p>Report corrections to the WLS Library with the passage ID shown under Cite.</p>');
 }
 $('about').onclick=$('status').onclick=about;
 const searchable={passages:passages.filter(b=>b.role!=='fw')};
+const englishCorpus={passages:searchable.passages.filter(b=>translations.has(b.id)).map(b=>{
+  const t=translations.get(b.id);
+  return {id:b.id,seq:b.seq,volume:b.volume,part:b.part,text:t.text,translationId:t.id,status:t.status};
+})};
 function snippet(b,range){
   const [a,z]=range||[0,0];
   return (a>39?'…':'')+esc(b.text.slice(Math.max(0,a-39),a))+
@@ -473,12 +628,15 @@ function snippet(b,range){
 }
 function listResults(q,label,back){
   // Store the exact query and coverage with any exported results.
-  results=CalovSearch.query(searchable,q);
+  const en=q.language==='en';
+  const corpus=en?englishCorpus:searchable;
+  const lookup=id=>corpus.passages.find(b=>b.id===id);
+  results=CalovSearch.query(corpus,q);
   const unit=q.concept&&q.mode!=='mentions'?'passage':'match';
   const html=results.results.flatMap(r=>{
-    const b=byId(r.id),p=bySeq(b.seq);
+    const b=lookup(r.id),p=bySeq(b.seq);
     const snippets=(q.concept&&q.mode!=='mentions')||!r.ranges.length?[r.ranges[0]]:r.ranges;
-    return snippets.map((range,i)=>'<button class="row result" data-hit="'+esc(b.id)+'" data-offset="'+(range?.[0]||0)+'"><small>'+esc(folio(p)+' · '+p.label+' · '+b.part+(snippets.length>1?' · '+(i+1)+' of '+snippets.length:''))+'</small>'+snippet(b,range)+'</button>');
+    return snippets.map((range,i)=>'<button class="row result" data-hit="'+esc(b.id)+'" data-offset="'+(range?.[0]||0)+'"><small>'+esc(folio(p)+(en?' · English · '+b.status:'')+' · '+p.label+' · '+b.part+(snippets.length>1?' · '+(i+1)+' of '+snippets.length:''))+'</small>'+snippet(b,range)+'</button>');
   }).join('');
   $('hits').innerHTML='<p class="weak" role="status">'+results.hits+' '+unit+(results.hits===1?'':unit==='match'?'es':'s')+' in the '+esc(w.volumeLabel)+' sample'+
     (results.hits?' · <button id="export">Export</button>':'')+'</p>'+html;
@@ -486,26 +644,28 @@ function listResults(q,label,back){
     const hit=results.results.find(r=>r.id===btn.dataset.hit);
     returnAction=back;
     $('return').lastChild.textContent='Results';
-    visit(hit.id,{...hit,offset:Number(btn.dataset.offset)});
+    visit(hit.id,{...hit,language:en?'en':'la',offset:Number(btn.dataset.offset)});
   });
   if($('export'))$('export').onclick=()=>{
-    const items=results.results.map(r=>({...r,page:bySeq(byId(r.id).seq),text:byId(r.id).text}));
-    save(fileBase+'-search.json',JSON.stringify({label,snapshot:w.snapshot,query:q,annotationRun:run.id,reviewedOnly:data.reviewedOnly,coverage:w.coverage+' No inferred zeros in other volumes.',hits:results.hits,items},null,2),'application/json');
+    const items=results.results.map(r=>({...r,page:bySeq(byId(r.id).seq),text:lookup(r.id).text,translationId:lookup(r.id).translationId,status:lookup(r.id).status}));
+    save(fileBase+'-search.json',JSON.stringify({label,snapshot:w.snapshot,language:en?'en':'la',translationVersion:en?english.version:undefined,query:q,annotationRun:run.id,reviewedOnly:data.reviewedOnly,coverage:w.coverage+' No inferred zeros in other volumes.',hits:results.hits,items},null,2),'application/json');
   };
 }
-function search(initial='',part='all',partial=true,fold=true){
-  dialog('Search the text','<input type="search" id="term" placeholder="Find a word or phrase…" aria-label="Search Latin, Greek or Hebrew" dir="auto" maxlength="180">'+
-    '<div class="options"><select id="scope" aria-label="Search in"><option value="all">All samples</option><option value="body">Body text</option><option value="margin">Margins</option><option value="index">Indexes</option><option value="front">Title page</option><option value="errata">Errata</option></select>'+
+function search(initial='',part='all',partial=true,fold=true,language=shown('e')&&focusLang==='en'?'en':'la'){
+  dialog('Search the text','<input type="search" id="term" placeholder="Find a word or phrase…" aria-label="Search the selected text" dir="auto" maxlength="180">'+
+    '<div class="options"><select aria-label="Search language" id="language"><option value="la">Latin</option>'+
+    (english?'<option value="en">English</option>':'')+'</select><select id="scope" aria-label="Search in"><option value="all">All samples</option><option value="body">Body text</option><option value="margin">Margins</option><option value="index">Indexes</option><option value="front">Title page</option><option value="errata">Errata</option></select>'+
     '<label><input type="checkbox" id="whole">Whole words</label><label><input type="checkbox" id="fold">Fold variants</label></div>'+
     '<div id="hits"></div>');
-  $('term').value=initial;$('scope').value=part;$('whole').checked=!partial;$('fold').checked=fold;
+  $('language').value=language;$('term').value=initial;$('scope').value=part;$('whole').checked=!partial;$('fold').checked=fold;
   function run(){
     const val=$('term').value.trim(), scope=$('scope').value, sub=!$('whole').checked, norm=$('fold').checked;
+    const lang=$('language').value;
     if(!val){
       $('hits').innerHTML='<p class="weak">'+esc(w.coverage)+' Variant matching ignores accents and expands common ligatures. For linked names and subjects, open the Index.</p><div class="options">'+
-        w.exampleSearches.map(t=>'<button data-example>'+esc(t)+'</button>').join('')+'</div>';
+        (lang==='en'?['practical habit','predestination','knowledge of salvation','archetypal']:w.exampleSearches).map(t=>'<button data-example>'+esc(t)+'</button>').join('')+'</div>';
       all('[data-example]').forEach(btn=>btn.onclick=()=>{$('term').value=btn.textContent;run()});
-    }else listResults({form:val,part:scope,partial:sub,fold:norm},val,()=>search(val,scope,sub,norm));
+    }else listResults({form:val,part:scope,partial:sub,fold:norm,language:lang},val,()=>search(val,scope,sub,norm,lang));
   }
   $('panel').onchange=run;
   $('term').oninput=run;
@@ -563,6 +723,6 @@ window.addEventListener('resize',()=>{
 $('app').hidden=false;
 $('fallback').hidden=true;
 contents(!small());
-showMode(phone()||!hasScans?'t':'tf');
+showMode(defaultMode());
 loadAddress();
 })();

@@ -2,16 +2,19 @@
 
 # Review ten selected pages of volume I
 
-**18 December 2026 · Working version 0.1.0 · `calov-v01-pilot-1`**
+**18 December 2026 · Reader 0.2.0 · Latin and English 0.1.0 · `calov-v01-pilot-1`**
 
-[Build locally](../../README.md) and open the private review copy. The reader begins at the definition of theology. The ten pages are deliberately discontinuous. Arrows move between selected pages. The volume button explains coverage. Publication is on hold while WLS checks Göttingen’s conditions and seeks any necessary permission.
+[Build locally](../../README.md) and open the private review copy. The reader begins at the definition of theology. The [English translation](translation.md) is a working draft. The ten pages are deliberately discontinuous. Arrows move between selected pages. The volume button explains coverage. Publication is on hold while WLS checks Göttingen’s conditions and seeks any necessary permission.
 
 ## A first reading
 
 | Try this | What to check |
 | --- | --- |
 | Select *cognitionis* in the opening definition and switch **Lines** on | The continuous text joins the word. The transcription points to the scan. Open note 1 for *Theologiae definitio*. |
-| Choose **View** and compare the panes | Read the text alone, inspect the scan, or compare both. Drag the divider, zoom, pan or pin one scan while turning pages. On a narrow screen choose **Stack both**. |
+| Choose **View → All three** | Compare the transcription, English and scan. Select a translated paragraph and check the corresponding Latin. On a phone, **English** switches languages. |
+| Show the opening lines on page 1, then hide them | Check that the control changes from **Show** to **Hide** and **Aa** reflects the same state in both readings. |
+| Select the dagger after “eternal salvation” | Compare the [translation policy](translation.md) and note on *habitus practicus*. Use the number beside it for the original marginal note. |
+| Search English for *predestination* | Four matches include one in the margin. Open a result, check its source and select **Cite → English**. |
 | Search for *θεόλογος* and *exponitur* | The Greek catchword does not create a second hit. The Latin word occurs once at the end of page 149. Follow the continuation to *nitur* on 150. |
 | Open **Index → Predestination** | Compare four explicit mentions, a passing reference on page 226 and a main treatment on 227. The marginal question is distinct from the paragraph. All are AI proposals. |
 | Open the printed **Indexes II & III** | Compare the printed locators for *Aben Ezra* and *Abrabanaël* with the proposed destinations on pages 149 and 2. Keep the two spellings of each name visible. |
@@ -28,8 +31,9 @@ The [work map](../../editions/calov-systema/work.json) distinguishes the export 
 - **Source.** The original TEI and METS agree structurally on 1,346 page positions and their files. The TEI contains 52,899 linked line beginnings. The [intake report](../../editions/calov-systema/v01/intake.json) gives file-level checks for the ten selected pages. The ten JPEGs match their METS checksums. **All ten PAGE XML files differ from their historical METS MD5 checksums.** The exported PAGE and TEI agree in line IDs, order and text across all 367 sample lines after selecting the printed abbreviation and normalizing whitespace. Removing export metadata and a filename prefix from an in-memory copy reproduces the stored checksum for 0929 only. Preserve the files and compare with the original archive if available. The other nine differences remain unexplained.
 - **Master.** The [pilot TEI](../../editions/calov-systema/v01/source.xml) preserves 61 regions and 367 lines. The test compares source text, break markers, polygons, identifiers, order and references. The working master also passed RELAX NG validation with TEI P5 All 4.11.0 using lxml 6.1.1 and a [schema copy](https://github.com/DigitalHumanitiesCraft/mhdbdb-tei-only/blob/main/schema/tei_all.rng) with SHA-256 `ecc49f00c37f490b5df716b672e3dba635eb1e49ccd88fb969859498df42c084`. Local Schematron rules, a project ODD and full editorial collation remain open.
 - **AI work.** [Batch calov-v01-ner-001](enrichment.md) proposes 33 index records, 62 occurrences, 17 topical assignments and three printed cross-references. No human acceptances are recorded. The review build labels these proposals. The reviewed-only build removes them. These figures describe a selected trial. Completeness and model accuracy remain unmeasured.
-- **Reader.** Tested desktop and narrow layouts, marginalia, navigation, source highlighting, printed links, search and the distinction between mentions and treatment. A disposable alignment tested the three-pane view. The deliverable contains no translation or synthetic passages. Keyboard, screen-reader and device testing with readers should continue.
-- **Build.** Python 3.12.16 and Node 24.24.0 were used for checks. Repeated builds produced identical SHA-256 digests. Text HTML is 497,342 bytes. Private HTML is 14,424,318 bytes including eleven unmodified JPEGs. A local Chromium frame loaded in about 600 ms with the preview wrapper. Internet delivery time remains unmeasured.
+- **English.** All 61 blocks, including 11 marginal notes and 19 blocks of page furniture, have stable source links. One blank leaf is explicitly mapped. The [English TEI](../../editions/calov-systema/v01/translation.en.xml) includes 25 separate translator’s notes. It passed the same TEI P5 All schema check as the Latin. Human editorial approval remains pending.
+- **Reader.** Tested desktop and narrow layouts, marginalia, navigation, source highlighting, printed links, search and the distinction between mentions and treatment. The bilingual test used the actual English draft with the original scans. Narrow-screen checks included a 320-pixel phone layout. Keyboard, screen-reader and device testing with readers should continue.
+- **Build.** Python 3.12.16 and Node 24.24.0 were used for checks. Repeated builds produced identical SHA-256 digests. Bilingual text HTML is 640,188 bytes. Private HTML is 14,567,164 bytes including eleven unmodified JPEGs. The earlier Latin-only local preview loaded in about 600 ms. Internet delivery time remains unmeasured.
 - **Search.** All eleven [cross-volume cases](examples/search-cases.json) passed on synthetic material. Across 12,000 synthetic passages in twelve volume groups, median in-memory query times over five warm runs were 67 ms for a form, 73 ms for a lemma and 39 ms for a folded form. These exclude network, indexing and result rendering. No second volume is available for a real comparison.
 
 ## Before expanding the conversion

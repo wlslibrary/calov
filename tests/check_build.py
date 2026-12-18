@@ -44,7 +44,7 @@ class Pilot(unittest.TestCase):
             for m in b['mentions']:
                 self.assertEqual(m['form'],b['text'][m['start']:m['end']])
                 self.assertEqual(m['review'],'candidate')
-        self.assertEqual(self.data['work']['translations'],[])
+        self.assertEqual(len(self.data['work']['translations']),61)
         self.assertEqual(len(self.data['work']['pages']),10)
 
     def test_bundles(self):
@@ -61,6 +61,7 @@ class Pilot(unittest.TestCase):
             self.assertNotIn('<!--',page)
             self.assertEqual(json.loads(payload(page,'records')),self.data)
             self.assertEqual(base64.b64decode(payload(page,'master')),(self.folder/'source.xml').read_bytes())
+            self.assertEqual(base64.b64decode(payload(page,'englishXML')),(self.folder/'translation.en.xml').read_bytes())
             self.assertNotIn('files.transkribus.eu',page)
             self.assertNotIn('example-annotation-1',page)
             self.assertNotIn('test-v1-p1',page)

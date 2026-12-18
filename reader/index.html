@@ -41,6 +41,7 @@
         <button id="jump"><span id="folio"></span><i data-icon="down"></i></button>
         <button class="icon" data-icon="right" id="next" aria-label="Next sample page"></button></div>
       <div class="tools">
+        <button id="englishSwitch" aria-pressed="false" hidden>English</button>
         <button id="display" aria-label="Reading settings"><b>Aa</b></button>
         <button id="layout" data-icon="layout" aria-label="Choose panes"><span>View</span><i data-icon="down"></i></button>
       </div>
@@ -74,8 +75,8 @@
         </div>
       </section>
       <section id="translation" class="pane" aria-label="Translation" hidden>
-        <div class="rail"><h2>Translation</h2></div>
-        <div id="translated" lang="en"></div>
+        <div class="rail"><h2><i data-icon="text"></i>English</h2><button id="enInfo" data-icon="info" aria-label="Translation status and glossary"><span>AI draft</span></button></div>
+        <div id="englishScroll" tabindex="0" role="region" aria-label="English translation"><article id="translated" lang="en"></article></div>
       </section>
     </div>
     <div class="foot">
@@ -90,6 +91,7 @@
 </div>
 <script type="application/json" id="records"><!--data--></script>
 <script type="application/octet-stream" id="master"><!--source--></script>
+<script type="application/octet-stream" id="englishXML"><!--translation--></script>
 <script type="application/json" id="pictures"><!--images--></script>
 <script><!--script--></script>
 </body></html>

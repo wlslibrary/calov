@@ -159,23 +159,34 @@ def attach(data, xml, proposals, decisions, reviewed_only=False):
 
 def main():
     import build
+    import english
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare','verify'))
     parser.add_argument('--proposals',type=Path,default=build.VOLUME/'annotations.json')
     parser.add_argument('--decisions',type=Path,default=build.VOLUME/'decisions.json')
+    parser.add_argument('--english-draft', type=Path, help='Stage a new English JSON response during verification.')
     args = parser.parse_args()
+    out = ROOT/'build-private'
+    out.mkdir(exist_ok=True)
+    if args.english_draft and args.action!='verify':
+        parser.error('--english-draft requires verify')
     xml = (build.VOLUME/'source.xml').read_bytes()
     base = build.project(json.loads(build.read(build.PROJECT/'work.json')),xml)
     if args.action=='prepare':
         result = packet(base,xml)
+        result['english'] = english.packet(base,xml)
         name = 'annotation-input.json'
     else:
         proposals = json.loads(build.read(args.proposals))
         queue = attach(base,xml,proposals,json.loads(build.read(args.decisions)))
-        result = dict(run=proposals['run'],queue=queue,records=proposals['records'],links=proposals['links'])
+        translation = (english.assemble(base,xml,json.loads(build.read(args.english_draft)))
+                       if args.english_draft else (build.VOLUME/'translation.en.xml').read_bytes())
+        checks = english.attach(base,xml,translation,json.loads(build.read(build.VOLUME/'translation-decisions.json')))
+        if args.english_draft:
+            (out/'translation.en.xml').write_bytes(translation)
+        result = dict(translationQueue=checks,run=proposals['run'],queue=queue,records=proposals['records'],links=proposals['links'])
         name = 'annotation-review.json'
-    out = ROOT/'build-private'/name
-    out.parent.mkdir(exist_ok=True)
+    out = out/name
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(out)
 

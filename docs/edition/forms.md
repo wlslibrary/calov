@@ -93,7 +93,13 @@ volumes:
     source_snapshot: "<capture ID and inventory hash>"
     master: "<tag, commit, TEI path and SHA-256>"
     page_map: "<version and SHA-256>"
-    translations: []
+    translations:
+      - language: en
+        tei: "<path, version and SHA-256>"
+        agent: "<translator and tools>"
+        aligned_to: "<source snapshot, block fingerprints and reading version>"
+        glossary: "<version and hash>"
+        decisions: "<ledger hash, accepted count and total>"
     annotations: []
     coverage: "<review and availability record by layer>"
 authority_release: "<ID and hash>"
