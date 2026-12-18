@@ -1,0 +1,89 @@
+[Handbook](README.md) / [Platform](platform.md) / Private review hosting
+
+# Deliver Volume I for private review
+
+**Design adopted 18 December 2026.** Keep versioned TEI, translations, authority records, build code, tests and manifests in GitHub. Use Cloudflare Workers Static Assets for the generated reader and a dedicated private R2 Standard bucket for the images. The browser requests one page at a time. The Worker reads images through a private binding. Only WLS-approved reviewers may reach the reader, its data or its images.
+
+The files in [hosting](../../hosting/) are deployment inputs. Committing them does not provision a bucket, change DNS, change GitHub visibility, pay for a plan or publish an edition. The [Göttingen review](volume-01.md#image-distribution-needs-a-decision) covers the existing GitHub deposit, hosting, derivatives, reuse and public release separately. Confirm authorization for private cloud storage before uploading scans. Preserve the notice, still at local sequence 0001, with every collection. Keep the source package and its checksums in a separate institutional backup.
+
+## Sizes and costs
+
+The source inventory contains 1,346 JPEGs totaling 1,067,702,128 bytes. Across the ten reading samples, the average transfer falls from 983 KB for the original to 243 KB for a 960-pixel WebP. Use the 180-pixel thumbnail for lists and the original JPEG on zoom. Compare fine type, Greek and Hebrew against the original. Retain uncropped coordinates for highlighting.
+
+At those sample derivative sizes, estimate 1.4 GB per volume including the originals. Twelve similar volumes would use about 17 GB for one set. A conservative budget of $0.0185/GB-month allows about $0.32/month for 17 GB before any free allowance. This estimate excludes extra retained sets, other account usage, request overages, domain costs and optional paid plans. Each successive media release stores a complete set. Reuse the same set for text-only changes.
+
+Check [R2 prices](https://developers.cloudflare.com/r2/pricing/) and [Worker quotas](https://developers.cloudflare.com/workers/platform/limits/) before deployment. R2 Standard currently includes 10 GB-month, one million Class A operations and ten million Class B operations per month. Internet egress is free. Other WLS projects may already use these allowances. Workers Free allows 20,000 static files per version, 25 MiB per file and 100,000 Worker requests per day. **Every private request runs the Worker**, including static assets, so monitor the shared daily budget. A future authorized public build could use direct static delivery and caching under separate configuration and permissions.
+
+## First review deployment
+
+The private review runs on a dedicated `workers.dev` hostname with Access covering the entire Worker. Preview URLs are off. A separate Access application uses the existing Library administrator policy and 24-hour sessions. The Worker also requires the exact host, a valid signed application assertion from the expected team, and the approved Library email address. Preserve both checks. No link from a public site, shared bucket, public object endpoint or change to a different library service is needed.
+
+The first installation used the dashboard. It serves the **same 1,394 generated files** from a compressed copy in private R2 through [the dashboard adapter](../../hosting/dashboard.mjs). This installation has no Static Assets binding. The [Wrangler configuration](../../hosting/wrangler.example.jsonc) below is the preferred path when an authenticated build environment is available. Its custom-domain example is a separate deployment choice. Do not run that template unchanged against the review Worker. When moving the existing hostname to Static Assets, retain its Access application and Worker name, enable only that protected route, keep previews disabled, preserve the email restriction and recheck every access path. The generic Worker relies on the application's allowlist for reviewer selection.
+
+**Images.** The initial set uses original JPEGs only. When a smaller reading copy is missing the protected request redirects to the full JPEG. The importer fixes the Git source commit, METS fingerprint, filenames, file lengths and historical MD5 values. It refuses a conflicting stored copy. Each missing original is copied once to `calov/<METS-SHA256>/v01/<sequence>/full.jpg`. A complete import lets the reader retrieve existing objects without fetching the originals from GitHub. A missing object can still trigger a recovery read from the pinned GitHub source. Keep the separate institutional backup. The derivative workflow below uses its own manifest fingerprint and requires an explicit change of media release. Avoid keeping duplicate release sets longer than the approved rollback window.
+
+### Reproduce a dashboard installation
+
+Run the following in a complete checkout after building Volume I. Supply the exact deployment values privately. Keep the generated scripts, packet files and review URL outside public version control.
+
+```sh
+umask 077
+STAGE=$(mktemp -d)
+python3 hosting/import_scans.py --output "$STAGE/import-scans.mjs"
+python3 hosting/dashboard.py --importer "$STAGE/import-scans.mjs" \
+    --team "$ACCESS_TEAM" --aud "$ACCESS_AUD" --host "$REVIEW_HOST" \
+    --email "$REVIEW_EMAIL" --out "$STAGE/release"
+node tests/import-scans.cjs
+node tests/dashboard.cjs --importer "$STAGE/import-scans.mjs"
+```
+
+1. Check the deployment account, review hostname, private bucket and `SCANS` binding. Verify signed-out denial before sending content. Record the previous read-only Worker version and its media namespace. Leave the original sources intact.
+2. Deploy the generated `worker.mjs` privately. An authenticated Library reviewer can paste each numbered text packet into `/stage`. Check the receipt for each number. The Worker requires the same origin, exact length and SHA-256 for every packet. Only the fixed content-addressed keys can be written. The first build uses 41 packets. Retry the same packet if needed.
+3. Deploy `read-only.mjs` immediately after staging. This removes the packet form and disables client writes. The protected reader can fill a missing original on first use. For a new image set the optional command below builds a temporary Worker to copy and verify all originals in advance. Its protected `/_import` page processes up to three groups of five at a time. Stop on a checksum conflict. Observe any source rate limit before resuming at the first incomplete group. Save the final count privately and restore `read-only.mjs` when finished.
+
+```sh
+python3 hosting/scan-stage.py --importer "$STAGE/import-scans.mjs" \
+    --bundle "$STAGE/release/read-only.mjs"
+node --check "$STAGE/release/import-only.mjs"
+```
+
+4. Test the signed-out paths described below. In the authorized session check a distant scan, an untranscribed leaf, the basic HTML fallback, the page selector, TEI downloads and whole-volume search. A changed, incomplete or failed section must never yield a false zero. For this revision a Latin search for *cognitionis* with default folding finds 19 matches. The proposed *Eternal salvation* record links 89 passages. These counts describe this version of the data.
+5. Archive the [build receipt](volume-01-review-1.json), full manifest, verified generated files and deployment record. To roll back, use the prior read-only version with its own stored objects. Do not roll back to an import form. Removing a live route does not purge previous code versions or private R2 data.
+
+## Static Assets and optimized image preparation
+
+Run from the root of the existing GitHub Desktop checkout. Use Python 3.11+, ImageMagick 7 with WebP support and Node.js 22+. No service credentials are required for these local steps.
+
+```sh
+python3 publisher/volume.py
+python3 tests/test_media.py
+node tests/worker.cjs
+python3 hosting/media.py prepare --pilot
+python3 hosting/media.py prepare
+```
+
+The optional pilot generates 33 objects in `build-private/media-pilot/`. The complete command checks the pinned METS, file order and historical JPEG digests, then generates 4,038 objects and `build-private/media/manifest.json`. It copies the originals unchanged and computes SHA-256 for each object. The manifest SHA-256 identifies the set. Missing or mismatched scans stop the process. These checks concern JPEGs. The historical PAGE XML checksum discrepancies remain a separate [editorial issue](pilot.md). Keep the resulting media manifest, the static file hashes, Git revision and tool versions with the release record. Run the full preparation only when the image set changes.
+
+## Private infrastructure and upload
+
+1. In the WLS account, choose a dedicated, unused review hostname in a Cloudflare zone. Configure a [Cloudflare Access self-hosted application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) for **the entire hostname** before routing any traffic. Use an explicit allowlist of reviewers with an approved sign-in provider. Check for bypass policies or more specific applications. Record the team slug and the application's audience tag. Keep the public and review environments separate.
+2. Create a dedicated private R2 Standard bucket in the default jurisdiction. Keep public access, `r2.dev`, bucket domains and automatic expiration off. Use a [bucket-scoped Object Read & Write token](https://developers.cloudflare.com/r2/api/tokens/) for ingestion. Set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in the local environment through a secure credential manager. Keep credentials outside Git, the build output and command history. The Worker requires only the bucket binding.
+3. Install the [S3 client](https://developers.cloudflare.com/r2/examples/aws/boto3/) in a local virtual environment and run the uploader. Substitute the private bucket name. Record the installed package versions, then clear the upload credentials when finished.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install "boto3>=1.36,<2"
+.venv/bin/python hosting/media.py upload --bucket YOUR_PRIVATE_BUCKET
+```
+
+The uploader validates all 1,346 JPEGs against the source and all staged files against the manifest. It writes only under `calov/<MEDIA_RELEASE>/v01/` with [conditional creation](https://developers.cloudflare.com/r2/api/s3/api/#object-level-operations). An interrupted run can be repeated with the same staged bytes. The uploader verifies every object by reading it back, including any pre-existing key. It never deletes or replaces objects. Stop on a checksum failure. Use only a **verified** release hash for deployment.
+
+## Deploy, check and restore
+
+1. Copy the template with `cp hosting/wrangler.example.jsonc build-private/wrangler.jsonc` for the first deployment. Set the private bucket name, the same bare hostname in both places, the team slug, Access application AUD and verified media release hash. Give other editions distinct Worker names, application audiences and storage. Keep the config in the ignored folder. Inspect the generated `build-private/site/` file list. Only this directory is part of the static deployment. Keep the image staging tree, private logs, secrets and tools outside it.
+2. Leave `workers_dev` and `preview_urls` disabled. Keep [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) enabled. Confirm Access protects the hostname and that no extra routes, branch previews or cache rules expose the review build. The Worker verifies the [signed Access assertion](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) against the team's keys and checks the audience, issuer, expiry and user identity. It permits GET and HEAD only. Missing credentials, invalid signatures and expired tokens fail closed.
+3. Use an authenticated, WLS-approved [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/) installation. Check the account, project, bindings and assets using `wrangler deploy --dry-run --config build-private/wrangler.jsonc`. A real deployment creates a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) and DNS records. When authorized, run `wrangler deploy --config build-private/wrangler.jsonc`. Archive the version ID, asset hashes, config and matching media manifest. Deploy directly from the verified build folder. This avoids cloning the historical image repository on every deployment.
+4. From a signed-out browser, test the home page, one actual data file and `/media/v01/0050/reading.webp`. Expect an Access challenge or denial for all three. Also check HEAD. No alternate URL should serve the data. From an allowed account confirm pages 1 and 2, full-resolution zoom, the source notice, the search index and the blank leaf. Verify that `/media/v01/` cannot list objects. Compare the served scan with the manifest. Run the [reader checks](reader.md#reader-checks-for-every-edition).
+5. For rollback, restore the previous [Worker version](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) or redeploy its saved static tree and configuration. Retain its corresponding R2 prefix. Verify Access, DNS and storage separately because restoring a Worker does not restore external infrastructure. Repeat the signed-out and signed-in checks. If privacy is in doubt, deny access first and restore only after verification.
+
+For subsequent volumes, add the appropriate METS fingerprint, page count, volume route and tests. Use release-specific media keys and include only approved outputs. Keep review assets inaccessible to anonymous readers even after an independently approved public edition launches.

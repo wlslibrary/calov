@@ -1,0 +1,48 @@
+{
+  "packet": "v01-cal-v1-x0049-01",
+  "sha256": "964442f9fb920e192ba2c80dffe3bf8e6da8761edf33d5a2f86f100a3f571ba5",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0049-01": {
+      "text": "On the great Calov’s golden little book on the articles of faith."
+    },
+    "cal-v1-x0049-02": {
+      "text": "The Augsburg Confession pleases many,\nand many wish on that account to be called teachers of sacred things.\nYet no small number are good teachers and good theologians\nin name alone.\nFor either they teach false doctrines to the young and tender,\nor they keep silent when they ought to teach the truth.\nOh, let such men be silent! Better that their silence\nearn them the name of lazy teachers, useless burdens on the earth,\nthan that they set false doctrines before the young\nand put poison in their sacred food.\nSome deliver familiar words with great emphasis\nwhile they themselves still drink the milk of infancy.\nThey swell the ranks of teachers,\nthough they would be safer among the young who are still learning.\n\nWhat shall I say of you, most reverend Calov?\nYou are a teacher in intellect, a teacher in eloquence.\nRenowned for your voice, renowned for your pen, sincere in both,\nyou will never be a follower of novelty.\nYou unfailingly put your finger on the sore in your opponents’ body\nand so strive to bring them back to their senses.\nPress on! May God grant you strength worthy of your learned endeavor\nand be pleased to spare you to us!\nYour golden writings, Calov, will sing your praises,\nand generations far to come will keep your name alive.",
+      "note": "The repeated Doctor carries both the sense of “teacher” and the honorific force of an academic title."
+    },
+    "cal-v1-x0049-03": {
+      "text": "Johannes Löselius, doctor of philosophy and medicine and public professor."
+    }
+  },
+  "new": [
+    {
+      "id": "ai-ded-loeselius",
+      "kind": "Person",
+      "label": "Johannes Löselius",
+      "info": "Author of the poem in praise of Calov’s treatment of the articles of faith."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0049-02",
+      "authority": "augsburg-confession",
+      "form": "Augustana placet multis Confessio",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0049-03",
+      "authority": "ai-ded-loeselius",
+      "form": "Johannes Löselius",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0049-01",
+      "authority": "articles-of-faith",
+      "role": "reference",
+      "evidence": "de fidei articulis"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+#scanFolder{font-weight:500;color:var(--teal)}
+#connectScans{border:1px solid #a8b9b8;background:#fff;padding:6px 12px;color:var(--teal)}
+#connectScans:hover{background:#f6f9f8}
+#viewer #missing{overflow:auto;justify-content:safe center;padding:4px}
+#viewer #missing>*{flex:none}
+#scanFeedback{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:92%;width:max-content;background:var(--navy);color:white;padding:7px 12px;border-radius:5px;text-align:center;font-size:13px;pointer-events:none}
+#scanFeedback:empty{display:none}
+#sheet[aria-busy=true]::before{content:'Loading scan…';position:absolute;left:0;right:0;top:18%;text-align:center;font:14px Arial,sans-serif;color:var(--sub)}
+#fac{container-type:inline-size}
+@container (max-width:330px){
+  #fac .rail{padding:0 7px}
+  #fac .rail :is(button,a){padding:0 5px}
+  #fac .rail h2 i{display:none}
+}
+@container (max-width:280px){
+  #fac #external span{display:none}
+}

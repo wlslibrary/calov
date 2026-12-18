@@ -1,0 +1,213 @@
+{
+  "packet": "v01-cal-v1-x0007-01",
+  "sha256": "0c9a07f9caaa9639d6539be7f8a358d24f51c2a6f0b6a088346a2c6f5b3239fb",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0007-01": {
+      "text": "Dr. Abraham Calov, theologian first at Königsberg, then at Danzig, and now at Wittenberg. Public professor, pastor, assessor of the consistory, and superintendent general of Electoral Saxony. At the age of 43."
+    },
+    "cal-v1-x0007-02": {
+      "text": "Motto. Isaiah 32:8. נָדִיב נְדִיבֹות יָעָץ — A noble man devises noble things.",
+      "note": "The motto quotes the first part of the verse."
+    },
+    "cal-v1-x0007-03": {
+      "text": "Born at Mohrungen in Prussia on April 16, 1612.",
+      "note": "The date follows the transcription of the portrait inscription. Porus appears to be a designation of Prussian origin."
+    },
+    "cal-v1-x0007-04": {
+      "text": "The brow and eyes that a hand and burin, vying with life itself, have portrayed here are Calov’s very own. If divine Wisdom could take on human features, she would wish to be seen in this brow and these eyes."
+    },
+    "cal-v1-x0007-05": {
+      "text": "August Buchner"
+    },
+    "cal-v1-x0007-06": {
+      "text": "Engraved by Frantz Brunn"
+    },
+    "cal-v1-x0008-01": {
+      "text": "In the name of Jesus.\nA System of Theological Commonplaces\nDrawing chiefly on Holy Scripture and on the testimony of antiquity, as well as on the admissions of our opponents, this work sets forth doctrine and practice and offers a clear treatment of ancient and especially recent controversies over the faith.\nBy",
+      "note": "The initials I.N.I. are read as In nomine Iesu. The title and the divided Scrip, Turâ are translated in light of the parallel printed title on the following title page."
+    },
+    "cal-v1-x0008-02": {
+      "text": "Dr. Abraham Calov, public professor and pastor at Wittenberg, assessor of the consistory, and superintendent general of Electoral Saxony. In the year of our Lord 1655."
+    },
+    "cal-v1-x0008-03": {
+      "text": "Wittenberg. Published at the expense of the bookseller Andreas Hartmann."
+    },
+    "cal-v1-x0008-04": {
+      "text": "The subject of theology."
+    },
+    "cal-v1-x0008-05": {
+      "text": "The theology of wayfarers.",
+      "note": "Viatores are those still on their earthly pilgrimage, in contrast to the blessed."
+    },
+    "cal-v1-x0008-06": {
+      "text": "The means."
+    },
+    "cal-v1-x0008-07": {
+      "text": "The principle. Psalm 119:105."
+    },
+    "cal-v1-x0008-08": {
+      "text": "The end. Revelation 2:10."
+    },
+    "cal-v1-x0008-09": {
+      "text": "The condition of the subject."
+    },
+    "cal-v1-x0008-10": {
+      "text": "The theology of the blessed."
+    },
+    "cal-v1-x0008-11": {
+      "text": "The fruit."
+    }
+  },
+  "new": [
+    {
+      "id": "ai-ded-danzig",
+      "kind": "Place",
+      "label": "Danzig (Gdańsk)",
+      "info": "The portrait places Calov in Danzig between his appointments at Königsberg and Wittenberg."
+    },
+    {
+      "id": "ai-ded-isa-32-8",
+      "kind": "Scripture",
+      "label": "Isaiah 32:8",
+      "info": "The Hebrew motto on Calov’s portrait quotes the opening words of this verse."
+    },
+    {
+      "id": "ai-ded-mohrungen",
+      "kind": "Place",
+      "label": "Mohrungen",
+      "info": "The place of birth named on Calov’s portrait."
+    },
+    {
+      "id": "ai-ded-buchner",
+      "kind": "Person",
+      "label": "August Buchner",
+      "info": "The Latin epigram beneath the portrait of Abraham Calov bears this signature."
+    },
+    {
+      "id": "ai-ded-brunn",
+      "kind": "Person",
+      "label": "Frantz Brunn",
+      "info": "Named as the engraver of the portrait."
+    },
+    {
+      "id": "ai-ded-hartmann",
+      "kind": "Person",
+      "label": "Andreas Hartmann",
+      "info": "The Wittenberg bookseller named in the imprint."
+    },
+    {
+      "id": "ai-ded-wayfarers",
+      "kind": "Concept",
+      "label": "Theology of wayfarers",
+      "info": "The engraved title distinguishes the theology of those still on their earthly pilgrimage from that of the blessed."
+    },
+    {
+      "id": "ai-ded-blessed",
+      "kind": "Concept",
+      "label": "Theology of the blessed",
+      "info": "One of the two forms of theology named on the engraved title."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0007-01",
+      "authority": "regiomonti",
+      "form": "Regiomont",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-01",
+      "authority": "ai-ded-danzig",
+      "form": "Gedan.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-01",
+      "authority": "wittenberg",
+      "form": "Witteberg",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-01",
+      "authority": "saxony",
+      "form": "Electorat. Saxon",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-02",
+      "authority": "ai-ded-isa-32-8",
+      "form": "Es. 32. v.8",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-03",
+      "authority": "ai-ded-mohrungen",
+      "form": "Morungae",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-05",
+      "authority": "ai-ded-buchner",
+      "form": "Augustus Buchner",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0007-06",
+      "authority": "ai-ded-brunn",
+      "form": "Frantz Brunn",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0008-01",
+      "authority": "holy-scripture",
+      "form": "Scrip, Turâ",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0008-01",
+      "authority": "theology",
+      "form": "Thelogicorum",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0008-02",
+      "authority": "wittenberg",
+      "form": "Witeperg.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0008-02",
+      "authority": "saxony",
+      "form": "Elect. Sax.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0008-02",
+      "authority": "1655",
+      "form": "Anno Domini MDCLV",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0008-03",
+      "authority": "ai-ded-hartmann",
+      "form": "Andreae Hartmanni",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0008-05",
+      "authority": "ai-ded-wayfarers",
+      "role": "reference",
+      "evidence": "Theologia Viatorum."
+    },
+    {
+      "block": "cal-v1-x0008-10",
+      "authority": "ai-ded-blessed",
+      "role": "reference",
+      "evidence": "Theologia Beatorum."
+    }
+  ]
+}

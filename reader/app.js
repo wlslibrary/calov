@@ -1,10 +1,10 @@
-(() => {
+function startReader(data){
 'use strict';
 const $ = id => document.getElementById(id);
 const one = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const {esc,reviewLabel}=CalovRender;
-const data = JSON.parse($('records').textContent);
+const volume=data.work.full?CalovVolume.create(data):null;
 const images = JSON.parse($('pictures').textContent);
 const {work:w,passages,authorities} = data;
 const pages = w.pages;
@@ -14,16 +14,17 @@ const draft = t => t?.status==='accepted'?'editor reviewed':'AI draft, pending e
 let focusLang='la', hitLang='la', lastMode='tf';
 const defaultMode = () => phone()?'t':(english?'te':(hasScans?'tf':'t'));
 const run = data.annotationRun;
-const countBy = key => passages.reduce((count,b)=>count+(b[key]?.length||0),0);
+const countBy = key => w.counts?.[key]??passages.reduce((count,b)=>count+(b[key]?.length||0),0);
 const provider = esc(w.provider);
-const notice = images[w.sourceNotice.sequence];
+const media=volume?CalovMedia.create(w,images,()=>setImage(imagePage)):null;
 const fileBase = w.slug+'-v'+w.volume;
-const hasScans = !!images[w.opening];
-const bySeq = seq => pages.find(p=>p.seq===Number(seq));
-const byId = id => passages.find(b=>b.id===id);
-const onPage = p => passages.filter(b=>b.seq===p.seq);
-const folio = p => p.printed ? 'Page '+p.printed : 'Scan '+p.scan;
-const pageOf = id => bySeq(byId(id)?.seq) || pages.find(p=>p.id===id);
+const hasScans = !!media||!!images[w.opening];
+const bySeq = volume?.bySeq||(seq => pages.find(p=>p.seq===Number(seq)));
+const byId = volume?.byId||(id=>passages.find(b=>b.id===id));
+const onPage = volume?.onPage||(p=>passages.filter(b=>b.seq===p.seq));
+const scanLabel=p=>p.scan==null?'Source notice':'Scan '+p.scan+(p.scanStatus==='inferred'?'*':'');
+const folio = p => p.printed ? 'Page '+p.printed : scanLabel(p);
+const pageOf = volume?.pageOf||(id=>bySeq(byId(id)?.seq) || pages.find(p=>p.id===id));
 const phone = () => matchMedia('(max-width:670px)').matches;
 const small = () => matchMedia('(max-width:1050px)').matches;
 const shown = key => !$({t:'latin',f:'fac',e:'translation'}[key]).hidden;
@@ -79,7 +80,8 @@ function contents(open) {
 $('collapse').onclick=$('shade').onclick=()=>{contents(false);$('expand').focus()};
 $('expand').onclick=()=>contents(true);
 let group='';
-for(const p of pages){
+const outline=pages.filter(p=>!volume||p.toc);
+for(const p of outline){
   if(group!==p.group){
     group=p.group;
     $('toc').insertAdjacentHTML('beforeend','<h3>'+esc(group)+'</h3>');
@@ -91,6 +93,7 @@ for(const p of pages){
   $('toc').append(a);
 }
 function listPages(){
+  if(volume)return CalovVolume.chooser(w,dialog,go,page);
   dialog('Go to a page','<p class="weak">Selected pages in reading order. Printed numbers differ from '+provider+'’s scan sequence.</p>'+
     pages.map(p=>'<button class="row" data-jump="'+p.seq+'"><span>'+esc(p.label)+'</span><small>'+esc((p.printed?'p. '+p.printed+' · ':'')+'Scan '+p.scan)+'</small></button>').join(''));
   all('[data-jump]').forEach(e=>e.onclick=()=>go(bySeq(e.dataset.jump)));
@@ -116,9 +119,9 @@ function showMode(m){
     updateCitation();
     for(const lang of ['la','en'])if(shown(lang==='en'?'e':'t'))reveal(selected,lang);
   }
-  if(shown('f')) scale(zoom,false);
+  if(shown('f')){if(media)setImage(imagePage);else scale(zoom,false)}
   $('reading').tabIndex=shown('t')?0:-1;
-  $('sync').textContent=pinned?'Image pinned':(hasScans&&shown('f')?'Linked to scan '+page.scan:w.provider+' scan '+page.scan);
+  $('sync').textContent=pinned?'Image pinned':(hasScans&&shown('f')?'Linked to '+scanLabel(page).toLowerCase():w.provider+' '+scanLabel(page).toLowerCase());
 }
 function chooseMode(){
   const choices=[['t','Transcription'],['f',hasScans?'Facsimile':w.provider+' link']];
@@ -160,6 +163,7 @@ function scale(value,center=true){
   zoom=Math.min(450,Math.max(25,Math.round(value)));
   s.style.width=Math.max(30,Math.round((c.clientWidth-36)*zoom/100))+'px';
   $('scale').textContent=zoom+'%'; $('minus').disabled=zoom<=25;$('plus').disabled=zoom>=450;
+  if(media&&shown('f'))media.zoom(imagePage,zoom,missing);
   if(center){c.scrollLeft=x*c.scrollWidth-c.clientWidth/2;c.scrollTop=y*c.scrollHeight-c.clientHeight/2}
 }
 $('plus').onclick=()=>scale(zoom*1.25);
@@ -182,20 +186,21 @@ function missing(){
   $('canvas').hidden=$('zoom').hidden=true;
   $('missing').hidden=false;
 }
-$('scan').onerror=missing;
+if(!media)$('scan').onerror=missing;
 function setImage(p){
   imagePage=p;
   $('pin').setAttribute('aria-pressed',pinned);
   $('pin').title=pinned?'Follow the transcription':'Hold this image while reading ahead';
-  $('sync').textContent=pinned?'Image pinned':(hasScans&&mode.includes('f')?'Linked to scan '+p.scan:w.provider+' scan '+p.scan);
+  $('sync').textContent=pinned?'Image pinned':(hasScans&&mode.includes('f')?'Linked to '+scanLabel(p).toLowerCase():w.provider+' '+scanLabel(p).toLowerCase());
   $('external').href=$('visit').href=p.href;
-  one('#external span').textContent='Scan '+p.scan;
+  one('#external span').textContent=scanLabel(p);
   $('highlight').hidden=true;
-  if(!images[p.seq]){missing();return}
+  if(media&&!shown('f'))return;
+  if(!media&&!images[p.seq]){missing();return}
   $('canvas').hidden=$('zoom').hidden=false;
   $('missing').hidden=true;
-  $('scan').alt=w.title+', '+p.label+', '+w.provider+' scan '+p.scan;
-  $('scan').src=images[p.seq];
+  $('scan').alt=w.title+', '+p.label+', '+scanLabel(p);
+  if(media)media.show(p,zoom,missing);else $('scan').src=images[p.seq];
   $('sheet').style.aspectRatio=p.width+'/'+p.height;
   scale(zoom,false);
   $('canvas').scrollTo(0,0);
@@ -281,6 +286,14 @@ function enMarkup(t,sourceID){
 }
 function drawEnglish(blocks,margin){
   if(!english)return;
+  if(volume&&blocks.length&&!blocks.some(b=>translations.has(b.id))){
+    const available=pages.filter(p=>p.blocks.some(id=>translations.has(id)));
+    $('translated').innerHTML='<div class="special pending"><h2>English pending</h2><p>No English draft is available for this page. The Latin text is available now.</p>'+
+      '<button id="useLatin">Read in Latin</button> · <button id="enPages">Browse '+available.length+' pages with drafts</button></div>';
+    $('useLatin').onclick=()=>showMode(mode.includes('f')?'tf':'t');
+    $('enPages').onclick=()=>{listPages();$('pageType').value='en';$('pageType').onchange()};
+    return;
+  }
   let html='';
   if(!blocks.length)html='<h1 class="heading">'+esc(page.label)+'</h1><div class="special">'+esc(page.description)+'</div>';
   if(page.indexHeading)html+='<h1 class="heading">'+esc(page.indexHeading)+' <em>· continued</em></h1>';
@@ -327,12 +340,12 @@ function draw(){
   const blocks=onPage(page), margin=blocks.filter(b=>b.role==='note');
   let html='';
   if(!blocks.length)html='<h1 class="heading" lang="en">'+esc(page.label)+'</h1><div class="special" lang="en">'+esc(page.description||'No transcription is available for this page.')+'</div>';
-  if(page.part==='body'&&!blocks.some(b=>b.role==='chapter')){
+  if(!volume&&page.part==='body'&&!blocks.some(b=>b.role==='chapter')){
     html+='<h1 class="heading" lang="'+esc(w.language)+'">'+esc(page.label)+'</h1>';
   }
   if(page.indexHeading)html+='<h1 class="heading">'+esc(page.indexHeading)+' <em lang="en">· continued</em></h1>';
   const divided=blocks.find(b=>b.preceding);
-  if(divided)html+='<div class="turn" lang="en"><button data-turn="'+divided.preceding+'">← Page '+esc(bySeq(divided.preceding).printed)+'</button> · The first letters here complete <em>'+esc(w.display.joinParts.join(''))+'</em> on the preceding page.</div>';
+  if(divided)html+='<div class="turn" lang="en"><button data-turn="'+divided.preceding+'">← Page '+esc(bySeq(divided.preceding).printed||'· '+scanLabel(bySeq(divided.preceding)))+'</button> · The first letters here complete <em>'+esc(divided.joinedWord||w.display.joinParts.join(''))+'</em> on the preceding page.</div>';
   for(const b of blocks){
     if(!visibleBlock(b))continue;
     let tag='p', cls=b.role, inner=rich(b);
@@ -341,7 +354,7 @@ function draw(){
       const i=b.text.indexOf('.');
       if(i>0&&b.id!==found&&!lined)inner='<span class="cap" data-line="0">'+esc(b.text.slice(0,i+1))+'</span><span data-line="1">'+esc(b.text.slice(i+1).trim())+'</span>';
     } else if(cls==='section')tag='h2';
-    else if(cls==='chapter-heading'){cls='entry';tag='h2'}
+    else if(['chapter-heading','section-heading','part-heading'].includes(cls)){cls='entry';tag='h2'}
     else if(cls==='note')cls='margin';
     if(!notes) for (const [j,n] of margin.entries()){
       if(n.target===b.id)inner+='<button class="fn" data-note="'+n.id+'" aria-label="Marginal note '+(j+1)+'">'+(j+1)+'</button>';
@@ -349,13 +362,14 @@ function draw(){
     html+='<'+tag+' data-b="'+b.id+'" tabindex="0" class="'+cls+'">'+inner+'</'+tag+'>';
   }
   const split=blocks.find(b=>b.continuation);
-  if(split)html+='<div class="turn" lang="en">The last word continues across the page break. <button data-turn="'+split.continuation[0]+'">See '+esc(split.continuation[1])+' on page '+esc(bySeq(split.continuation[0]).printed)+' →</button></div>';
+  if(split)html+='<div class="turn" lang="en">The last word continues across the page break. <button data-turn="'+split.continuation[0]+'">See '+esc(split.continuation[1])+' on page '+esc(bySeq(split.continuation[0]).printed||'· '+scanLabel(bySeq(split.continuation[0])))+' →</button></div>';
   if(blocks.some(b=>b.role!=='fw'&&b.text.endsWith('¬')))html+='<div class="turn" lang="en">The last word continues beyond this selection.</div>';
   $('article').innerHTML=openingControl(blocks,html,'opening');
   drawEnglish(blocks,margin);
-  for (const button of all('[data-turn]'))button.onclick=()=>{
+  for (const button of all('[data-turn]'))button.onclick=async()=>{
     const to=bySeq(button.dataset.turn);
-    go(to);
+    await go(to);
+    if(page!==to)return;
     const block=onPage(to).find(b=>b.startOfWord||b.continuation);
     if(block){
       if(block.continuation)$('reading').scrollTop=$('reading').scrollHeight;
@@ -414,9 +428,14 @@ function chooseText(el,e){
       '<p class="weak">'+esc(reviewLabel(ref))+' · '+esc(ref.id)+'</p><p>'+esc(ref.note)+'</p>'+
       (ref.reading?'<p>The transcription reads <em lang="'+esc(w.language)+'">'+esc(ref.reading)+'</em>.</p>':'')+
       '<button class="primary" id="compare">Compare '+esc(folio(pageOf(target)).toLowerCase())+' →</button>');
-    $('compare').onclick=()=>{
+    $('compare').onclick=async()=>{
       returnAction=()=>{returnAction=null;visit(b.id)};
       $('return').lastChild.textContent=isErratum?'Errata':'Index';
+      if(ref.reading&&volume&&!volume.complete){await gather(()=>compare());return}
+      compare();
+    };
+    function compare(){
+      if(ref.reading)prepareSearch();
       results=ref.reading?CalovSearch.query(searchable,{form:ref.reading,partial:true,caseSensitive:true}):null;
       visit(target,results?.results.find(r=>r.id===target));
     };
@@ -444,9 +463,24 @@ function updateHash(push){
   if(location.hash===hash)return;
   try{history[push?'pushState':'replaceState'](null,'',hash)}catch{}
 }
-function go(p, target='', push=true, match=null){
+let navigation=0;
+async function go(p, target='', push=true, match=null){
   if(!p)return;
+  const ticket=++navigation;
   close();
+  if(volume&&!volume.ready(p)){
+    $('app').setAttribute('aria-busy','true');
+    try{await volume.ensure(p)}
+    catch{
+      if(ticket===navigation){
+        dialog('Unable to load this page','<p>The page was unavailable. Check the connection or reopen this edition.</p><button id="retryPage">Retry</button>');
+        $('retryPage').onclick=()=>go(p,target,push,match);
+      }
+      return;
+    }finally{if(ticket===navigation)$('app').removeAttribute('aria-busy')}
+    if(ticket!==navigation)return;
+  }
+  $('app').removeAttribute('aria-busy');
   if(small())contents(false);
   const first=onPage(p).find(b=>!['fn','note','prefix','fw'].includes(b.role));
   page=p;
@@ -460,15 +494,17 @@ function go(p, target='', push=true, match=null){
     else prefixes=true;
   }
   $('folio').textContent=folio(p);
+  $('jump').title=volume?'Find a printed page, scan or leaf · '+scanLabel(p):'Go to a page';
   $('location').textContent=w.volumeLabel+'  /  '+p.chapter;
   $('location').setAttribute('aria-label', 'Choose passage in '+p.chapter);
   $('prev').disabled=p===pages[0];$('next').disabled=p===pages.at(-1);
+  const section=outline.findLast(item=>item.seq<=p.seq);
   for(const e of all('[data-page]')){
-    if(Number(e.dataset.page)===p.seq)e.setAttribute('aria-current','page');
+    if(Number(e.dataset.page)===section?.seq)e.setAttribute('aria-current','page');
     else e.removeAttribute('aria-current');
   }
   if(!pinned)setImage(p);
-  if(match&&byId(target)?.continuation)lined=false;
+  if(match&&(byId(target)?.continuation||byId(target)?.columnEnd))lined=false;
   draw();
   $('reading').scrollTop=$('englishScroll').scrollTop=0;
   if(target&&byId(target)){
@@ -502,7 +538,7 @@ $('location').onclick=()=>{
 };
 function loadAddress(){
   const id=location.hash.slice(1), p=pageOf(id);
-  go(p||bySeq(w.opening),byId(id)?id:'',false);
+  go(p||bySeq(w.opening),p&&p.id!==id?id:'',false);
 }
 one('.skip').onclick=e=>{e.preventDefault();contents(false);if(!shown('t'))showMode('t');$('reading').focus()};
 window.addEventListener('popstate',loadAddress);
@@ -525,14 +561,14 @@ function citation(en=focusLang==='en'){
   const credit=t?' English translation by '+english.agent+', v'+english.version+
     ' ('+draft(t)+'), '+t.id+'. ': ' ';
   return w.author+', '+w.title+', vol. '+w.volume+' ('+w.imprint+'), '+page.group+', '+page.chapter+
-    (page.printed?', p. '+page.printed:', unnumbered')+'. Wisconsin Lutheran Seminary Library, pilot '+w.edition+
-    ', '+(selected||page.id)+'.'+credit+w.institution+', '+w.shelfmark+', scan '+page.scan+'. '+page.href;
+    (page.printed?', p. '+page.printed:', unnumbered')+'. Wisconsin Lutheran Seminary Library, '+(volume?'review edition ':'pilot ')+w.edition+
+    ', '+(selected||page.id)+'.'+credit+w.institution+', '+w.shelfmark+', '+scanLabel(page).toLowerCase()+(page.scanStatus==='inferred'?' (inferred)':'')+'. '+page.href;
 }
 function cite(){
   const t=translations.get(selected);
   const en=t&&focusLang==='en';
   const b=en?t:byId(selected);
-  dialog('Cite this passage','<p class="weak">Select a paragraph in either language to change the citation. This pilot has no permanent public URL.</p>'+
+  dialog('Cite this passage','<p class="weak">Select a paragraph in either language to change the citation. This review copy has no permanent public URL.</p>'+
     (t?'<div class="options"><button id="citeLatin" aria-pressed="'+!en+'">Latin</button><button id="citeEn" aria-pressed="'+!!en+'">English</button></div>':'')+
     (b?'<blockquote lang="'+(en?'en':esc(w.language))+'">'+esc(b.text.slice(0,155))+(b.text.length>155?'…':'')+'</blockquote>':'')+
     '<textarea rows="7" readonly id="citation" aria-label="Citation">'+esc(citation())+'</textarea>'+
@@ -559,7 +595,7 @@ function translationInfo(){
   if(!english)return '';
   return '<p>English '+esc(english.version)+' · '+esc(english.agent)+' · '+esc(english.date)+'</p>'+
     '<p>AI generated this translation from the human transcription during file processing and entity linking. '+
-    english.accepted+' of '+english.total+' blocks have received editorial approval. '+
+    (volume?english.translated+' of '+english.total+' source blocks have drafts. ':'')+english.accepted+' blocks have received editorial approval. '+
     (data.reviewedOnly?'This build shows only accepted blocks.':'Unreviewed blocks are drafts.')+'</p>'+
     '<p>Select a paragraph to compare languages. Numbers open printed marginal notes. A dagger (†) opens a translator’s note. The Latin is the reference text.</p>';
 }
@@ -569,7 +605,45 @@ function glossary(){
     list.terms.map(x=>'<dt><i>'+esc(x.term)+'</i> · '+esc(x.english)+'</dt><dd>'+esc(x.note)+'</dd>').join('')+'</dl>':''));
 }
 $('enInfo').onclick=glossary;
+function volumeAbout(){
+  const count=n=>Number(n).toLocaleString('en-US');
+  const src=media.noticeSrc(), c=w.counts;
+  const downloads=[['master','Latin TEI','source.xml'],['englishXML','English TEI','translation.en.xml']];
+  dialog('About this edition',
+    '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>Volume I · Private review '+esc(w.edition)+' · Reader '+esc(w.reader)+'</p>'+
+    '<p>'+esc(w.coverage)+'</p>'+
+    '<div class="options"><button id="guide" class="primary">Reader guide</button><button id="terms">English glossary</button><button id="jumps">Browse pages</button></div>'+
+    '<h3>Text and editorial responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. The text follows the transcribed witness. A separate AI review for possible transcription errors and editorial approval of changes are still to come.</p>'+
+    '<p>The edition preserves '+count(c.lines)+' transcribed lines in '+count(c.passages)+' blocks. It joins words in continuous reading and keeps line locations for comparison. '+w.uncertain+' possible joins remain unresolved. Marginal note positions outside the pilot are inferred. '+(pages.length-c.textPages)+' positions have no transcribed lines, including the provider notice. Some leaves may be blank.</p>'+
+    '<p>Asterisks mark inferred Göttingen scan numbers. The printed numbering is preserved, including discrepancies. The pilot PAGE XML files differ from the historic METS checksums. Editorial collation, witness checks and individual credits remain in progress.</p>'+
+    '<h3>English translation</h3>'+translationInfo()+
+    '<h3>Names, terms and references</h3><p>AI-assisted editorial work and automated matching against a curated vocabulary and citation patterns proposed '+count(c.mentions)+' occurrences, '+count(c.topics)+' subject assignments and '+count(c.links)+' printed references. The '+count(c.authorities)+' index entries include unresolved headings. All proposals require review. A match does not establish Calov’s position.</p>'+
+    '<h3>Images and rights</h3><p>'+esc(w.imageCredit)+' Shelfmark '+esc(w.shelfmark)+'. <a href="'+esc(w.source)+'" target="_blank" rel="noopener">Source record ↗</a></p><p>For private editorial use. Retain the provider’s notice. Do not redistribute scans while WLS checks the terms.</p>'+
+    (src?'<details id="noticePanel"><summary>Göttingen source notice</summary><img id="notice" alt="Source information and original conditions of use"></details>':'')+
+    '<h3>Reading data</h3><p>Generated from TEI XML. '+(w.offline?'This offline reader uses local files.':'The review site loads text and scans on demand.')+' Following an external link contacts the named provider.</p>'+
+    '<div class="options">'+downloads.map(([id,label])=>'<button id="'+id+'Download">'+label+'</button>').join('')+
+    '<button id="allData">Reading data</button></div><p class="weak">Revision '+esc(w.revision.slice(0,16))+' · <a href="'+esc(w.handbook)+'" target="_blank" rel="noopener">Editorial handbook ↗</a></p>');
+  if(src)$('noticePanel').ontoggle=()=>{if($('noticePanel').open)$('notice').src=src};
+  $('terms').onclick=glossary;
+  $('jumps').onclick=listPages;
+  $('guide').onclick=()=>dialog('Reader guide','<p>Open the page number to find a printed page, a scan, an export leaf or a chapter. The arrows turn one leaf at a time. Use View to compare Latin, a scan and English. Pages with English drafts are listed in the page finder.</p>'+
+    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect the folder of original JPEGs in your GitHub Desktop checkout. Files stay on this device. The sample images work without the folder.</p>':'')+
+    '<p>Select Latin text to highlight the corresponding line. Numbered buttons reveal marginal notes. Choose Lines to display original divisions. Aa controls spacing, italics, links and page furniture. Use Cite for the selected passage.</p>'+
+    '<p>Use / for volume search. Search Latin or the available English separately. Page furniture is excluded. Browser Find works on the visible text. The index accepts original spellings, English labels and Scripture references. Use Escape to close a dialog.</p>');
+  for(const [id,,filename] of downloads)$(id+'Download').onclick=async()=>{
+    if(!w.offline){const a=document.createElement('a');a.href=w.base+filename;a.download=filename;a.click();return}
+    try{save(filename,await volume.xml(id),'application/xml')}catch{toast('Could not open this XML file.')}
+  };
+  function download(){
+    if(!volume.complete)return gather(download);
+    close();
+    save(fileBase+'-reading-data.json',JSON.stringify(data),'application/json');
+  }
+  $('allData').onclick=download;
+}
 function about(){
+  if(volume)return volumeAbout();
+  const notice=images[w.sourceNotice.sequence];
   dialog('About this edition',
     '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>'+esc(w.volumeLabel)+' · '+pages.length+' selected pages · Pilot '+esc(w.edition)+'</p>'+
     '<div class="options"><button class="primary" id="xml">Latin TEI</button>'+
@@ -594,10 +668,30 @@ function about(){
 }
 $('about').onclick=$('status').onclick=about;
 const searchable={passages:passages.filter(b=>b.role!=='fw')};
-const englishCorpus={passages:searchable.passages.filter(b=>translations.has(b.id)).map(b=>{
-  const t=translations.get(b.id);
-  return {id:b.id,seq:b.seq,volume:b.volume,part:b.part,text:t.text,translationId:t.id,status:t.status};
-})};
+const englishCorpus={passages:[]};
+let corpusReady=false;
+function prepareSearch(){
+  if(corpusReady)return;
+  searchable.passages=passages.filter(b=>b.role!=='fw');
+  englishCorpus.passages=searchable.passages.filter(b=>translations.has(b.id)).map(b=>{
+    const t=translations.get(b.id);
+    return {id:b.id,seq:b.seq,volume:b.volume,part:b.part,text:t.text,translationId:t.id,status:t.status};
+  });
+  corpusReady=true;
+}
+async function gather(next,onlyIndex=false){
+  dialog('Preparing '+(onlyIndex?'the index':'Volume I'),'<p id="loadingData" role="status">Loading '+(onlyIndex?'the index':'the complete reading text and index')+'…</p>');
+  const marker=$('loadingData');
+  try{await (onlyIndex?volume.index():volume.all())}
+  catch{
+    if($('modal').open&&marker.isConnected){
+      dialog('Reading data unavailable','<p>Some files could not be loaded. No partial results are shown. Check your connection or reopen the edition.</p><button id="retryFind">Retry</button>');
+      $('retryFind').onclick=()=>gather(next,onlyIndex);
+    }
+    return;
+  }
+  if($('modal').open&&marker.isConnected)next();
+}
 function snippet(b,range){
   const [a,z]=range||[0,0];
   return (a>39?'…':'')+esc(b.text.slice(Math.max(0,a-39),a))+
@@ -608,31 +702,50 @@ function listResults(q,label,back){
   // Store the exact query and coverage with any exported results.
   const en=q.language==='en';
   const corpus=en?englishCorpus:searchable;
-  const lookup=id=>corpus.passages.find(b=>b.id===id);
+  const lookup=en?id=>translations.get(id):byId;
   results=CalovSearch.query(corpus,q);
   const unit=q.concept&&q.mode!=='mentions'?'passage':'match';
-  const html=results.results.flatMap(r=>{
-    const b=lookup(r.id),p=bySeq(b.seq);
-    const snippets=(q.concept&&q.mode!=='mentions')||!r.ranges.length?[r.ranges[0]]:r.ranges;
-    return snippets.map((range,i)=>'<button class="row result" data-hit="'+esc(b.id)+'" data-offset="'+(range?.[0]||0)+'"><small>'+esc(folio(p)+(en?' · English · '+b.status:'')+' · '+p.label+' · '+b.part+(snippets.length>1?' · '+(i+1)+' of '+snippets.length:''))+'</small>'+snippet(b,range)+'</button>');
-  }).join('');
-  $('hits').innerHTML='<p class="weak" role="status">'+results.hits+' '+unit+(results.hits===1?'':unit==='match'?'es':'s')+' in the '+esc(w.volumeLabel)+' sample'+
-    (results.hits?' · <button id="export">Export</button>':'')+'</p>'+html;
-  all('[data-hit]').forEach(btn=>btn.onclick=()=>{
+  const countLabel=results.hits+' '+unit+(results.hits===1?'':unit==='match'?'es':'s')+' in '+w.volumeLabel+
+    (volume?(en?' · English drafts only':''):' sample');
+  $('hits').innerHTML='<p class="weak" role="status">'+esc(countLabel)+
+    (results.hits?' · <button id="export">Export</button>':'')+'</p><div id="hitRows"></div><button id="moreHits" hidden>Show more</button>';
+  const rows=$('hitRows'),more=$('moreHits');
+  let ri=0,i=0;
+  function append(){
+    let html='';
+    const before=rows.childElementCount;
+    for(let n=0;n<50&&ri<results.results.length;n++){
+      const r=results.results[ri],b=byId(r.id),p=bySeq(b.seq);
+      const spans=(q.concept&&q.mode!=='mentions')||!r.ranges.length?[r.ranges[0]]:r.ranges;
+      const range=spans[i],t=lookup(r.id);
+      html+='<button class="row result" data-hit="'+esc(b.id)+'" data-offset="'+(range?.[0]||0)+'"><small>'+
+        esc(folio(p)+(en?' · English · '+t.status:'')+' · '+p.label+' · '+b.part+(spans.length>1?' · '+(i+1)+' of '+spans.length:''))+'</small>'+snippet(t,range)+'</button>';
+      if(++i>=spans.length){i=0;ri++}
+    }
+    rows.insertAdjacentHTML('beforeend',html);
+    more.hidden=ri>=results.results.length;
+    if(before)rows.children[before]?.focus();
+  }
+  more.onclick=append;append();
+  rows.onclick=e=>{
+    const btn=e.target.closest('[data-hit]');
+    if(!btn)return;
     const hit=results.results.find(r=>r.id===btn.dataset.hit);
     returnAction=back;
     $('return').lastChild.textContent='Results';
     visit(hit.id,{...hit,language:en?'en':'la',offset:Number(btn.dataset.offset)});
-  });
+  };
   if($('export'))$('export').onclick=()=>{
-    const items=results.results.map(r=>({...r,page:bySeq(byId(r.id).seq),text:lookup(r.id).text,translationId:lookup(r.id).translationId,status:lookup(r.id).status}));
+    const items=results.results.map(r=>({...r,page:bySeq(byId(r.id).seq),text:lookup(r.id).text,translationId:en?lookup(r.id).id:undefined,status:lookup(r.id).status}));
     save(fileBase+'-search.json',JSON.stringify({label,snapshot:w.snapshot,language:en?'en':'la',translationVersion:en?english.version:undefined,query:q,annotationRun:run.id,reviewedOnly:data.reviewedOnly,coverage:w.coverage+' No inferred zeros in other volumes.',hits:results.hits,items},null,2),'application/json');
   };
 }
 function search(initial='',part='all',partial=true,fold=true,language=shown('e')&&focusLang==='en'?'en':'la'){
+  if(volume&&!volume.complete)return gather(()=>search(initial,part,partial,fold,language));
+  prepareSearch();
   dialog('Search the text','<input type="search" id="term" placeholder="Find a word or phrase…" aria-label="Search the selected text" dir="auto" maxlength="180">'+
     '<div class="options"><select aria-label="Search language" id="language"><option value="la">Latin</option>'+
-    (english?'<option value="en">English</option>':'')+'</select><select id="scope" aria-label="Search in"><option value="all">All samples</option><option value="body">Body text</option><option value="margin">Margins</option><option value="index">Indexes</option><option value="front">Title page</option><option value="errata">Errata</option></select>'+
+    (english?'<option value="en">English</option>':'')+'</select><select id="scope" aria-label="Search in"><option value="all">All sections</option><option value="body">Body text</option><option value="margin">Margins</option><option value="index">Indexes</option><option value="front">Front matter</option><option value="errata">Errata</option></select>'+
     '<label><input type="checkbox" id="whole">Whole words</label><label><input type="checkbox" id="fold">Fold variants</label></div>'+
     '<div id="hits"></div>');
   $('language').value=language;$('term').value=initial;$('scope').value=part;$('whole').checked=!partial;$('fold').checked=fold;
@@ -645,22 +758,30 @@ function search(initial='',part='all',partial=true,fold=true,language=shown('e')
       all('[data-example]').forEach(btn=>btn.onclick=()=>{$('term').value=btn.textContent;run()});
     }else listResults({form:val,part:scope,partial:sub,fold:norm,language:lang},val,()=>search(val,scope,sub,norm,lang));
   }
-  $('panel').onchange=run;
-  $('term').oninput=run;
-  $('term').onkeydown=e=>{if(e.key==='Enter')one('[data-hit]')?.click()};
+  let pending;
+  const input=$('term');
+  const refresh=()=>{clearTimeout(pending);pending=null;if(input.isConnected)run()};
+  for(const id of ['whole','fold','scope','language'])$(id).onchange=refresh;
+  input.oninput=()=>{
+    if(!volume)return refresh();
+    clearTimeout(pending);$('hits').textContent='Searching…';pending=setTimeout(refresh,180);
+  };
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){if(pending)refresh();one('[data-hit]')?.click()}};
   run();$('term').focus();
 }
-const filterIndex=CalovSearch.createIndex(authorities);
-const indexKinds=[...new Set(authorities.map(a=>a.kind))].sort();
+let filterIndex;
 let indexQuery='',indexType='';
 function index(){
+  if(volume&&!volume.indexed)return gather(index,true);
+  filterIndex??=CalovSearch.createIndex(authorities);
+  const indexKinds=[...new Set(authorities.map(a=>a.kind))].sort();
   const printed=pages.find(p=>p.part==='index');
-  dialog('Index of selected passages',
+  dialog(volume?'Index of Volume I':'Index of selected passages',
     '<input id="indexQuery" type="search" aria-label="Search index" placeholder="Search names, terms or references…" dir="auto" maxlength="180">'+
     '<div class="options"><select id="category" aria-label="Filter index by type"><option value="">All types</option>'+
     indexKinds.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select>'+
     '<button id="resetIndex">Reset</button>'+(printed?'<button id="printed">Open '+esc(printed.label)+' →</button>':'')+'</div>'+
-    '<p class="weak">'+(data.reviewedOnly?'Only editor-accepted records are included.':'AI proposals for editorial review.')+' Coverage is limited to this sample.</p>'+
+    '<p class="weak">'+(data.reviewedOnly?'Only editor-accepted records are included.':'Proposed identifications for review.')+' Coverage is selective.</p>'+
     '<div role="status" id="indexCount"></div><div id="indexRows"></div><button id="moreIndex" hidden>Show more</button>');
   if(printed)$('printed').onclick=()=>go(printed);
   const query=$('indexQuery'),kind=$('category'),rows=$('indexRows'),more=$('moreIndex');
@@ -706,9 +827,11 @@ function index(){
   query.focus();
 }
 function entity(code,mode='either'){
+  if(volume&&!volume.complete)return gather(()=>entity(code,mode));
+  prepareSearch();
   const a=authorities.find(a=>a.id===code);
   if(!a)return;
-  dialog(a.label,'<p class="weak">'+esc(a.kind)+' · '+esc(reviewLabel(a))+'<br>'+esc(run.id)+' / '+esc(a.id)+'</p><p>'+esc(a.info)+'</p>'+
+  dialog(a.label,'<p class="weak">'+esc(a.kind)+' · '+esc(reviewLabel(a))+'<br>'+esc(a.run||run.id)+' / '+esc(a.id)+'</p><p>'+esc(a.info)+'</p>'+
     '<div class="options"><button id="allIndex">← Index</button>'+
     (a.kind==='Concept'?'<select id="kind" aria-label="Concept search mode"><option value="either">All linked passages</option><option value="mentions">Mentions</option><option value="discussion">All discussions</option><option value="main-treatment">Main treatments</option><option value="reference">Passing references</option></select>':'')+'</div><div id="hits"></div>');
   $('allIndex').onclick=index;
@@ -741,4 +864,6 @@ $('fallback').hidden=true;
 contents(!small());
 showMode(defaultMode());
 loadAddress();
-})();
+}
+if(typeof CalovVolume==='undefined')startReader(JSON.parse(document.getElementById('records').textContent));
+else CalovVolume.start(startReader);

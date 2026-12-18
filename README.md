@@ -1,43 +1,48 @@
 # Abraham Calov · Systema locorum theologicorum
 
-**Wisconsin Lutheran Seminary Library · Volume I · Reader 0.2.1 · Latin 0.1.0 · English 0.1.0**
+**Wisconsin Lutheran Seminary Library · Volume I · Private editorial review · Reader 0.3.0**
 
-Read ten selected pages from the 1655 *Systema* in Latin and English. The English is an AI draft pending editorial review. Choose **View → All three** to include the Göttingen scans. Start with Calov’s definition of theology on printed page 1. Select a word to find its line on the scan, follow the printed marginal note or search for *exponitur*, which crosses pages 149–150.
+Read the 1655 volume from the preliminaries through the indexes and errata. The transcription covers 52,899 lines at 1,331 of the 1,346 export positions. English drafts and proposed links are available for part of the text. Volumes II–XII are outside this build.
 
-[Review the pilot](docs/edition/pilot.md) · [Translation guide](docs/edition/translation.md) · [Editorial handbook](docs/edition/README.md) · [AI enrichment and review](docs/edition/enrichment.md) · [Source inventory](docs/edition/volume-01.md)
+[Volume I guide](docs/edition/volume-build.md) · [Editorial handbook](docs/edition/README.md) · [Source inventory](docs/edition/volume-01.md) · [Private hosting](docs/edition/cloudflare.md)
 
-## Open the reader locally
+## Open Volume I locally
 
-From the repository folder in GitHub Desktop, open Terminal. Use Python 3.11 or later with the standard library. On macOS, run the following commands with the original export present.
+In GitHub Desktop, open the repository in Terminal. From the repository root, with the original export present and Python 3.11 or later, run the following commands on macOS.
+
+```sh
+python3 publisher/volume.py
+open build-private/Calov-Volume-I.html
+```
+
+On other systems, open the generated HTML file in a current browser. The filename ends in **Roman I**. The reader opens at Calov’s definition of theology. Choose **View → All three** to add the facsimile. The standalone file can include the ten pilot images and Göttingen’s source notice. Use **Scans** in the facsimile pane to connect the inner folder of JPEGs on this device. The folder stays local.
+
+- Select the page number to find a printed page, a scan or a leaf. Try *scan 49* or *leaf 50* for printed page 1. Choose **With English drafts** to locate available translations.
+- Use **Search** for Latin or available English. In **Index**, try *salutem* or *Matt 16:17*. Check the context of proposed links. Browser Find covers the displayed page.
+- Open **About** for coverage and Latin TEI, English TEI and reading data downloads. **Cite** records the selected passage.
+
+The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and editorial decisions. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. The original image deposit remains in place pending a separate decision. Keep new scans outside Git.
+
+## How the edition is made
+
+People transcribed the text with assistance from Transkribus. The [publisher](publisher/) converts the export, preserves passage links and checks the editorial evidence. [Automated matching](docs/edition/volume-entities.md) proposes names, terms and references. [AI processing](docs/edition/volume-ai.md) adds further links and aligned English drafts in the same reading. Editors review these independently. A later AI check for transcription errors has its own decision process.
+
+See the [volume build and checks](docs/edition/volume-build.md) for generated files, current counts, known gaps and the remaining work queue.
+
+## Ten-page pilot
+
+The [earlier pilot](docs/edition/pilot.md) remains a separate comparison and regression test. Its filename ends in **Arabic 1**. Its Latin and English TEI in [v01](editions/calov-systema/v01/) cover the sample. Keep them available when building the volume.
 
 ```sh
 python3 publisher/build.py --offline
 open build-private/Calov-Volume-1.html
 ```
 
-On page 1, **Show opening lines and page furniture** restores the preliminary lines. Use **Hide opening lines and page furniture** above them to return to the continuous reading. On phones the **English** button switches languages. Choose a language under **Search**, or select **AI draft** to inspect the working glossary.
-
-Use browser Find for *cognitionis* on the visible page with **Lines** off. Use **Search** to find text across the ten pages. In **Index**, try *salutem* for **Eternal salvation** or *Matt 16:17* for **Matthew 16:16–17**. Filter by type and use **Reset** to clear both filters.
-
-The single HTML file contains the ten page images and Göttingen’s source notice for local editorial review. Keep it private while WLS confirms the conditions of use. No web server or external calls are required. Opening an external source link goes to that site.
-
-For the text reader with source links, run `python3 publisher/build.py` and open `dist/index.html`. This also generates `passages.json`, `source.xml`, `translation.en.xml` and `manifest.json`. Both builds show proposals for internal evaluation. Use `--reviewed-only` to restrict annotations and English to accepted records. Neither command publishes a site.
-
-## How the edition is made
-
-People transcribe with assistance from Transkribus. AI processes the exported files, helps encode the text and proposes names, theological terms, subjects, Scripture references and links. The same processing assignment produces a [separately versioned English translation](editions/calov-systema/v01/translation.en.xml) aligned to the Latin. Editors decide what to accept. A later check for errors in the transcription has its own review process.
-
-| Directory | Purpose |
-| --- | --- |
-| [sources](sources/) | Original export, read without modification |
-| [editions/calov-systema](editions/calov-systema/) | Work configuration, provisional TEI master, source comparison, AI proposals and editorial decisions |
-| [publisher](publisher/) | Source checks, preparation and validation of AI annotations, static build |
-| [reader](reader/) | Reading panes, search, index, citation and downloads |
-| [tests](tests/) | Checks against the export and synthetic cross-volume examples |
+Run `python3 publisher/build.py` for the pilot text reader in `dist/index.html`. The pilot’s `--reviewed-only` option limits English and annotations to accepted records. The volume review build has its own workflow.
 
 ## Verify a checkout
 
-The comparison tests require the original package. Node.js runs the search and rendering tests without additional packages. The build test regenerates both local outputs.
+For full-volume checks, follow the [volume guide](docs/edition/volume-build.md#verify-the-build). To repeat the pilot comparison, use the original package and Node.js as well as Python.
 
 ```sh
 python3 tests/check_tei.py
@@ -48,8 +53,4 @@ node tests/search.cjs --benchmark
 node tests/render.cjs
 ```
 
-Open the generated `build-private/reader-check.html` in a browser. It runs the pilot checks locally and leaves a narrow dialog available for inspection. Repeat the [reader checks for every edition](docs/edition/reader.md#reader-checks-for-every-edition) on the actual reading copy before release.
-
-The ten PAGE XML checksums differ from the historical METS entries. The [pilot report](docs/edition/pilot.md) explains the independent checks and the remaining investigation. Stop if a file differs from the recorded SHA-256 snapshot.
-
-The pilot is a technical and editorial trial. The remainder of volume I, volumes II–XII, full linguistic analysis and a public ontology remain future work.
+Open the generated `build-private/reader-check.html` to run the browser checks. Repeat the [shared reader checks](docs/edition/reader.md#reader-checks-for-every-edition) on the actual reading copy. The [pilot report](docs/edition/pilot.md) records the historical PAGE XML checksum differences and independent checks.

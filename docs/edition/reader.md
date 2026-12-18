@@ -4,6 +4,12 @@
 
 A seminarian following an argument should be able to read for twenty minutes without seeing an editorial tag. A scholar checking a disputed abbreviation should be able to open the corresponding image, inspect the reading and copy a citation without losing that sentence.
 
+## Open the Volume I review copy
+
+The [volume build](volume-build.md) starts at printed page 1. Select the page number and try *scan 49* or *leaf 50*. The asterisk identifies an inferred Göttingen number. Use the [page map](pagination.md) when a printed label repeats or appears inconsistent. **With English drafts** locates leaves containing translated blocks. **About** reports coverage and offers the two TEI files and reading data.
+
+In the standalone copy choose **View → All three** and use **Scans** to connect the local JPEG folder for the session. The hosted design uses protected on-demand images. For a basic reading without JavaScript, open `read/0050.html` in the generated site. The remaining design goals include coordinated navigation across volumes II–XII when available.
+
 ## Start with the argument
 
 - At the work level, offer **Read**, **Search all volumes**, **Browse indexes**, **About** and **Downloads**. Show the twelve volumes in order with dates, scope, review status and availability. Offer a resume link stored locally, with a clear option to forget it.
@@ -18,7 +24,7 @@ A seminarian following an argument should be able to read for twenty minutes wit
 | --- | --- | --- |
 | Latin transcription | Default, readable on its own | Switch between continuous and line-aware display. Show edited readings, original forms and uncertainties on demand. Copy the selected reading with its mode identified. |
 | Facsimile | Beside the Latin when delivery is verified | Zoom, pan, fit width, reset and go to the original record. Highlight a line only when coordinates are reliable. Otherwise indicate the page. |
-| English | [AI draft for all pilot passages](translation.md) | Keep accepted and draft readings distinguishable. Show language, translator, revision, editorial status and uncovered passages. Never fill gaps automatically. |
+| English | [Partial AI draft](volume-ai.md) with [editorial review](translation.md) | Keep accepted and draft readings distinguishable. Show language, translator, revision, editorial status and uncovered passages. Never fill gaps automatically. |
 
 Allow **any one, any pair, or all three simultaneously** on a sufficiently wide display. Allow reordering, resizing with keys or pointer, equal widths and reset. Offer each pane a follow switch and a single “Bring panes together” action. A pinned image must stay put while the user reads ahead. On narrow screens use named tabs with the same passage and an optional stacked comparison. Keep controls available at high zoom.
 
@@ -28,7 +34,7 @@ The local review reader opens Latin and English together on wider screens. **Vie
 
 ## Reader checks for every edition
 
-The Volume I pilot supplies repeatable examples. Keep these cases when revising the shared reader. For each new volume or work, add equivalent examples drawn from its own text and record the passage IDs, expected forms, results and image locations. Fix display errors in the shared renderer or the build transformation. Preserve the TEI evidence and its line and page references.
+The Volume I pilot supplies repeatable examples. Exact result counts in the table apply to the ten-page pilot. For the full edition check the same passages and compare totals to its own records. Keep these cases when revising the shared reader. For each new volume or work, add equivalent examples drawn from its own text and record the passage IDs, expected forms, results and image locations. Fix display errors in the shared renderer or the build transformation. Preserve the TEI evidence and its line and page references.
 
 | Feature | What to preserve | Test on each build |
 | --- | --- | --- |
@@ -37,7 +43,7 @@ The Volume I pilot supplies repeatable examples. Keep these cases when revising 
 | Index | Search labels, recorded variants and attested forms together. Combine the search with the type filter. Count distinct records, show matching forms and preserve the filters on return. Keep the printed indexes separately reachable. | Type *salut*, *salutem* and *Matt 16:17*. Verify two concepts, one concept and one Scripture range respectively. Try a mismatched type, an empty result and **Reset**. With more than 50 entries, try **Show more** and find an entry beyond the first batch. |
 | Dropdowns | Use a shared native select with room between the longest label, the arrow and the border. The current style reserves 40 CSS pixels at the right, including a 16-pixel arrow inset 12 pixels from the edge. Restore the system arrow in forced colors. | Open **Eternal salvation**. Inspect **All linked passages** and **Passing references** at desktop width, 320 CSS pixels and 200% zoom. Ensure labels remain legible, the arrow is centered vertically, controls can wrap and keyboard selection works. Repeat for search and index filters. |
 
-Run the [checkout tests](../../README.md#verify-a-checkout) and open `build-private/reader-check.html`. The page exercises the generated text reader in the browser. Check browser Find manually where the browser lacks the scripted Find function. Then test the private image copy against the scan. Record the browser, viewport, software revision and any failures with the release review. Add a failing example to the tests whenever a reader reports a new defect.
+Run the [checkout tests](../../README.md#verify-a-checkout) and open `build-private/reader-check.html`. The page exercises the generated ten-page reader in the browser. Repeat the controls on the [full volume](volume-build.md#verify-the-build), including a result beyond the first 50 entries and a page with no English. Check browser Find manually where the browser lacks the scripted Find function. Then test the private image copy against the scan. Record the browser, viewport, software revision and any failures with the release review. Add a failing example to the tests whenever a reader reports a new defect.
 
 Browser Find sees the displayed text. **Lines** intentionally restores printed divisions. The reader’s **Search** uses the continuous reading across the selected pages. **Index** searches only the supplied authority records, so an empty index result cannot establish that a word is absent from the text.
 
@@ -49,7 +55,7 @@ Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Give panes named landmarks,
 
 ## Translation and usage
 
-Open a dagger for a translator’s note and a superscript number for a printed marginal note. The English pane shows a full page. Selecting a block aligns the other text and the source block’s first line. Use the Latin for exact line positioning. The language selector in Search keeps English phrase results separate from source-language indexes. Choose **Cite → English** for a versioned translation reference.
+Open a dagger for a translator’s note and a superscript number for a printed marginal note. The English pane shows available translations on the selected page. Check the coverage before drawing conclusions from an English search. Selecting a block aligns the other text and the source block’s first line. Use the Latin for exact line positioning. The language selector in Search keeps English phrase results separate from source-language indexes. Choose **Cite → English** for a versioned translation reference.
 
 ## Two kinds of links
 

@@ -1,6 +1,8 @@
 [Handbook](README.md) / Volume 1
 
-# Volume 1 · Evidence and first build
+# Volume I · Evidence and review
+
+[Build the volume](volume-build.md) · [Page map](pagination.md) · [Image delivery](cloudflare.md) · [Ten-page comparison](pilot.md)
 
 **Start with printed page 1.** Open local image 0050 beside [Göttingen scan 49](https://gdz.sub.uni-goettingen.de/de/id/PPN787615269?tify=%7B%22pages%22%3A%5B49%5D%2C%22view%22%3A%22info%22%7D). The export calls the definition of theology a topic heading. A reader needs to find it as a proposition, read the marginal label *Theologiae definitio*, and follow the ensuing argument. The Latin crosses a line within *cognitionis*. The next paragraph cites Scripture. This single page tests most of the editorial design.
 
@@ -15,7 +17,7 @@
 
 The first local JPEG, `0001_p001.jpg`, is a modern SUB information sheet. It calls for written permission for electronic publication, places conditions on repository copies and calls for the notice to accompany copies. The GDZ viewer displays the [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/). SUB's [current reproduction guidance](https://www.sub.uni-goettingen.de/en/collections/benutzen/fotografieren-und-digitalisieren) requests contact about website use. Record both pieces of evidence. The mark alone does not tell us what arrangements apply to these downloads or delivery services.
 
-**WLS will check Göttingen’s exact requirements and obtain permission if needed before publicizing the edition.** Include the existing public GitHub deposit in that review now. Check any permission already on file. If unclear, seek clarification from GDZ about repository storage, downloads, embedding, caching, credit and retention of the sheet. Record the answer and scope privately, publish the resulting terms. Until settled, use the images for local comparison and link to the GDZ viewer in any public prototype. Keep the facsimile pane in the design. Treat a change of repository visibility, history or file holdings as a separate decision by WLS.
+**WLS will check Göttingen’s exact requirements and obtain permission if needed before publicizing the edition.** Include the existing public GitHub deposit in that review now. Check any permission already on file. If unclear, seek clarification from GDZ about repository storage, downloads, embedding, caching, credit and retention of the sheet. Record the answer and scope privately, publish the resulting terms. Until settled, use the images for local comparison and link to the GDZ viewer in any public prototype. Keep the facsimile pane in the design. Keep the original scans in Git for now. Keep new images and derivatives outside Git. A change of repository visibility, history or file holdings is a separate WLS decision. The selected private R2 architecture does not establish permission to upload, display or distribute scans.
 
 ## What is actually in the package
 
@@ -58,13 +60,11 @@ The extra local sheet explains the apparent difference between 1,346 files and 1
 
 Further local anchors are 0140 (chapter II), 0317 (III), 0816 (V) and 0950 (a separately headed treatment of the controversy). Classify preliminaries and appended works from the evidence. Preserve their relationship to the volume. Check all four printed indexes as independent leads for discovery. An entry may point to several places, miss others or use a different name. Record where it points, where the topic actually occurs and who made the link.
 
-## First implementation ticket
+## Volume review priorities
 
-See the [pilot results](pilot.md) and [AI processing and links](enrichment.md) for current work, test evidence and the remaining editorial decisions.
+The [volume build](volume-build.md) carries the pilot passage IDs into the full reading. Preserve the [comparison sample](pilot.md) and its independent tests. The conversion covers all 52,899 transcribed lines. The comparison with PAGE files and original images remains partial.
 
-1. Run the [intake checks](intake.md). Keep the immutable package separate. Resolve the PAGE checksum question or document exactly what remains unknown. Obtain the manifest from GDZ's Export panel and test the correspondence of landmarks with the local images.
-2. Build the first ten-page sample from 0010, 0050–0051, 0198–0199, 0275–0276, 0929, 1296 and 1340. Extend it with 0007 for Hebrew, 0008 for supplied text and examples from each index as needed. Check whether 0929 is a blank before assigning a status.
-3. Check two contrasting joins. On 0198–0199 the body ends in *expo¬*, the catchword is *nitur* and the next paragraph fragment starts with *nitur*. Search and copy must yield *exponitur* once. On 0050–0051, *θεόλο¬* is a catchword preceding *θεόλογος*. Suppress the repeated stem in the reading view.
-4. Demonstrate heading versus proposition, the marginal definition, a cross-page join, a Scripture range, an index link and an uncertain personal name. Use the [worked example](examples/passage.xml) and [discovery trial](discovery.md). Review with an editor before applying the conversion to the entire volume.
-5. Deliver a local preview with one source-linked passage, selectable panes, an accessible outline, search, citation, About and a downloadable sample. Use dummy data only in tests. Record transfer size, first-load time and cross-volume query cost.
-6. Apply the validated mapping to the rest of the book, reconcile omissions and run a release rehearsal. Generate the [English draft](translation.md) alongside entity recognition and linking. Maintain separate review records. Reserve AI transcription correction and full linguistic analysis for their own checks.
+1. Check inferred provider links and printed labels against the [page map](pagination.md). Classify positions without line zones. Review Hebrew on 0007, supplied text on 0008 and the comments identifying other witnesses.
+2. Compare the 25 uncertain joins in `build-private/volume-report.json` with neighboring scans and catchwords. On 0198–0199 the body ends in *expo¬*, the catchword is *nitur* and the next fragment starts with *nitur*. The reading should give *exponitur* once. On 0050–0051 the catchword *θεόλο¬* should not produce a second hit for *θεόλογος*.
+3. Check marginal attachments, headings that make propositions and [proposed links](volume-entities.md) from each printed index. Review Scripture ranges and uncertain personal names against the witness.
+4. Continue the [English and semantic work queue](volume-ai.md). Distinguish language review, transcription correction and proposed identifications. Preserve unresolved evidence and repeat the [release checks](releases.md) before publication.

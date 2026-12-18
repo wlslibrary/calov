@@ -3,10 +3,10 @@
 (() => {
   'use strict';
   const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const reviewLabel = item => item.review==='accepted'?'Editor accepted':'AI proposal · awaiting review';
+  const reviewLabel = item => item.review==='accepted'?'Editor accepted':'Proposed · awaiting review';
 
   function rich(b,{lined=false,italic=false,links=true,ranges=[],hitOffset=0}={}){
-    const limit=lined&&b.continuation?b.originalText.length:b.text.length;
+    const limit=lined&&(b.continuation||b.columnEnd)?(b.lineEnd??b.originalText.length):b.text.length;
     const annotations=links?[...b.mentions,...(b.links||[])]:[];
     const cuts=new Set([0,limit]), breaks=new Map();
     for(const [a,z] of [...ranges,...b.styles]){cuts.add(a);cuts.add(z)}
@@ -33,7 +33,7 @@
       }else runs.push({start,end,lang,em,hit,link});
     }
 
-    let html=lined&&b.preceding?esc(b.startOfWord)+' ':'';
+    let html=lined&&(b.preceding||b.columnStart)?esc(b.startOfWord)+' ':'';
     for(const {start,end,lang,em,hit,link} of runs){
       html+=breaks.get(start)||'';
       if(link&&link.start===start){
@@ -48,7 +48,7 @@
       html+='<span data-start="'+start+'"'+(lined?' class="line"':'')+'>'+piece+'</span>';
       if(link&&(link.end===end||end===limit))html+='</span>';
     }
-    return html+(lined&&b.continuation?'¬':'');
+    return html+(lined&&(b.continuation||b.columnEnd)?'¬':'');
   }
 
   globalThis.CalovRender=Object.freeze({rich,esc,reviewLabel});

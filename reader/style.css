@@ -260,3 +260,14 @@ input[type=checkbox]{accent-color:var(--teal);height:16px;width:16px}
   #app.print-en #translated{font-size:12pt;padding:0}
   #translated .tn{display:none!important}
 }
+#pageRows small{color:var(--sub);text-align:left}
+#pageRows [aria-current]{background:#faf0da}
+#pageCount{font-weight:600;font-size:14px;margin:.5rem 0}
+#modal:has(#pageQuery){margin-block-start:7.5dvh}
+#moreHits,#morePages{margin-top:12px}
+#translated .pending h2{text-align:left;font-size:1.5em;margin-bottom:12px}
+#translated .pending p{font:16px/1.6 var(--serif)}
+#article :is(.level-1-topic-heading,.level-2-topic-heading,.level-3-topic-heading,.heading-continued){color:var(--navy);margin-top:1.25em}
+#article .level-1-topic-heading{font-size:1.12em}
+#article .level-3-topic-heading{font-style:italic}
+#app[aria-busy=true] #jump{background:#f9e7bb}
