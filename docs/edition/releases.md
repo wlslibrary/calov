@@ -29,9 +29,13 @@ Use major numbers for incompatible changes, minor numbers for added coverage or 
 4. Preserve an existing ID when the passage remains the same. On a split, keep the old address as a landing page with all successors and the previous text. On a merge, resolve each former ID to the new passage with context. Mark withdrawals and reasons. Never reuse retired IDs. Keep the frozen historical version available where permitted.
 5. Re-anchor dependent ranges by stable passage and exact quotation with surrounding context. Recheck page links, claims, citations, word IDs and translations. If several or no spans match, mark the record stale for review. Exclude unverified remappings from published counts.
 
-## Later AI-assisted review
+## AI enrichment during initial production
 
-Schedule after the initial edition baseline. Preserve the earlier text as a citable version. The first task for a model is to **propose a bounded difference** that a person can inspect.
+Version the [post-transcription AI work](enrichment.md) separately. Keep the input fingerprints, instructions, tool, date, candidate records and human decisions together. Recheck the batch after any source or reading change. A routine rebuild reuses the recorded output. Verify that only accepted annotations appear in the reviewed public layer.
+
+## Later AI-assisted transcription review
+
+Schedule after the initial edition baseline. Preserve the earlier text as a citable version. For this distinct correction pass, ask the model to **propose a bounded difference** that a person can inspect.
 
 - Select a stratified pilot with known difficult readings, ordinary text and clean controls. Check whether images or text may be submitted to the chosen service. Record model and version, date, allowed inputs, instruction revision, parameters, comparison data and output hash. Preserve actual outputs where permitted. An identical rerun may vary.
 - Provide the relevant line, adjacent context, source locator and, when permissible, an image crop. Require exact source text, proposed reading, category, evidence and uncertainty. Permit “no change” and abstention. Keep orthographic modernization, translation, completion of lacunae and doctrinal paraphrase outside this correction task.

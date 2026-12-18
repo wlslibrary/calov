@@ -60,6 +60,8 @@ Further local anchors are 0140 (chapter II), 0317 (III), 0816 (V) and 0950 (a se
 
 ## First implementation ticket
 
+See the [pilot results](pilot.md) and [AI processing and links](enrichment.md) for current work, test evidence and the remaining editorial decisions.
+
 1. Run the [intake checks](intake.md). Keep the immutable package separate. Resolve the PAGE checksum question or document exactly what remains unknown. Obtain the manifest from GDZ's Export panel and test the correspondence of landmarks with the local images.
 2. Build the first ten-page sample from 0010, 0050–0051, 0198–0199, 0275–0276, 0929, 1296 and 1340. Extend it with 0007 for Hebrew, 0008 for supplied text and examples from each index as needed. Check whether 0929 is a blank before assigning a status.
 3. Check two contrasting joins. On 0198–0199 the body ends in *expo¬*, the catchword is *nitur* and the next paragraph fragment starts with *nitur*. Search and copy must yield *exponitur* once. On 0050–0051, *θεόλο¬* is a catchword preceding *θεόλογος*. Suppress the repeated stem in the reading view.

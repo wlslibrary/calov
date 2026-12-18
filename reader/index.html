@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title><!--title--> · <!--author--> · WLS</title>
+<style><!--style--></style></head>
+<body>
+<div id="fallback"><h1><!--title--></h1><p><!--author--> · <!--imprint--> · Selected pages for editorial review</p><!--fallback--></div>
+<div id="app" hidden>
+<a href="#reading" class="skip">Skip to transcription</a>
+<header class="mast">
+  <a id="home" href="#" aria-label="Return to the opening definition">
+    <svg class="device" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M28 6v13m-5-8h10M8 21c7-2 15 1 20 6 6-5 14-8 20-6v22c-7-1-14 1-20 6-6-5-13-7-20-6zM28 27v22M8 25l-5 1v21q12-1 21 4h8q10-5 21-4V26l-5-1M13 27q6 0 11 4m-11 2q6 0 11 4m8-6q5-4 11-4m-11 10q5-4 11-4M19 17l-4-5m1 7-6-3m27 1 4-5m-1 7 6-3"/>
+    </svg>
+    <span><span class="eyebrow"><!--author--> <i></i> <!--year--></span><span class="book"><!--title--></span></span>
+  </a>
+  <nav aria-label="Research tools">
+    <button data-icon="search" id="search" title="Search (/)"><span>Search</span></button>
+    <button data-icon="index" id="browse"><span>Index</span></button>
+    <button data-icon="info" id="about"><span>About</span></button>
+    <button data-icon="quote" id="cite"><span>Cite</span></button>
+  </nav>
+</header>
+<div class="workspace">
+  <aside id="outline" aria-label="Contents">
+    <div class="bar"><h2>Contents</h2><button data-icon="side" class="icon" id="collapse" aria-label="Close contents"></button></div>
+    <div class="toc-body">
+      <button id="volumes" class="volume"><span><!--volumelabel--></span><span class="muted"><!--year--></span><i data-icon="down"></i></button>
+      <nav id="toc" aria-label="Jump to sample page"></nav>
+    </div>
+    <div class="signature"><span>Wisconsin Lutheran Seminary</span><button id="status"><!--count-->-page pilot <i data-icon="info"></i></button></div>
+  </aside>
+  <button id="shade" aria-label="Dismiss contents"></button>
+  <main>
+    <div class="bar workbar">
+      <button id="expand" class="icon" data-icon="side" aria-label="Open contents"></button>
+      <div class="pager"><button class="icon" data-icon="left" id="prev" aria-label="Previous sample page"></button>
+        <button id="jump"><span id="folio"></span><i data-icon="down"></i></button>
+        <button class="icon" data-icon="right" id="next" aria-label="Next sample page"></button></div>
+      <div class="tools">
+        <button id="display" aria-label="Reading settings"><b>Aa</b></button>
+        <button id="layout" data-icon="layout" aria-label="Choose panes"><span>View</span><i data-icon="down"></i></button>
+      </div>
+    </div>
+    <div id="panes">
+      <section id="latin" class="pane" aria-label="Transcription">
+        <div class="rail"><h2><i data-icon="text"></i>Transcription</h2><button id="lines" title="Toggle line breaks" aria-pressed="false"><i data-icon="lines"></i><span>Lines</span></button></div>
+        <div id="reading" tabindex="0" aria-label="<!--languagename--> text" role="region"><article id="article" lang="<!--language-->"></article></div>
+      </section>
+      <div id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize reading panes" aria-valuemin="30" aria-valuemax="70" aria-valuenow="52"></div>
+      <section id="fac" class="pane" aria-label="Facsimile">
+        <div class="rail">
+          <h2><i data-icon="image"></i>Facsimile</h2>
+          <div class="tools">
+            <button class="icon" id="pin" aria-label="Pin or follow facsimile" data-icon="link" aria-pressed="false"></button>
+            <a id="external" aria-label="Open scan at <!--provider-->" title="Open scan at <!--provider-->" target="_blank" rel="noopener"><span></span><i data-icon="open"></i></a>
+          </div>
+        </div>
+        <div id="viewer">
+          <div id="canvas" tabindex="0" role="region" aria-label="Page image. Use arrow keys to pan.">
+            <div id="sheet"><img id="scan" alt="" draggable="false"><div id="highlight" hidden></div></div>
+          </div>
+          <div id="missing" hidden><h3>View the original page</h3><p>The text edition links to <!--provider-->’s copy. No images are embedded in this view.</p><a target="_blank" rel="noopener" id="visit">Open at <!--provider--> ↗</a></div>
+          <div id="zoom" class="tools">
+            <button id="minus" class="icon" data-icon="minus" aria-label="Zoom out"></button>
+            <button id="scale" aria-label="Reset zoom"></button>
+            <button id="plus" class="icon" data-icon="plus" aria-label="Zoom in"></button>
+            <button id="fit" class="icon" data-icon="fit" aria-label="Fit full page"></button>
+            <button id="large" class="icon" data-icon="large" aria-label="Toggle image only"></button>
+          </div>
+        </div>
+      </section>
+      <section id="translation" class="pane" aria-label="Translation" hidden>
+        <div class="rail"><h2>Translation</h2></div>
+        <div id="translated" lang="en"></div>
+      </section>
+    </div>
+    <div class="foot">
+      <button id="location" title="Choose passage for citation"></button>
+      <button id="return" data-icon="search" hidden>Results</button>
+      <span id="sync"></span>
+    </div>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="Close"></button></div><div id="panel"></div></dialog>
+<div role="status" id="toast"></div>
+</div>
+<script type="application/json" id="records"><!--data--></script>
+<script type="application/octet-stream" id="master"><!--source--></script>
+<script type="application/json" id="pictures"><!--images--></script>
+<script><!--script--></script>
+</body></html>

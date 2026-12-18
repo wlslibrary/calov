@@ -1,0 +1,140 @@
+/* Stateless search over a snapshot. Offsets are half-open UTF-16 ranges into
+   passage.text, suitable for String.slice and DOM Range. No network access. */
+(() => {
+  "use strict";
+  const ligatures = {
+    "Æ":"AE", "æ":"ae", "Œ":"OE", "œ":"oe", "ſ":"s",
+    "ﬀ":"ff", "ﬁ":"fi", "ﬂ":"fl", "ﬃ":"ffi", "ﬄ":"ffl", "ﬅ":"st", "ﬆ":"st"
+  };
+
+  function normalizer(q) {
+    return source => {
+      let text = source.replace(/\s+/gu, " ");
+      if (q.fold) {
+        text = text.normalize("NFD").replace(/\p{M}+/gu, "")
+          .replace(/[ÆæŒœſﬀ-ﬆ]/gu, ch => ligatures[ch]);
+      } else text = text.normalize("NFC");
+      return q.caseSensitive ? text : text.toLowerCase().replace(/ς/g, "σ");
+    };
+  }
+
+  // Build a reverse map only for matching passages with nontrivial transforms.
+  function originalOffsets(source, normalize) {
+    const starts = [], ends = [];
+    for (const {0:unit, index} of source.matchAll(/\s+|\P{M}\p{M}*|\p{M}+/gu)) {
+      const length = normalize(unit).length;
+      for (let n = 0; n < length; n++) {
+        starts.push(index);
+        ends.push(index + unit.length);
+      }
+    }
+    return (a, b) => [starts[a], ends[b-1]];
+  }
+
+  function literalFinder(q, normalize) {
+    const word = "[\\p{L}\\p{N}\\p{M}_]";
+    const term = normalize(q.form.trim());
+    if (!term) return () => [];
+    const left = !q.partial && /^[\p{L}\p{N}\p{M}_]/u.test(term) ? "(?<!" + word + ")" : "";
+    const right = !q.partial && /[\p{L}\p{N}\p{M}_]$/u.test(term) ? "(?!" + word + ")" : "";
+    const pattern = new RegExp(left + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + right, "gu");
+    return source => {
+      const text = normalize(source);
+      const ranges = [];
+      let offset = null;
+      for (const match of text.matchAll(pattern)) {
+        if (offset === null) {
+          offset = text.length !== source.length || /[\p{M}İ]/u.test(source) ||
+              (q.fold && /[ÆæŒœﬀ-ﬆ]/u.test(source))
+            ? originalOffsets(source, normalize) : false;
+        }
+        const a = match.index, b = a + match[0].length;
+        const span = offset ? offset(a, b) : [a, b];
+        if (span[0] !== ranges.at(-1)?.[0]) ranges.push(span);
+      }
+      return ranges;
+    };
+  }
+
+  // A query can cross a chapter boundary, e.g. scheme:Book.8.30-9.2.
+  function scriptureMatcher(value, exact) {
+    const match = /^([^:]+):([^.]+)\.(\d+)\.(\d+)(?:[-–](?:(\d+)\.)?(\d+))?$/u.exec(value);
+    if (!match) return () => false;
+    const [,scheme,book,ch,verse,endCh = ch,endVerse = verse] = match;
+    const compare = (c,v,d,w) => Number(c) - Number(d) || Number(v) - Number(w);
+    if (compare(ch,verse,endCh,endVerse) > 0) return () => false;
+    return m => {
+      if (m.scheme !== scheme || m.book !== book || m.openEnded) return false;
+      const c = m.endChapter ?? m.chapter, v = m.last ?? m.first;
+      return exact
+        ? compare(ch,verse,m.chapter,m.first) === 0 && compare(endCh,endVerse,c,v) === 0
+        : compare(ch,verse,c,v) <= 0 && compare(endCh,endVerse,m.chapter,m.first) >= 0;
+    };
+  }
+
+  function linkedFinder(q, normalize) {
+    const eligible = item => item.review === "accepted" ||
+      (q.review === "all" && item.review === "candidate");
+    let matches;
+    if (q.lemma) {
+      const lemma = normalize(q.lemma.trim());
+      matches = m => m.lemma && normalize(m.lemma) === lemma;
+    } else if (q.entity) matches = m => m.entity === q.entity;
+    else if (q.scripture) matches = scriptureMatcher(q.scripture, q.match === "exact");
+    else if (q.concept) matches = m => m.concept === q.concept;
+    else matches = () => false;
+
+    return passage => {
+      const mode = q.concept ? q.mode || "either" : "mentions";
+      const discussion = mode !== "mentions" && (passage.topics || []).some(
+        t => eligible(t) && matches(t) && (!q.role || t.role === q.role));
+      const ranges = [], ids = new Set();
+      if (mode !== "discussion") {
+        for (const m of passage.mentions || []) {
+          if (!eligible(m) || !matches(m) || ids.has(m.id ?? m)) continue;
+          ids.add(m.id ?? m);
+          let {start, end} = m;
+          if (start == null && m.form) {
+            // Do not guess a location for an ambiguous repeated form.
+            const find = literalFinder({form:m.form}, normalizer({caseSensitive:true}));
+            const possible = find(passage.text);
+            if (possible.length !== 1) continue;
+            [start, end] = possible[0];
+          }
+          if (Number.isInteger(start) && Number.isInteger(end) &&
+              start >= 0 && start < end && end <= passage.text.length) ranges.push([start,end]);
+        }
+      }
+      ranges.sort((a,b) => a[0] - b[0]);
+      const count = mode === "mentions" ? ids.size : Number(discussion || ids.size > 0);
+      return {count, ranges};
+    };
+  }
+
+  // Supply one selector (form, lemma, concept, entity or scripture) plus scope.
+  function query(corpus, options) {
+    const q = {part:"all", ...corpus.defaults, ...options};
+    const volumes = q.volumes ? new Set(q.volumes) : null;
+    const normalize = normalizer(q);
+    const literal = typeof q.form === "string" ? literalFinder(q, normalize) : null;
+    const linked = literal ? null : linkedFinder(q, normalize);
+    const results = [];
+    let hits = 0;
+    for (const passage of corpus.passages) {
+      const {id,volume,part,text} = passage;
+      if (volumes && !volumes.has(volume)) continue;
+      if (q.part !== "all" && q.part !== part) continue;
+      let ranges, count;
+      if (literal) {
+        ranges = literal(text);
+        count = ranges.length;
+      } else ({count,ranges} = linked(passage));
+      if (count) {
+        hits += count;
+        results.push({id, volume, count, ranges});
+      }
+    }
+    return {hits, passages:results.map(r => r.id), results};
+  }
+  globalThis.CalovSearch = Object.freeze({query});
+})();

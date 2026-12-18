@@ -4,12 +4,16 @@ Wisconsin Lutheran Seminary Library · Working guidelines · 18 December 2026
 
 **Edit one volume at a time. Let readers study all twelve as one work.** A reader should be able to find a theological distinction, see who is speaking, compare its use across volumes, check the Latin against the image, and cite exactly the passage examined. Each of those actions should still work after a correction or a change of host.
 
-This handbook defines the editorial and technical decisions for the first build. It contains no edition release or deployment. [Volume 1](volume-01.md) records the evidence available so far and the first work to undertake. Throughout these pages, *proposed* settings and examples are starting points for testing. A sample is never evidence about Calov.
+The [ten-page reader](pilot.md) is ready for local editorial review. [Volume 1](volume-01.md) records the source evidence. Synthetic examples are for testing only.
+
+**Who does what.** People make the initial transcription with Transkribus assistance. AI processes the files and proposes named entities, theological terms, subject assignments, Scripture references and links across passages. Editors review these proposals separately from later corrections to the transcription. The [AI workflow](enrichment.md) records the evidence and decisions.
 
 ## Choose a task
 
 | I need to… | Start here |
 | --- | --- |
+| Build and evaluate the pilot | [Local setup](../../README.md) · [Review guide](pilot.md) |
+| Run AI recognition and linking, then review the results | [Enrichment workflow](enrichment.md) · [Model task](../../publisher/annotation-task.md) |
 | Inspect the package, identify the witness and select pilot pages | [Volume 1 work sheet](volume-01.md) |
 | Export another volume, recover a backup or compare PAGE and TEI | [From Transkribus to the master](intake.md) |
 | Design the reader, citation tools, accessible views and About pages | [Reading and citing](reader.md) |
@@ -31,10 +35,10 @@ This handbook defines the editorial and technical decisions for the first build.
 
 | Stage | Deliverable | Evidence to proceed |
 | --- | --- | --- |
-| Now · guidelines | This handbook and examples | Decisions, unverified assumptions and pilot tests can be distinguished |
-| Next · volume 1 pilot | Audited sample, TEI profile, page map, static reader, common search index format | Follow a continuous passage across two images, cite it, find a reviewed entity and pass the [cross-volume cases](discovery.md) with test data |
+| Guidelines | This handbook and examples | Decisions, unverified assumptions and pilot tests can be distinguished |
+| Now · volume 1 pilot review | Audited sample, TEI profile, page map, static reader, common search index format | Follow a continuous passage across two images, cite it, find a reviewed entity and pass the [cross-volume cases](discovery.md) with test data |
 | Volume 1 edition | All available sections and back matter, with explicit gaps, source links, search, About, downloads and a recovery copy | Reconcile the entire inventory, review the rendered structure, record coverage, run the [release checks](releases.md) and restore a prior build |
-| Later · editorial review | Evidence-linked AI suggestions and human decisions, followed by a new release | Verify each accepted change against the image and recheck dependent links and readings |
+| Later · transcription review | Evidence-linked AI suggestions and human decisions, followed by a new release | Verify each accepted change against the image and recheck dependent links and readings |
 | Expansion | Volumes 2–12, translations, linguistic datasets, public vocabulary and other works | Add volumes by configuration. Test real cross-volume queries as soon as two exist. Test a second author before generalizing findings |
 
 A reader does not need to wait for a translation, exhaustive tagging, a linguistic model or a completed ontology. A preliminary release must say where its limits lie. Never count unpublished volumes as having no occurrences.

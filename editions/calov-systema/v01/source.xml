@@ -1,0 +1,674 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="cal-v1" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Systema locorum theologicorum, tomus primus generalis</title>
+        <title type="sub">Ten pages selected for the digital edition pilot</title>
+        <author>Abraham Calov</author>
+        <respStmt xml:id="wls">
+          <resp>Human transcription with Transkribus assistance and editorial coordination</resp>
+          <orgName>Wisconsin Lutheran Seminary Library</orgName>
+        </respStmt>
+        <respStmt xml:id="encoding">
+          <resp>AI-assisted pilot encoding pending editorial review</resp>
+          <name>OpenAI Codex</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition n="0.1.0">Volume 1 pilot, selected pages</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>Wisconsin Lutheran Seminary Library</publisher>
+        <availability>
+          <p>Working transcription for editorial review. Publication and reuse terms are under review. This file contains no images.</p>
+        </availability>
+      </publicationStmt>
+      <notesStmt>
+        <note target="#cal-v1-err-l" type="transcriber">The original export comments on the character transcribed as l in the erratum for p. 66. The transcriber considered a reading of 1 but preferred the page sequence and the pattern of the line references. The exported reading is retained for review.</note>
+      </notesStmt>
+      <sourceDesc>
+        <bibl xml:lang="la">
+          <author>Abraham Calov</author>,
+          <title>Systema locorum theologicorum</title>,
+          <biblScope unit="volume">1</biblScope>,
+          <title>De Naturâ Theologiae, Religione, Revelatione divinâ, Scriptura S. et Articulis fidei in genere</title>.
+          <pubPlace>Witebergae</pubPlace>, <publisher>Sumptibus Andreae Hartmanni, typis Johannis Röhneri</publisher>, <date when="1655">MDCLV</date>.
+          Niedersächsische Staats- und Universitätsbibliothek Göttingen, <idno type="shelfmark">8 TH TH I, 476/39:1</idno>.
+          <idno type="GDZ">PPN787615269</idno>
+        </bibl>
+        <bibl>
+          <title>Systema Locorum Theologicorum Vol 1: De Natura Theologiae, Religione, Revelatione divina, Scriptura S. &amp; Articulis fides</title>.
+          Transkribus <idno type="Transkribus">3926004</idno>, export of <date when="2026-12-17">17 December 2026</date>.
+          wlslibrary/calov, <idno type="git">505f958f1543d95d68619cf20ab721f8f2fbfb7f</idno>.
+          Original TEI <idno type="sha256">823f0a3852fedcbc2497850e50b4a7fb53b87eb4eda58fb238b8257bfb373368</idno>.
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <samplingDecl>
+        <p>This excerpt contains all transcribed regions and lines of local images 10, 50–51, 198–199, 275–276, 929, 1296 and 1340. The omitted sequences are 1–9, 11–49, 52–197, 200–274, 277–928, 930–1295, 1297–1339 and 1341–1346. No continuity across these omissions is intended. Image 929 has no transcribed lines.</p>
+      </samplingDecl>
+      <editorialDecl>
+        <p>The master retains the wording, spelling, script tagging and italic emphasis of the source transcription. No transcription correction or translation has been made. Source line and region identifiers and polygons refer to the original local images. Surface identifiers are distinct from printed page labels. Source sequence numbers are recorded on surfaces.</p>
+        <p>Read the abbreviation branch of a choice to recover the transcription. A line break marked break="no" joins words divided at a line or page boundary. These breaks replace the export marker ¬. For the apparent preposition in actu on printed page 1 the marked division has been interpreted as a word boundary. Word division marks on catchwords and the last incomplete word of page 227 are retained.</p>
+        <p>Marginal notes point to their passages. In the two paragraphs continued across selected pages each segment records one source region. Exclude page furniture and notes from the continuous reading. The first line of page 150 completes the word begun at the end of the preceding body text.</p>
+        <p>Selected references and names are marked for testing. Their identification remains provisional. Scripture locators with a range use book.chapter.first-last. An open-ended citation has no inferred endpoint. Index and errata segment numbers preserve the reported entry levels. Repeated or continued fragments still require editorial reconciliation.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="la">Latin</language>
+        <language ident="grc">Greek</language>
+        <language ident="he">Hebrew</language>
+        <language ident="de">German</language>
+        <language ident="en">English editorial metadata</language>
+      </langUsage>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-12-18" who="#encoding">Prepared the ten-page excerpt from the Transkribus export and assigned passage and surface identifiers. Editorial decisions are provisional.</change>
+    </revisionDesc>
+  </teiHeader>
+  <facsimile>
+    <surface xml:id="cal-v1-s0010" n="10" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_10_r_24" type="region" points="1040,410 1405,410 1405,501 1040,501">
+        <zone xml:id="facs_10_tr_1_tl_1" type="line" points="1032,405 1392,405 1392,524 1032,524"/>
+      </zone>
+      <zone xml:id="facs_10_tr_1" type="region" points="302,501 2155,501 2155,833 302,833">
+        <zone xml:id="facs_10_tr_1_tl_3" type="line" points="934,465 2147,465 2147,629 934,629"/>
+        <zone xml:id="facs_10_tr_1_tl_4" type="line" points="412,597 2019,597 2019,776 412,776"/>
+        <zone xml:id="facs_10_tr_1_tl_5" type="line" points="822,710 1632,710 1632,822 822,822"/>
+      </zone>
+      <zone xml:id="facs_10_r_21" type="region" points="278,823 2162,823 2162,2536 278,2536">
+        <zone xml:id="facs_10_l" type="line" points="419,995 2061,995 2061,1040 419,1040"/>
+        <zone xml:id="facs_10_tr_1_tl_9" type="line" points="291,1055 2131,1055 2131,1199 291,1199"/>
+        <zone xml:id="facs_10_tr_1_tl_10" type="line" points="391,1202 2042,1202 2042,1332 391,1332"/>
+        <zone xml:id="facs_10_tr_1_tl_11" type="line" points="698,1286 1749,1286 1749,1408 698,1408"/>
+        <zone xml:id="facs_10_tr_1_tl_12" type="line" points="835,1360 1634,1360 1634,1456 835,1456"/>
+        <zone xml:id="facs_10_tr_1_tl_13" type="line" points="739,1437 1730,1437 1730,1566 739,1566"/>
+        <zone xml:id="facs_10_tr_1_tl_14" type="line" points="465,1543 1980,1543 1980,1685 465,1685"/>
+        <zone xml:id="facs_10_tr_1_tl_15" type="line" points="957,1616 1515,1616 1515,1726 957,1726"/>
+        <zone xml:id="facs_10_tr_1_tl_16" type="line" points="607,1673 1888,1673 1888,1794 607,1794"/>
+        <zone xml:id="facs_10_tr_1_tl_17" type="line" points="309,1785 2140,1785 2140,1977 309,1977"/>
+        <zone xml:id="facs_10_tr_1_tl_18" type="line" points="414,1913 2021,1913 2021,2094 414,2094"/>
+        <zone xml:id="facs_10_tr_1_tl_19" type="line" points="984,2026 1485,2026 1485,2149 984,2149"/>
+        <zone xml:id="facs_10_tr_1_tl_20" type="line" points="1025,2119 1483,2119 1483,2204 1025,2204"/>
+        <zone xml:id="facs_10_tr_1_tl_21" type="line" points="561,2190 1911,2190 1911,2300 561,2300"/>
+        <zone xml:id="facs_10_tr_1_tl_22" type="line" points="481,2261 2003,2261 2003,2403 481,2403"/>
+        <zone xml:id="facs_10_tr_1_tl_23" type="line" points="659,2357 1824,2357 1824,2486 659,2486"/>
+        <zone xml:id="facs_10_tr_1_tl_24" type="line" points="989,2419 1515,2419 1515,2522 989,2522"/>
+      </zone>
+      <zone xml:id="facs_10_r" type="region" points="305,2535 2140,2535 2140,2878 305,2878">
+        <zone xml:id="facs_10_tr_1_tl_25" type="line" points="975,2547 1495,2547 1495,2646 975,2646"/>
+        <zone xml:id="facs_10_tr_1_tl_26" type="line" points="533,2595 1934,2595 1934,2710 533,2710"/>
+        <zone xml:id="facs_10_tr_1_tl_27" type="line" points="597,2696 1888,2696 1888,2822 597,2822"/>
+        <zone xml:id="facs_10_tr_1_tl_28" type="line" points="975,2763 1513,2763 1513,2884 975,2884"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0050" n="50" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_50_r" type="region" points="888,447 1232,447 1232,554 888,554">
+        <zone xml:id="facs_50_tr_1_tl_1" type="line" points="889,426 1207,426 1207,559 889,559"/>
+      </zone>
+      <zone xml:id="facs_50_r_20" type="region" points="828,575 1305,575 1305,686 828,686">
+        <zone xml:id="facs_50_tr_1_tl_2" type="line" points="846,570 1261,570 1261,711 846,711"/>
+      </zone>
+      <zone xml:id="facs_50_r_19" type="region" points="279,673 1831,673 1831,975 279,975">
+        <zone xml:id="facs_50_tr_1_tl_3" type="line" points="298,664 1817,664 1817,835 298,835"/>
+        <zone xml:id="facs_50_tr_1_tl_4" type="line" points="447,781 1674,781 1674,931 447,931"/>
+        <zone xml:id="facs_50_tr_1_tl_5" type="line" points="832,884 1295,884 1295,981 832,981"/>
+      </zone>
+      <zone xml:id="facs_50_r_17" type="region" points="264,970 1829,970 1829,1148 264,1148">
+        <zone xml:id="facs_50_tr_1_tl_6" type="line" points="355,958 1768,958 1768,1106 355,1106"/>
+        <zone xml:id="facs_50_tr_1_tl_7" type="line" points="823,1055 1286,1055 1286,1180 823,1180"/>
+      </zone>
+      <zone xml:id="facs_50_r_21" type="region" points="265,1135 1821,1135 1821,1317 265,1317">
+        <zone xml:id="facs_50_tr_1_tl_8" type="line" points="909,1153 1198,1153 1198,1259 909,1259"/>
+        <zone xml:id="facs_50_tr_1_tl_9" type="line" points="687,1207 1409,1207 1409,1346 687,1346"/>
+      </zone>
+      <zone xml:id="facs_50_r_22" type="region" points="247,1304 1821,1304 1821,1471 247,1471">
+        <zone xml:id="facs_50_tr_1_tl_10" type="line" points="821,1297 1277,1297 1277,1389 821,1389"/>
+        <zone xml:id="facs_50_tr_1_tl_11" type="line" points="473,1366 1622,1366 1622,1494 473,1494"/>
+      </zone>
+      <zone xml:id="facs_50_r_18" type="region" points="259,1495 1816,1495 1816,1837 259,1837">
+        <zone xml:id="facs_50_tr_1_tl_12" type="line" points="372,1479 1804,1479 1804,1633 372,1633"/>
+        <zone xml:id="facs_50_tr_1_tl_14" type="line" points="532,1582 2053,1582 2053,1696 532,1696"/>
+        <zone xml:id="facs_50_tr_1_tl_15" type="line" points="563,1663 1811,1663 1811,1784 563,1784"/>
+        <zone xml:id="facs_50_tr_1_tl_16" type="line" points="301,1750 1528,1750 1528,1858 301,1858"/>
+      </zone>
+      <zone xml:id="facs_50_r_94" type="region" points="1813,1526 2096,1526 2096,1695 1813,1695">
+        <zone xml:id="facs_50_l_840" type="line" points="1846,1587 2055,1587 2055,1621 1846,1621"/>
+        <zone xml:id="facs_50_l_844" type="line" points="1853,1639 2035,1639 2035,1673 1853,1673"/>
+      </zone>
+      <zone xml:id="facs_50_tr_1" type="region" points="306,1821 1821,1821 1821,2592 306,2592">
+        <zone xml:id="facs_50_tr_1_tl_17" type="line" points="420,1799 1995,1799 1995,1918 420,1918"/>
+        <zone xml:id="facs_50_tr_1_tl_18" type="line" points="303,1853 1806,1853 1806,1974 303,1974"/>
+        <zone xml:id="facs_50_tr_1_tl_19" type="line" points="298,1930 1806,1930 1806,2042 298,2042"/>
+        <zone xml:id="facs_50_tr_1_tl_20" type="line" points="307,2013 1799,2013 1799,2109 307,2109"/>
+        <zone xml:id="facs_50_tr_1_tl_21" type="line" points="301,2060 1799,2060 1799,2170 301,2170"/>
+        <zone xml:id="facs_50_tr_1_tl_22" type="line" points="307,2136 1799,2136 1799,2237 307,2237"/>
+        <zone xml:id="facs_50_tr_1_tl_23" type="line" points="307,2199 1806,2199 1806,2298 307,2298"/>
+        <zone xml:id="facs_50_tr_1_tl_24" type="line" points="307,2250 1806,2250 1806,2354 307,2354"/>
+        <zone xml:id="facs_50_tr_1_tl_25" type="line" points="298,2322 1795,2322 1795,2405 298,2405"/>
+        <zone xml:id="facs_50_tr_1_tl_26" type="line" points="305,2369 1791,2369 1791,2482 305,2482"/>
+        <zone xml:id="facs_50_tr_1_tl_27" type="line" points="296,2439 1802,2439 1802,2553 296,2553"/>
+        <zone xml:id="facs_50_tr_1_tl_28" type="line" points="301,2493 716,2493 716,2585 301,2585"/>
+      </zone>
+      <zone xml:id="facs_50_r_95" type="region" points="1816,1802 2034,1802 2034,1913 1816,1913">
+        <zone xml:id="facs_50_l_848" type="line" points="1854,1853 2000,1853 2000,1887 1854,1887"/>
+      </zone>
+      <zone xml:id="facs_50_r_64" type="region" points="300,2548 1820,2548 1820,2793 300,2793">
+        <zone xml:id="facs_50_tr_1_tl_29" type="line" points="413,2535 2078,2535 2078,2684 413,2684"/>
+        <zone xml:id="facs_50_tr_1_tl_30" type="line" points="301,2618 2098,2618 2098,2733 301,2733"/>
+        <zone xml:id="facs_50_tr_1_tl_31" type="line" points="298,2681 2102,2681 2102,2816 298,2816"/>
+      </zone>
+      <zone xml:id="facs_50_r_836" type="region" points="1827,2602 2116,2602 2116,2680 1827,2680">
+        <zone xml:id="facs_50_l_852" type="line" points="1838,2637 2080,2637 2080,2669 1838,2669"/>
+      </zone>
+      <zone xml:id="facs_50_r_13" type="region" points="1816,2667 2117,2667 2117,2878 1816,2878">
+        <zone xml:id="facs_50_l_856" type="line" points="1841,2705 2087,2705 2087,2737 1841,2737"/>
+        <zone xml:id="facs_50_l_860" type="line" points="1838,2765 2101,2765 2101,2803 1838,2803"/>
+        <zone xml:id="facs_50_l_864" type="line" points="1841,2828 1931,2828 1931,2861 1841,2861"/>
+      </zone>
+      <zone xml:id="facs_50_r_35" type="region" points="1635,2792 1815,2792 1815,2884 1635,2884">
+        <zone xml:id="facs_50_tr_1_tl_32" type="line" points="1624,2787 1936,2787 1936,2890 1624,2890"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0051" n="51" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_51_r_14" type="region" points="623,436 700,436 700,531 623,531">
+        <zone xml:id="facs_51_l" type="line" points="634,493 695,493 695,524 634,524"/>
+      </zone>
+      <zone xml:id="facs_51_r_15" type="region" points="1133,450 1640,450 1640,536 1133,536">
+        <zone xml:id="facs_51_tr_2_tl_1" type="line" points="1140,421 1614,421 1614,565 1140,565"/>
+      </zone>
+      <zone xml:id="facs_51_r_39" type="region" points="618,577 2168,577 2168,1302 618,1302">
+        <zone xml:id="facs_51_tr_2_tl_2" type="line" points="633,601 2151,601 2151,682 633,682"/>
+        <zone xml:id="facs_51_tr_2_tl_3" type="line" points="631,658 2145,658 2145,733 631,733"/>
+        <zone xml:id="facs_51_tr_2_tl_4" type="line" points="633,722 2149,722 2149,792 633,792"/>
+        <zone xml:id="facs_51_tr_2_tl_5" type="line" points="637,771 2141,771 2141,868 637,868"/>
+        <zone xml:id="facs_51_tr_2_tl_6" type="line" points="629,864 2136,864 2136,939 629,939"/>
+        <zone xml:id="facs_51_tr_2_tl_7" type="line" points="643,915 2134,915 2134,988 643,988"/>
+        <zone xml:id="facs_51_tr_2_tl_8" type="line" points="627,968 2147,968 2147,1068 627,1068"/>
+        <zone xml:id="facs_51_tr_2_tl_9" type="line" points="633,1032 2136,1032 2136,1113 633,1113"/>
+        <zone xml:id="facs_51_tr_2_tl_10" type="line" points="631,1109 2136,1109 2136,1172 631,1172"/>
+        <zone xml:id="facs_51_tr_2_tl_11" type="line" points="631,1170 2136,1170 2136,1264 631,1264"/>
+        <zone xml:id="facs_51_tr_2_tl_12" type="line" points="627,1213 850,1213 850,1312 627,1312"/>
+      </zone>
+      <zone xml:id="facs_51_tr_1" type="region" points="322,1240 615,1240 615,1382 322,1382">
+        <zone xml:id="facs_51_tr_1_tl_1" type="line" points="323,1278 586,1278 586,1382 323,1382"/>
+      </zone>
+      <zone xml:id="facs_51_tr_2" type="region" points="620,1290 2148,1290 2148,2387 620,2387">
+        <zone xml:id="facs_51_tr_2_tl_13" type="line" points="743,1234 2132,1234 2132,1380 743,1380"/>
+        <zone xml:id="facs_51_l_25" type="line" points="640,1376 2125,1376 2125,1436 640,1436"/>
+        <zone xml:id="facs_51_l_83" type="line" points="644,1453 2128,1453 2128,1511 644,1511"/>
+        <zone xml:id="facs_51_l_118" type="line" points="649,1534 2121,1534 2121,1593 649,1593"/>
+        <zone xml:id="facs_51_l_145" type="line" points="649,1604 2134,1604 2134,1670 649,1670"/>
+        <zone xml:id="facs_51_tr_2_tl_18" type="line" points="629,1637 2134,1637 2134,1761 629,1761"/>
+        <zone xml:id="facs_51_tr_2_tl_19" type="line" points="631,1701 2130,1701 2130,1807 631,1807"/>
+        <zone xml:id="facs_51_tr_2_tl_20" type="line" points="633,1786 2130,1786 2130,1886 633,1886"/>
+        <zone xml:id="facs_51_tr_2_tl_21" type="line" points="627,1856 2130,1856 2130,1926 627,1926"/>
+        <zone xml:id="facs_51_tr_2_tl_22" type="line" points="624,1892 2138,1892 2138,2011 624,2011"/>
+        <zone xml:id="facs_51_tr_2_tl_23" type="line" points="620,1958 2130,1958 2130,2062 620,2062"/>
+        <zone xml:id="facs_51_tr_2_tl_24" type="line" points="626,2013 2130,2013 2130,2132 626,2132"/>
+        <zone xml:id="facs_51_tr_2_tl_25" type="line" points="626,2102 2126,2102 2126,2187 626,2187"/>
+        <zone xml:id="facs_51_tr_2_tl_26" type="line" points="622,2160 2122,2160 2122,2274 622,2274"/>
+        <zone xml:id="facs_51_tr_2_tl_27" type="line" points="618,2226 2119,2226 2119,2332 618,2332"/>
+        <zone xml:id="facs_51_tr_2_tl_28" type="line" points="622,2279 2126,2279 2126,2402 622,2402"/>
+      </zone>
+      <zone xml:id="facs_51_r_37" type="region" points="325,2303 618,2303 618,2420 325,2420">
+        <zone xml:id="facs_51_tr_1_tl_2" type="line" points="312,2308 612,2308 612,2414 312,2414"/>
+      </zone>
+      <zone xml:id="facs_51_r_38" type="region" points="608,2331 2148,2331 2148,2769 608,2769">
+        <zone xml:id="facs_51_tr_2_tl_29" type="line" points="743,2357 2124,2357 2124,2438 743,2438"/>
+        <zone xml:id="facs_51_tr_2_tl_30" type="line" points="622,2391 2124,2391 2124,2506 622,2506"/>
+        <zone xml:id="facs_51_tr_2_tl_31" type="line" points="618,2491 2122,2491 2122,2586 618,2586"/>
+        <zone xml:id="facs_51_tr_2_tl_32" type="line" points="610,2523 2126,2523 2126,2652 610,2652"/>
+        <zone xml:id="facs_51_tr_2_tl_33" type="line" points="618,2606 2124,2606 2124,2697 618,2697"/>
+        <zone xml:id="facs_51_tr_2_tl_34" type="line" points="609,2661 2117,2661 2117,2812 609,2812"/>
+      </zone>
+      <zone xml:id="facs_51_r" type="region" points="2017,2770 2144,2770 2144,2857 2017,2857">
+        <zone xml:id="facs_51_tr_2_tl_35" type="line" points="2011,2763 2126,2763 2126,2873 2011,2873"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0198" n="198" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_198_r_57" type="region" points="881,442 1254,442 1254,549 881,549">
+        <zone xml:id="facs_198_tr_1_tl_1" type="line" points="915,428 1247,428 1247,562 915,562"/>
+      </zone>
+      <zone xml:id="facs_198_r_58" type="region" points="1660,467 1826,467 1826,546 1660,546">
+        <zone xml:id="facs_198_tr_1_tl_2" type="line" points="1658,428 1808,428 1808,561 1658,561"/>
+      </zone>
+      <zone xml:id="facs_198_tr_1" type="region" points="280,573 1795,573 1795,2781 280,2781">
+        <zone xml:id="facs_198_tr_1_tl_5" type="line" points="291,591 1789,591 1789,666 291,666"/>
+        <zone xml:id="facs_198_tr_1_tl_6" type="line" points="291,662 1783,662 1783,741 291,741"/>
+        <zone xml:id="facs_198_tr_1_tl_7" type="line" points="285,718 1785,718 1785,812 285,812"/>
+        <zone xml:id="facs_198_tr_1_tl_8" type="line" points="287,782 1783,782 1783,868 287,868"/>
+        <zone xml:id="facs_198_tr_1_tl_9" type="line" points="291,844 1781,844 1781,922 291,922"/>
+        <zone xml:id="facs_198_tr_1_tl_10" type="line" points="281,900 1787,900 1787,999 281,999"/>
+        <zone xml:id="facs_198_tr_1_tl_11" type="line" points="285,969 1783,969 1783,1044 285,1044"/>
+        <zone xml:id="facs_198_tr_1_tl_12" type="line" points="281,1029 1781,1029 1781,1129 281,1129"/>
+        <zone xml:id="facs_198_tr_1_tl_13" type="line" points="287,1093 1776,1093 1776,1185 287,1185"/>
+        <zone xml:id="facs_198_tr_1_tl_14" type="line" points="276,1174 1779,1174 1779,1239 276,1239"/>
+        <zone xml:id="facs_198_tr_1_tl_16" type="line" points="276,1226 1779,1226 1779,1316 276,1316"/>
+        <zone xml:id="facs_198_tr_1_tl_17" type="line" points="287,1282 1778,1282 1778,1386 287,1386"/>
+        <zone xml:id="facs_198_tr_1_tl_18" type="line" points="281,1354 1774,1354 1774,1440 281,1440"/>
+        <zone xml:id="facs_198_tr_1_tl_19" type="line" points="291,1438 1781,1438 1781,1502 291,1502"/>
+        <zone xml:id="facs_198_tr_1_tl_20" type="line" points="276,1478 1778,1478 1778,1581 276,1581"/>
+        <zone xml:id="facs_198_tr_1_tl_21" type="line" points="287,1538 1778,1538 1778,1639 287,1639"/>
+        <zone xml:id="facs_198_tr_1_tl_22" type="line" points="281,1599 1778,1599 1778,1710 281,1710"/>
+        <zone xml:id="facs_198_tr_1_tl_23" type="line" points="285,1672 1770,1672 1770,1762 285,1762"/>
+        <zone xml:id="facs_198_tr_1_tl_25" type="line" points="285,1729 1774,1729 1774,1815 285,1815"/>
+        <zone xml:id="facs_198_tr_1_tl_26" type="line" points="281,1798 1766,1798 1766,1888 281,1888"/>
+        <zone xml:id="facs_198_tr_1_tl_27" type="line" points="279,1860 1762,1860 1762,1944 279,1944"/>
+        <zone xml:id="facs_198_tr_1_tl_28" type="line" points="272,1941 1759,1941 1759,2016 272,2016"/>
+        <zone xml:id="facs_198_tr_1_tl_29" type="line" points="285,1995 1759,1995 1759,2081 285,2081"/>
+        <zone xml:id="facs_198_tr_1_tl_30" type="line" points="276,2048 1766,2048 1766,2141 276,2141"/>
+        <zone xml:id="facs_198_tr_1_tl_31" type="line" points="279,2121 1764,2121 1764,2207 279,2207"/>
+        <zone xml:id="facs_198_tr_1_tl_32" type="line" points="279,2182 1759,2182 1759,2272 279,2272"/>
+        <zone xml:id="facs_198_tr_1_tl_33" type="line" points="279,2246 1772,2246 1772,2349 279,2349"/>
+        <zone xml:id="facs_198_tr_1_tl_34" type="line" points="272,2306 1774,2306 1774,2385 272,2385"/>
+        <zone xml:id="facs_198_tr_1_tl_35" type="line" points="272,2378 1761,2378 1761,2456 272,2456"/>
+        <zone xml:id="facs_198_tr_1_tl_36" type="line" points="272,2441 1757,2441 1757,2529 272,2529"/>
+        <zone xml:id="facs_198_tr_1_tl_37" type="line" points="272,2507 1757,2507 1757,2584 272,2584"/>
+        <zone xml:id="facs_198_tr_1_tl_38" type="line" points="279,2569 1768,2569 1768,2638 279,2638"/>
+        <zone xml:id="facs_198_tr_1_tl_39" type="line" points="276,2636 1768,2636 1768,2717 276,2717"/>
+        <zone xml:id="facs_198_tr_1_tl_40" type="line" points="272,2709 1779,2709 1779,2824 272,2824"/>
+      </zone>
+      <zone xml:id="facs_198_r_51" type="region" points="1618,2775 1780,2775 1780,2847 1618,2847">
+        <zone xml:id="facs_198_tr_1_tl_41" type="line" points="1622,2777 1761,2777 1761,2852 1622,2852"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0199" n="199" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_199_r" type="region" points="697,495 820,495 820,576 697,576">
+        <zone xml:id="facs_199_tr_1_tl_2" type="line" points="685,450 820,450 820,581 685,581"/>
+      </zone>
+      <zone xml:id="facs_199_r_13" type="region" points="1224,462 1684,462 1684,566 1224,566">
+        <zone xml:id="facs_199_tr_1_tl_1" type="line" points="1218,450 1664,450 1664,575 1218,575"/>
+      </zone>
+      <zone xml:id="facs_199_tr_1" type="region" points="698,576 2200,576 2200,2756 698,2756">
+        <zone xml:id="facs_199_tr_1_tl_3" type="line" points="687,601 2189,601 2189,693 687,693"/>
+        <zone xml:id="facs_199_tr_1_tl_4" type="line" points="693,674 2178,674 2178,754 693,754"/>
+        <zone xml:id="facs_199_tr_1_tl_5" type="line" points="700,730 2183,730 2183,816 700,816"/>
+        <zone xml:id="facs_199_tr_1_tl_6" type="line" points="697,799 2189,799 2189,874 697,874"/>
+        <zone xml:id="facs_199_tr_1_tl_7" type="line" points="693,861 2178,861 2178,939 693,939"/>
+        <zone xml:id="facs_199_tr_1_tl_8" type="line" points="689,915 2183,915 2183,1010 689,1010"/>
+        <zone xml:id="facs_199_tr_1_tl_9" type="line" points="697,984 2174,984 2174,1068 697,1068"/>
+        <zone xml:id="facs_199_tr_1_tl_10" type="line" points="697,1050 2183,1050 2183,1124 697,1124"/>
+        <zone xml:id="facs_199_tr_1_tl_11" type="line" points="697,1109 2170,1109 2170,1199 697,1199"/>
+        <zone xml:id="facs_199_tr_1_tl_12" type="line" points="691,1175 2178,1175 2178,1259 691,1259"/>
+        <zone xml:id="facs_199_tr_1_tl_13" type="line" points="691,1234 2178,1234 2178,1318 691,1318"/>
+        <zone xml:id="facs_199_tr_1_tl_14" type="line" points="687,1298 2170,1298 2170,1382 687,1382"/>
+        <zone xml:id="facs_199_tr_1_tl_15" type="line" points="691,1367 2174,1367 2174,1442 691,1442"/>
+        <zone xml:id="facs_199_tr_1_tl_16" type="line" points="693,1429 2172,1429 2172,1507 693,1507"/>
+        <zone xml:id="facs_199_tr_1_tl_17" type="line" points="693,1490 2178,1490 2178,1569 693,1569"/>
+        <zone xml:id="facs_199_tr_1_tl_19" type="line" points="693,1546 2187,1546 2187,1653 693,1653"/>
+        <zone xml:id="facs_199_tr_1_tl_20" type="line" points="693,1614 2178,1614 2178,1694 693,1694"/>
+        <zone xml:id="facs_199_tr_1_tl_21" type="line" points="691,1681 2174,1681 2174,1770 691,1770"/>
+        <zone xml:id="facs_199_tr_1_tl_22" type="line" points="702,1742 2176,1742 2176,1817 702,1817"/>
+        <zone xml:id="facs_199_tr_1_tl_24" type="line" points="693,1802 2176,1802 2176,1873 693,1873"/>
+        <zone xml:id="facs_199_tr_1_tl_25" type="line" points="693,1866 2178,1866 2178,1944 693,1944"/>
+        <zone xml:id="facs_199_tr_1_tl_26" type="line" points="697,1929 2189,1929 2189,2006 697,2006"/>
+        <zone xml:id="facs_199_tr_1_tl_27" type="line" points="693,1993 2178,1993 2178,2071 693,2071"/>
+        <zone xml:id="facs_199_tr_1_tl_28" type="line" points="693,2064 2181,2064 2181,2133 693,2133"/>
+        <zone xml:id="facs_199_tr_1_tl_29" type="line" points="693,2123 2187,2123 2187,2187 693,2187"/>
+        <zone xml:id="facs_199_tr_1_tl_30" type="line" points="697,2185 2179,2185 2179,2267 697,2267"/>
+        <zone xml:id="facs_199_tr_1_tl_31" type="line" points="693,2241 2187,2241 2187,2333 693,2333"/>
+        <zone xml:id="facs_199_tr_1_tl_32" type="line" points="700,2308 2189,2308 2189,2375 700,2375"/>
+        <zone xml:id="facs_199_tr_1_tl_33" type="line" points="702,2375 2183,2375 2183,2473 702,2473"/>
+        <zone xml:id="facs_199_tr_1_tl_34" type="line" points="700,2420 2192,2420 2192,2502 700,2502"/>
+        <zone xml:id="facs_199_tr_1_tl_35" type="line" points="715,2497 2181,2497 2181,2577 715,2577"/>
+        <zone xml:id="facs_199_tr_1_tl_36" type="line" points="706,2562 2189,2562 2189,2637 706,2637"/>
+        <zone xml:id="facs_199_tr_1_tl_37" type="line" points="702,2628 2185,2628 2185,2687 702,2687"/>
+        <zone xml:id="facs_199_tr_1_tl_38" type="line" points="697,2682 2189,2682 2189,2801 697,2801"/>
+      </zone>
+      <zone xml:id="facs_199_r_71" type="region" points="2076,2760 2207,2760 2207,2829 2076,2829">
+        <zone xml:id="facs_199_tr_1_tl_39" type="line" points="2052,2764 2187,2764 2187,2861 2052,2861"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0275" n="275" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_275_tr_1738706608" type="region" points="661,471 830,471 830,568 661,568">
+        <zone xml:id="facs_275_tr_1738706608_tl_1" type="line" points="664,442 806,442 806,582 664,582"/>
+      </zone>
+      <zone xml:id="facs_275_tr_1738706609" type="region" points="1150,461 1698,461 1698,580 1150,580">
+        <zone xml:id="facs_275_tr_1738706609_tl_1" type="line" points="1137,444 1668,444 1668,591 1137,591"/>
+      </zone>
+      <zone xml:id="facs_275_tr_1738706610" type="region" points="361,1250 661,1250 661,1416 361,1416">
+        <zone xml:id="facs_275_l" type="line" points="384,1297 659,1297 659,1330 384,1330"/>
+        <zone xml:id="facs_275_tr_1738706610_tl_1" type="line" points="369,1315 589,1315 589,1430 369,1430"/>
+      </zone>
+      <zone xml:id="facs_275_tr_1738706607" type="region" points="658,613 2171,613 2171,2272 658,2272">
+        <zone xml:id="facs_275_tr_1738706607_tl_1" type="line" points="669,613 2159,613 2159,704 669,704"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_2" type="line" points="673,697 2161,697 2161,777 673,777"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_3" type="line" points="673,751 2168,751 2168,846 673,846"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_4" type="line" points="664,813 2163,813 2163,888 664,888"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_5" type="line" points="680,877 2161,877 2161,980 680,980"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_6" type="line" points="671,935 2159,935 2159,1037 671,1037"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_7" type="line" points="669,1013 2161,1013 2161,1093 669,1093"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_8" type="line" points="671,1071 2159,1071 2159,1159 671,1159"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_9" type="line" points="669,1137 2152,1137 2152,1215 669,1215"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_10" type="line" points="677,1197 2155,1197 2155,1286 677,1286"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_11" type="line" points="367,1233 2155,1233 2155,1357 367,1357"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_12" type="line" points="671,1328 2152,1328 2152,1415 671,1415"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_13" type="line" points="671,1377 2155,1377 2155,1473 671,1473"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_14" type="line" points="660,1430 2159,1430 2159,1544 660,1544"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_15" type="line" points="669,1515 2157,1515 2157,1595 669,1595"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_16" type="line" points="669,1584 2150,1584 2150,1670 669,1670"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_17" type="line" points="673,1637 2155,1637 2155,1735 673,1735"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_18" type="line" points="660,1713 2148,1713 2148,1797 660,1797"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_19" type="line" points="666,1768 2144,1768 2144,1864 666,1864"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_20" type="line" points="666,1826 2157,1826 2157,1928 666,1928"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_21" type="line" points="660,1895 2139,1895 2139,1970 660,1970"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_22" type="line" points="657,1932 2146,1932 2146,2041 657,2041"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_23" type="line" points="669,2008 2137,2008 2137,2101 669,2101"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_24" type="line" points="653,2084 2141,2084 2141,2175 653,2175"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_25" type="line" points="660,2124 2139,2124 2139,2226 660,2226"/>
+        <zone xml:id="facs_275_tr_1738706607_tl_26" type="line" points="660,2195 1379,2195 1379,2286 660,2286"/>
+      </zone>
+      <zone xml:id="facs_275_tr_1738706606" type="region" points="339,2256 639,2256 639,2484 339,2484">
+        <zone xml:id="facs_275_tr_1738706606_tl_1" type="line" points="347,2223 615,2223 615,2348 347,2348"/>
+        <zone xml:id="facs_275_tr_1738706606_tl_2" type="line" points="355,2326 620,2326 620,2414 355,2414"/>
+        <zone xml:id="facs_275_tr_1738706606_tl_3" type="line" points="347,2395 546,2395 546,2490 347,2490"/>
+      </zone>
+      <zone xml:id="facs_275_tr_1738706605" type="region" points="637,2255 2148,2255 2148,2722 637,2722">
+        <zone xml:id="facs_275_tr_1738706605_tl_1" type="line" points="782,2279 2137,2279 2137,2355 782,2355"/>
+        <zone xml:id="facs_275_tr_1738706605_tl_2" type="line" points="653,2306 2137,2306 2137,2426 653,2426"/>
+        <zone xml:id="facs_275_tr_1738706605_tl_3" type="line" points="662,2386 2128,2386 2128,2483 662,2483"/>
+        <zone xml:id="facs_275_tr_1738706605_tl_4" type="line" points="660,2468 2128,2468 2128,2552 660,2552"/>
+        <zone xml:id="facs_275_tr_1738706605_tl_5" type="line" points="660,2519 2137,2519 2137,2608 660,2608"/>
+        <zone xml:id="facs_275_tr_1738706605_tl_6" type="line" points="660,2577 2128,2577 2128,2685 660,2685"/>
+        <zone xml:id="facs_275_tr_1738706605_tl_7" type="line" points="655,2626 1502,2626 1502,2719 655,2719"/>
+      </zone>
+      <zone xml:id="facs_275_tr_1738706604" type="region" points="1933,2787 2139,2787 2139,2882 1933,2882">
+        <zone xml:id="facs_275_tr_1738706604_tl_1" type="line" points="1944,2785 2137,2785 2137,2883 1944,2883"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0276" n="276" ulx="0" uly="0" lrx="1736" lry="2152">
+      <zone xml:id="facs_276_tr_1738706612" type="region" points="544,174 918,174 918,240 544,240">
+        <zone xml:id="facs_276_tr_1738706612_tl_1" type="line" points="547,155 910,155 910,246 547,246"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706611" type="region" points="1165,183 1271,183 1271,240 1165,240">
+        <zone xml:id="facs_276_tr_1738706611_tl_1" type="line" points="1170,161 1264,161 1264,239 1170,239"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706608" type="region" points="207,252 1248,252 1248,1218 207,1218">
+        <zone xml:id="facs_276_tr_1738706608_tl_1" type="line" points="294,278 1248,278 1248,327 294,327"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_2" type="line" points="208,316 1259,316 1259,366 208,366"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_3" type="line" points="208,361 1254,361 1254,419 208,419"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_4" type="line" points="213,396 1470,396 1470,455 213,455"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_5" type="line" points="213,453 1259,453 1259,511 213,511"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_6" type="line" points="211,491 1249,491 1249,550 211,550"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_7" type="line" points="213,539 1253,539 1253,605 213,605"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_8" type="line" points="219,588 1257,588 1257,649 219,649"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_9" type="line" points="217,632 1259,632 1259,686 217,686"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_10" type="line" points="213,677 1256,677 1256,737 213,737"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_11" type="line" points="216,722 1259,722 1259,782 216,782"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_12" type="line" points="217,766 1264,766 1264,818 217,818"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_13" type="line" points="219,810 1260,810 1260,860 219,860"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_14" type="line" points="213,857 1262,857 1262,901 213,901"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_15" type="line" points="219,905 1262,905 1262,959 219,959"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_16" type="line" points="211,943 1265,943 1265,1010 211,1010"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_17" type="line" points="219,991 1265,991 1265,1046 219,1046"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_18" type="line" points="216,1035 1264,1035 1264,1101 216,1101"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_19" type="line" points="210,1081 1268,1081 1268,1142 210,1142"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_20" type="line" points="216,1124 1278,1124 1278,1199 216,1199"/>
+        <zone xml:id="facs_276_tr_1738706608_tl_21" type="line" points="220,1171 369,1171 369,1234 220,1234"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706607" type="region" points="1275,272 1489,272 1489,492 1275,492">
+        <zone xml:id="facs_276_tr_1738706607_tl_1" type="line" points="1271,264 1439,264 1439,324 1271,324"/>
+        <zone xml:id="facs_276_tr_1738706607_tl_2" type="line" points="1273,311 1454,311 1454,366 1273,366"/>
+        <zone xml:id="facs_276_tr_1738706607_tl_3" type="line" points="1267,353 1478,353 1478,411 1267,411"/>
+        <zone xml:id="facs_276_l" type="line" points="1275,414 1464,414 1464,447 1275,447"/>
+        <zone xml:id="facs_276_tr_1738706607_tl_4" type="line" points="1271,446 1367,446 1367,521 1271,521"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706609" type="region" points="211,1205 1271,1205 1271,1496 211,1496">
+        <zone xml:id="facs_276_tr_1738706609_tl_1" type="line" points="402,1207 1264,1207 1264,1271 402,1271"/>
+        <zone xml:id="facs_276_tr_1738706609_tl_2" type="line" points="216,1253 1267,1253 1267,1324 216,1324"/>
+        <zone xml:id="facs_276_tr_1738706609_tl_3" type="line" points="217,1309 1268,1309 1268,1360 217,1360"/>
+        <zone xml:id="facs_276_tr_1738706609_tl_4" type="line" points="222,1354 1260,1354 1260,1404 222,1404"/>
+        <zone xml:id="facs_276_tr_1738706609_tl_5" type="line" points="219,1393 1273,1393 1273,1459 219,1459"/>
+        <zone xml:id="facs_276_tr_1738706609_tl_6" type="line" points="224,1440 855,1440 855,1503 224,1503"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706606" type="region" points="1284,1229 1506,1229 1506,1423 1284,1423">
+        <zone xml:id="facs_276_tr_1738706606_tl_1" type="line" points="1276,1212 1492,1212 1492,1284 1276,1284"/>
+        <zone xml:id="facs_276_tr_1738706606_tl_2" type="line" points="1281,1271 1490,1271 1490,1329 1281,1329"/>
+        <zone xml:id="facs_276_tr_1738706606_tl_3" type="line" points="1285,1314 1482,1314 1482,1378 1285,1378"/>
+        <zone xml:id="facs_276_tr_1738706606_tl_4" type="line" points="1284,1365 1420,1365 1420,1436 1284,1436"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706603" type="region" points="213,1474 1289,1474 1289,1809 213,1809">
+        <zone xml:id="facs_276_tr_1738706603_tl_1" type="line" points="400,1479 1270,1479 1270,1543 400,1543"/>
+        <zone xml:id="facs_276_tr_1738706603_tl_3" type="line" points="225,1522 1260,1522 1260,1586 225,1586"/>
+        <zone xml:id="facs_276_tr_1738706603_tl_4" type="line" points="227,1576 1268,1576 1268,1639 227,1639"/>
+        <zone xml:id="facs_276_tr_1738706603_tl_5" type="line" points="231,1623 1267,1623 1267,1689 231,1689"/>
+        <zone xml:id="facs_276_tr_1738706603_tl_6" type="line" points="233,1672 1264,1672 1264,1722 233,1722"/>
+        <zone xml:id="facs_276_tr_1738706603_tl_7" type="line" points="230,1715 1271,1715 1271,1764 230,1764"/>
+        <zone xml:id="facs_276_tr_1738706603_tl_8" type="line" points="230,1759 1278,1759 1278,1817 230,1817"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706605" type="region" points="1279,1498 1500,1498 1500,1738 1279,1738">
+        <zone xml:id="facs_276_tr_1738706605_tl_1" type="line" points="1284,1482 1471,1482 1471,1564 1284,1564"/>
+        <zone xml:id="facs_276_tr_1738706605_tl_2" type="line" points="1290,1545 1492,1545 1492,1609 1290,1609"/>
+        <zone xml:id="facs_276_tr_1738706605_tl_3" type="line" points="1285,1592 1467,1592 1467,1656 1285,1656"/>
+        <zone xml:id="facs_276_tr_1738706605_tl_4" type="line" points="1287,1634 1478,1634 1478,1694 1287,1694"/>
+        <zone xml:id="facs_276_tr_1738706605_tl_5" type="line" points="1287,1681 1478,1681 1478,1756 1287,1756"/>
+      </zone>
+      <zone xml:id="facs_276_tr_1738706604" type="region" points="1185,1813 1289,1813 1289,1866 1185,1866">
+        <zone xml:id="facs_276_tr_1738706604_tl_1" type="line" points="1184,1806 1278,1806 1278,1861 1184,1861"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s0929" n="929" ulx="0" uly="0" lrx="1736" lry="2152"/>
+    <surface xml:id="cal-v1-s1296" n="1296" ulx="0" uly="0" lrx="1736" lry="2152">
+      <zone xml:id="facs_1296_r" type="region" points="670,139 1039,139 1039,231 670,231">
+        <zone xml:id="facs_1296_l" type="line" points="688,145 1018,145 1018,227 688,227"/>
+      </zone>
+      <zone xml:id="facs_1296_r_2" type="region" points="196,238 861,238 861,1431 196,1431">
+        <zone xml:id="facs_1296_l_7" type="line" points="270,253 827,253 827,335 270,335"/>
+        <zone xml:id="facs_1296_l_11" type="line" points="222,300 835,300 835,371 222,371"/>
+        <zone xml:id="facs_1296_l_15" type="line" points="298,356 849,356 849,419 298,419"/>
+        <zone xml:id="facs_1296_l_19" type="line" points="276,400 852,400 852,453 276,453"/>
+        <zone xml:id="facs_1296_l_23" type="line" points="264,450 855,450 855,501 264,501"/>
+        <zone xml:id="facs_1296_l_27" type="line" points="276,496 863,496 863,547 276,547"/>
+        <zone xml:id="facs_1296_l_31" type="line" points="734,538 855,538 855,595 734,595"/>
+        <zone xml:id="facs_1296_l_35" type="line" points="222,584 849,584 849,640 222,640"/>
+        <zone xml:id="facs_1296_l_39" type="line" points="312,673 858,673 858,714 312,714"/>
+        <zone xml:id="facs_1296_l_43" type="line" points="391,672 858,672 858,732 391,732"/>
+        <zone xml:id="facs_1296_l_47" type="line" points="266,711 859,711 859,806 266,806"/>
+        <zone xml:id="facs_1296_l_51" type="line" points="315,765 860,765 860,816 315,816"/>
+        <zone xml:id="facs_1296_l_55" type="line" points="301,808 859,808 859,859 301,859"/>
+        <zone xml:id="facs_1296_l_59" type="line" points="383,852 856,852 856,905 383,905"/>
+        <zone xml:id="facs_1296_l_63" type="line" points="270,895 860,895 860,955 270,955"/>
+        <zone xml:id="facs_1296_l_67" type="line" points="224,946 863,946 863,1034 224,1034"/>
+        <zone xml:id="facs_1296_l_71" type="line" points="231,987 855,987 855,1044 231,1044"/>
+        <zone xml:id="facs_1296_l_75" type="line" points="234,1035 861,1035 861,1088 234,1088"/>
+        <zone xml:id="facs_1296_l_79" type="line" points="279,1081 863,1081 863,1130 279,1130"/>
+        <zone xml:id="facs_1296_l_83" type="line" points="234,1125 867,1125 867,1187 234,1187"/>
+        <zone xml:id="facs_1296_l_87" type="line" points="742,1169 869,1169 869,1224 742,1224"/>
+        <zone xml:id="facs_1296_l_91" type="line" points="234,1222 861,1222 861,1285 234,1285"/>
+        <zone xml:id="facs_1296_l_95" type="line" points="332,1262 858,1262 858,1311 332,1311"/>
+        <zone xml:id="facs_1296_l_99" type="line" points="287,1303 853,1303 853,1367 287,1367"/>
+        <zone xml:id="facs_1296_l_103" type="line" points="388,1347 850,1347 850,1414 388,1414"/>
+      </zone>
+      <zone xml:id="facs_1296_r_3" type="region" points="857,251 1508,251 1508,1436 857,1436">
+        <zone xml:id="facs_1296_l_107" type="line" points="851,258 1477,258 1477,320 851,320"/>
+        <zone xml:id="facs_1296_l_111" type="line" points="899,309 1473,309 1473,365 899,365"/>
+        <zone xml:id="facs_1296_l_115" type="line" points="896,355 1481,355 1481,416 896,416"/>
+        <zone xml:id="facs_1296_l_119" type="line" points="950,410 1487,410 1487,456 950,456"/>
+        <zone xml:id="facs_1296_l_123" type="line" points="1015,449 1481,449 1481,500 1015,500"/>
+        <zone xml:id="facs_1296_l_127" type="line" points="900,482 1492,482 1492,542 900,542"/>
+        <zone xml:id="facs_1296_l_131" type="line" points="863,534 1484,534 1484,586 863,586"/>
+        <zone xml:id="facs_1296_l_135" type="line" points="862,577 1484,577 1484,655 862,655"/>
+        <zone xml:id="facs_1296_l_139" type="line" points="1360,629 1484,629 1484,684 1360,684"/>
+        <zone xml:id="facs_1296_l_143" type="line" points="905,659 1495,659 1495,727 905,727"/>
+        <zone xml:id="facs_1296_l_147" type="line" points="908,724 1490,724 1490,784 908,784"/>
+        <zone xml:id="facs_1296_l_151" type="line" points="953,758 1484,758 1484,815 953,815"/>
+        <zone xml:id="facs_1296_l_155" type="line" points="866,807 1481,807 1481,853 866,853"/>
+        <zone xml:id="facs_1296_l_159" type="line" points="947,835 1492,835 1492,900 947,900"/>
+        <zone xml:id="facs_1296_l_163" type="line" points="947,897 1491,897 1491,943 947,943"/>
+        <zone xml:id="facs_1296_l_167" type="line" points="901,941 1491,941 1491,995 901,995"/>
+        <zone xml:id="facs_1296_l_171" type="line" points="865,979 1485,979 1485,1042 865,1042"/>
+        <zone xml:id="facs_1296_l_175" type="line" points="908,1032 1490,1032 1490,1113 908,1113"/>
+        <zone xml:id="facs_1296_l_179" type="line" points="950,1078 1487,1078 1487,1126 950,1126"/>
+        <zone xml:id="facs_1296_l_183" type="line" points="944,1117 1484,1117 1484,1181 944,1181"/>
+        <zone xml:id="facs_1296_l_187" type="line" points="1411,1167 1485,1167 1485,1219 1411,1219"/>
+        <zone xml:id="facs_1296_l_191" type="line" points="863,1187 1487,1187 1487,1278 863,1278"/>
+        <zone xml:id="facs_1296_l_195" type="line" points="1369,1251 1481,1251 1481,1310 1369,1310"/>
+        <zone xml:id="facs_1296_l_199" type="line" points="863,1285 1482,1285 1482,1346 863,1346"/>
+        <zone xml:id="facs_1296_l_203" type="line" points="860,1338 1487,1338 1487,1402 860,1402"/>
+        <zone xml:id="facs_1296_l_207" type="line" points="1385,1380 1493,1380 1493,1439 1385,1439"/>
+      </zone>
+      <zone xml:id="facs_1296_r_4" type="region" points="427,1466 1283,1466 1283,1585 427,1585">
+        <zone xml:id="facs_1296_l_211" type="line" points="546,1459 1198,1459 1198,1527 546,1527"/>
+        <zone xml:id="facs_1296_l_215" type="line" points="464,1521 1263,1521 1263,1613 464,1613"/>
+      </zone>
+      <zone xml:id="facs_1296_r_5" type="region" points="208,1578 866,1578 866,1799 208,1799">
+        <zone xml:id="facs_1296_l_219" type="line" points="526,1614 574,1614 574,1660 526,1660"/>
+        <zone xml:id="facs_1296_l_223" type="line" points="242,1642 842,1642 842,1743 242,1743"/>
+        <zone xml:id="facs_1296_l_227" type="line" points="242,1697 853,1697 853,1771 242,1771"/>
+        <zone xml:id="facs_1296_l_231" type="line" points="287,1740 844,1740 844,1808 287,1808"/>
+      </zone>
+      <zone xml:id="facs_1296_r_6" type="region" points="873,1588 1503,1588 1503,1771 873,1771">
+        <zone xml:id="facs_1296_l_235" type="line" points="885,1565 1483,1565 1483,1693 885,1693"/>
+        <zone xml:id="facs_1296_l_239" type="line" points="939,1663 1489,1663 1489,1720 939,1720"/>
+        <zone xml:id="facs_1296_l_243" type="line" points="937,1687 1483,1687 1483,1770 937,1770"/>
+        <zone xml:id="facs_1296_l_247" type="line" points="930,1716 1482,1716 1482,1790 930,1790"/>
+      </zone>
+      <zone xml:id="facs_1296_r_8" type="region" points="1332,1761 1496,1761 1496,1818 1332,1818">
+        <zone xml:id="facs_1296_l_255" type="line" points="1342,1759 1485,1759 1485,1836 1342,1836"/>
+      </zone>
+    </surface>
+    <surface xml:id="cal-v1-s1340" n="1340" ulx="0" uly="0" lrx="1736" lry="2152">
+      <zone xml:id="facs_1340_r" type="region" points="253,122 1456,122 1456,350 253,350">
+        <zone xml:id="facs_1340_l" type="line" points="715,141 1030,141 1030,266 715,266"/>
+        <zone xml:id="facs_1340_l_7" type="line" points="338,264 1393,264 1393,355 338,355"/>
+      </zone>
+      <zone xml:id="facs_1340_r_9" type="region" points="224,367 868,367 868,1154 224,1154">
+        <zone xml:id="facs_1340_l_11" type="line" points="246,350 853,350 853,434 246,434"/>
+        <zone xml:id="facs_1340_l_15" type="line" points="246,417 855,417 855,476 246,476"/>
+        <zone xml:id="facs_1340_l_19" type="line" points="245,460 851,460 851,519 245,519"/>
+        <zone xml:id="facs_1340_l_23" type="line" points="241,505 853,505 853,571 241,571"/>
+        <zone xml:id="facs_1340_l_27" type="line" points="246,558 853,558 853,614 246,614"/>
+        <zone xml:id="facs_1340_l_31" type="line" points="245,596 857,596 857,664 245,664"/>
+        <zone xml:id="facs_1340_l_35" type="line" points="250,646 856,646 856,704 250,704"/>
+        <zone xml:id="facs_1340_l_39" type="line" points="243,697 844,697 844,776 243,776"/>
+        <zone xml:id="facs_1340_l_43" type="line" points="245,739 851,739 851,789 245,789"/>
+        <zone xml:id="facs_1340_l_47" type="line" points="251,785 847,785 847,835 251,835"/>
+        <zone xml:id="facs_1340_l_51" type="line" points="249,827 852,827 852,885 249,885"/>
+        <zone xml:id="facs_1340_l_55" type="line" points="245,878 852,878 852,928 245,928"/>
+        <zone xml:id="facs_1340_l_59" type="line" points="250,915 856,915 856,1005 250,1005"/>
+        <zone xml:id="facs_1340_l_63" type="line" points="250,967 853,967 853,1015 250,1015"/>
+        <zone xml:id="facs_1340_l_67" type="line" points="249,1011 852,1011 852,1069 249,1069"/>
+        <zone xml:id="facs_1340_l_71" type="line" points="246,1048 851,1048 851,1105 246,1105"/>
+        <zone xml:id="facs_1340_l_75" type="line" points="246,1095 853,1095 853,1180 246,1180"/>
+      </zone>
+      <zone xml:id="facs_1340_r_10" type="region" points="870,374 1509,374 1509,1152 870,1152">
+        <zone xml:id="facs_1340_l_79" type="line" points="882,350 1486,350 1486,437 882,437"/>
+        <zone xml:id="facs_1340_l_83" type="line" points="890,406 1489,406 1489,476 890,476"/>
+        <zone xml:id="facs_1340_l_87" type="line" points="901,459 1481,459 1481,518 901,518"/>
+        <zone xml:id="facs_1340_l_91" type="line" points="893,509 1485,509 1485,563 893,563"/>
+        <zone xml:id="facs_1340_l_95" type="line" points="894,547 1486,547 1486,605 894,605"/>
+        <zone xml:id="facs_1340_l_99" type="line" points="897,594 1489,594 1489,658 897,658"/>
+        <zone xml:id="facs_1340_l_103" type="line" points="897,634 1489,634 1489,718 897,718"/>
+        <zone xml:id="facs_1340_l_107" type="line" points="897,680 1487,680 1487,746 897,746"/>
+        <zone xml:id="facs_1340_l_111" type="line" points="894,721 1495,721 1495,781 894,781"/>
+        <zone xml:id="facs_1340_l_115" type="line" points="897,772 1489,772 1489,828 897,828"/>
+        <zone xml:id="facs_1340_l_119" type="line" points="898,821 1491,821 1491,880 898,880"/>
+        <zone xml:id="facs_1340_l_123" type="line" points="893,867 1493,867 1493,922 893,922"/>
+        <zone xml:id="facs_1340_l_127" type="line" points="893,910 1493,910 1493,970 893,970"/>
+        <zone xml:id="facs_1340_l_131" type="line" points="898,956 1498,956 1498,1013 898,1013"/>
+        <zone xml:id="facs_1340_l_135" type="line" points="896,993 1495,993 1495,1057 896,1057"/>
+        <zone xml:id="facs_1340_l_139" type="line" points="906,1034 1495,1034 1495,1106 906,1106"/>
+        <zone xml:id="facs_1340_l_143" type="line" points="906,1094 1278,1094 1278,1176 906,1176"/>
+      </zone>
+      <zone xml:id="facs_1340_r_11" type="region" points="707,1179 1033,1179 1033,1252 707,1252">
+        <zone xml:id="facs_1340_l_147" type="line" points="725,1170 1013,1170 1013,1274 725,1274"/>
+      </zone>
+    </surface>
+  </facsimile>
+  <text xml:lang="la">
+    <front>
+      <div xml:id="cal-v1-d0003" type="title">
+        <pb xml:id="cal-v1-pb0010" facs="#cal-v1-s0010"/>
+        <ab xml:id="cal-v1-b000001" facs="#facs_10_r_24" type="invocation"><lb facs="#facs_10_tr_1_tl_1" n="N001"/>I. N. J.</ab>
+        <ab xml:id="cal-v1-b000002" facs="#facs_10_tr_1" type="author"><lb facs="#facs_10_tr_1_tl_3" n="N001"/>Abraham Calovi D. in Acad. <lb facs="#facs_10_tr_1_tl_4" n="N002"/>Witeberg. <choice><expan>Professor publicus</expan><abbr>P.P.</abbr></choice> et Elector. Saxon. <lb facs="#facs_10_tr_1_tl_5" n="N003"/>Superintend. Gener.</ab>
+        <ab xml:id="cal-v1-b000003" facs="#facs_10_r_21" type="title"><lb facs="#facs_10_l" n="N001"/>Systema <lb facs="#facs_10_tr_1_tl_9" n="N002"/>Locorum Theologicorum, <lb facs="#facs_10_tr_1_tl_10" n="N003"/>è Sacrâ potissimum Scripturâ, et Antiquitate, <lb facs="#facs_10_tr_1_tl_11" n="N004"/>nec non adversariorum confessione, <lb facs="#facs_10_tr_1_tl_12" n="N005"/>Doctrinam, Praxin, <lb facs="#facs_10_tr_1_tl_13" n="N006"/>et Controversiarum Fidei, <lb facs="#facs_10_tr_1_tl_14" n="N007"/><hi rend="italic">Cum Veterum, tùm imprimis recentiorum pertractationem <lb facs="#facs_10_tr_1_tl_15" n="N008"/>luculentam exhibens. </hi><lb facs="#facs_10_tr_1_tl_16" n="N009"/>Tomus Primus Generalis <lb facs="#facs_10_tr_1_tl_17" n="N010"/>De Naturâ Theologiae, Religione, <lb facs="#facs_10_tr_1_tl_18" n="N011"/>Revelatione divinâ, Scriptura S. et Articulis <lb facs="#facs_10_tr_1_tl_19" n="N012"/>fidei in genere. <lb facs="#facs_10_tr_1_tl_20" n="N013"/>Cum Examine <lb facs="#facs_10_tr_1_tl_21" n="N014"/>Novae Theologiae Calixtinae. <lb facs="#facs_10_tr_1_tl_22" n="N015"/><hi rend="italic">Adiiciuntur in fine Capitum Quaestionum et materiaru</hi>m, <lb facs="#facs_10_tr_1_tl_23" n="N016"/><hi rend="italic">locorum item Scripturae, Autorum, ut et Rerum <lb facs="#facs_10_tr_1_tl_24" n="N017"/>et Verborum Indices</hi>.</ab>
+        <ab xml:id="cal-v1-b000004" facs="#facs_10_r" type="credit"><lb facs="#facs_10_tr_1_tl_25" n="N001"/>Witebergae <lb facs="#facs_10_tr_1_tl_26" n="N002"/><hi rend="italic">Sumptibus</hi> Andreae Hartmanni <hi rend="italic">Bibliopola</hi>e, <lb facs="#facs_10_tr_1_tl_27" n="N003"/>Typis Johannis Röhneri Acad. Typographi. <lb facs="#facs_10_tr_1_tl_28" n="N004"/>Anno MDCLV.</ab>
+      </div>
+    </front>
+    <body>
+      <div xml:id="cal-v1-d0004" type="opening">
+        <pb xml:id="cal-v1-pb0050" facs="#cal-v1-s0050" n="1"/>
+        <fw xml:id="cal-v1-b000005" facs="#facs_50_r" type="page-number" place="top"><lb facs="#facs_50_tr_1_tl_1" n="N001"/>1</fw>
+        <ab xml:id="cal-v1-b000006" facs="#facs_50_r_20" type="invocation"><lb facs="#facs_50_tr_1_tl_2" n="N001"/>I. N. J.</ab>
+        <ab xml:id="cal-v1-b000007" facs="#facs_50_r_19" type="author"><lb facs="#facs_50_tr_1_tl_3" n="N001"/>D. Abraham Calovi P.P. <lb facs="#facs_50_tr_1_tl_4" n="N002"/>et Superint, General. <lb facs="#facs_50_tr_1_tl_5" n="N003"/>Witenberg.</ab>
+      </div>
+      <div xml:id="cal-v1-d0005" type="part">
+        <head xml:id="cal-v1-b000008" facs="#facs_50_r_17" type="part-heading"><lb facs="#facs_50_tr_1_tl_6" n="N001"/>Systematis Theologici <lb facs="#facs_50_tr_1_tl_7" n="N002"/><foreign xml:lang="grc">Τὰ Προλὸγμενα</foreign>.</head>
+        <div xml:id="cal-v1-d0001" type="chapter" n="I">
+          <head xml:id="cal-v1-b000009" facs="#facs_50_r_21" type="chapter-heading"><lb facs="#facs_50_tr_1_tl_8" n="N001"/>Caput I. <lb facs="#facs_50_tr_1_tl_9" n="N002"/><hi rend="italic">De Natura Theologiae</hi>.</head>
+          <div xml:id="cal-v1-d0002" type="section">
+            <head xml:id="cal-v1-b000010" facs="#facs_50_r_22" type="section-heading"><lb facs="#facs_50_tr_1_tl_10" n="N001"/>Sectio Prior <lb facs="#facs_50_tr_1_tl_11" n="N002"/>Theoremata Didactica.</head>
+            <p xml:id="cal-v1-p000001" facs="#facs_50_r_18"><lb facs="#facs_50_tr_1_tl_12" n="N001"/><term>Theologia</term> est Habitus Practicus cogni<lb facs="#facs_50_tr_1_tl_14" n="N002" break="no"/>tionis è revelatione divinâ haustae, de verà <lb facs="#facs_50_tr_1_tl_15" n="N003"/>Religione, qua homo post lapsum per fidem <lb facs="#facs_50_tr_1_tl_16" n="N004"/>ad salutem aeternam perducendus.</p>
+            <note xml:id="cal-v1-n000001" facs="#facs_50_r_94" target="#cal-v1-p000001" place="margin-right"><lb facs="#facs_50_l_840" n="N001"/><hi rend="italic">Theologiae <lb facs="#facs_50_l_844" n="N002"/>definitio.</hi></note>
+            <p xml:id="cal-v1-b000013" facs="#facs_50_tr_1"><lb facs="#facs_50_tr_1_tl_17" n="N001"/><hi rend="italic">De questione AN SIT, non opus est operosâ <foreign xml:lang="grc">ἐξετασει</foreign>: Verè e<lb facs="#facs_50_tr_1_tl_18" n="N002" break="no"/>nim dari Theologiam praeter </hi>revelationem divinam <hi rend="italic">ceu causam in <lb facs="#facs_50_tr_1_tl_19" n="N003" break="yes" rend="hyphen"/>actu positam <ref type="scripture" n="Matt.16.16-17">Matth. XVI.16,17.</ref> <ref type="scripture">1.Cor. II.2,6. seqq.</ref></hi> communis o<lb facs="#facs_50_tr_1_tl_20" n="N004" break="no"/>mnium consensus <hi rend="italic">evincit: quum omnes in eo conveniant, quod sit <lb facs="#facs_50_tr_1_tl_21" n="N005"/>Theologia, etiamsi, quaenam vera sit Theologia, maximè discrepent; <lb facs="#facs_50_tr_1_tl_22" n="N006"/>et quum dentur habitu aliquo Theologiae instructi vel Theologi, quo<lb facs="#facs_50_tr_1_tl_23" n="N007" break="no"/>modo ambiguum esse potest, dari Theologiam?</hi> Peculiarem <hi rend="italic">autem </hi><lb facs="#facs_50_tr_1_tl_24" n="N008"/>disciplinam<hi rend="italic"> eam esse tùm </hi>obiectum peculiare, <hi rend="italic">homo peccator, quà <lb facs="#facs_50_tr_1_tl_25" n="N009"/>aeternùm beari potest, tùm</hi> finis proprius, <hi rend="italic">perductio hominis ad sa<lb facs="#facs_50_tr_1_tl_26" n="N010" break="no"/>lutem aeternam, quam nulla alia disciplina sibi vindicare potest, lu<lb facs="#facs_50_tr_1_tl_27" n="N011" break="no"/>culenter confirmat.</hi> Quid <hi rend="italic">verò</hi> sit <hi rend="italic">Theologia, definitio et causarum <lb facs="#facs_50_tr_1_tl_28" n="N012"/>explicatio docebit.</hi></p>
+            <note xml:id="cal-v1-b000014" facs="#facs_50_r_95" target="#cal-v1-b000013" place="margin-right"><lb facs="#facs_50_l_848" n="N001"/><hi rend="italic">An sit!</hi></note>
+            <p xml:id="cal-v1-p000002"><seg xml:id="cal-v1-b000015" facs="#facs_50_r_64" type="paragraph-fragment"><lb facs="#facs_50_tr_1_tl_29" n="N001"/>A NOMINE <hi rend="italic">ut ordiamur, definitum <foreign xml:lang="grc">θεολογία</foreign>, quod ab</hi> Eth<lb facs="#facs_50_tr_1_tl_30" n="N002" break="no"/>nicis <hi rend="italic">primò usurpatum, teste</hi> Lactantio, <hi rend="italic">sed postmodum à</hi> S. Patri<lb facs="#facs_50_tr_1_tl_31" n="N003" break="no"/>bus <hi rend="italic">huic doctrinae sacro sanctae adhibitum, cuius etiam</hi> concretum</seg> <note xml:id="cal-v1-b000016" facs="#facs_50_r_836" target="#cal-v1-b000015" place="margin-right"><lb facs="#facs_50_l_852" n="N001"/><hi rend="italic">Definitum.</hi></note><note xml:id="cal-v1-b000017" facs="#facs_50_r_13" target="#cal-v1-b000015" place="margin-right"><lb facs="#facs_50_l_856" n="N001"/><hi rend="italic">Etymologiae <lb facs="#facs_50_l_860" n="N002"/>vocis Theolo<lb facs="#facs_50_l_864" n="N003" break="no"/>giae!</hi></note><fw xml:id="cal-v1-b000018" facs="#facs_50_r_35" type="catch" place="bottom"><lb facs="#facs_50_tr_1_tl_32" n="N001"/><foreign xml:lang="grc">θεόλο</foreign>¬</fw><pb xml:id="cal-v1-pb0051" facs="#cal-v1-s0051" n="2"/><fw xml:id="cal-v1-b000019" facs="#facs_51_r_14" type="page-number" place="top"><lb facs="#facs_51_l" n="N001"/>2</fw><fw xml:id="cal-v1-b000020" facs="#facs_51_r_15" type="header" place="top"><lb facs="#facs_51_tr_2_tl_1" n="N001"/>Prolegomena</fw><seg xml:id="cal-v1-b000021" facs="#facs_51_r_39" type="paragraph-fragment"><lb facs="#facs_51_tr_2_tl_2" n="N001"/><foreign xml:lang="grc">θεόλογος</foreign> <hi rend="italic">habetur </hi>in inscriptione Apocalypseos, <hi rend="italic">Si ETYMON <lb facs="#facs_51_tr_2_tl_3" n="N002"/>spectes, originem habet</hi> à <foreign xml:lang="grc">λὸγῳ περὶ του θεοῦ</foreign>, <hi rend="italic">quia obiectum considera<lb facs="#facs_51_tr_2_tl_4" n="N003" break="no"/>tionis praecipuum agnoscit DEUM, non verò</hi> <foreign xml:lang="grc">à λὸγῳ του θεοῦ</foreign>, <hi rend="italic">quasi sit <lb facs="#facs_51_tr_2_tl_5" n="N004"/>ipsum</hi> DEI verbum, <hi rend="italic">quod principium est Theologiae, et malè confun<lb facs="#facs_51_tr_2_tl_6" n="N005" break="no"/>ditur à</hi> Sohnio <hi rend="italic">cum ipsâ Theologia. Sic et</hi> <foreign xml:lang="grc" rend="continued">ὀντολοία, πνεuματο λο</foreign><lb facs="#facs_51_tr_2_tl_7" n="N006" break="no"/><foreign xml:lang="grc" rend="continued">γία, φυσιολογία</foreign> <hi rend="italic">nuncupantur, ratione nominis</hi> ob obiecto <hi rend="italic">petitâ, <lb facs="#facs_51_tr_2_tl_8" n="N007"/>non à causâ Efficiente</hi>. Astrologia <hi rend="italic">non est </hi>astrorum sermo; <hi rend="italic">sed </hi><lb facs="#facs_51_tr_2_tl_9" n="N008"/>de astris. <hi rend="italic">Unde et</hi> <foreign xml:lang="grc">θεολογεῖν</foreign> de Deo disserere <hi rend="italic">à Graecis adhiberi <lb facs="#facs_51_tr_2_tl_10" n="N009"/>consuevit. Exponitur à quibusdam </hi>Dei-loquium, <hi rend="italic">at rectiùs re<lb facs="#facs_51_tr_2_tl_11" n="N010" break="no"/>tinetur nomen Theologiae, quod usu iam frequentatum est apud <lb facs="#facs_51_tr_2_tl_12" n="N011"/>Latinos.</hi></seg></p>
+            <note xml:id="cal-v1-b000022" facs="#facs_51_tr_1" target="#cal-v1-b000023" place="margin-left"><lb facs="#facs_51_tr_1_tl_1" n="N001"/><hi rend="italic">Synonymia</hi></note>
+            <p xml:id="cal-v1-b000023" facs="#facs_51_tr_2"><lb facs="#facs_51_tr_2_tl_13" n="N001"/><hi rend="italic">II. Quod ad SYNONYMA, vocatur</hi> in Vet. Testamen<lb facs="#facs_51_l_25" n="N002" break="no"/>to. <foreign xml:lang="he">דַרְכֵי יְהוַה</foreign> <hi rend="italic">viae Domini</hi>, item <foreign xml:lang="he">עֵדתַיו</foreign> <hi rend="italic">testimonia eius</hi>, è Psal. <lb facs="#facs_51_l_83" n="N003"/>CXIX. nec non <foreign xml:lang="he">אַמְרַת יְהוָה</foreign> <hi rend="italic">Eloquium Domini; Ebraeis</hi> dicitur <lb facs="#facs_51_l_118" n="N004"/><foreign xml:lang="he">חָכְמַת אֱמוּנָה</foreign> <hi rend="italic">sapientia fidei</hi>, vel etiam absolutè <foreign xml:lang="he">אֱמוּנֶה</foreign>, uti e<lb facs="#facs_51_l_145" n="N005" break="no"/>am vocat <hi rend="italic">R. Don Ben. Abarbinel</hi>, subintellige vocem <foreign xml:lang="he">סֶפֶר</foreign> quasi <lb facs="#facs_51_tr_2_tl_18" n="N006"/>dicas <hi rend="italic">liber fidei</hi>. In Nov. Test. vocantur <foreign xml:lang="grc">γνῶσις τῆς σωτηρίας</foreign> co<lb facs="#facs_51_tr_2_tl_19" n="N007" break="no"/>gnitio salutis è Luc. I.77. <foreign xml:lang="grc">ἐπίγνωσις ἀληθείας τῆς κατ´ ευσέβειαν </foreign><lb facs="#facs_51_tr_2_tl_20" n="N008"/>cognitio veritatis, quae est secundum pietatem è Tit. I.1. Via Do<lb facs="#facs_51_tr_2_tl_21" n="N009" break="no"/>mini <hi rend="italic">vel</hi> <foreign xml:lang="grc">κατήχησις</foreign> <hi rend="italic">et informatio de viâ Domini ex</hi> Act. XIIX. <lb facs="#facs_51_tr_2_tl_22" n="N010"/>26. forma doctrinae, è Rom. VI.17. forma sanorum verborum è <lb facs="#facs_51_tr_2_tl_23" n="N011"/>2.Tim. I.13. <hi rend="italic">Vocant quoque, nonnulli</hi> eloquia Dei è Roman. III.2. 1. <lb facs="#facs_51_tr_2_tl_24" n="N012"/>Petr. IV.11. Ebr. V.12. <hi rend="italic">Aliis dicitur Theosophia, vel etiam</hi> Theo<lb facs="#facs_51_tr_2_tl_25" n="N013" break="no"/>gnosia vel <foreign xml:lang="grc">θεοδιδασκαλία</foreign> <hi rend="italic">è 1.Thess. IV.9.</hi> <foreign xml:lang="grc">θεοσέβεια</foreign> <hi rend="italic">è 1.Tim. II.10. </hi><lb facs="#facs_51_tr_2_tl_26" n="N014"/><foreign xml:lang="grc">θεοφροσλύνη</foreign> etc. Amesius eam vocat <foreign xml:lang="grc">θεοζοῒαν</foreign> et <foreign xml:lang="grc">θεουργίαν</foreign> c.1. Medul. <lb facs="#facs_51_tr_2_tl_27" n="N015"/><hi rend="italic">Theol. S.13.</hi> Latini solent eam designare voce <hi rend="italic">fidei, Religionis</hi> (ab <lb facs="#facs_51_tr_2_tl_28" n="N016"/>obiecto) <hi rend="italic">institutionis de fide, studii Sacri, Systematis Theologici etc:</hi></p>
+            <note xml:id="cal-v1-b000024" facs="#facs_51_r_37" target="#cal-v1-b000025" place="margin-left"><lb facs="#facs_51_tr_1_tl_2" n="N001"/><hi rend="italic">Homonymia</hi></note>
+            <p xml:id="cal-v1-b000025" facs="#facs_51_r_38" part="I"><lb facs="#facs_51_tr_2_tl_29" n="N001"/><hi rend="italic">III. Quantum ad HOMONYMIAM, denotat</hi> (1) impro<lb facs="#facs_51_tr_2_tl_30" n="N002" break="no"/>priè <hi rend="italic">falsam Theologiam</hi>, Gentilium, <hi rend="italic">vel</hi> haereticorum, propriè <hi rend="italic">au<lb facs="#facs_51_tr_2_tl_31" n="N003" break="no"/>tem</hi> veram: et haec (2) <hi rend="italic">vel</hi> <foreign xml:lang="grc">ἀρχέτυπος</foreign> <hi rend="italic">est</hi>, Substantialis infinita, <lb facs="#facs_51_tr_2_tl_32" n="N004"/>et Exemplaris, <hi rend="italic">quae in Deo</hi>, Matth. XI.26. 1.Cor. II.11. <hi rend="italic">vel</hi> <foreign xml:lang="grc">ἔκτυπος</foreign>, <lb facs="#facs_51_tr_2_tl_33" n="N005"/>accidentalis, finita, <hi rend="italic">et ab illâ expressa, quae in creaturis intellectu<lb facs="#facs_51_tr_2_tl_34" n="N006" break="no"/>alibus reperitur, (3) Haec verò alia est </hi>in Christo, <hi rend="italic">alia</hi> in Angelis,</p>
+            <fw xml:id="cal-v1-b000026" facs="#facs_51_r" type="catch" place="bottom"><lb facs="#facs_51_tr_2_tl_35" n="N001"/><hi rend="italic">alia</hi></fw>
+          </div>
+        </div>
+        <div xml:id="cal-v1-d0006" type="chapter" n="II">
+          <div xml:id="cal-v1-d0007" type="excerpt">
+            <pb xml:id="cal-v1-pb0198" facs="#cal-v1-s0198" n="149"/>
+            <fw xml:id="cal-v1-b000027" facs="#facs_198_r_57" type="header" place="top"><lb facs="#facs_198_tr_1_tl_1" n="N001"/>Judaicâ.</fw>
+            <fw xml:id="cal-v1-b000028" facs="#facs_198_r_58" type="page-number" place="top"><lb facs="#facs_198_tr_1_tl_2" n="N001"/>149</fw>
+            <p xml:id="cal-v1-p000003" part="M"><seg xml:id="cal-v1-b000029" facs="#facs_198_tr_1" type="paragraph-fragment"><lb facs="#facs_198_tr_1_tl_5" n="N001"/>Sanhedr. c. Helec) Conf. <hi rend="italic">Matth. XXI.5. </hi>(18) Qui multas passio<lb facs="#facs_198_tr_1_tl_6" n="N002" break="no"/>nes, contemtum, iniurias, sarcasmos, plagas subiit Es. LIII. (<hi rend="italic">R. <lb facs="#facs_198_tr_1_tl_7" n="N003"/>Mos. Hardasch. Genes. I.3. c.XXIV.67. et in libr. Sanhedrim c. Helec. <lb facs="#facs_198_tr_1_tl_8" n="N004"/><persName cert="low">R. Aben Ezr</persName> in <ref type="scripture" n="Isa.52.13">Es. LII.13.</ref></hi> agnoscit, <hi rend="italic">Magistros Ebraeorum cap. LIII. <lb facs="#facs_198_tr_1_tl_9" n="N005"/>de Messiâ exponere) Psal.</hi> XXII.7. (Midrasch Tillim, <hi rend="italic">Ps.</hi> LXIX. <lb facs="#facs_198_tr_1_tl_10" n="N006"/>10. Conf. Historia Evangelica passim de Christi passionibus, et <lb facs="#facs_198_tr_1_tl_11" n="N007"/><hi rend="italic">Luc.</hi> XIIX.32. (19) Qui colaphis coedi, flagellari, conspui vo<lb facs="#facs_198_tr_1_tl_12" n="N008" break="no"/>luit <hi rend="italic">Es.</hi> L.6,7. Conf. <hi rend="italic">Luc.</hi> XIIX.32. (20) Qui manibus et pedibus <lb facs="#facs_198_tr_1_tl_13" n="N009"/>perforatis crucifixus et transfossus fuit <hi rend="italic">Psal.</hi> XXII.17. <hi rend="italic">seqq. Zach. </hi><lb facs="#facs_198_tr_1_tl_14" n="N010"/>XII.10. (vid. <hi rend="italic">l. Sulla cap. Hachahil charnischa, et Bereschith Rab<lb facs="#facs_198_tr_1_tl_16" n="N011" break="no"/>ba in Gen.</hi> XXIIX.10.) Conf. <hi rend="italic">Matth.</hi> XXVII. <hi rend="italic">Joh.</hi> XIX. (21) Cu<lb facs="#facs_198_tr_1_tl_17" n="N012" break="no"/>ius vestimenta divisa, et pallium per sortem distributum in pas<lb facs="#facs_198_tr_1_tl_18" n="N013" break="no"/>sione: <hi rend="italic">Psal.</hi> XXII.10. Conf. <hi rend="italic">Matth.</hi> XXVII.35. <hi rend="italic">Joh.</hi> XIX.23. (22) <lb facs="#facs_198_tr_1_tl_19" n="N014"/>Qui in cruce inter latrones numeratus <hi rend="italic">Esa.</hi> LIII.12. Conf. <hi rend="italic">Marc. </hi><lb facs="#facs_198_tr_1_tl_20" n="N015"/>XV.28. (23) In passione aceto et felle potatus <hi rend="italic">Psal.</hi> LXIX.22. <lb facs="#facs_198_tr_1_tl_21" n="N016"/>(Vid. <hi rend="italic">Midrasch Ruth. II.14.) </hi>Conf. <hi rend="italic">Matth.</hi> XXVII.<hi rend="italic">48.</hi> (14) Ex<lb facs="#facs_198_tr_1_tl_22" n="N017" break="no"/>clamavit <hi rend="italic">Deus meus, Deus meus, quare me deseruisti Ps.</hi> XXII.1. <lb facs="#facs_198_tr_1_tl_23" n="N018"/>Conf. Matth. XXVII.46. (25) Moriturus in cruce Spîritum su<lb facs="#facs_198_tr_1_tl_25" n="N019" break="no"/>um Deo commendavit <hi rend="italic">Es.</hi> LIII.8,10. <hi rend="italic">Dan.</hi> IX.26. <hi rend="italic">Psal.</hi> XXXI.6. <lb facs="#facs_198_tr_1_tl_26" n="N020"/>Conf. <hi rend="italic">Luc.</hi> XXIII.46. (26) Cuius tempore in coelo et terra, sole <lb facs="#facs_198_tr_1_tl_27" n="N021"/>et lunâ magna prodigia fuere <hi rend="italic">Joel. II.28. (R. David Kimchi </hi>in h. <lb facs="#facs_198_tr_1_tl_28" n="N022"/>l.) Conf. <hi rend="italic">Matth.</hi> XXVII. <hi rend="italic">Marc.</hi> XV. <hi rend="italic">Luc.</hi> XXIII de terrae motu, a<lb facs="#facs_198_tr_1_tl_29" n="N023" break="no"/>pertione sepulcrorum, scissione petrarum, diruptione veli spon<lb facs="#facs_198_tr_1_tl_30" n="N024" break="no"/>taneâ, et Ecclipsi solis universali, de quibus etiam è <hi rend="italic">Thallo, Phle<lb facs="#facs_198_tr_1_tl_31" n="N025" break="no"/>gonte, Traliano, Archivis Romanis </hi>testimonia vid. apud <hi rend="italic">Tertull. </hi><lb facs="#facs_198_tr_1_tl_32" n="N026"/>in Apol. <hi rend="italic">Origenem </hi>tract. 35. in Matth. et adversus Cels. <hi rend="italic">Euseb</hi>. in <lb facs="#facs_198_tr_1_tl_33" n="N027"/>Chron. <hi rend="italic">Hieron</hi>. in Habac. c.III. (27) Qui sepultus corruptio<lb facs="#facs_198_tr_1_tl_34" n="N028" break="no"/>nem non vidit Es. LIII.9 Ps. XVI.9,10. (<hi rend="italic">R. Moses Hadarsch</hi>. in Ps. <lb facs="#facs_198_tr_1_tl_35" n="N029"/>XLIX.10. <hi rend="italic">hic versus</hi>, inquit, <hi rend="italic">dictus est de Rege Messiâ, qui morie<lb facs="#facs_198_tr_1_tl_36" n="N030" break="no"/>tur, ut redimat Patres, et postea vivet in aeternum, nec videbit <lb facs="#facs_198_tr_1_tl_37" n="N031"/>torruptionem</hi>) Conf. <hi rend="italic">Matth.</hi> XXVII.60. <hi rend="italic">Act.</hi> II.27. <hi rend="italic">c.</hi>XIII.36. (28) <lb facs="#facs_198_tr_1_tl_38" n="N032"/>Qui morte suâ expiavit peccata, et sacrificium factus est pro <lb facs="#facs_198_tr_1_tl_39" n="N033"/>peccatis <hi rend="italic">Esa.</hi> LIII.<hi rend="italic">10. Dan.</hi> IX.<hi rend="italic">24. Conf. Eph. V.2. 1.Petr.</hi> II.<hi rend="italic">24.</hi> (29) <lb facs="#facs_198_tr_1_tl_40" n="N034"/>Qui tertio die à mortuis resurrexit, <hi rend="italic">Hos.</hi> VI.2. (De Messia expo</seg><fw xml:id="cal-v1-b000030" facs="#facs_198_r_51" type="catch" place="bottom"><lb facs="#facs_198_tr_1_tl_41" n="N001"/>nitur</fw><pb xml:id="cal-v1-pb0199" facs="#cal-v1-s0199" break="no" n="150"/><fw xml:id="cal-v1-b000031" facs="#facs_199_r" type="page-number" place="top"><lb facs="#facs_199_tr_1_tl_2" n="N001"/>150</fw><fw xml:id="cal-v1-b000032" facs="#facs_199_r_13" type="header" place="top"><lb facs="#facs_199_tr_1_tl_1" n="N001"/>De Religione</fw><seg xml:id="cal-v1-b000033" facs="#facs_199_tr_1" type="paragraph-fragment"><lb facs="#facs_199_tr_1_tl_3" n="N001" break="no"/>nitur <hi rend="italic">l. Mechilt</hi>. in Ps. XXX.6. et à <hi rend="italic">R. Mos. Hadarschan </hi>in Genes. <lb facs="#facs_199_tr_1_tl_4" n="N002"/>XXII.4. Conf. <hi rend="italic">Matth</hi>. XXIIX. <hi rend="italic">Marc</hi>. XVI. <hi rend="italic">Luc</hi>. XXIV. <hi rend="italic">Joh</hi>. XX. <hi rend="italic">et <lb facs="#facs_199_tr_1_tl_5" n="N003"/>Josephus l.</hi>XIIX.c.4. de resurrectione Christi testans. (30) Qui <lb facs="#facs_199_tr_1_tl_6" n="N004"/>in coelum ascendit <hi rend="italic">Ps.</hi> LXIIX.9. Conf. <hi rend="italic">Eph.</hi> IV.8. (31) Consedit <lb facs="#facs_199_tr_1_tl_7" n="N005"/>ad dextram Dei <hi rend="italic">Ps.</hi> CX.1. (<hi rend="italic">R. Mos. Hadarsch.</hi> in Gen. XIIX.1. addu<lb facs="#facs_199_tr_1_tl_8" n="N006" break="no"/>cit <hi rend="italic">R. Berachin </hi>de Messia id exponentem. Adde <hi rend="italic">Midrasch Til<lb facs="#facs_199_tr_1_tl_9" n="N007" break="no"/>lim </hi>in Ps. XIIX.36. et <hi rend="italic">in Ps. II.7.) </hi>Conf. <hi rend="italic">Marc. XVI. </hi>(32) Qui tùm <lb facs="#facs_199_tr_1_tl_10" n="N008"/>dona accepit pro hominibus, ut Spiritus S. effunderetur <hi rend="italic">Psalm. </hi><lb facs="#facs_199_tr_1_tl_11" n="N009"/>XXIIX.9. <hi rend="italic">Joel. II.28,29. Zach.</hi> XI.<hi rend="italic">10.</hi> Conf. <hi rend="italic">Act.</hi> II. <hi rend="italic">Eph. IV.8.</hi> (33) <lb facs="#facs_199_tr_1_tl_12" n="N010"/>Qui baptismum in remissionem peccatorum tùm instituit <hi rend="italic">Ez. </hi><lb facs="#facs_199_tr_1_tl_13" n="N011"/>XXXVI.25. (de Messia id exponitur in <hi rend="italic">Bereschith Ketannah in <lb facs="#facs_199_tr_1_tl_14" n="N012"/>Gen.</hi> XLIX.<hi rend="italic">11.) Zach.</hi> XIII.1. Conf. <hi rend="italic">Matth.</hi> XXIIX.<hi rend="italic">19.</hi> (34) Qui <lb facs="#facs_199_tr_1_tl_15" n="N013"/>populo suo offendiculo, <hi rend="italic">Es.</hi> IIX.I7. c.LII.13. cap. LIII.1. Conf. <lb facs="#facs_199_tr_1_tl_16" n="N014"/><hi rend="italic">Matth.</hi> XIII.35 <hi rend="italic">Marc. </hi>VI.3. Luc. IV.<hi rend="italic">22.</hi> 1.<hi rend="italic">Cor.</hi> I.23. et 35. ab Archi<lb facs="#facs_199_tr_1_tl_17" n="N015" break="no"/>tectis spiritualibus reprobatus <hi rend="italic">Psalm.</hi> CXIIX.22. (de Messiâ ex<lb facs="#facs_199_tr_1_tl_19" n="N016" break="no"/>ponit <hi rend="italic">Targum et Raschi </hi>in Mich. V.2.) Conf. <hi rend="italic">Matth.</hi> XXII.44. <lb facs="#facs_199_tr_1_tl_20" n="N017"/><hi rend="italic">Act.</hi> IV.11. (36) Ad cuius beneficia et regnum vocatae sunt gen<lb facs="#facs_199_tr_1_tl_21" n="N018" break="no"/>tes <hi rend="italic">Esa.</hi> II.2. c.XI.10. <hi rend="italic">Psal</hi>. CXVII.1. <hi rend="italic">Hos</hi>. II.23. Itemque <hi rend="italic">Gen.</hi> XVII. <lb facs="#facs_199_tr_1_tl_22" n="N019"/>5. <hi rend="italic">Zach</hi>. II.2. (quae loca cum sequentibus <hi rend="italic">Jer.</hi> XXXI.27. <hi rend="italic">Ezech. </hi><lb facs="#facs_199_tr_1_tl_24" n="N020"/>XXXIV.3I. <hi rend="italic">Zach.</hi> IIX.10. <hi rend="italic">Esa.</hi> LVII.19. <hi rend="italic">Zach.</hi> IX.10. <hi rend="italic">Prov.</hi> XIV.34. <lb facs="#facs_199_tr_1_tl_25" n="N021"/>de gentium conversione exponit <hi rend="italic">Talmud </hi>in Biccurim) <hi rend="italic">Esai. </hi><lb facs="#facs_199_tr_1_tl_26" n="N022"/>LXVII.3. <hi rend="italic">Esai.</hi> XLV.12. c.XLIX.6. <hi rend="italic">Jer.</hi> XXIII.6. <hi rend="italic">Soph.</hi> III.9. (quae <lb facs="#facs_199_tr_1_tl_27" n="N023"/>de conversione gentium explicantur in <hi rend="italic">Bereschith Rabba in Gen. </hi><lb facs="#facs_199_tr_1_tl_28" n="N024"/>XLII.44.) adde et <hi rend="italic">Psal</hi>. CX. et <hi rend="italic">Midrasch Tillim in h. l. </hi>Conf. <hi rend="italic">Rom. <lb facs="#facs_199_tr_1_tl_29" n="N025"/>XV.</hi> etc. Lapidem illum Dan. II.45. Messiam esse <hi rend="italic">R. Levi Ben <lb facs="#facs_199_tr_1_tl_30" n="N026"/>Gerson</hi>, eumque regna coetera absumturum suo regno <hi rend="italic">R. Salomo, <lb facs="#facs_199_tr_1_tl_31" n="N027"/><persName>R. Aben Ezra</persName>, et R. Saadin </hi>agnoscunt. Denique (37) qui non <lb facs="#facs_199_tr_1_tl_32" n="N028"/>homo tantum verus est, sed Deus in unitate personae, Redemtor <lb facs="#facs_199_tr_1_tl_33" n="N029"/>et Salvator hominum, quae de Messiâ aliàs è V.T. demonstran<lb facs="#facs_199_tr_1_tl_34" n="N030" break="no"/>tur. Conf. Joh. I.1. Rom. IX.5. 1.Tim. III.16. etc. Ea omnia de <lb facs="#facs_199_tr_1_tl_35" n="N031"/>Jesu Nazareno, è locis, quae hîc conferri iussimus, constant, <lb facs="#facs_199_tr_1_tl_36" n="N032"/>pleraque etiam ab ipsis Judaeis negari de ipso haud possunt, nisi <lb facs="#facs_199_tr_1_tl_37" n="N033"/>omnem historiam in dubium vocare velint; unde invictè con<lb facs="#facs_199_tr_1_tl_38" n="N034" break="no"/>cluditur, JESUM esse Messiam: adeoque religionem iudaicam</seg></p>
+            <fw xml:id="cal-v1-b000034" facs="#facs_199_r_71" type="catch" place="bottom"><lb facs="#facs_199_tr_1_tl_39" n="N001"/>mo¬</fw>
+          </div>
+          <div xml:id="cal-v1-d0008" type="excerpt">
+            <pb xml:id="cal-v1-pb0275" facs="#cal-v1-s0275" n="226"/>
+            <fw xml:id="cal-v1-b000035" facs="#facs_275_tr_1738706608" type="page-number" place="top"><lb facs="#facs_275_tr_1738706608_tl_1" n="N001"/>226</fw>
+            <fw xml:id="cal-v1-b000036" facs="#facs_275_tr_1738706609" type="header" place="top"><lb facs="#facs_275_tr_1738706609_tl_1" n="N001"/>De Syncretismo</fw>
+            <note xml:id="cal-v1-b000037" facs="#facs_275_tr_1738706610" target="#cal-v1-b000038" place="margin-left"><lb facs="#facs_275_l" n="N001"/><hi rend="italic">De Colloquio <lb facs="#facs_275_tr_1738706610_tl_1" n="N002"/>Lipsiensi.</hi></note>
+            <p xml:id="cal-v1-b000038" facs="#facs_275_tr_1738706607" part="F"><lb facs="#facs_275_tr_1738706607_tl_1" n="N001"/><hi rend="italic">Anno 1575.</hi> se quoque animitus amplecti, suamque confessio<lb facs="#facs_275_tr_1738706607_tl_2" n="N002" break="no"/>nem tùm quasi sepultam habuerint, ut libertate religionis cum <lb facs="#facs_275_tr_1738706607_tl_3" n="N003"/>nostris fruerentur, non receperunt tamen eosdem Orthodoxi <lb facs="#facs_275_tr_1738706607_tl_4" n="N004"/>in fidei communionem, quin potius confessione suâ Germani<lb facs="#facs_275_tr_1738706607_tl_5" n="N005" break="no"/>câ <hi rend="italic">omnes Sacramentarios veteres et novos</hi> reprobare, nec cum il<lb facs="#facs_275_tr_1738706607_tl_6" n="N006" break="no"/>lis in fide coalescere velle, testati sint: <hi rend="italic">Picardi</hi> quoque mox <lb facs="#facs_275_tr_1738706607_tl_7" n="N007"/>contraria dogmata contra fidem datam sparsêre, <hi rend="italic">Anno 1575</hi>. et <lb facs="#facs_275_tr_1738706607_tl_8" n="N008"/>ubi latibula tuta acquisivissent, confessionem suam in Germa<lb facs="#facs_275_tr_1738706607_tl_9" n="N009" break="no"/>niâ excudi curaverunt, unde et <hi rend="italic">in ministerio</hi>, et <hi rend="italic">in Consistorio</hi>, <lb facs="#facs_275_tr_1738706607_tl_10" n="N010"/>religionis respectu, <hi rend="italic">discrimen maximum in Bohemiâ servatum, <lb facs="#facs_275_tr_1738706607_tl_11" n="N011"/>D. Hoê</hi> testatur in <hi rend="italic">Iren. Hutteri c.18. In colloquio Lipsiensi</hi> tenta<lb facs="#facs_275_tr_1738706607_tl_12" n="N012" break="no"/>ta quidem, autoribus <hi rend="italic">Calvinianis</hi>, fuit concordia, sed non per<lb facs="#facs_275_tr_1738706607_tl_13" n="N013" break="no"/>fecta; et quanquam in articulis plerisque Aug. Confessioni <lb facs="#facs_275_tr_1738706607_tl_14" n="N014"/>se accedere profiterentur Reformati, mansêre tamen dissensio<lb facs="#facs_275_tr_1738706607_tl_15" n="N015" break="no"/>nes praecipuae in articulis <hi rend="italic">de personâ Christi, praedestinatione, et <lb facs="#facs_275_tr_1738706607_tl_16" n="N016"/>S. Coenâ</hi>; nec omnimodum tùm consensum, sed eiusmodi Syn<lb facs="#facs_275_tr_1738706607_tl_17" n="N017" break="no"/>cretismum solum intendisse Reformatos, quâ salvâ sententia<lb facs="#facs_275_tr_1738706607_tl_18" n="N018" break="no"/>rum discrepantiâ neutra alteram condemnet, è <hi rend="italic">Bergii</hi> <foreign xml:lang="de" rend="continued">Un</foreign><lb facs="#facs_275_tr_1738706607_tl_19" n="N019" break="no"/><foreign xml:lang="de" rend="continued">terscheid und Vergleich</foreign> <hi rend="italic">q.45. num. 3.</hi> videre est; quem tamen ab <lb facs="#facs_275_tr_1738706607_tl_20" n="N020"/>Ecclesiis nostris nunquam impetrârunt; quibus praeiudicare <lb facs="#facs_275_tr_1738706607_tl_21" n="N021"/>isto colloquio nostrates minimè tùm ullo pacto propositum <lb facs="#facs_275_tr_1738706607_tl_22" n="N022"/>habebant: Vid. <hi rend="italic">Dn. D. Hoê</hi> in oracul. Dudon. Conf. <hi rend="italic">de Collo<lb facs="#facs_275_tr_1738706607_tl_23" n="N023" break="no"/>quio Marpurgensi, Concordiâ Witeberg. et consensu Sendomir. D. <lb facs="#facs_275_tr_1738706607_tl_24" n="N024"/>Hutterus</hi> in Irenico Anti-Par. et <hi rend="italic">D. Sigmart.</hi> in admonit. contra <lb facs="#facs_275_tr_1738706607_tl_25" n="N025"/>Pareum; itemque <hi rend="italic">Hist. A. Confess. Kirchneri, Chemnitii et Selnec<lb facs="#facs_275_tr_1738706607_tl_26" n="N026" break="no"/>ceri</hi>, ut et <hi rend="italic">Critic. sac. p.113. seqq.</hi></p>
+            <note xml:id="cal-v1-b000039" facs="#facs_275_tr_1738706606" target="#cal-v1-b000040" place="margin-left"><lb facs="#facs_275_tr_1738706606_tl_1" n="N001"/><hi rend="italic">De Epistol. <lb facs="#facs_275_tr_1738706606_tl_2" n="N002"/>Lutheri ad <lb facs="#facs_275_tr_1738706606_tl_3" n="N003"/>Helvet.</hi></note>
+            <p xml:id="cal-v1-b000040" facs="#facs_275_tr_1738706605"><lb facs="#facs_275_tr_1738706605_tl_1" n="N001"/>(3) <hi rend="italic">Epistola Lutheri ad Helvet.</hi> testatur, <hi rend="italic">concordiam cum <lb facs="#facs_275_tr_1738706605_tl_2" n="N002"/>illis perfectam non fuisse</hi>, cum roget, <hi rend="italic">ut in id incumbant, quo Con<lb facs="#facs_275_tr_1738706605_tl_3" n="N003" break="no"/>cordia ad finem optatum perducatur:</hi> Vid. <hi rend="italic">Critic. sacer p.132. seqq. </hi><lb facs="#facs_275_tr_1738706605_tl_4" n="N004"/>quos ita amicè tùm tractavit, quòd ipsorum nomine Bucerus <lb facs="#facs_275_tr_1738706605_tl_5" n="N005"/>sese orthodoxè declarârit. At cum <hi rend="italic">Helvetii</hi> declarationem <lb facs="#facs_275_tr_1738706605_tl_6" n="N006"/>eius recipere nollent, neque ab erroribus desisterent, non potuit <lb facs="#facs_275_tr_1738706605_tl_7" n="N007"/>hostes veritatis, ut amicos tractare.</p>
+            <fw xml:id="cal-v1-b000041" facs="#facs_275_tr_1738706604" type="catch" place="bottom"><lb facs="#facs_275_tr_1738706604_tl_1" n="N001"/>(4) <hi rend="italic">Sub¬</hi></fw>
+            <pb xml:id="cal-v1-pb0276" facs="#cal-v1-s0276" n="227"/>
+            <fw xml:id="cal-v1-b000042" facs="#facs_276_tr_1738706612" type="header" place="top"><lb facs="#facs_276_tr_1738706612_tl_1" n="N001"/>cum Calvinian.</fw>
+            <fw xml:id="cal-v1-b000043" facs="#facs_276_tr_1738706611" type="page-number" place="top"><lb facs="#facs_276_tr_1738706611_tl_1" n="N001"/>227</fw>
+            <p xml:id="cal-v1-b000044" facs="#facs_276_tr_1738706608"><lb facs="#facs_276_tr_1738706608_tl_1" n="N001"/>(4) <hi rend="italic">Subscriptiones Reformatorum</hi>, quà Augustanam con<lb facs="#facs_276_tr_1738706608_tl_2" n="N002" break="no"/>fessionem, <hi rend="italic">fraudulentas</hi> esse, non <hi rend="italic">sinceras</hi>, <hi rend="italic">oratione valedictoriâ <lb facs="#facs_276_tr_1738706608_tl_3" n="N003"/>Regiomonti Anno 1643</hi>. habità ostendimus: Intelligunt namque <lb facs="#facs_276_tr_1738706608_tl_4" n="N004"/>vel <hi rend="italic">variatam</hi> confessionem, quae à Philippo, autoritate privatâ <lb facs="#facs_276_tr_1738706608_tl_5" n="N005"/>corrupta fuit: vel <hi rend="italic">invariatam</hi> (cui et <hi rend="italic">Bergius</hi> subscribere non <lb facs="#facs_276_tr_1738706608_tl_6" n="N006"/>dubitat) <hi rend="italic">ex mente Philippi</hi> acceptam; non quam, cum exhibe<lb facs="#facs_276_tr_1738706608_tl_7" n="N007" break="no"/>retur, sed quam postmodum, cum in Calvinianas partes pro<lb facs="#facs_276_tr_1738706608_tl_8" n="N008" break="no"/>penderet, fovebat: non verò <hi rend="italic">ex mente Ecclesiarum nostrarum</hi>, <lb facs="#facs_276_tr_1738706608_tl_9" n="N009"/>quarum nomine exhibita fuit: uti <hi rend="italic">Theodor. Beza</hi> confessioni <lb facs="#facs_276_tr_1738706608_tl_10" n="N010"/>August. se subscribere paratum, testatus est literis ad Dudith: <lb facs="#facs_276_tr_1738706608_tl_11" n="N011"/><hi rend="italic">sicut eam Philippus interpretatus est</hi>, vel <hi rend="italic">iuxta propriam interpre<lb facs="#facs_276_tr_1738706608_tl_12" n="N012" break="no"/>tationem</hi>, prouti <hi rend="italic">piam ac congruentem ipsi iudicant S. literis</hi>, ut <lb facs="#facs_276_tr_1738706608_tl_13" n="N013"/><hi rend="italic">Calvinus</hi> Epist. ad Mart. Scalish. et <hi rend="italic">Ludov. Crocius</hi> Apolog. pro <lb facs="#facs_276_tr_1738706608_tl_14" n="N014"/>August. Confess. disp. 1. th.11. <hi rend="italic">se subscribere velle</hi> profitentur: <lb facs="#facs_276_tr_1738706608_tl_15" n="N015"/>quo sensu <hi rend="italic">Ecclesias Palatinas, Hassiacas, Wetteravias et Bremen<lb facs="#facs_276_tr_1738706608_tl_16" n="N016" break="no"/>sem</hi> eam recipere: docet Crocius disp. 2. th. 13. At ludificato<lb facs="#facs_276_tr_1738706608_tl_17" n="N017" break="no"/>ria est ea subscriptio, perinde uti <hi rend="italic">Hier. Zanchius</hi> in miscell. pro<lb facs="#facs_276_tr_1738706608_tl_18" n="N018" break="no"/>fessus est, <hi rend="italic">se ad eundem modum et sensum illum recipere Aug. Con<lb facs="#facs_276_tr_1738706608_tl_19" n="N019" break="no"/>fessionem, quemadmodum illam agnosceret piam, secus verò mini<lb facs="#facs_276_tr_1738706608_tl_20" n="N020" break="no"/>mè: agnoscere autem piam, si ita intelligatur, quemadmodum ipse <lb facs="#facs_276_tr_1738706608_tl_21" n="N021"/>explicat.</hi></p>
+            <note xml:id="cal-v1-b000045" facs="#facs_276_tr_1738706607" target="#cal-v1-b000044" place="margin-right"><lb facs="#facs_276_tr_1738706607_tl_1" n="N001"/><hi rend="italic">Quomodo <lb facs="#facs_276_tr_1738706607_tl_2" n="N002"/>Reformati <lb facs="#facs_276_tr_1738706607_tl_3" n="N003"/>August. Con<lb facs="#facs_276_l" n="N004" break="no"/>fess. subscri<lb facs="#facs_276_tr_1738706607_tl_4" n="N005" break="no"/>bant.</hi></note>
+            <p xml:id="cal-v1-b000046" facs="#facs_276_tr_1738706609"><lb facs="#facs_276_tr_1738706609_tl_1" n="N001"/>Collatio confessionum Reformatarum cum Augu<lb facs="#facs_276_tr_1738706609_tl_2" n="N002" break="no"/>stanâ non consensum, sed dissensum indicat, quemadmodum <lb facs="#facs_276_tr_1738706609_tl_3" n="N003"/>per <hi rend="italic">decem</hi> articulos August. Confess. <hi rend="italic">et XXXI</hi>. controversias <lb facs="#facs_276_tr_1738706609_tl_4" n="N004"/>liquidò demonstravimus praefat. in Criticum sacrum dedica<lb facs="#facs_276_tr_1738706609_tl_5" n="N005" break="no"/>toriâ, adversus Joh. Crocium, qui ad hunc diem usque nihil ad <lb facs="#facs_276_tr_1738706609_tl_6" n="N006"/>collationem illam reponere potuit.</p>
+            <note xml:id="cal-v1-b000047" facs="#facs_276_tr_1738706606" target="#cal-v1-b000046" place="margin-right"><lb facs="#facs_276_tr_1738706606_tl_1" n="N001"/><hi rend="italic">An consenti<lb facs="#facs_276_tr_1738706606_tl_2" n="N002" break="no"/>at A. C. cum <lb facs="#facs_276_tr_1738706606_tl_3" n="N003"/>Confess. Re<lb facs="#facs_276_tr_1738706606_tl_4" n="N004" break="no"/>format.</hi></note>
+            <p xml:id="cal-v1-b000048" facs="#facs_276_tr_1738706603" part="I"><lb facs="#facs_276_tr_1738706603_tl_1" n="N001"/>(6) <hi rend="italic">S. Augustino</hi> iniuriam faciunt, qui eum è <hi rend="italic">Calvinianis. </hi><lb facs="#facs_276_tr_1738706603_tl_3" n="N002"/>et cum illis, <hi rend="italic">absoluti decreti praedestinationis Patronum</hi> faciunt <lb facs="#facs_276_tr_1738706603_tl_4" n="N003"/><hi rend="italic">Calixtus, Drejerus</hi> <foreign xml:lang="de">Erörterung</foreign> p.347. <hi rend="italic">Latermannus</hi> Exercit. de <lb facs="#facs_276_tr_1738706603_tl_5" n="N004"/>praedest. th.15. Exclusit ille <hi rend="italic">fidem</hi> in praedestinatione, sed <hi rend="italic">Pela<lb facs="#facs_276_tr_1738706603_tl_6" n="N005" break="no"/>gianam, ex libero arbitrio prognatam</hi>, et ubi agit de <hi rend="italic">peculiari gra <lb facs="#facs_276_tr_1738706603_tl_7" n="N006"/>tiae specie, voluntate consequenti quibusdam negatâ</hi>, non negavit <lb facs="#facs_276_tr_1738706603_tl_8" n="N007"/><hi rend="italic">universalem Dei gratiam:</hi> Ubi de <hi rend="italic">specialibus casibus in dispensa¬</hi></p>
+            <note xml:id="cal-v1-b000049" facs="#facs_276_tr_1738706605" target="#cal-v1-b000048" place="margin-right"><lb facs="#facs_276_tr_1738706605_tl_1" n="N001"/><hi rend="italic">An Augu<lb facs="#facs_276_tr_1738706605_tl_2" n="N002" break="no"/>stin. absolutae <lb facs="#facs_276_tr_1738706605_tl_3" n="N003"/>praedestina<lb facs="#facs_276_tr_1738706605_tl_4" n="N004" break="no"/>tionis patro<lb facs="#facs_276_tr_1738706605_tl_5" n="N005" break="no"/>nus fuerit?</hi></note>
+            <fw xml:id="cal-v1-b000050" facs="#facs_276_tr_1738706604" type="catch" place="bottom"><lb facs="#facs_276_tr_1738706604_tl_1" n="N001"/><hi rend="italic">tione</hi></fw>
+          </div>
+        </div>
+      </div>
+      <div xml:id="cal-v1-d0009" type="untranscribed">
+        <pb xml:id="cal-v1-pb0929" facs="#cal-v1-s0929"/>
+        <space extent="1" unit="page"/>
+      </div>
+    </body>
+    <back>
+      <div xml:id="cal-v1-d0010" type="index" n="II">
+        <pb xml:id="cal-v1-pb1296" facs="#cal-v1-s1296"/>
+        <fw xml:id="cal-v1-b000051" facs="#facs_1296_r" type="header" place="top"><lb facs="#facs_1296_l" n="N001"/>Dictorum.</fw>
+        <ab xml:id="cal-v1-b000052" facs="#facs_1296_r_2" type="index-column"><lb facs="#facs_1296_l_7" n="N001"/><seg type="index-entry" n="2">c.XII.10. alii Prophetia etc: p.399. </seg><lb facs="#facs_1296_l_11" n="N002"/><seg type="index-entry" n="1">2.COR.</seg> <seg type="index-entry" n="2">III.3. in corde exarata p.533 </seg><lb facs="#facs_1296_l_15" n="N003"/><seg type="index-entry" n="2">Ibid. v.6. Litera occidit p.533. </seg><lb facs="#facs_1296_l_19" n="N004"/><seg type="index-entry" n="2">c.VI.14. Nolite iugum ducere p.1000. </seg><lb facs="#facs_1296_l_23" n="N005"/><seg type="index-entry" n="2">c.XI.6. Imperitus sermone p.575. </seg><lb facs="#facs_1296_l_27" n="N006"/><seg type="index-entry" n="2" rend="continued">c.XII.2. Num fuerit in corpore etc: </seg><lb facs="#facs_1296_l_31" n="N007"/><seg type="index-entry" n="2" rend="continued">p.298. </seg><lb facs="#facs_1296_l_35" n="N008"/><seg type="index-entry" n="1">GAL.</seg> <seg type="index-entry" n="2">I.</seg><seg type="index-entry" n="3">7. Subvertere Evangelium p.797. </seg><lb facs="#facs_1296_l_39" n="N009"/><seg type="index-entry" n="3" rend="continued">v.8. Praeter id, quod praedicatum </seg><lb facs="#facs_1296_l_43" n="N010"/><seg type="index-entry" n="3" rend="continued">est. p.613.</seg>  <lb facs="#facs_1296_l_47" n="N011"/><seg type="index-entry" n="2">c.II.</seg><seg type="index-entry" n="3" rend="continued">2. Ut colloquerer de Evangelio </seg><lb facs="#facs_1296_l_51" n="N012"/><seg type="index-entry" n="3" rend="continued">etc. p.398.</seg>  <lb facs="#facs_1296_l_55" n="N013"/><seg type="index-entry" n="3" rend="continued">v.21. Si per legem iustitia, Christus </seg><lb facs="#facs_1296_l_59" n="N014"/><seg type="index-entry" n="3" rend="continued">frustrà mortuus est p.1063. </seg><lb facs="#facs_1296_l_63" n="N015"/><seg type="index-entry" n="2">c.V.9. Modicum fermentum p.799,883. </seg><lb facs="#facs_1296_l_67" n="N016"/><seg type="index-entry" n="1">EPH.</seg> <seg type="index-entry" n="2">V.11. Surge, qui dormis etc: p.1054. </seg><lb facs="#facs_1296_l_71" n="N017"/><seg type="index-entry" n="1">PHIL.</seg> <seg type="index-entry" n="2">III.1. Eadem vobis scribere p.537 </seg><lb facs="#facs_1296_l_75" n="N018"/><seg type="index-entry" n="1">COL.</seg> <seg type="index-entry" n="2">II.8. Seducat per Philos: p.72. </seg><lb facs="#facs_1296_l_79" n="N019"/><seg type="index-entry" n="2">c.IV.16. Laodiceâ p.723. </seg><lb facs="#facs_1296_l_83" n="N020"/><seg type="index-entry" n="1">2.THESS.</seg> <seg type="index-entry" n="2" rend="continued">II.15. Tenete traditiones </seg><lb facs="#facs_1296_l_87" n="N021"/><seg type="index-entry" n="2" rend="continued">p.313.</seg>  <lb facs="#facs_1296_l_91" n="N022"/><seg type="index-entry" n="1">1.TIM.</seg> <seg type="index-entry" n="2" rend="continued">III.15. Columna et Firmamen</seg><lb facs="#facs_1296_l_95" n="N023" break="no"/><seg type="index-entry" n="2" rend="continued">tum e p.418.</seg>  <lb facs="#facs_1296_l_99" n="N024"/><seg type="index-entry" n="2" rend="continued">c.VI.3,4,5. Si quis aliud doceat </seg><lb facs="#facs_1296_l_103" n="N025"/><seg type="index-entry" n="2" rend="continued">etc: p.882.</seg></ab>
+        <ab xml:id="cal-v1-b000053" facs="#facs_1296_r_3" type="index-column"><lb facs="#facs_1296_l_107" n="N001"/><seg type="index-entry" n="1">2.TIM.</seg> <seg type="index-entry" n="2">I.13. Depositum p.314. </seg><lb facs="#facs_1296_l_111" n="N002"/><seg type="index-entry" n="2">c.II.2. Quae audivisti à me p.314. </seg><lb facs="#facs_1296_l_115" n="N003"/><seg type="index-entry" n="2">c.III.</seg><seg type="index-entry" n="3">15. Instituere ad salutem p.318. </seg><lb facs="#facs_1296_l_119" n="N004"/><seg type="index-entry" n="3" rend="continued">v.16. omnis Scriptura divinitus </seg><lb facs="#facs_1296_l_123" n="N005"/><seg type="index-entry" n="3" rend="continued">inspirata etc: p.563,617. </seg><lb facs="#facs_1296_l_127" n="N006"/><seg type="index-entry" n="2">c.IV.13. Adfer Penulam p.560. </seg><lb facs="#facs_1296_l_131" n="N007"/><seg type="index-entry" n="1">TIT.</seg> <seg type="index-entry" n="2">I.12. Propheta ipsorum p.275. </seg><lb facs="#facs_1296_l_135" n="N008"/><seg type="index-entry" n="1">EBR.</seg> <seg type="index-entry" n="2" rend="continued">I.1. Novissimis diebus per Filium </seg><lb facs="#facs_1296_l_139" n="N009"/><seg type="index-entry" n="2" rend="continued">p.347. </seg><lb facs="#facs_1296_l_143" n="N010"/><seg type="index-entry" n="2">c.IV.12. Vivus sermo Dei p.686,708. </seg><lb facs="#facs_1296_l_147" n="N011"/><seg type="index-entry" n="2" rend="continued">c.V.2. Fundamentum de paenitentia </seg><lb facs="#facs_1296_l_151" n="N012"/><seg type="index-entry" n="2" rend="continued">etc. p.247,248,249. </seg><lb facs="#facs_1296_l_155" n="N013"/><seg type="index-entry" n="1">2.PETR.</seg> <seg type="index-entry" n="2">I.</seg><seg type="index-entry" n="3" rend="continued">20. Nulla Prophetia est pri</seg><lb facs="#facs_1296_l_159" n="N014" break="no"/><seg type="index-entry" n="3" rend="continued">vatae interpretationis p.470,664. </seg><lb facs="#facs_1296_l_163" n="N015"/><seg type="index-entry" n="3">v.21. agitati à SS. p.545,555. </seg><lb facs="#facs_1296_l_167" n="N016"/><seg type="index-entry" n="2">c.III.16. Quaedam difficilia p.639. </seg><lb facs="#facs_1296_l_171" n="N017"/><seg type="index-entry" n="1">1.JOH.</seg> <seg type="index-entry" n="2">II.23. Unctio p.357. </seg><lb facs="#facs_1296_l_175" n="N018"/><seg type="index-entry" n="2">c.IV.</seg><seg type="index-entry" n="3">1. Probate Spiritus p.399. </seg><lb facs="#facs_1296_l_179" n="N019"/><seg type="index-entry" n="3">v.3. Anti Christus est p.292. </seg><lb facs="#facs_1296_l_183" n="N020"/><seg type="index-entry" n="3" rend="continued">v.9. Omnis qui recedit etc. p.882. </seg><lb facs="#facs_1296_l_187" n="N021"/><seg type="index-entry" n="3" rend="continued">seq: </seg><lb facs="#facs_1296_l_191" n="N022"/><seg type="index-entry" n="1">2.JOH.</seg> <seg type="index-entry" n="2" rend="continued">V.12. Multa haberem scribere </seg><lb facs="#facs_1296_l_195" n="N023"/><seg type="index-entry" n="2" rend="continued">p.315. </seg><lb facs="#facs_1296_l_199" n="N024"/><seg type="index-entry" n="1">JUD.</seg> <seg type="index-entry" n="2">v.14. Enoch prophetavit p.721. </seg><lb facs="#facs_1296_l_203" n="N025"/><seg type="index-entry" n="1">APOC.</seg> <seg type="index-entry" n="2" rend="continued">XXII.18. Si quis apposuerit etc: </seg><lb facs="#facs_1296_l_207" n="N026"/><seg type="index-entry" n="2" rend="continued">p.613.</seg></ab>
+      </div>
+      <div xml:id="cal-v1-d0011" type="index" n="III">
+        <head xml:id="cal-v1-b000054" facs="#facs_1296_r_4" type="chapter-heading"><lb facs="#facs_1296_l_211" n="N001"/>Index III. Autorum <lb facs="#facs_1296_l_215" n="N002"/>Quorum Sententiae Adducuntur.</head>
+        <ab xml:id="cal-v1-b000055" facs="#facs_1296_r_5" type="index-column"><lb facs="#facs_1296_l_219" n="N001"/><seg type="index-letter">A </seg><lb facs="#facs_1296_l_223" n="N002"/><seg type="index-entry" n="1"><hi rend="italic"><persName>Aben Ezra</persName></hi></seg> <seg type="index-entry" n="2">de Messiâ <ref type="page" target="#cal-v1-b000029">p.149</ref> </seg><lb facs="#facs_1296_l_227" n="N003"/><seg type="index-entry" n="1"><hi rend="italic">Abrabanaël</hi></seg> <seg type="index-entry" n="2" rend="continued">de nomine Theologiae p. </seg><lb facs="#facs_1296_l_231" n="N004"/><seg type="index-entry" n="2" rend="continued">2.</seg> <seg type="index-entry" n="2">septimanis Daniëlis p.146.</seg></ab>
+        <ab xml:id="cal-v1-b000056" facs="#facs_1296_r_6" type="index-column"><lb facs="#facs_1296_l_235" n="N001"/><seg type="index-entry" n="1"><hi rend="italic">Jac. Acontius</hi></seg> <seg type="index-entry" n="2">de articulis fidei p.123. </seg><lb facs="#facs_1296_l_239" n="N002"/><seg type="index-entry" n="2">Symbolo communi pag. 207,853. </seg><lb facs="#facs_1296_l_243" n="N003"/><seg type="index-entry" n="2">creditu necessariis p.780.</seg> <seg type="index-entry" n="2" rend="continued">concor</seg><lb facs="#facs_1296_l_247" n="N004" break="no"/><seg type="index-entry" n="2" rend="continued">dia Christianâ p.858,907.</seg></ab>
+        <fw xml:id="cal-v1-b000057" facs="#facs_1296_r_8" type="catch" place="bottom"><lb facs="#facs_1296_l_255" n="N001"/><hi rend="italic">Josephus</hi></fw>
+      </div>
+      <div xml:id="cal-v1-d0012" type="errata">
+        <pb xml:id="cal-v1-pb1340" facs="#cal-v1-s1340"/>
+        <head xml:id="cal-v1-b000058" facs="#facs_1340_r" type="chapter-heading"><lb facs="#facs_1340_l" n="N001"/>Errata <lb facs="#facs_1340_l_7" n="N002"/>Quae actutùm sese oculis obiecêre, ita corrigantur.</head>
+        <ab xml:id="cal-v1-b000059" facs="#facs_1340_r_9" type="errata-column"><lb facs="#facs_1340_l_11" n="N001"/><seg type="index-entry" n="1">p.<hi rend="italic">9</hi>.</seg> <seg type="index-entry" n="2">sub fin. l. <foreign xml:lang="grc">ἀνώτερα</foreign></seg> <seg type="index-entry" n="1">p.<hi rend="italic">18</hi>.</seg> <seg type="index-entry" n="2" rend="continued">lin: <hi rend="italic">26</hi>. l. <hi rend="italic">coli </hi></seg><lb facs="#facs_1340_l_15" n="N002"/><seg type="index-entry" n="2" rend="continued">pro <hi rend="italic">soli</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">19</hi>.</seg> <seg type="index-entry" n="2">l. ult. l. <hi rend="italic">deturpata</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">25</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l. </seg><lb facs="#facs_1340_l_19" n="N003"/><seg type="index-entry" n="2" rend="continued"><hi rend="italic">20</hi>. l. <hi rend="italic">aut </hi>pro <hi rend="italic">ut</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">35</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">5</hi>. leg. <hi rend="italic">et frui</hi>.</seg> <seg type="index-entry" n="1" rend="continued">p. </seg><lb facs="#facs_1340_l_23" n="N004"/><seg type="index-entry" n="1" rend="continued"><hi rend="italic">37</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">10</hi>. l. <hi rend="italic">absurdus</hi>.</seg> <seg type="index-entry" n="1">p.<hi rend="italic">39</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">9</hi>. l. termino</seg><lb facs="#facs_1340_l_27" n="N005" break="no"/><seg type="index-entry" n="2" rend="continued">rum praescriptione et</seg> <seg type="index-entry" n="1">p.<hi rend="italic">43</hi>.</seg> <seg type="index-entry" n="2" rend="continued">ad marg. l. </seg><lb facs="#facs_1340_l_31" n="N006"/><seg type="index-entry" n="2" rend="continued">genus <hi rend="italic">Theologiae</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">57</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">7. Thomas</hi> dele</seg><lb facs="#facs_1340_l_35" n="N007" break="no"/><seg type="index-entry" n="2" rend="continued">atur</seg> <seg type="index-entry" n="2">l.<hi rend="italic">7</hi>. l. <hi rend="italic">Toletanus</hi>.</seg> <seg type="index-entry" n="1">p.<hi rend="italic">66</hi>.</seg> <seg type="index-entry" n="2" rend="continued"><unclear xml:id="cal-v1-err-l" reason="ambiguous">l</unclear>.<hi rend="italic">12</hi>. pro cor</seg><lb facs="#facs_1340_l_39" n="N008" break="no"/><seg type="index-entry" n="2" rend="continued">pus l. <hi rend="italic">opus</hi></seg> <seg type="index-entry" n="1">p.<hi rend="italic">74</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">7</hi>. pro liberationem </seg><lb facs="#facs_1340_l_43" n="N009"/><seg type="index-entry" n="2" rend="continued">l. <hi rend="italic">libidinum</hi></seg> <seg type="index-entry" n="1">p.<hi rend="italic">82</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">5</hi>. l. <hi rend="italic">Chrastovius</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">82</hi>. </seg><lb facs="#facs_1340_l_47" n="N010"/><seg type="index-entry" n="2">l.<hi rend="italic">21</hi>. l. <hi rend="italic">Pontificum </hi>pro <hi rend="italic">Pontificiorum</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1" rend="continued">p. </seg><lb facs="#facs_1340_l_51" n="N011"/><seg type="index-entry" n="1" rend="continued"><hi rend="italic">90.</hi></seg> <seg type="index-entry" n="2">l.<hi rend="italic">18</hi>. l. <hi rend="italic">telis</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1"><seg type="index-entry" n="1">p.<hi rend="italic">150</hi></seg>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">22.</hi> pro <hi rend="italic">Esa</hi>. leg. <hi rend="italic">Ps</hi>. </seg><lb facs="#facs_1340_l_55" n="N012"/><seg type="index-entry" n="1">p.<hi rend="italic">151</hi>.</seg> <seg type="index-entry" n="2">l. antep. leg. <hi rend="italic">illi</hi></seg> <seg type="index-entry" n="1">p.<hi rend="italic">155</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">16</hi>. l. <hi rend="italic">Protrept</hi>. </seg><lb facs="#facs_1340_l_59" n="N013"/><seg type="index-entry" n="1">p.<hi rend="italic">229</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">4</hi>. quem profligavit</seg>. <seg type="index-entry" n="1">p.<hi rend="italic">307</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">30</hi>. </seg><lb facs="#facs_1340_l_63" n="N014"/><seg type="index-entry" n="2" rend="continued"><hi rend="italic">quo publicatur</hi></seg> <seg type="index-entry" n="1">p.<hi rend="italic">313</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">1. l. Joh. XXI.25. </hi></seg><lb facs="#facs_1340_l_67" n="N015"/><seg type="index-entry" n="2">l.<hi rend="italic">15</hi>. l. <hi rend="italic">non praecisè</hi></seg> <seg type="index-entry" n="1">p.<hi rend="italic">320</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">26. sensu in</hi></seg><lb facs="#facs_1340_l_71" n="N016" break="no"/><hi rend="italic"><seg type="index-entry" n="2" rend="continued">tellectis</seg> </hi><seg type="index-entry" n="1">p.<hi rend="italic">344</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">4</hi>. l. l.<hi rend="italic">10. Alcor. edit. </hi></seg><lb facs="#facs_1340_l_75" n="N017"/><seg type="index-entry" n="2" rend="continued"><hi rend="italic">Schweiger</hi>.</seg> <seg type="index-entry" n="1">p.<hi rend="italic">350</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">27</hi>. l. <hi rend="italic">quin adhuc</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1" rend="continued">p.</seg></ab>
+        <ab xml:id="cal-v1-b000060" facs="#facs_1340_r_10" type="errata-column"><lb facs="#facs_1340_l_79" n="N001"/><seg type="index-entry" n="1" rend="continued"><hi rend="italic"><seg type="index-entry" n="1" rend="continued">366</seg>.</hi></seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">16</hi>. omissa quaedam malèque ex</seg><lb facs="#facs_1340_l_83" n="N002" break="no"/><seg type="index-entry" n="2" rend="continued">pressa: locus integer sic legatur. <foreign xml:lang="grc" rend="continued">τὰ </foreign></seg><lb facs="#facs_1340_l_87" n="N003"/><foreign xml:lang="grc" rend="continued"><seg type="index-entry" n="2" rend="continued">τῆς ἡμετέρας παιδεὶας ἐστιν ἀνωτὲρω </seg></foreign><lb facs="#facs_1340_l_91" n="N004"/><seg type="index-entry" n="2" rend="continued"><foreign xml:lang="grc" rend="continued">τῆς κοσμικῆς καταλήψεως</foreign>, inqult </seg><lb facs="#facs_1340_l_95" n="N005"/><seg type="index-entry" n="2" rend="continued"><hi rend="italic">Tatianus advers. gentes</hi>: <foreign xml:lang="grc" rend="continued">ὐπὲρ νοῦν ὑπὲρ </foreign></seg><lb facs="#facs_1340_l_99" n="N006"/><foreign xml:lang="grc" rend="continued"><seg type="index-entry" n="2" rend="continued">λόγον υπὲρ κατάληψιν κτιστῆς φύσεως </seg></foreign><lb facs="#facs_1340_l_103" n="N007"/><seg type="index-entry" n="2" rend="continued"><foreign xml:lang="grc" rend="continued">τὰ ἡμέτερα</foreign> ait <hi rend="italic">Justin</hi>.</seg> <seg type="index-entry" n="1">p.<hi rend="italic">382</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">1</hi>. l. <hi rend="italic">si</hi></seg><lb facs="#facs_1340_l_107" n="N008" break="no"/><hi rend="italic"><seg type="index-entry" n="2" rend="continued">quidem ipsum Christum</seg> </hi><seg type="index-entry" n="1">p.<hi rend="italic">415</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">27. de </hi></seg><lb facs="#facs_1340_l_111" n="N009"/><hi rend="italic"><seg type="index-entry" n="2" rend="continued">Labigne</seg> </hi><seg type="index-entry" n="1">p.<hi rend="italic">417</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">26. Es. LIX.21</hi>.</seg> <seg type="index-entry" n="1">p.<hi rend="italic">575</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l. </seg><lb facs="#facs_1340_l_115" n="N010"/><hi rend="italic"><seg type="index-entry" n="2" rend="continued">30. 2.Cor. XI.</seg> </hi><seg type="index-entry" n="1">p.<hi rend="italic">629</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">13. vel totus</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">632</hi>. </seg><lb facs="#facs_1340_l_119" n="N011"/><seg type="index-entry" n="2">l.<hi rend="italic">2. Ps. XIX.9.</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">633</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">24. Bellarminus </hi></seg><lb facs="#facs_1340_l_123" n="N012"/><hi rend="italic"><seg type="index-entry" n="2" rend="continued">sermonem esse</seg> </hi><seg type="index-entry" n="1">p.<hi rend="italic">722</hi>.</seg> <seg type="index-entry" n="2">pen. <hi rend="italic">2.Par. IX.29. </hi></seg><lb facs="#facs_1340_l_127" n="N013"/><seg type="index-entry" n="1">p.<hi rend="italic">823</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">1. Marc. XVI</hi>.</seg> <seg type="index-entry" n="1">p.<hi rend="italic">654</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">1. senten</hi></seg><lb facs="#facs_1340_l_131" n="N014" break="no"/><hi rend="italic"><seg type="index-entry" n="2" rend="continued">tiam</seg> </hi><seg type="index-entry" n="1">p.<hi rend="italic">695</hi>.</seg> <seg type="index-entry" n="2">l.<hi rend="italic">5. Embdenses</hi></seg><hi rend="italic"> </hi><seg type="index-entry" n="1">p.<hi rend="italic">783</hi>.</seg> <seg type="index-entry" n="2" rend="continued">l.<hi rend="italic">16</hi>. </seg><lb facs="#facs_1340_l_135" n="N015"/><seg type="index-entry" n="2" rend="continued"><hi rend="italic">Pragens</hi></seg>. Reliqua (non enim vacabat <lb facs="#facs_1340_l_139" n="N016"/>totum opus relegere) pro candore <lb facs="#facs_1340_l_143" n="N017"/>suo emendabit Lector.</ab>
+        <ab xml:id="cal-v1-b000061" facs="#facs_1340_r_11" type="closing"><lb facs="#facs_1340_l_147" n="N001"/>S.D.G.</ab>
+      </div>
+    </back>
+  </text>
+</TEI>

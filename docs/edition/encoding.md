@@ -60,7 +60,7 @@ Use `@ref`, `@target` or `@ana` as the chosen element allows. Keep a local autho
 
 ## Recognition and review
 
-Generate candidates from printed indexes, curated aliases, citation grammars, morphological analysis and model suggestions. Perform span detection, identification of the referent and classification of its role as separate tasks. Include ambiguous names and plausible nonmatches in training and evaluation. Route candidates to a reviewer with the image, surrounding paragraph and alternatives. Mark accepted, rejected, deferred or superseded. Keep probability separate from editorial confidence. Publish reviewed links by default with a stated scope. Recheck affected spans whenever text or authority identities change.
+Use [AI for named entity recognition and linking](enrichment.md) as part of normal processing after human transcription. Supply printed indexes, curated aliases, citation grammars, morphological analysis and surrounding passages as evidence. Perform span detection, identification of the referent and classification of its role as separate tasks. Include ambiguous names and plausible nonmatches in training and evaluation. Route candidates to a reviewer with the image, surrounding paragraph and alternatives. Mark accepted, rejected, deferred or superseded. Keep probability separate from editorial confidence. Publish reviewed links by default with a stated scope. Recheck affected spans whenever text or authority identities change.
 
 Validate every ID, target, page sequence, language, required source and responsibility. Compare the full text before and after transformation by source line, with documented exclusions. Spot-check print, plain text, search and HTML for lost text, doubled choices, wrong order and joined words.
 

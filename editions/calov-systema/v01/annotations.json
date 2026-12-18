@@ -1,0 +1,690 @@
+{
+  "status": "candidate",
+  "run": {
+    "id": "calov-v01-ner-001",
+    "agent": "OpenAI Codex (GPT-6, interactive)",
+    "date": "2026-12-18",
+    "method": "AI-assisted file processing, named entity recognition and contextual linking against the human transcription. Selected examples across the pilot, reconciled against the version 1 packet. Coverage is partial. No external identities verified or human decisions recorded in this run.",
+    "input": {
+      "work": "calov-systema",
+      "volume": 1,
+      "snapshot": "calov-v01-pilot-1",
+      "masterSHA256": "3c1ee91777bbda4dd13745241a07120f691ecc57d67efb7227a1419bc22c82bd",
+      "blocksSHA256": "18970bfe41174b6aaacebb78369c90b823a05242328b8e474039d94524ccffd8",
+      "taskSHA256": "bcc8491693775e053b10cbf65e12c3d1c01a8daacbed1aad2fb11f0754a67f3c"
+    }
+  },
+  "records": [
+    {
+      "id": "theology",
+      "kind": "Concept",
+      "label": "Nature of theology",
+      "info": "Calov identifies theology as a practical habit. The marginal note names this sentence a definition. Compare the account of the word on the next page.",
+      "terms": [
+        [
+          "facs_50_r_18",
+          "Theologia"
+        ],
+        [
+          "facs_50_r_18",
+          "Habitus Practicus"
+        ],
+        [
+          "facs_50_r_94",
+          "Theologiae"
+        ],
+        [
+          "facs_51_r_39",
+          "Theologiae",
+          2
+        ]
+      ],
+      "topics": [
+        [
+          "facs_50_r_18",
+          "main-treatment"
+        ],
+        [
+          "facs_50_tr_1",
+          "main-treatment"
+        ],
+        [
+          "facs_51_r_39",
+          "reference"
+        ]
+      ]
+    },
+    {
+      "id": "revelation",
+      "kind": "Concept",
+      "label": "Divine revelation",
+      "info": "Revelation figures in the definition and in the argument that follows. These inflected forms are linked for comparison.",
+      "terms": [
+        [
+          "facs_50_r_18",
+          "revelatione divinâ"
+        ],
+        [
+          "facs_50_tr_1",
+          "revelationem divinam"
+        ]
+      ]
+    },
+    {
+      "id": "matt",
+      "kind": "Scripture",
+      "label": "Matthew 16:16–17",
+      "info": "The printed range covers two verses. The adjoining reference to 1 Corinthians has an open ending.",
+      "terms": [
+        [
+          "facs_50_tr_1",
+          "Matth. XVI.16,17."
+        ]
+      ],
+      "bible": {
+        "scheme": "pilot",
+        "book": "Matt",
+        "chapter": 16,
+        "first": 16,
+        "last": 17
+      }
+    },
+    {
+      "id": "ibn-ezra",
+      "kind": "Person",
+      "label": "Abraham ibn Ezra",
+      "info": "Index III points to printed page 149 under Aben Ezra. The transcription there has “Aben Ezr”. Check the last letter against the image before deciding on a correction. The following page has the longer form.",
+      "terms": [
+        [
+          "facs_198_tr_1",
+          "Aben Ezr"
+        ],
+        [
+          "facs_199_tr_1",
+          "Aben Ezra"
+        ],
+        [
+          "facs_1296_r_5",
+          "Aben Ezra"
+        ]
+      ]
+    },
+    {
+      "id": "messiah",
+      "kind": "Concept",
+      "label": "Messiah",
+      "info": "The index entry de Messiâ leads to a discussion of Isaiah. The subject link and the identity of the speaker require separate review.",
+      "terms": [
+        [
+          "facs_198_tr_1",
+          "de Messiâ"
+        ],
+        [
+          "facs_1296_r_5",
+          "de Messiâ"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_198_tr_1",
+          "reference"
+        ]
+      ]
+    },
+    {
+      "id": "isa",
+      "kind": "Scripture",
+      "label": "Isaiah 52:13",
+      "info": "The printed citation names Isaiah 52:13. The passage also refers to chapter 53.",
+      "terms": [
+        [
+          "facs_198_tr_1",
+          "Es. LII.13."
+        ]
+      ],
+      "bible": {
+        "scheme": "pilot",
+        "book": "Isa",
+        "chapter": 52,
+        "first": 13,
+        "last": 13
+      }
+    },
+    {
+      "id": "luther",
+      "kind": "Person",
+      "label": "Martin Luther",
+      "info": "A marginal note and the following argument refer to a letter attributed to Luther.",
+      "terms": [
+        [
+          "facs_275_tr_1738706606",
+          "Lutheri"
+        ],
+        [
+          "facs_275_tr_1738706605",
+          "Lutheri"
+        ]
+      ]
+    },
+    {
+      "id": "leipzig",
+      "kind": "Event",
+      "label": "Leipzig colloquy",
+      "info": "The marginal heading refers to a colloquy at Leipzig. Identification of the particular meeting remains open.",
+      "terms": [
+        [
+          "facs_275_tr_1738706610",
+          "Colloquio Lipsiensi"
+        ]
+      ]
+    },
+    {
+      "id": "regiomonti",
+      "kind": "Place",
+      "label": "Königsberg",
+      "info": "Regiomonti occurs in the reference to a farewell address.",
+      "terms": [
+        [
+          "facs_276_tr_1738706608",
+          "Regiomonti"
+        ]
+      ]
+    },
+    {
+      "id": "1643",
+      "kind": "Date",
+      "label": "1643",
+      "info": "The date is attached to the address cited in the passage.",
+      "terms": [
+        [
+          "facs_276_tr_1738706608",
+          "Anno 1643"
+        ]
+      ]
+    },
+    {
+      "id": "augustine",
+      "kind": "Person",
+      "label": "Augustine of Hippo",
+      "info": "Compare the author's reference with the question in the margin. The reference alone does not establish Augustine’s position.",
+      "terms": [
+        [
+          "facs_276_tr_1738706603",
+          "S. Augustino"
+        ],
+        [
+          "facs_276_tr_1738706605",
+          "Augustin."
+        ]
+      ]
+    },
+    {
+      "id": "abraham-calov",
+      "kind": "Person",
+      "label": "Abraham Calov",
+      "info": "The title page and the opening of chapter I both give the author's name in the genitive form Calovi.",
+      "terms": [
+        [
+          "facs_10_tr_1",
+          "Abraham Calovi"
+        ],
+        [
+          "facs_50_r_19",
+          "Abraham Calovi"
+        ]
+      ]
+    },
+    {
+      "id": "wittenberg",
+      "kind": "Place",
+      "label": "Wittenberg",
+      "info": "The imprint gives Witebergae. Compare the abbreviated forms attached to the author's offices on the title page and at the start of chapter I.",
+      "terms": [
+        [
+          "facs_10_tr_1",
+          "Witeberg."
+        ],
+        [
+          "facs_10_r",
+          "Witebergae"
+        ],
+        [
+          "facs_50_r_19",
+          "Witenberg."
+        ]
+      ]
+    },
+    {
+      "id": "1655",
+      "kind": "Date",
+      "label": "1655",
+      "info": "The year MDCLV belongs to the imprint of this volume.",
+      "terms": [
+        [
+          "facs_10_r",
+          "Anno MDCLV"
+        ]
+      ]
+    },
+    {
+      "id": "eternal-salvation",
+      "kind": "Concept",
+      "label": "Eternal salvation",
+      "info": "The definition names eternal salvation as the end to which a person is to be led through faith. The next paragraph returns to it as the distinctive end of this discipline.",
+      "terms": [
+        [
+          "facs_50_r_18",
+          "salutem aeternam"
+        ],
+        [
+          "facs_50_tr_1",
+          "salutem aeternam"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_50_r_18",
+          "reference"
+        ],
+        [
+          "facs_50_tr_1",
+          "reference"
+        ]
+      ]
+    },
+    {
+      "id": "archetypal-theology",
+      "kind": "Concept",
+      "label": "Archetypal theology",
+      "info": "In the discussion of homonymy, Calov uses the Greek adjective ἀρχέτυπος for what he describes as infinite and exemplary in God. Compare the contrasting ἔκτυπος in the same sentence.",
+      "terms": [
+        [
+          "facs_51_r_38",
+          "ἀρχέτυπος"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_51_r_38",
+          "main-treatment"
+        ]
+      ]
+    },
+    {
+      "id": "ectypal-theology",
+      "kind": "Concept",
+      "label": "Ectypal theology",
+      "info": "The Greek adjective ἔκτυπος marks the finite counterpart found in intellectual creatures. The passage contrasts this with ἀρχέτυπος.",
+      "terms": [
+        [
+          "facs_51_r_38",
+          "ἔκτυπος"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_51_r_38",
+          "main-treatment"
+        ]
+      ]
+    },
+    {
+      "id": "second-timothy-1-13",
+      "kind": "Scripture",
+      "label": "2 Timothy 1:13",
+      "info": "Calov cites this verse for forma sanorum verborum on page 2. The Scripture index lists the same reference under Depositum and points to page 314, outside this selection.",
+      "terms": [
+        [
+          "facs_51_tr_2",
+          "2.Tim. I.13."
+        ],
+        [
+          "facs_1296_r_3",
+          "2.TIM. I.13."
+        ]
+      ],
+      "bible": {
+        "scheme": "pilot",
+        "book": "2Tim",
+        "chapter": 1,
+        "first": 13,
+        "last": 13
+      }
+    },
+    {
+      "id": "abarbinel",
+      "kind": "Person",
+      "label": "Abarbinel / Abrabanaël",
+      "info": "The author index associates Abrabanaël with the name of theology on page 2. The passage there names R. Don Ben. Abarbinel. The cross-reference supports linking the two spellings provisionally.",
+      "terms": [
+        [
+          "facs_51_tr_2",
+          "R. Don Ben. Abarbinel"
+        ],
+        [
+          "facs_1296_r_5",
+          "Abrabanaël"
+        ]
+      ]
+    },
+    {
+      "id": "ascension-of-christ",
+      "kind": "Event",
+      "label": "Ascension of Christ",
+      "info": "Item 30 describes the ascent into heaven. The final sentence identifies Jesus of Nazareth as the subject of this series of claims.",
+      "terms": [
+        [
+          "facs_199_tr_1",
+          "Qui in coelum ascendit"
+        ]
+      ]
+    },
+    {
+      "id": "ephesians-4-8",
+      "kind": "Scripture",
+      "label": "Ephesians 4:8",
+      "info": "On page 150 the same verse appears in the treatment of the ascension and again in connection with gifts given to people.",
+      "terms": [
+        [
+          "facs_199_tr_1",
+          "Eph. IV.8.",
+          1
+        ],
+        [
+          "facs_199_tr_1",
+          "Eph. IV.8.",
+          2
+        ]
+      ],
+      "bible": {
+        "scheme": "pilot",
+        "book": "Eph",
+        "chapter": 4,
+        "first": 8,
+        "last": 8
+      }
+    },
+    {
+      "id": "1575",
+      "kind": "Date",
+      "label": "1575",
+      "info": "The year occurs twice in the discussion of confessional relations on page 226. These dates alone do not establish the date of the Leipzig colloquy mentioned later.",
+      "terms": [
+        [
+          "facs_275_tr_1738706607",
+          "Anno 1575.",
+          1
+        ],
+        [
+          "facs_275_tr_1738706607",
+          "Anno 1575.",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "marburg-colloquy",
+      "kind": "Event",
+      "label": "Marburg colloquy",
+      "info": "Calov includes the Marburg colloquy in a list of comparisons alongside the Wittenberg concord and the consensus of Sandomierz. This is distinct from the earlier Leipzig reference.",
+      "terms": [
+        [
+          "facs_275_tr_1738706607",
+          "Colloquio Marpurgensi"
+        ]
+      ]
+    },
+    {
+      "id": "confessional-subscription",
+      "kind": "Concept",
+      "label": "Subscription to the Augsburg Confession",
+      "info": "The marginal question asks how the Reformed subscribe to the Augsburg Confession. Calov distinguishes versions of the confession and the senses in which signatories understood it.",
+      "terms": [
+        [
+          "facs_276_tr_1738706608",
+          "Subscriptiones Reformatorum"
+        ],
+        [
+          "facs_276_tr_1738706608",
+          "ea subscriptio"
+        ],
+        [
+          "facs_276_tr_1738706607",
+          "subscribant"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_276_tr_1738706608",
+          "main-treatment"
+        ]
+      ]
+    },
+    {
+      "id": "theodore-beza",
+      "kind": "Person",
+      "label": "Theodore Beza",
+      "info": "Calov refers to Beza’s letter to Dudith while discussing what it meant to subscribe to the Augsburg Confession. This is Calov's report of Beza's position.",
+      "terms": [
+        [
+          "facs_276_tr_1738706608",
+          "Theodor. Beza"
+        ]
+      ]
+    },
+    {
+      "id": "predestination",
+      "kind": "Concept",
+      "label": "Predestination",
+      "info": "A reference among disputed articles on page 226 leads to a fuller discussion of the interpretation of Augustine on page 227. The marginal heading frames the disputed attribution as a question.",
+      "terms": [
+        [
+          "facs_275_tr_1738706607",
+          "praedestinatione"
+        ],
+        [
+          "facs_276_tr_1738706603",
+          "praedestinationis"
+        ],
+        [
+          "facs_276_tr_1738706603",
+          "praedestinatione"
+        ],
+        [
+          "facs_276_tr_1738706605",
+          "praedestinationis"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_275_tr_1738706607",
+          "reference"
+        ],
+        [
+          "facs_276_tr_1738706603",
+          "main-treatment"
+        ]
+      ]
+    },
+    {
+      "id": "knowledge-of-salvation",
+      "kind": "Concept",
+      "label": "Knowledge of salvation",
+      "info": "Calov sets γνῶσις τῆς σωτηρίας alongside cognitio salutis and cites Luke 1:77. This local gloss occurs among names used for theology. The passage alone does not make them equivalent in every context.",
+      "terms": [
+        [
+          "facs_51_tr_2",
+          "γνῶσις τῆς σωτηρίας"
+        ],
+        [
+          "facs_51_tr_2",
+          "cognitio salutis"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_51_tr_2",
+          "reference"
+        ]
+      ]
+    },
+    {
+      "id": "luke-1-77",
+      "kind": "Scripture",
+      "label": "Luke 1:77",
+      "info": "This reference follows the Greek expression for knowledge of salvation and its Latin gloss.",
+      "terms": [
+        [
+          "facs_51_tr_2",
+          "Luc. I.77."
+        ]
+      ],
+      "bible": {
+        "scheme": "pilot",
+        "book": "Luke",
+        "chapter": 1,
+        "first": 77,
+        "last": 77
+      }
+    },
+    {
+      "id": "first-corinthians-2",
+      "kind": "Scripture",
+      "label": "1 Corinthians 2, open range",
+      "info": "The argument for the existence of theology refers to verses 2 and 6 and following. The last verse is unspecified. Leave it out of numeric range searches until the passage can be resolved.",
+      "terms": [
+        [
+          "facs_50_tr_1",
+          "1.Cor. II.2,6. seqq."
+        ]
+      ]
+    },
+    {
+      "id": "augsburg-confession",
+      "kind": "Work",
+      "label": "Augsburg Confession",
+      "info": "Calov distinguishes how subscribers understood the text. The report of Beza’s willingness to subscribe is qualified by his understanding of the confession. Do not infer an actual signature from this sentence.",
+      "terms": [
+        [
+          "facs_276_tr_1738706608",
+          "Augustanam confessionem"
+        ],
+        [
+          "facs_276_tr_1738706607",
+          "August. Confess."
+        ],
+        [
+          "facs_276_tr_1738706609",
+          "August. Confess."
+        ],
+        [
+          "facs_276_tr_1738706606",
+          "A. C."
+        ]
+      ]
+    },
+    {
+      "id": "faith",
+      "kind": "Concept",
+      "label": "Faith",
+      "info": "The opening definition includes per fidem in the description of salvation. On page 227 Calov qualifies the kind of faith at issue when reporting what Augustine excluded. The two passages require distinct interpretation.",
+      "terms": [
+        [
+          "facs_50_r_18",
+          "per fidem"
+        ],
+        [
+          "facs_276_tr_1738706603",
+          "fidem"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_50_r_18",
+          "reference"
+        ],
+        [
+          "facs_276_tr_1738706603",
+          "reference"
+        ]
+      ]
+    },
+    {
+      "id": "grace",
+      "kind": "Concept",
+      "label": "Divine grace",
+      "info": "Calov denies that Augustine rejected universal grace. This is an attribution within an argument that continues beyond the selection.",
+      "terms": [
+        [
+          "facs_276_tr_1738706603",
+          "universalem Dei gratiam"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_276_tr_1738706603",
+          "reference"
+        ]
+      ]
+    },
+    {
+      "id": "synonyms-of-theology",
+      "kind": "Concept",
+      "label": "Names for theology",
+      "info": "The margin marks the treatment of synonyms. The section brings Hebrew, Greek and Latin expressions together. The author index points to this discussion under Abrabanaël.",
+      "terms": [
+        [
+          "facs_51_tr_1",
+          "Synonymia"
+        ],
+        [
+          "facs_51_tr_2",
+          "SYNONYMA"
+        ],
+        [
+          "facs_1296_r_5",
+          "de nomine Theologiae"
+        ]
+      ],
+      "topics": [
+        [
+          "facs_51_tr_2",
+          "main-treatment"
+        ],
+        [
+          "facs_1296_r_5",
+          "reference"
+        ]
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "ezra-page",
+      "kind": "index",
+      "zone": "facs_1296_r_5",
+      "quote": "p.149",
+      "target": "cal-v1-b000029",
+      "reading": "Aben Ezr",
+      "note": "Index III points to Aben Ezra on page 149. The text has the shorter form Aben Ezr."
+    },
+    {
+      "id": "abarbinel-page",
+      "kind": "index",
+      "zone": "facs_1296_r_5",
+      "quote": "p. 2.",
+      "target": "cal-v1-b000023",
+      "reading": "R. Don Ben. Abarbinel",
+      "note": "Index III points to page 2 for the name of theology. The identification of Abrabanaël with Abarbinel is a separate question."
+    },
+    {
+      "id": "psalms-erratum",
+      "kind": "erratum",
+      "zone": "facs_1340_r_9",
+      "quote": "p.150. l.22. pro Esa. leg. Ps.",
+      "target": "cal-v1-b000033",
+      "reading": "Esai. LXVII.3.",
+      "note": "The printed errata direct the reader to change an Isaiah reference to Psalms on page 150, line 22."
+    }
+  ]
+}

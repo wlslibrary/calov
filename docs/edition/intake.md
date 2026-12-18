@@ -4,6 +4,8 @@
 
 This procedure carries forward the WLS Calov and Quenstedt export checklist of 17 December 2026. Use the same steps for each volume and repeat the pilot for each new author. Use the [volume 1 evidence](volume-01.md) for actual filenames and exceptions.
 
+People establish the initial transcription with Transkribus assistance. Once it is exported, use AI to inspect file structures, propose encoding and identify names, references and topics. Use deterministic checks to compare the result to the original. Keep model proposals separate through the [enrichment workflow](enrichment.md).
+
 ## 1. Capture a dated snapshot
 
 1. Record collection and document identifiers, operator, export timestamp and selected versions. Check what “Latest” means for each page, especially those with later machine output. Retain page status, original order, blanks, covers, inserts, preliminaries, indexes, errata and unreviewed leaves.

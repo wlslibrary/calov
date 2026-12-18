@@ -4,6 +4,8 @@
 
 Build two connected research outputs. A **corpus** lets scholars test descriptions of words, grammar, discourse and reasoning. A **public vocabulary and ontology** lets different editions refer to the same entities and concepts, while preserving disagreements over their meanings. The passage, speaker and actual wording are the common evidence.
 
+Use [AI enrichment](enrichment.md) for the first pass at entities, references, terminology, larger semantic units and relationships. Extend this work to linguistic analysis with suitable tools and human evaluation. Keep model proposals, accepted interpretations and the original human transcription separately identifiable in every dataset.
+
 ## Start with a question we can test
 
 On volume 1, printed page 1, the export reads *Theologia est Habitus Practicus …*. The margin names the function of the sentence. Does Calov regularly introduce definitions with a nominative followed by *est* and a genus, then qualify the genus with modifiers and clauses? Do similar constructions also occur in material he rejects?

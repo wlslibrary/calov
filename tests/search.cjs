@@ -1,0 +1,111 @@
+// Run with node tests/search.cjs [--benchmark]. No third-party dependencies.
+"use strict";
+const assert = require("node:assert/strict");
+const original = require("../docs/edition/examples/search-cases.json");
+require("../reader/search.js");
+const {query} = globalThis.CalovSearch;
+const exercise = corpus => {
+  for (const check of original.checks) {
+    const response = query(corpus, check.query);
+    assert.equal(response.hits, check.hits, JSON.stringify(check.query));
+    assert.deepEqual(response.passages, check.passages);
+    assert.equal(response.results.reduce((sum, r) => sum+r.count, 0), check.hits);
+  }
+};
+exercise(original);
+assert.equal(query(original, {lemma:"fides",review:"all"}).hits, 4);
+assert.equal(query(original, {concept:"c-act", review:"all", mode:"mentions"}).hits, 3);
+assert.equal(query(original, {concept:"c-act", review:"all", mode:"either"}).hits, 3);
+assert.equal(query(original, {scripture:"test:Rom.8.1-3",match:"exact"}).hits, 1);
+assert.equal(query(original, {scripture:"other:Rom.8.2"}).hits, 0);
+assert.equal(query(original, {form:"fide",partial:true}).hits, 4);
+assert.equal(query(original, {form:"fide",caseSensitive:true}).hits, 1);
+
+const text = "📖 Theologiæ   ſacrâ. Θεόλογος ﬃ. הָאָרֶץ [a+b]? Aben Ezr · Aben Ezra";
+const passages = [{id:"p1",volume:4,part:"index",text}];
+function slices(form, options = {}) {
+  const response = query({passages}, {form, ...options});
+  return response.results.flatMap(row => row.ranges.map(([a,b]) => text.slice(a,b)));
+}
+assert.deepEqual(slices("theologiae sacra"), []);
+assert.deepEqual(slices("theologiae sacra", {fold:true}), ["Theologiæ   ſacrâ"]);
+assert.deepEqual(slices("sacra", {fold:true}), ["ſacrâ"]);
+assert.deepEqual(slices("ΘΕΌΛΟΓΟΣ"), ["Θεόλογος"]);
+assert.deepEqual(slices("θεολογος", {fold:true}), ["Θεόλογος"]);
+assert.deepEqual(slices("הארץ", {fold:true}), ["הָאָרֶץ"]);
+assert.deepEqual(slices("ffi", {fold:true}), ["ﬃ"]);
+assert.deepEqual(slices("f", {fold:true,partial:true}), ["ﬃ"]);
+assert.deepEqual(slices("[a+b]?"), ["[a+b]?"]);
+assert.deepEqual(slices("Aben Ezr"), ["Aben Ezr"]);
+assert.deepEqual(slices("Aben Ezr", {partial:true}), ["Aben Ezr","Aben Ezr"]);
+assert.deepEqual(slices("  "), []);
+assert.deepEqual(slices("Aben Ezra",{volumes:[]}), []);
+
+const person = {id:"m7",entity:"ibn-ezra",review:"accepted",form:"Aben Ezr"};
+const name = text.lastIndexOf("Aben Ezra");
+passages[0].mentions = [
+  person, {...person},
+  {...person,id:"m8",form:"Aben Ezra",start:name,end:name+9},
+  {...person,id:"m9",review:"rejected"}, {...person,id:"m10",review:"candidate"},
+  {id:"m11",scheme:"test",book:"John",chapter:1,first:50,endChapter:2,last:3,review:"accepted"}
+];
+assert.deepEqual(query({passages}, {entity:person.entity}).results, [
+  {id:"p1",volume:4,count:2,ranges:[[text.indexOf("Aben"),text.indexOf("Aben")+8],[name,name+9]]}
+]);
+assert.equal(query({passages},{entity:person.entity,review:"all"}).hits, 3);
+assert.equal(query({passages},{scripture:"test:John.2.2"}).hits, 1);
+assert.equal(query({passages},{scripture:"test:John.2.4"}).hits, 0);
+assert.equal(query({passages},{scripture:"test:John.1.50-2.3",match:"exact"}).hits, 1);
+
+const extra = {...original,release:"test-2",
+  defaults:{...original.defaults,volumes:[1,2,3,4]},
+  passages:[...original.passages,{id:"test-v4-p1",volume:4,part:"body",text:"Fides."}]};
+assert.equal(query(extra,{form:"fides"}).hits, 2);
+exercise(original);
+console.log(original.checks.length + " handbook cases passed, plus Unicode, entity, scope, citation and snapshot checks.");
+
+if (process.argv.includes("--benchmark")) {
+  const corpus = {passages:[]};
+  for (let volume = 1; volume <= 12; volume++) {
+    for (let n = 0; n < 1000; n++) {
+      const id = volume+"-"+n;
+      corpus.passages.push({id,volume,part:"body",
+        text:"Theologia est habitus practicus. ".repeat(8)+"Fides. "+id,
+        mentions:[{id,form:"Fides",lemma:"fides",review:"accepted"}]});
+    }
+  }
+  console.log("Synthetic in-memory sample: 12 × 1,000 passages, " +
+              corpus.passages.reduce((n,p) => n+p.text.length,0) + " UTF-16 units.");
+  for (const q of [{form:"fides"},{lemma:"fides"},{form:"theologia",fold:true}]) {
+    const trial = () => {
+      const start = performance.now(), {hits} = query(corpus,q);
+      assert.equal(hits, 12000 * (q.fold ? 8 : 1));
+      return performance.now()-start;
+    };
+    trial();
+    const median = Array.from({length:5}, trial).sort((a,b)=>a-b)[2];
+    console.log(JSON.stringify(q), median.toFixed(1)+" ms (median of 5 after warm-up)");
+  }
+}
+// Also test the generated pilot when built locally.
+if (require("node:fs").existsSync(require("node:path").resolve(__dirname, "../dist/passages.json"))) {
+  const pilot = require("../dist/passages.json");
+  const corpus = {passages:pilot.passages.filter(p=>p.part!=="furniture")};
+  assert.equal(query(corpus,{form:"De Messia exponitur",part:"body"}).hits,1);
+  assert.equal(query(corpus,{form:"nitur"}).hits,0);
+  assert.equal(query(corpus,{form:"θεόλογος"}).hits,1);
+  assert.equal(query(corpus,{entity:"ibn-ezra"}).hits,0);
+  assert.equal(query(corpus,{entity:"ibn-ezra",review:"all"}).hits,3);
+  assert.equal(query(corpus,{entity:"ibn-ezra",review:"all",part:"body"}).hits,2);
+  assert.equal(query(corpus,{scripture:"pilot:Matt.16.17",review:"all"}).hits,1);
+  assert.equal(query(corpus,{scripture:"pilot:Matt.16.18",review:"all"}).hits,0);
+  assert.equal(query(corpus,{concept:"theology",mode:"discussion",review:"all"}).hits,3);
+  assert.equal(query(corpus,{concept:"theology",mode:"discussion",role:"main-treatment",review:"all"}).hits,2);
+  assert.equal(query(corpus,{concept:"theology",mode:"discussion",role:"reference",review:"all"}).hits,1);
+  assert.equal(query(corpus,{concept:"theology",mode:"mentions",review:"all"}).hits,4);
+  for(const a of pilot.authorities) {
+    const q=query(corpus,{entity:a.id,review:"all"});
+    assert.equal(q.hits,a.terms.length,a.label);
+  }
+  console.log("Pilot joins, names, coverage, topics and reference ranges verified.");
+}

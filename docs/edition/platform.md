@@ -20,7 +20,7 @@ For the pilot, publish nothing by default. Use a local preview with the actual m
 
 Start with a version-locked Python XML build, a pinned TEI schema and validation tools, semantic HTML, CSS and small browser modules. Try an existing facsimile component on the [pilot pages](volume-01.md). Prefer a component that passes the pane, linking, keyboard and licensing tests. If choosing TEI Publisher, Cambridge or EditionCrafter components, isolate adjustments in conversion or view code. Retain the WLS master and identifiers.
 
-These are **proposed paths** for the next phase. Only the handbook and source package are relevant to this documentation step.
+The [local pilot](pilot.md) implements the core directories below. The shared authority service, project schema and release archive remain planned. The [AI enrichment step](enrichment.md) reads the same versioned text as the reader and keeps proposals outside the master.
 
 | Path | Responsibility |
 | --- | --- |
