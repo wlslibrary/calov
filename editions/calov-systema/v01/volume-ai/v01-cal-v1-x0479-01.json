@@ -1,0 +1,104 @@
+{
+  "packet": "v01-cal-v1-x0479-01",
+  "sha256": "e00d27d0e54c0eb4fd9828b00d44464bf3cd0ecdc0d797130b8cfc8667081058",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0479-01": {
+      "text": "430"
+    },
+    "cal-v1-x0479-02": {
+      "text": "On the Tradition of the Fathers"
+    },
+    "cal-v1-x0479-03": {
+      "text": "Nor can they object that the consensus of the Fathers deserves attention as a principle of faith only in primary questions concerning faith, to the exclusion of secondary ones. This is an empty refuge (κρησφύγετον) and the distinction has no foundation here. How will they demonstrate such a limited, restricted infallibility of the Fathers on questions concerning faith? Then how shall we know for certain whether a question pertains to faith? If with Dreier you assess the rule of faith and articles of belief from the transmission of the creed in the Fathers, its countless variations will keep raising the question whether particular articles listed in diverse summaries or creeds belong to the substance of faith and whose authority we should trust for reports of such summaries.\nWill this not involve circular reasoning? One must learn catholic doctrine from the Fathers, and since patristic consensus is infallible only in what constitutes the substance of faith, one must again learn from it what belongs to that substance. Thus I should believe this is catholic doctrine because the Fathers unanimously transmit it, and again believe the Fathers unanimously transmit these things because they belong to catholic doctrine and disagree on others because they fall outside it. Yet I have no way of knowing what belongs there except from patristic consensus.\nFinally the innovators contradict themselves. Even in our disputes with Calvinists and papists, though they deny these are fundamental, we see them appeal to this secondary principle, indeed in most of their disputes with us too. Conversely when they find patristic consensus against them on certain points they retreat to the claim that it should be pressed as a principle only in fundamental matters, excluding secondary ones. Thus they make a mere game of it. They make a question fundamental whenever they wish and conversely deny it is fundamental when that suits them. Likewise even on secondary questions unrelated to the foundation, whenever it pleases them they resort to patristic consensus"
+    },
+    "cal-v1-x0479-04": {
+      "text": "…thers"
+    },
+    "cal-v1-x0480-01": {
+      "text": "of Five Centuries."
+    },
+    "cal-v1-x0480-02": {
+      "text": "431"
+    },
+    "cal-v1-x0480-03": {
+      "text": "or reject it at will, as one can see from the disputation on the appearances of the Son of God in the Old Testament and others."
+    },
+    "cal-v1-x0480-04": {
+      "text": "As for the particular Calixtine hypothesis that what all patriarchal churches transmit must be received as catholic and apostolic, it is too frivolous to deserve refutation. It is an empty invention without even a plausible reason that the patriarchal churches of Rome, Constantinople, Antioch, Alexandria and Jerusalem, singly or together, have been endowed with the gift and privilege of infallibility. Beyond precedence (πρωτοκλισία) and the authority they once attained in their flourishing days by positive human law or custom, what privilege do these churches have over others in deciding controversies? Calixtus will show this when the papists demonstrate the infallibility of the Roman see. I pass over how those sees even agree in certain errors with Rome or among themselves and teach much that deserves to be counted wholly false and pseudo-apostolic instead of apostolic and catholic. Except for papal infallibility and communion under one kind, the Greeks agree with Rome in most matters, as the Württemberg theologians’ correspondence with the patriarch of Constantinople shows.\nWhat sort of inference leads from the doctrine of a see to that of the whole church, from an apostolic see to apostolic and catholic doctrine? A purely papist one. In matters of faith the truth and falsity of doctrines must be judged by agreement or disagreement with Holy Scripture as the sole norm of faith, independently of the agreement or disagreement of certain sees or churches, Deuteronomy 4:2, 12:32, Psalm 19:5, 8 (Romans 10:18), Isaiah 8:20, Luke 16:29, Galatians 6:16. “The priest makes the chair, the chair does not make the priest,” chapter Multi, distinction 40. “The sons of the saints are those who do their works, not those who occupy their places,” chapter Non est facile, same distinction."
+    },
+    "cal-v1-x0480-05": {
+      "text": "On the consensus of the patriarchal sees."
+    },
+    "cal-v1-x0480-06": {
+      "text": "The innovators’ objections are easily dispelled. (1) Dreier with Calixtus presses those passages, Matthew 16:18, John"
+    },
+    "cal-v1-x0480-07": {
+      "text": "The innovators’ objections. Matthew 16:18."
+    },
+    "cal-v1-x0480-08": {
+      "text": "14"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-sec-fathers",
+      "kind": "Concept",
+      "label": "Consensus of the Fathers",
+      "info": "The evidentiary value of patristic agreement in identifying and interpreting Christian doctrine."
+    },
+    {
+      "id": "ai-sec-patriarchs",
+      "kind": "Concept",
+      "label": "Consensus of patriarchal sees",
+      "info": "The proposed authority of agreement among Rome, Constantinople, Antioch, Alexandria and Jerusalem."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0480-05",
+      "authority": "ai-sec-patriarchs",
+      "form": "consensu sedium Patriarchalium",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0479-03",
+      "authority": "ai-sec-fathers",
+      "role": "main-treatment",
+      "evidence": "Patrum consensum"
+    },
+    {
+      "block": "cal-v1-x0479-03",
+      "authority": "fundamental-articles",
+      "role": "reference",
+      "evidence": "in fundamentalibus"
+    },
+    {
+      "block": "cal-v1-x0479-03",
+      "authority": "infallibility",
+      "role": "main-treatment",
+      "evidence": "restricta Patrum infallibilitas"
+    },
+    {
+      "block": "cal-v1-x0480-04",
+      "authority": "ai-sec-patriarchs",
+      "role": "main-treatment",
+      "evidence": "omnibus Ecclesiis Patriarchalibus"
+    },
+    {
+      "block": "cal-v1-x0480-04",
+      "authority": "infallibility",
+      "role": "reference",
+      "evidence": "dono et privilegio infallibilitatis"
+    },
+    {
+      "block": "cal-v1-x0480-04",
+      "authority": "holy-scripture",
+      "role": "reference",
+      "evidence": "Scripturâ S. cea unicâ fidei normâ"
+    }
+  ]
+}

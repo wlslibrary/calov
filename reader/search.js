@@ -107,9 +107,21 @@
     };
   }
 
+  const included = (item, review) => item.review === "accepted" ||
+    (review === "all" && item.review === "candidate");
+  const exactSpan = (text, m, quote) => Number.isInteger(m.start) && Number.isInteger(m.end) &&
+    m.start >= 0 && m.start < m.end && m.end <= text.length && text.slice(m.start,m.end) === quote;
+
+  // These offsets are in the original reading even when the query is English.
+  // Do not promote a stale quotation or infer its position from a similar phrase.
+  function roleEvidence(source, review, role) {
+    const valid = (source.discourse || []).filter(m =>
+      m.role && (!role || m.role === role) && included(m, review) && exactSpan(source.text,m,m.evidence));
+    return valid.sort((a,b) => a.start - b.start || b.end - a.end);
+  }
+
   function linkedFinder(q, normalize) {
-    const eligible = item => item.review === "accepted" ||
-      (q.review === "all" && item.review === "candidate");
+    const eligible = item => included(item,q.review);
     let matches;
     if (q.lemma) {
       const lemma = normalize(q.lemma.trim());
@@ -125,7 +137,12 @@
         t => eligible(t) && matches(t) && (!q.role || t.role === q.role));
       const ranges = [], ids = new Set();
       if (mode !== "discussion") {
-        for (const m of passage.mentions || []) {
+        // A longer phrase may include a linked word. Keep both searchable
+        // while leaving the original word as the only inline control.
+        const mentions=passage.mentions || [];
+        const candidates=passage.phrases?.length
+          ? mentions.concat(passage.phrases.filter(m=>exactSpan(passage.text,m,m.form))) : mentions;
+        for (const m of candidates) {
           if (!eligible(m) || !matches(m) || ids.has(m.id ?? m)) continue;
           ids.add(m.id ?? m);
           let {start, end} = m;
@@ -146,30 +163,46 @@
     };
   }
 
-  // Supply one selector (form, lemma, concept, entity or scripture) plus scope.
+  // A discourse role filters whole passages. With no other selector, count
+  // each passage once even when several Latin cues support the same role.
   function query(corpus, options) {
     const q = {part:"all", ...corpus.defaults, ...options};
     const volumes = q.volumes ? new Set(q.volumes) : null;
     const normalize = normalizer(q);
-    const literal = typeof q.form === "string" ? literalFinder(q, normalize) : null;
-    const linked = literal ? null : linkedFinder(q, normalize);
+    const roleOnly = !!q.discourse && !(q.form?.trim() || q.lemma || q.concept || q.entity || q.scripture);
+    const literal = !roleOnly && typeof q.form === "string" ? literalFinder(q, normalize) : null;
+    const linked = literal || roleOnly ? null : linkedFinder(q, normalize);
     const results = [];
     let hits = 0;
     for (const passage of corpus.passages) {
       const {id,volume,part,text} = passage;
       if (volumes && !volumes.has(volume)) continue;
       if (q.part !== "all" && q.part !== part) continue;
-      let ranges, count;
-      if (literal) {
+      let ranges, count, evidence, source;
+      if (q.discourse) {
+        source = q.language === "en" ? passage.latin : passage;
+        if (!source || source.id !== id || source.volume !== volume) continue;
+        evidence = roleEvidence(source,q.review,q.discourse);
+        if (!evidence.length) continue;
+      }
+      if (roleOnly) {
+        ranges = q.language === "en" ? [] : evidence.map(m => [m.start,m.end]);
+        count = 1;
+      } else if (literal) {
         ranges = literal(text);
         count = ranges.length;
       } else ({count,ranges} = linked(passage));
       if (count) {
         hits += count;
-        results.push({id, volume, count, ranges});
+        const result = {id, volume, count, ranges};
+        if (evidence) {
+          result.discourse = evidence;
+          if (source.scope) result.scope = source.scope;
+        }
+        results.push(result);
       }
     }
     return {hits, passages:results.map(r => r.id), results};
   }
-  globalThis.CalovSearch = Object.freeze({query, createIndex});
+  globalThis.CalovSearch = Object.freeze({query, createIndex, roleEvidence});
 })();

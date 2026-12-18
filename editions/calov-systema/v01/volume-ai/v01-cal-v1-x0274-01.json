@@ -1,0 +1,126 @@
+{
+  "packet": "v01-cal-v1-x0274-01",
+  "sha256": "df32a9d812f3d584b5d63a676ec387df32b5b00ec472fd9b90dd2a46209a0218",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0274-01": {
+      "text": "with the Calvinists."
+    },
+    "cal-v1-x0274-02": {
+      "text": "225"
+    },
+    "cal-v1-x0274-03": {
+      "text": "führung throughout all parts of the catechism, have demonstrated the disagreement. We showed at length in our work on Calixtine syncretism that this disagreement affects the very substance of faith, going beyond questions surrounding faith. Blessed Dr. Nicolaus Hunnius also demonstrated this in his Diaskepsis."
+    },
+    "cal-v1-x0274-04": {
+      "text": "(2) At the Marburg Colloquy agreement was reached on the remaining articles to the extent that the Zwinglians abandoned heterodoxy and approached orthodoxy, as the proceedings attest. But since they refused to abandon their error concerning the Eucharist, blessed Luther denied them the right hand of brotherhood. How the Zwinglians subsequently restored their former errors is clear even from Zwingli’s confession sent to Augsburg in 1530. As Philip testified to Luther, Zwingli revived his old errors on original sin and the use of the sacraments there in such a way that he seemed quite out of his mind. The same is evident from the separate confession of the four cities presented there. They kept adding new errors to these, especially on predestination and related articles. At Wittenberg concord was reached when Bucer abandoned his error and consented to an orthodox formula, raising similar but vain hopes for the Swiss. But what bearing does this have on the present situation, now that the error about the Holy Supper is vigorously defended and several others have been added on baptism, Christ’s person, predestination, and other matters? The Consensus of Sandomierz concerns only a political alliance within the kingdom of Poland, not a mystical union in faith. There papists and adherents of the Augsburg and Swiss confessions are tolerated and exercise their religion publicly despite continuing differences of faith, religion, and rites, without maintaining mystical communion with one another. Although some at the Colloquy of Thorn in 1645 aimed to put a muzzle on the refutation of error, matters have yet to be brought that far, much less have the dissenting parties received one another as brothers in Christ. In Bohemia likewise the Picards remained distinct from our people in their confessions. And although they testified that the confession presented to Rudolf",
+      "note": "The reference to Rudolf continues with the date 1575 in the following block, although the earlier list names Maximilian. Both readings are retained."
+    },
+    "cal-v1-x0274-05": {
+      "text": "On the Marburg Colloquy."
+    },
+    "cal-v1-x0274-06": {
+      "text": "On the Wittenberg Concord."
+    },
+    "cal-v1-x0274-07": {
+      "text": "On the Consensus of Sandomierz."
+    },
+    "cal-v1-x0274-08": {
+      "text": "On the Bohemian Concord."
+    },
+    "cal-v1-x0274-09": {
+      "text": "In the year"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-hist-communion",
+      "kind": "Concept",
+      "label": "Ecclesial fellowship in doctrine",
+      "info": "Calov asks when confessional agreement permits recognition as brothers and spiritual communion."
+    },
+    {
+      "id": "ai-hist-sandomierz",
+      "kind": "Event",
+      "label": "Consensus of Sandomierz",
+      "info": "Calov discusses whether the agreement in Poland amounted to spiritual or political union."
+    },
+    {
+      "id": "ai-hist-wit-concord",
+      "kind": "Event",
+      "label": "Wittenberg Concord",
+      "info": "Agreement with Bucer appealed to in arguments over confessional reunion."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0274-03",
+      "authority": "ai-nikolaus-hunnius",
+      "form": "Nicol. Hunn.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0274-04",
+      "authority": "zwingli",
+      "form": "Zvinglii",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0274-04",
+      "authority": "melanchthon",
+      "form": "Philippo",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0274-04",
+      "authority": "ai-hist-sandomierz",
+      "form": "Consensus Sendomiriensis",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0274-05",
+      "authority": "marburg-colloquy",
+      "form": "colloquio Marpurg.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0274-06",
+      "authority": "ai-hist-wit-concord",
+      "form": "concorâ. Wittebergens.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0274-07",
+      "authority": "ai-hist-sandomierz",
+      "form": "consensu Sendomiriensi",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0274-03",
+      "authority": "ai-hist-communion",
+      "role": "main-treatment",
+      "evidence": "ipsam fidei substantiam"
+    },
+    {
+      "block": "cal-v1-x0274-04",
+      "authority": "ai-hist-communion",
+      "role": "main-treatment",
+      "evidence": "unionem in fide mysticam"
+    },
+    {
+      "block": "cal-v1-x0274-04",
+      "authority": "lords-supper",
+      "role": "reference",
+      "evidence": "errorem de Eucharistia"
+    },
+    {
+      "block": "cal-v1-x0274-04",
+      "authority": "predestination",
+      "role": "reference",
+      "evidence": "in articulo de praedestinatione"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "packet": "v01-cal-v1-x0625-01",
+  "sha256": "c56cbfe23595b29e3ebdf51714dd0b559a03e80dfc9c52699b60f0d492a382ac",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0625-01": {
+      "text": "576"
+    },
+    "cal-v1-x0625-02": {
+      "text": "Are all the words"
+    },
+    "cal-v1-x0625-03": {
+      "text": "in his gloss. “The apostle,” says blessed Gerhard in his Exegesis on Holy Scripture, ch. 12, §307, “disclaims human eloquence while retaining divine eloquence. He censures those who spoke to win favor, courting human approval in their sermons, coaxing the populace with seductive language and flashy phrases. In place of discourse full of holiness and divine power they offered a speech combed and curled, sprinkled with poppy and sesame, woven of little honeyed balls of words, as Seneca puts it, meanwhile neglecting the kernel of doctrine.” See the learned Flacius’s elegant special discussion of this passage of Paul and his style in the Key, part II, treatise V, fol. 512. “Paul,” he says, “lacked human eloquence but possessed divine eloquence by the gift of the Holy Spirit. He lacked that ambitious, artificial and ostentatious loquacity that decks itself out to excess and flaunts itself like a prostitute. Yet he possessed the weighty and serious gift of speech by which he could explain heavenly things clearly and aptly, the very gift befitting an apostle of Christ.” Compare also our oration on the dignity and excellence of the Epistle to the Hebrews prefixed to the introduction to that epistle. St. Chrysostom, On the Priesthood IV (Works, vol. V, p. 540 in my edition), likewise distinguishes the conjurer’s eloquence, which stuns people when they see weak things lifted up and set on high, from that which has great power to defend the doctrines of truth. Thus we should not look in Paul for Socrates’ smoothness, Demosthenes’ swelling grandeur, Thucydides’ dignity, Plato’s sublimity or the ornament of an alien eloquence. Yet he possesses plain, simple speech conveying matters of the greatest moment and establishing everything most powerfully. He must not be deprived of this greatest ornament and highest praise. Chrysostom shows how by eloquence Paul won victory over adversaries, held Eutychus’s attention far into the night, preached whole days and nights to universal admiration at Thessalonica, Corinth, Ephesus and Rome itself, and was taken by the Lycaonians for Mercury himself. “That they thought Barnabas and Paul gods,” he says, “was due to the signs performed. That they took Paul for Mercury sprang from eloquence rather than signs.” To this effect admirably"
+    },
+    "cal-v1-x0625-04": {
+      "text": "admirably"
+    },
+    "cal-v1-x0626-01": {
+      "text": "divinely inspired?"
+    },
+    "cal-v1-x0626-02": {
+      "text": "577"
+    },
+    "cal-v1-x0626-03": {
+      "text": "speaks Theodore Beza too on 2 Corinthians 11:6. “What then? Was Paul unskilled in speaking and tongue-tied, as Jerome thinks? Following Chrysostom, the most learned Greeks and finally reason itself, I say that though he possessed the native and genuine ornaments of vigorous eloquence, he indeed declined to use the cosmetics of that artificial rhetoric. He wished to sweep human hearts to Christ by the Spirit’s power instead of enticing them with smooth speech like flatterers. But when I consider more closely the whole nature and character of his discourse, I confess that even in Plato I have found no such grandeur of speech as when Paul chose to thunder forth God’s mysteries. In Demosthenes I find no equal rhetorical force (δεινότης) when Paul set out to terrify hearts with the very enactment of divine judgment, to admonish them, to draw them to contemplate God’s goodness or to exhort them to duties of piety and mercy. Finally, even in Aristotle and Galen, otherwise outstanding masters in these matters, I find no more exact arrangement of subjects.”"
+    },
+    "cal-v1-x0626-04": {
+      "text": "If you object that there are solecisms, according to Augustine, On Christian Doctrine II.13, a solecism simply means that words are put together by a different rule from that followed by earlier speakers of some authority. Hence Glassius concludes in the preface to his Sacred Rhetoric that if we apply this to the Hellenistic language of the New Testament, since there words are put together by the rule followed before the apostles by prophets of no small authority (speaking by the Holy Spirit’s inspiration), no solecisms should on this account be imputed to that sacred literature. He approves Laurentius Fabricius’s observation in the preface to Crinesius’s Syriac Exercises. “Pure Greek does not flow in the New Testament (that is, the ordinary Greek manner of expression is not used exclusively). The stream of Hebrew speech mingles with the Greek language. For such is the nature of sacred things that the idiom of the first language pervades the old Scripture and penetrates even the Greek of the New Testament. Consequently in many places the Greek of the New Testament is a barbarism to pure Greeks because the idiom is unknown to Greeks. To the church, however, it is no barbarism. She recognizes the original usage and discovers its flow into the Scriptures of the"
+    },
+    "cal-v1-x0626-05": {
+      "text": "Objection concerning solecisms"
+    },
+    "cal-v1-x0626-06": {
+      "text": "\" \" \" \" \" \" \" \" \""
+    },
+    "cal-v1-x0626-07": {
+      "text": "New"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-eloq-cal",
+      "kind": "Concept",
+      "label": "Eloquence of Scripture",
+      "info": "Arguments that the sacred writers’ plain style and apparent rhetorical irregularities can exhibit divine eloquence."
+    },
+    {
+      "id": "ai-solec-cal",
+      "kind": "Concept",
+      "label": "Biblical solecisms and Hebraisms",
+      "info": "Whether departures from classical Greek usage in the New Testament are faults or reflect inherited scriptural idiom."
+    },
+    {
+      "id": "ai-ded-jerome",
+      "kind": "Person",
+      "label": "Jerome",
+      "info": "The dedication draws on Jerome’s catalogue and letters in its survey of Christian authors."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0625-03",
+      "authority": "gerhard",
+      "form": "Gerhard.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0626-03",
+      "authority": "ai-ded-jerome",
+      "form": "Hieronymus",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0625-03",
+      "authority": "ai-eloq-cal",
+      "role": "main-treatment",
+      "evidence": "eloquentiam"
+    },
+    {
+      "block": "cal-v1-x0626-03",
+      "authority": "ai-eloq-cal",
+      "role": "main-treatment",
+      "evidence": "masculae facundiae"
+    },
+    {
+      "block": "cal-v1-x0626-04",
+      "authority": "ai-solec-cal",
+      "role": "main-treatment",
+      "evidence": "soloecismos"
+    },
+    {
+      "block": "cal-v1-x0626-04",
+      "authority": "inspiration",
+      "role": "main-treatment",
+      "evidence": "Spiritus sancti inspiratione"
+    }
+  ]
+}

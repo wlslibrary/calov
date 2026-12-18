@@ -10,6 +10,13 @@ The [volume build](volume-build.md) starts at printed page 1. Select the page nu
 
 In the standalone copy choose **View → All three** and use **Scans** to connect the local JPEG folder for the session. The hosted design uses protected on-demand images. For a basic reading without JavaScript, open `read/0050.html` in the generated site. The remaining design goals include coordinated navigation across volumes II–XII when available.
 
+### Check an English reading or a subject
+
+- Open **About → Browse translator’s notes**. Search for *Visiones meas*, select its passage and follow the dagger in the English pane. Use **Notes** to return to the filtered list. These notes belong to the translation. Printed marginal notes remain part of the historical text.
+- In **Search**, select **English** and try *sanctify us in your truth*. Choose an argument role with an empty query to browse all its candidates. A role in English describes the corresponding Latin evidence. Verify the speaker in the surrounding paragraphs.
+- In **Index**, look up *implicit faith*. Compare occurrences and discussions. Inspect **Related concepts** and return to the first entry. Compare the more general heading for faith. The same Latin words can support both records. See [semantic evidence](semantics.md).
+- Test the narrow display, the two- and three-pane views, repeated passage links and search after navigating to the final index. An English block can begin or end in mid-sentence where the text continues on a neighboring leaf.
+
 ## Start with the argument
 
 - At the work level, offer **Read**, **Search all volumes**, **Browse indexes**, **About** and **Downloads**. Show the twelve volumes in order with dates, scope, review status and availability. Offer a resume link stored locally, with a clear option to forget it.
@@ -24,7 +31,7 @@ In the standalone copy choose **View → All three** and use **Scans** to connec
 | --- | --- | --- |
 | Latin transcription | Default, readable on its own | Switch between continuous and line-aware display. Show edited readings, original forms and uncertainties on demand. Copy the selected reading with its mode identified. |
 | Facsimile | Beside the Latin when delivery is verified | Zoom, pan, fit width, reset and go to the original record. Highlight a line only when coordinates are reliable. Otherwise indicate the page. |
-| English | [Partial AI draft](volume-ai.md) with [editorial review](translation.md) | Keep accepted and draft readings distinguishable. Show language, translator, revision, editorial status and uncovered passages. Never fill gaps automatically. |
+| English | [Complete AI draft for transcribed blocks](volume-ai.md) with [editorial review](translation.md) | Keep accepted and draft readings distinguishable. Show language, translator, revision, editorial status and uncovered passages. Never fill gaps automatically. |
 
 Allow **any one, any pair, or all three simultaneously** on a sufficiently wide display. Allow reordering, resizing with keys or pointer, equal widths and reset. Offer each pane a follow switch and a single “Bring panes together” action. A pinned image must stay put while the user reads ahead. On narrow screens use named tabs with the same passage and an optional stacked comparison. Keep controls available at high zoom.
 

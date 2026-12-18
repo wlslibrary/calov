@@ -48,7 +48,22 @@ node --check "$STAGE/release/import-only.mjs"
 ```
 
 4. Test the signed-out paths described below. In the authorized session check a distant scan, an untranscribed leaf, the basic HTML fallback, the page selector, TEI downloads and whole-volume search. A changed, incomplete or failed section must never yield a false zero. For this revision a Latin search for *cognitionis* with default folding finds 19 matches. The proposed *Eternal salvation* record links 89 passages. These counts describe this version of the data.
-5. Archive the [build receipt](volume-01-review-1.json), full manifest, verified generated files and deployment record. To roll back, use the prior read-only version with its own stored objects. Do not roll back to an import form. Removing a live route does not purge previous code versions or private R2 data.
+5. Archive the build receipt for the actual deployment, full manifest, verified generated files and deployment record. To roll back, use the prior read-only version with its own stored objects. Do not roll back to an import form. Removing a live route does not purge previous code versions or private R2 data.
+
+## Updating a protected reader
+
+[Review 2](volume-01-review-2.json) uses 65 compressed packets for the 1,394 site assets. [Review 1](volume-01-review-1.json) uses 41. The 1,346 original scans are shared across both. This is a text update. Keep the existing Access application, reviewer allowlist, Worker, binding, hostname and media release unchanged. Ensure preview URLs remain disabled. A commit to this repository does not deploy the site.
+
+1. Follow the generation commands above in a new private folder. For a running site retain the previous trusted read-only module and generate a temporary update module with the following command.
+
+```sh
+python3 hosting/stage-update.py --previous "$PREVIOUS/read-only.mjs" --release "$STAGE/release"
+```
+
+2. Run the dashboard test above. It verifies that the previous landing page works before and after the new packets are stored. The helper refuses a change to access settings, scan inventory, or serving code. Handle any such migration separately.
+3. In the existing protected Worker deploy only the generated `stage-update.mjs` for the transfer. Verify that the current reader is still available. The signed-in staging form accepts only the numbered packets whose lengths and checksums match the new build. Check the receipt for every number. If interrupted, return to the previous read-only module. Staged objects use immutable content keys and may be retried.
+4. After all receipts, deploy the **new** `read-only.mjs`. Confirm the form is unavailable. Reopen the reader and check the revision in About against the build receipt. Review 2 has 8,896 drafts on 1,331 leaves. Test an English search outside the pilot, related concepts, a distant scan and the basic HTML. Verify signed-out denial. Avoid caching the prior shell in a long-lived browser tab by reloading it after the switch.
+5. Keep the new and previous read-only modules, private deployment identifiers and object sets available for rollback. Never commit generated deployment modules. The underlying versioned English and annotation files in Git are publicly readable.
 
 ## Static Assets and optimized image preparation
 

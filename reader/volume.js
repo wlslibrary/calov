@@ -36,6 +36,26 @@
       groups.get(b.seq).push(b);
     }
     passages.forEach(add);
+    // Each requested section carries its aligned draft. Validate the whole pair
+    // before exposing either text. An omitted translation is a failed download.
+    const translations=new Map();
+    function acceptDraft(items,rows) {
+      const ids=new Set(items.map(b=>b.id)), checked=new Map(), counts=new Map();
+      if(!Array.isArray(rows))throw Error('Missing English section');
+      for(const t of rows){
+        const id=t.ids?.[0];
+        if(t.ids?.length!==1||!ids.has(id)||t.seq!==destinations.get(id)?.seq||
+           checked.has(id)||!t.text?.trim()||!['draft','accepted'].includes(t.status))
+          throw Error('Invalid English alignment');
+        checked.set(id,t);
+        counts.set(t.seq,(counts.get(t.seq)||0)+1);
+      }
+      for(const n of new Set(items.map(b=>b.seq))){
+        if(pageMap.get(n).englishCount!==(counts.get(n)||0))throw Error('Incomplete English section');
+      }
+      for(const [id,t] of checked)translations.set(id,t);
+    }
+    acceptDraft(passages,w.translations);
     let complete=w.offline, indexed=w.offline;
     const chunk=n=>Math.floor((n-1)/w.chunkSize);
     function request(part,accept){
@@ -44,17 +64,18 @@
           if(!response.ok)throw Error('Unavailable '+part);
           const packet=await response.json();
           if(packet.revision!==w.revision)throw Error('Edition changed. Reload the reader.');
-          accept(packet.items);
+          accept(packet.items,packet.translations);
         }).catch(error=>{loading.delete(part);throw error});
         loading.set(part,task);
       }
       return loading.get(part);
     }
     function load(k){
-      return request('part-'+k,items=>{
+      return request('part-'+k,(items,rows)=>{
         const ids=w.pages.filter(p=>chunk(p.seq)===k).flatMap(p=>p.blocks);
         if(items.length!==ids.length||items.some((b,i)=>b.id!==ids[i]||destinations.get(b.id)?.seq!==b.seq))
           throw Error('Invalid reading order');
+        acceptDraft(items,rows);
         for(const b of items)if(!table.has(b.id)){add(b);passages.push(b)}
       });
     }
@@ -75,21 +96,22 @@
           while(jobs.length)await load(jobs.shift());
         }).concat(index()));
         if(table.size!==w.counts.passages)throw Error('Incomplete volume');
+        if(translations.size!==w.english.translated)throw Error('Incomplete English volume');
         passages.length=0;
         for(const p of w.pages)passages.push(...groups.get(p.seq));
+        w.translations=passages.map(b=>translations.get(b.id)).filter(Boolean);
         complete=true;
       })().finally(()=>{active=null});
       return active;
     }
     return {
-      byId:id=>table.get(id),bySeq:n=>pageMap.get(Number(n)),pageOf:id=>destinations.get(id),
+      translations,byId:id=>table.get(id),bySeq:n=>pageMap.get(Number(n)),pageOf:id=>destinations.get(id),
       onPage:p=>groups.get(p.seq),ready:p=>groups.get(p.seq).length===p.blocks.length,
       ensure:p=>groups.get(p.seq).length===p.blocks.length?Promise.resolve():load(chunk(p.seq)),all,index,get complete(){return complete},get indexed(){return indexed},
       xml:async id=>w.offline?inflate(id):null
     };
   }
   function chooser(w,dialog,go,current){
-    const translated=new Set(w.translations.map(t=>t.ids[0]));
     const norm=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
     const captions=p=>p.scan==null?'Provider notice':'Scan '+p.scan;
     dialog('Go to a page',
@@ -117,7 +139,7 @@
       const q=norm(input.value), section=scope.value;
       const num=q.match(/^(?:(scan|leaf|p(?:age)?\.?)\s*)?0*(\d+)$/);
       entries=w.pages.filter(p=>{
-        if(section==='en'?!p.blocks.some(id=>translated.has(id)):
+        if(section==='en'?!p.hasEnglish:
            section==='toc'?!p.toc:section&&p.part!==section)return false;
         if(!q)return true;
         if(num){

@@ -1,0 +1,122 @@
+{
+  "packet": "v01-cal-v1-x0824-01",
+  "sha256": "04b519ba50fc6404139793bd71ba2bd7731b96050123daf748d4c29b663f90c3",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0824-01": {
+      "text": "articles"
+    },
+    "cal-v1-x0824-02": {
+      "text": "775"
+    },
+    "cal-v1-x0824-03": {
+      "text": "salvation, appended to Irreconcilable Calvinism, distinguishes doctrines necessary for salvation thus. Some must be believed as presuppositions of saving trust, among which he places Holy Scripture’s θεοπνευστίαν and ἀυθεντίαν, “divine inspiration and authority,” God’s existence, power, omniscience, truthfulness, eternity, holiness, righteousness and will, the mysteries of the most holy Trinity and the personal union of two natures in Christ, Christ’s merit, the doctrine of repentance, the resurrection of the dead, final judgment and eternal life. Others constitute faith directly and immediately, namely God’s φιλανθρωπίαν, “love for humanity,” toward everyone, Christ’s universal merit and satisfaction and their individual appropriation. Others finally are consequences of faith, following trust in such a way that without them trust itself again vanishes. These include God’s eternal duration, executive justice and sanctification, the communication of attributes and operations in Christ’s person, his immortality after completing redemption and his royal office, the church’s existence and the efficacy of word and sacraments. He judges that acknowledgment of and common agreement on all these doctrines constitutes the invisible communion of all believers. Brothers are those who acknowledge and believe all these things, hold nothing opposite or contrary, teach nothing false even concerning doctrines outside this number and do not depart from church unity through conduct or schism."
+    },
+    "cal-v1-x0824-04": {
+      "text": "Others wish us to consider here the object of justifying faith, or rather the causes through which a person reaches salvation. The principal efficient cause is the most holy Trinity, the moving cause God’s love for the whole human race fallen into sin, the meritorious cause Jesus Christ and his satisfaction and merit, the instrumental cause confident apprehension of Christ’s merit, and the final cause eternal blessedness. Giving our judgment on all these views individually in order would take too long. It will appear more properly from the treatment of the entire System."
+    },
+    "cal-v1-x0824-05": {
+      "text": "Distin…"
+    },
+    "cal-v1-x0825-01": {
+      "text": "776"
+    },
+    "cal-v1-x0825-02": {
+      "text": "On faith’s"
+    },
+    "cal-v1-x0825-03": {
+      "text": "Above all we must distinguish necessity of doctrine and beliefs by command, whereby God has commanded everyone desiring eternal salvation to believe them, and necessity as a means, whereby doctrines must be believed as entering into faith, the means of salvation. Since faith requires knowledge, assent and trust, every partial object of the knowledge belonging to justifying and saving faith as such is undoubtedly an article of faith. Its total object comprises everything someone being justified must know and believe. The object of knowledge here is specifically what is required for knowledge belonging to faith as justifying, rather than anything known by divine faith. This is the knowledge required for trust, without which saving trust in our God and Lord Jesus Christ can neither be possessed nor subsist. Relating divine revelations to trust and the knowledge requisite for saving trust, some enter into and constitute that knowledge. Others, without constituting it formally, are necessary prerequisites. Others finally neither precede as prerequisites nor constitute it but follow this saving knowledge, yet so inseparably connected, or at least so indispensable, that denying or removing them undermines faith itself. In this sense we rightly distinguish beliefs as antecedents, constituents and consequences of faith. Yet antecedents and consequences must still be recognized as necessary to know. Much less can they be flatly denied or rejected with faith intact merely because they precede or follow faith without entering into its constitution."
+    },
+    "cal-v1-x0825-04": {
+      "text": "The necessity of doctrines considered in relation to their end is also commonly distinguished. One necessity is that of believing doctrines for internal, invisible communion with Christ or for grace and glory. Another is that of professing doctrines for external ecclesiastical union and communion in an external, visible, particular church. See Gisbertus Voetius’s Disputation on Fundamental Articles and Errors."
+    },
+    "cal-v1-x0825-05": {
+      "text": "…damen…"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-hist-universal-redemption",
+      "kind": "Concept",
+      "label": "Universal redemption",
+      "info": "Christ’s death for all as the ground for an individual’s assurance of salvation."
+    },
+    {
+      "id": "ai-hist-communication",
+      "kind": "Concept",
+      "label": "Communication of attributes",
+      "info": "The Christological doctrine named in Calov’s list of disputed articles."
+    },
+    {
+      "id": "ai-hist-satisfaction",
+      "kind": "Concept",
+      "label": "Satisfaction of Christ",
+      "info": "Christ’s satisfaction in the work of redemption, a focal point of the controversy with the Socinians."
+    },
+    {
+      "id": "ai-hist-communion",
+      "kind": "Concept",
+      "label": "Ecclesial fellowship in doctrine",
+      "info": "Calov asks when confessional agreement permits recognition as brothers and spiritual communion."
+    },
+    {
+      "id": "ai-hist-voetius",
+      "kind": "Person",
+      "label": "Gisbertus Voetius",
+      "info": "Cited from the Select Disputations for the textual history of the Apostles’ Creed."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0825-04",
+      "authority": "ai-hist-voetius",
+      "form": "Gisb. Voetii",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0824-03",
+      "authority": "fundamental-articles",
+      "role": "main-treatment",
+      "evidence": "dogmata ad salutem necessaria"
+    },
+    {
+      "block": "cal-v1-x0824-03",
+      "authority": "ai-hist-universal-redemption",
+      "role": "reference",
+      "evidence": "meritum et satisfactionem Christi universalem"
+    },
+    {
+      "block": "cal-v1-x0824-03",
+      "authority": "ai-hist-communication",
+      "role": "reference",
+      "evidence": "idiomatum et operationum communicationem"
+    },
+    {
+      "block": "cal-v1-x0824-04",
+      "authority": "ai-hist-satisfaction",
+      "role": "reference",
+      "evidence": "satisfactionem, ac meritum"
+    },
+    {
+      "block": "cal-v1-x0825-03",
+      "authority": "ai-fiducia",
+      "role": "main-treatment",
+      "evidence": "ad fiduciam requiritur"
+    },
+    {
+      "block": "cal-v1-x0825-03",
+      "authority": "articles-of-faith",
+      "role": "main-treatment",
+      "evidence": "antecedentia, constituentia, et consequentia"
+    },
+    {
+      "block": "cal-v1-x0825-04",
+      "authority": "ai-hist-communion",
+      "role": "main-treatment",
+      "evidence": "externam unionem et communionem"
+    }
+  ]
+}

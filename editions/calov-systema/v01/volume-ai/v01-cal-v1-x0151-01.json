@@ -1,0 +1,176 @@
+{
+  "packet": "v01-cal-v1-x0151-01",
+  "sha256": "d3bcf67765876bfb6cf5977c8dd2e16a18b4db800de6f47a09efb41351aaef63",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0151-01": {
+      "text": "102"
+    },
+    "cal-v1-x0151-02": {
+      "text": "Creeds"
+    },
+    "cal-v1-x0151-03": {
+      "text": "held in 653, called the eighth (by others the sixth) in Binius, Councils, vol. II, part 11.\n4. The Ephesian Creed, approved in 431 by 230 bishops. It consists of Cyril’s twelve anathemas against Nestorius. See Socrates, book 6, chapter 33.\n5. The Chalcedonian Creed, subscribed in 453 by 630 bishops against the Eutychian errors. Evagrius, book 2, chapter 4. To these we also add the decrees on faith of the Second Ecumenical Council of Constantinople (attended by 165 bishops) and of the Third Ecumenical Council of Constantinople (consisting of 280 bishops) against the remnants of Nestorianism and Eutychianism. See the Magdeburg Centuries, VI, chapter 9, and VII, chapter 9. We also add those of the Council of Milevis and the Second Council of Orange against Pelagian errors. See the Magdeburg Centuries, V, chapter 9. These last decrees, admittedly, were established from Scripture only at local synods. At the Colloquy of Thorn in 1645, when a profession of these creeds was required, all of us who then represented the church of the Augsburg Confession throughout Poland also numbered these decrees among the creeds of the catholic faith. See the Acts of the Colloquy, session 9.\n6. The Athanasian Creed, which the blessed Athanasius wrote at Rome and which lay hidden for a long time in the archives of the Roman church until it was brought to light and received with great unanimity by the churches of Rome, Constantinople, Alexandria, Russia, Bulgaria, and others, according to Baronius, Annals, vol. 3, under the year of Christ 340, c. 559, no. 11 and following.",
+      "note": "Calov’s dates, numbers, and attributions are retained, including 453 for Chalcedon and the traditional attribution to Athanasius. The Binius part number may be II."
+    },
+    "cal-v1-x0151-04": {
+      "text": "The more recent confessions of our churches are\n1. The Augsburg Confession, presented to Emperor Charles V in 1530 at the Imperial Diet of Augsburg as our church’s confession to give an account of its faith and defend it against opponents’ slanders. It is called “unaltered” to distinguish it from the Confession changed, or rather corrupted, on private authority at Wittenberg in 1540. See the lengthy discussion in Critica Sacra, p. 99 and following.\n2. The Apology, in which the Augsburg Confession was defended against the papal deliberations held at Augsburg. Written by Philip at the command of the princes and estates, it was published at Wittenberg in 1531.\n3. The Smalcald Articles, written by the blessed Luther in 1537 for presentation on behalf of our churches to a council if one were held.\n4. Luther’s catechisms,",
+      "note": "The transcription reads consultationem, “deliberation,” where the Confutation would be expected."
+    },
+    "cal-v1-x0151-05": {
+      "text": "…ther’s"
+    },
+    "cal-v1-x0152-01": {
+      "text": "of the Christian Religion"
+    },
+    "cal-v1-x0152-02": {
+      "text": "103"
+    },
+    "cal-v1-x0152-03": {
+      "text": "Small and Large.\n5. The Epitome of the articles and their Solid Declaration, specifically designated the Formula of Concord (although the Book of Christian Concord includes all the preceding confessional books along with the Apostles’, Nicene, and Athanasian Creeds). It was published in 1580 by the authority of three electors, bishops, princes, and the remaining Protestant estates genuinely (γνησίως) devoted to the Augsburg Confession, to defend the unaltered Augsburg Confession from various slanders and vindicate its genuine meaning from the Word of God on the articles then in dispute. It was widely received as a confession of our churches. No one denies that its teaching is truly divine except a heterodox person estranged from divine truth. Our churches have still other, more local confessional writings, such as the Corpus doctrinae Julium, the Prussian corpus, the Danzig Notula, etc. These agree entirely in doctrine with those mentioned above."
+    },
+    "cal-v1-x0152-04": {
+      "text": "Opposed to the Christian religion are both ἀθρησκεία, “irreligion,” and false religions, those of people outside the church and those of people within it. The former are pagan, Mohammedan, and Jewish.",
+      "note": "The historical designations and judgments are Calov’s."
+    },
+    "cal-v1-x0152-05": {
+      "text": "Opposites."
+    },
+    "cal-v1-x0152-06": {
+      "text": "Pagan religion is that of the gentiles, who lack all knowledge of Scripture and the Messiah. The others, though they imply some knowledge of the Messiah, err grievously either in applying it, as the Jewish religion denies that Jesus is the Messiah, or in blasphemously perverting his doctrine, as the Mohammedan religion does."
+    },
+    "cal-v1-x0152-07": {
+      "text": "Pagan religion is either popular or philosophical. The latter in turn is either μυθική, “mythical,” ἠθική, “civil,” or φυσική, “natural.”"
+    },
+    "cal-v1-x0152-08": {
+      "text": "Pagan religion."
+    },
+    "cal-v1-x0152-09": {
+      "text": "It is called “pagan” because the gentiles once practiced their worship in public villages (pagi) and at crossroads, and “ethnic” because in Old Testament times the gentiles lacked true religion and were thereby distinguished from the Jews, Isaiah"
+    },
+    "cal-v1-x0152-10": {
+      "text": "49"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-creeds-cal",
+      "kind": "Concept",
+      "label": "Creeds and confessions",
+      "info": "Symbols of faith as summaries of doctrine and identifying marks of ecclesiastical confession."
+    },
+    {
+      "id": "ai-pagan-cal",
+      "kind": "Concept",
+      "label": "Pagan religion",
+      "info": "Calov’s historical category for gentile worship and its popular and philosophical varieties."
+    },
+    {
+      "id": "ai-cyril-alexandria",
+      "kind": "Person",
+      "label": "Cyril of Alexandria",
+      "info": "Cited in Calov’s dedication in the historical survey of theological literature. Check the form of the name against the source."
+    },
+    {
+      "id": "ai-ded-baronius",
+      "kind": "Person",
+      "label": "Caesar Baronius",
+      "info": "Mentioned among the critics of the Recognitions and as the subject of Casaubon’s exercises."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0151-03",
+      "authority": "ai-cyril-alexandria",
+      "form": "Cyrilli",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0151-03",
+      "authority": "thorn-colloquy",
+      "form": "Colloqe Thoruniens.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0151-03",
+      "authority": "ai-ded-baronius",
+      "form": "Baron.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0151-04",
+      "authority": "augsburg-confession",
+      "form": "August. Conf.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0151-04",
+      "authority": "augsburg-confession",
+      "form": "August. Conf.",
+      "occurrence": 2
+    },
+    {
+      "block": "cal-v1-x0151-04",
+      "authority": "melanchthon",
+      "form": "Philippo",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0151-03",
+      "authority": "ai-creeds-cal",
+      "role": "main-treatment",
+      "evidence": "Symbolis fidei Catholicae"
+    },
+    {
+      "block": "cal-v1-x0151-03",
+      "authority": "confessional-subscription",
+      "role": "reference",
+      "evidence": "cum eorum professio edenda esset"
+    },
+    {
+      "block": "cal-v1-x0151-04",
+      "authority": "ai-creeds-cal",
+      "role": "main-treatment",
+      "evidence": "nostrarum Symbola"
+    },
+    {
+      "block": "cal-v1-x0151-04",
+      "authority": "confessional-subscription",
+      "role": "reference",
+      "evidence": "Et invariata dicitur"
+    },
+    {
+      "block": "cal-v1-x0152-03",
+      "authority": "confessional-subscription",
+      "role": "reference",
+      "evidence": "Formula Concordiae speciatim indigitatur"
+    },
+    {
+      "block": "cal-v1-x0152-03",
+      "authority": "ai-creeds-cal",
+      "role": "main-treatment",
+      "evidence": "particularia magis scripta Symbolica"
+    },
+    {
+      "block": "cal-v1-x0152-04",
+      "authority": "religion",
+      "role": "main-treatment",
+      "evidence": "falsae Religiones"
+    },
+    {
+      "block": "cal-v1-x0152-07",
+      "authority": "ai-pagan-cal",
+      "role": "main-treatment",
+      "evidence": "Pagana est tùm popularis"
+    },
+    {
+      "block": "cal-v1-x0152-09",
+      "authority": "ai-pagan-cal",
+      "role": "reference",
+      "evidence": "Pagana dicitur"
+    }
+  ]
+}

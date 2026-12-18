@@ -6,6 +6,14 @@ The Latin transcription comes from people working with Transkribus. Use it as ev
 
 The private reader reports the coverage of the files actually loaded. The source has 8,896 text blocks. The original English draft covers 61 blocks on nine text-bearing leaves, with a separate record for the blank verso. This leaves 8,835 blocks in 597 initial requests. Each completed request reduces that queue. The total includes headings, marginal notes and page furniture. A leaf with no transcription is outside the English queue. A missing English result says nothing about the presence of a Latin passage.
 
+### Volume I · Review 2
+
+The [first review](volume-01-review-1.json) combined the 61 pilot blocks with 370 more in 22 responses. This [second review](volume-01-review-2.json) adds 8,465 blocks in 575 further responses. All 597 responses are present. The resulting 8,896 drafts cover all 1,331 transcribed positions, with zero human acceptances. The 15 positions without transcription have no invented English. OpenAI Codex produced the additional translations and annotations within ChatGPT. No external model service was used. The versioned responses in this public repository include draft English and notes intended for readers. Keep private editorial deliberations and deployment settings outside Git.
+
+The English TEI version is 0.3.0 with a content fingerprint. Pair it with the adjacent Latin file named `source.xml`. Review headings, margins, repeated catchwords, numbers and lexical fragments in the context of their adjacent passages. A complete queue measures whether a draft exists. Assess fidelity separately, including the syntax of negation, cited objections, conclusions, speech attribution, Scripture numbers, Greek and Hebrew. Where a damaged printed index has a parallel in the body, quote the parallel in a translator’s note and verify the scan before changing the transcription. Compare *Cerinthiani* at `cal-v1-x0166-05` with the entry at `cal-v1-x1337-02`.
+
+Use [the evidence guide](semantics.md) for proposed subjects, merged identities and argument cues. An editor can decide on the English without approving a subject or a personal identification. The full draft has a separate check and [tabular exports](volume-build.md#review-tables). A future accepted-only edition may have gaps and requires its own coverage report.
+
 ## Generate work for an AI editor
 
 From the project root with the original TEI export present, run the following commands.

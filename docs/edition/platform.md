@@ -19,7 +19,7 @@ Preserve provider links alongside the local page map. If a future project uses a
 
 ## Implementation boundary
 
-The [volume build](volume-build.md) uses Python to generate TEI, page HTML, JSON and a static reader. The interactive review site opens with the page map, available English and opening Latin. Other Latin passages load in groups of 32 positions. The first volume-wide text search or linked passage query loads remaining groups and the authority file. The standalone copy includes compressed reading data and can connect to local images. Both use the same passage IDs. The [pilot](pilot.md) remains a separate test.
+The [volume build](volume-build.md) uses Python to generate TEI, page HTML, JSON and a static reader. The interactive review site opens with the page map and the opening passage in Latin and English. Additional paired passages load in groups of 32 positions. The first volume-wide text search or linked passage query loads remaining groups and the authority file. The standalone copy includes compressed reading data and can connect to local images. Both use the same passage IDs. The [pilot](pilot.md) remains a separate test.
 
 The shared authority service, project schema and release archive remain planned. [Volume processing](volume-ai.md) validates model proposals and aligned English against the reading text. The [matching pass](volume-entities.md) keeps its evidence separate. The build and URL contracts below describe targets for reuse and public release.
 

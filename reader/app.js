@@ -9,7 +9,9 @@ const images = JSON.parse($('pictures').textContent);
 const {work:w,passages,authorities} = data;
 const pages = w.pages;
 const english = w.english;
-const translations = new Map(w.translations.map(t=>[t.ids[0],t]));
+const translations = volume?.translations || new Map(w.translations.map(t=>[t.ids[0],t]));
+const translationCount = english?.translated ?? w.translations.length;
+const translator = t => t.agent || english.agent;
 const draft = t => t?.status==='accepted'?'editor reviewed':'AI draft, pending editorial review';
 let focusLang='la', hitLang='la', lastMode='tf';
 const defaultMode = () => phone()?'t':(english?'te':(hasScans?'tf':'t'));
@@ -29,7 +31,7 @@ const phone = () => matchMedia('(max-width:670px)').matches;
 const small = () => matchMedia('(max-width:1050px)').matches;
 const shown = key => !$({t:'latin',f:'fac',e:'translation'}[key]).hidden;
 let page=bySeq(w.opening), imagePage=page, selected, pinned=false, mode='', ratio=52, zoom=100;
-let lined=false, notes=false, links=true, prefixes=false, italic=false, size=20, leading=1.64;
+let lined=false, notes=false, links=true, prefixes=false, italic=false, size=20, leading=1.64, showRoles=false;
 let results=null, returnAction=null, timer, found=null, hitOffset=0;
 const iconPaths = {
   search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
@@ -104,7 +106,7 @@ $('volumes').onclick=()=>{
   $('select-volume').onclick=listPages;
 };
 function showMode(m){
-  if(!w.translations.length) m=m.replace('e','');
+  if(!translationCount) m=m.replace('e','');
   if(!hasScans&&m==='tf') m='t';
   mode=m||'t';
   for (const [k,v] of Object.entries({t:'latin',f:'fac',e:'translation'})) $(v).hidden=!mode.includes(k);
@@ -220,6 +222,7 @@ function readingSettings(){
   dialog('Reading settings','<div class="options"><button id="smaller">A−</button><span id="size"></span><button id="bigger">A+</button><button id="spaces">Line spacing</button></div>'+
     [['showNotes','Show marginal notes inline',notes],['style','Retain printed italics',italic],['tags','Show linked terms and references',links],['details','Show page furniture and opening lines',prefixes],['lineOpt','Show line breaks',lined]].map(([id,l,on])=>
       '<label><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+l+'</label>').join('')+
+    (volume&&w.counts.discourse?'<label><input type="checkbox" id="showRoles" '+(showRoles?'checked':'')+'>Show argument roles in Latin</label>':'')+
     '<p class="weak">In continuous text, words split across lines are rejoined. Click a word to locate its line on the image.</p><button id="done" class="primary">Done</button>');
   function adjust(delta){
     size=Math.min(34,Math.max(16,size+delta));
@@ -232,7 +235,7 @@ function readingSettings(){
   $('panel').onchange=()=>{
     if(!$('showNotes'))return;
     notes=$('showNotes').checked;links=$('tags').checked;italic=$('style').checked;
-    prefixes=$('details').checked;lined=$('lineOpt').checked;
+    prefixes=$('details').checked;lined=$('lineOpt').checked;showRoles=!!$('showRoles')?.checked;
     reconcileVisibility();draw();
   };
   $('done').onclick=close;
@@ -287,7 +290,7 @@ function enMarkup(t,sourceID){
 function drawEnglish(blocks,margin){
   if(!english)return;
   if(volume&&blocks.length&&!blocks.some(b=>translations.has(b.id))){
-    const available=pages.filter(p=>p.blocks.some(id=>translations.has(id)));
+    const available=pages.filter(p=>p.hasEnglish ?? p.blocks.some(id=>translations.has(id)));
     $('translated').innerHTML='<div class="special pending"><h2>English pending</h2><p>No English draft is available for this page. The Latin text is available now.</p>'+
       '<button id="useLatin">Read in Latin</button> · <button id="enPages">Browse '+available.length+' pages with drafts</button></div>';
     $('useLatin').onclick=()=>showMode(mode.includes('f')?'tf':'t');
@@ -310,7 +313,7 @@ function drawEnglish(blocks,margin){
     if(!notes)for(const [j,n] of margin.entries()){
       if(n.target===b.id&&translations.has(n.id))inner+='<button class="fn" data-margin="'+n.id+'" aria-label="English marginal note '+(j+1)+'">'+(j+1)+'</button>';
     }
-    if(t&&english.accepted&&english.accepted<translations.size)inner+='<small class="reviewState">'+esc(draft(t))+'</small>';
+    if(t&&english.accepted&&english.accepted<translationCount)inner+='<small class="reviewState">'+esc(draft(t))+'</small>';
     if(t?.note)inner+='<button class="tn" data-tn="'+b.id+'" aria-label="Translator’s note" title="Translator’s note">†</button>';
     html+='<'+tag+' data-en="'+b.id+'" tabindex="0" class="'+role+'">'+inner+'</'+tag+'>';
   }
@@ -330,11 +333,53 @@ function pickEnglish(e){
     $('inline').onclick=()=>{notes=true;close();draw();reveal(n,'en');reveal(n)};
   }else if(e.target.dataset.tn){
     const t=translations.get(b.id);
-    dialog('Translator’s note','<p>'+esc(t.note)+'</p><p class="weak">'+esc(folio(page))+' · '+esc(t.id)+' · '+esc(draft(t))+'</p>');
+    dialog('Translator’s note','<p>'+esc(t.note)+'</p><p class="weak">'+esc(folio(page))+' · '+esc(t.id)+' · '+esc(translator(t))+' · '+esc(draft(t))+'</p>'+noteButton());
+    connectNotes();
   }
 }
 $('translated').onclick=pickEnglish;
 $('translated').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[data-en]')){e.preventDefault();pickEnglish(e)}};
+const annotationReview=data.reviewedOnly?'accepted':'all';
+const roleName=role=>role.charAt(0).toUpperCase()+role.slice(1).replaceAll('-',' ');
+const roleGuide='Roles are inferred from Latin wording in the same passage. A question, objection or quotation may express someone else’s position.';
+function roleButtons(b){
+  const cues=CalovSearch.roleEvidence(b,annotationReview);
+  if(!cues.length)return '';
+  return '<div class="argument-tags" lang="en">'+
+    [...new Set(cues.map(m=>m.role))].map(role=>{
+      const proposed=cues.some(m=>m.role===role&&m.review==='candidate');
+      return '<button aria-haspopup="dialog" data-role-for="'+esc(b.id)+'" data-discourse="'+esc(role)+'">'+
+        esc(proposed?'Proposed '+role.replaceAll('-',' '):roleName(role))+'</button>';
+    }).join('')+'</div>';
+}
+function headingControl(id,scope){
+  const heading=scope&&scope!==id&&pageOf(scope);
+  if(!heading)return '';
+  return '<button class="from-heading" data-heading="'+esc(scope)+'">Read from heading · '+esc(folio(heading))+'</button>';
+}
+function inspectRole(b,role){
+  const cues=CalovSearch.roleEvidence(b,annotationReview,role);
+  if(!cues.length)return;
+  dialog(roleName(role),'<p class="weak">'+esc(folio(pageOf(b.id)))+' · '+esc(b.id)+'</p><p>'+esc(roleGuide)+'</p>'+
+    cues.map((m,i)=>'<button class="row result" data-cue="'+i+'"><small>'+esc(reviewLabel(m))+' · Show in text</small>'+
+      '<span lang="la">'+snippet(b,[m.start,m.end])+'</span></button>').join('')+
+    '<div class="options"><button id="roleSearch" class="primary">Find this role in Volume I</button>'+
+      headingControl(b.id,b.scope)+'</div>');
+  $('roleSearch').onclick=()=>search('','all',true,true,'la',role);
+  const from=one('[data-heading]');
+  const show=(id,match)=>{
+    returnAction=()=>inspectRole(b,role);
+    $('return').lastChild.textContent='Role';
+    visit(id,match);
+  };
+  if(from)from.onclick=()=>show(b.scope);
+  all('[data-cue]').forEach(btn=>btn.onclick=()=>{
+    const cue=cues[Number(btn.dataset.cue)];
+    const hit={id:b.id,ranges:[[cue.start,cue.end]]};
+    results={results:[hit]};
+    show(b.id,hit);
+  });
+}
 function draw(){
   $('lines').setAttribute('aria-pressed',String(lined));
   const blocks=onPage(page), margin=blocks.filter(b=>b.role==='note');
@@ -348,6 +393,7 @@ function draw(){
   if(divided)html+='<div class="turn" lang="en"><button data-turn="'+divided.preceding+'">← Page '+esc(bySeq(divided.preceding).printed||'· '+scanLabel(bySeq(divided.preceding)))+'</button> · The first letters here complete <em>'+esc(divided.joinedWord||w.display.joinParts.join(''))+'</em> on the preceding page.</div>';
   for(const b of blocks){
     if(!visibleBlock(b))continue;
+    if(showRoles&&b.discourse?.length)html+=roleButtons(b);
     let tag='p', cls=b.role, inner=rich(b);
     if(cls==='chapter'){
       tag='h1';
@@ -448,6 +494,8 @@ function chooseText(el,e){
   else if(e.target.closest('[data-entity]'))entity(e.target.closest('[data-entity]').dataset.entity);
 }
 $('article').onclick=e=>{
+  const role=e.target.closest('[data-discourse]');
+  if(role){inspectRole(byId(role.dataset.roleFor),role.dataset.discourse);return}
   const el=e.target.closest('[data-b]');
   if(el&&getSelection().isCollapsed) chooseText(el,e);
 };
@@ -558,7 +606,7 @@ function updateCitation(){
 }
 function citation(en=focusLang==='en'){
   const t=en&&translations.get(selected);
-  const credit=t?' English translation by '+english.agent+', v'+english.version+
+  const credit=t?' English translation by '+translator(t)+', v'+english.version+
     ' ('+draft(t)+'), '+t.id+'. ': ' ';
   return w.author+', '+w.title+', vol. '+w.volume+' ('+w.imprint+'), '+page.group+', '+page.chapter+
     (page.printed?', p. '+page.printed:', unnumbered')+'. Wisconsin Lutheran Seminary Library, '+(volume?'review edition ':'pilot ')+w.edition+
@@ -585,24 +633,66 @@ function cite(){
     catch{$('copy').textContent=document.execCommand('copy')?'Copied':'Select and copy'}
   };
   $('csl').onclick=()=>save((b?.id||selected)+'.json',JSON.stringify([{id:b?.id||selected,type:'book',title:w.title,
-    language:en?'en':w.language,translator:en?[{literal:english.agent}]:undefined,
+    language:en?'en':w.language,translator:en?[{literal:translator(t)}]:undefined,
     author:[w.authorName],issued:{'date-parts':[[w.year]]},volume:w.volume,page:page.printed||undefined,
     URL:page.href,edition:en?english.version:w.edition,note:citation()}],null,2),'application/json');
   $('print').onclick=()=>{close();window.print()};
 }
 $('cite').onclick=cite;
+function noteButton(){
+  return volume?'<button id="browseNotes">Browse translator’s notes</button>':'';
+}
+function connectNotes(){
+  if($('browseNotes'))$('browseNotes').onclick=()=>browseNotes();
+}
+function browseNotes(query='',limit=30,restore=0){
+  if(!volume.complete)return gather(()=>browseNotes(query,limit,restore));
+  const rows=w.translations.filter(t=>t.note);
+  dialog('Translator’s notes',
+    '<input id="noteQuery" type="search" maxlength="160" aria-label="Search translator’s notes" placeholder="Search notes, page, leaf or passage ID…" dir="auto">'+
+    '<p class="weak">These notes record translation choices and uncertain readings. Select a note to compare the passage with the transcription.</p>'+
+    '<p id="noteCount" role="status"></p><div id="noteList"></div><button id="moreNotes">Show more</button>');
+  const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+  const input=$('noteQuery'),list=$('noteList'),more=$('moreNotes');
+  input.value=query;
+  function render(){
+    const needle=norm(input.value);
+    const hits=needle?rows.filter(t=>norm([t.note,folio(bySeq(t.seq)),'leaf '+t.seq,t.id].join(' ')).includes(needle)):rows;
+    list.innerHTML=hits.slice(0,limit).map(t=>
+      '<button class="row result" data-note-target="'+esc(t.ids[0])+'"><small>'+
+      esc(folio(bySeq(t.seq)))+' · Leaf '+t.seq+' · '+esc(t.ids[0])+'</small>'+esc(t.note)+'</button>').join('');
+    $('noteCount').textContent=hits.length?Math.min(hits.length,limit)+' of '+hits.length+' notes':'No matching notes.';
+    more.hidden=hits.length<=limit;
+  }
+  input.oninput=()=>{limit=30;render()};
+  more.onclick=()=>{limit+=30;render()};
+  list.onclick=e=>{
+    const id=e.target.closest('[data-note-target]')?.dataset.noteTarget;
+    if(!id)return;
+    const pos=$('modal').scrollTop, value=input.value;
+    returnAction=()=>browseNotes(value,limit,pos);
+    $('return').lastChild.textContent='Notes';
+    results=null;
+    if(!phone()&&(!shown('t')||!shown('e')))showMode('te');
+    visit(id,{language:'en',id,offset:0});
+  };
+  render();
+  input.focus({preventScroll:true});
+  $('modal').scrollTop=restore;
+}
 function translationInfo(){
   if(!english)return '';
   return '<p>English '+esc(english.version)+' · '+esc(english.agent)+' · '+esc(english.date)+'</p>'+
     '<p>AI generated this translation from the human transcription during file processing and entity linking. '+
     (volume?english.translated+' of '+english.total+' source blocks have drafts. ':'')+english.accepted+' blocks have received editorial approval. '+
     (data.reviewedOnly?'This build shows only accepted blocks.':'Unreviewed blocks are drafts.')+'</p>'+
-    '<p>Select a paragraph to compare languages. Numbers open printed marginal notes. A dagger (†) opens a translator’s note. The Latin is the reference text.</p>';
+    '<p>Select a paragraph to compare languages. Numbers open printed marginal notes. A dagger (†) opens a translator’s note. The Latin is the reference text.</p>'+noteButton();
 }
 function glossary(){
   const list=english.glossary;
   dialog('English translation',translationInfo()+(list?'<h3>Working glossary · '+esc(list.version)+'</h3><dl>'+
     list.terms.map(x=>'<dt><i>'+esc(x.term)+'</i> · '+esc(x.english)+'</dt><dd>'+esc(x.note)+'</dd>').join('')+'</dl>':''));
+  connectNotes();
 }
 $('enInfo').onclick=glossary;
 function volumeAbout(){
@@ -618,6 +708,8 @@ function volumeAbout(){
     '<p>Asterisks mark inferred Göttingen scan numbers. The printed numbering is preserved, including discrepancies. The pilot PAGE XML files differ from the historic METS checksums. Editorial collation, witness checks and individual credits remain in progress.</p>'+
     '<h3>English translation</h3>'+translationInfo()+
     '<h3>Names, terms and references</h3><p>AI-assisted editorial work and automated matching against a curated vocabulary and citation patterns proposed '+count(c.mentions)+' occurrences, '+count(c.topics)+' subject assignments and '+count(c.links)+' printed references. The '+count(c.authorities)+' index entries include unresolved headings. All proposals require review. A match does not establish Calov’s position.</p>'+
+    (c.discourse?'<h3>Structure of the argument</h3><p>'+count(c.discourse)+' Latin cues suggest the roles of passages in the argument. '+esc(roleGuide)+' Related concepts in the index are proposed connections. They may differ or stand in opposition.</p>'+
+      (c.phrases?'<p>'+count(c.phrases)+' longer phrases include words that already have a link. Search for the phrase in the Index to inspect the full wording.</p>':''):'')+
     '<h3>Images and rights</h3><p>'+esc(w.imageCredit)+' Shelfmark '+esc(w.shelfmark)+'. <a href="'+esc(w.source)+'" target="_blank" rel="noopener">Source record ↗</a></p><p>For private editorial use. Retain the provider’s notice. Do not redistribute scans while WLS checks the terms.</p>'+
     (src?'<details id="noticePanel"><summary>Göttingen source notice</summary><img id="notice" alt="Source information and original conditions of use"></details>':'')+
     '<h3>Reading data</h3><p>Generated from TEI XML. '+(w.offline?'This offline reader uses local files.':'The review site loads text and scans on demand.')+' Following an external link contacts the named provider.</p>'+
@@ -625,11 +717,13 @@ function volumeAbout(){
     '<button id="allData">Reading data</button></div><p class="weak">Revision '+esc(w.revision.slice(0,16))+' · <a href="'+esc(w.handbook)+'" target="_blank" rel="noopener">Editorial handbook ↗</a></p>');
   if(src)$('noticePanel').ontoggle=()=>{if($('noticePanel').open)$('notice').src=src};
   $('terms').onclick=glossary;
+  connectNotes();
   $('jumps').onclick=listPages;
   $('guide').onclick=()=>dialog('Reader guide','<p>Open the page number to find a printed page, a scan, an export leaf or a chapter. The arrows turn one leaf at a time. Use View to compare Latin, a scan and English. Pages with English drafts are listed in the page finder.</p>'+
     (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect the folder of original JPEGs in your GitHub Desktop checkout. Files stay on this device. The sample images work without the folder.</p>':'')+
     '<p>Select Latin text to highlight the corresponding line. Numbered buttons reveal marginal notes. Choose Lines to display original divisions. Aa controls spacing, italics, links and page furniture. Use Cite for the selected passage.</p>'+
-    '<p>Use / for volume search. Search Latin or the available English separately. Page furniture is excluded. Browser Find works on the visible text. The index accepts original spellings, English labels and Scripture references. Use Escape to close a dialog.</p>');
+    '<p>Use / for volume search. Search Latin or the available English separately. Page furniture is excluded. Browser Find works on the visible text. The index accepts original spellings, English labels and Scripture references. Use Escape to close a dialog.</p>'+
+    (c.discourse?'<p>In Search, choose an argument role with the search field empty to browse passages. Enter a word or phrase to narrow the results. English results use the role of the corresponding Latin passage. Choose Aa to show roles above the Latin. Select one to inspect the evidence. In the Index, open a concept to explore related concepts and filter its discussions by role.</p>':''));
   for(const [id,,filename] of downloads)$(id+'Download').onclick=async()=>{
     if(!w.offline){const a=document.createElement('a');a.href=w.base+filename;a.download=filename;a.click();return}
     try{save(filename,await volume.xml(id),'application/xml')}catch{toast('Could not open this XML file.')}
@@ -669,15 +763,36 @@ function about(){
 $('about').onclick=$('status').onclick=about;
 const searchable={passages:passages.filter(b=>b.role!=='fw')};
 const englishCorpus={passages:[]};
+let argumentRoles=[];
 let corpusReady=false;
 function prepareSearch(){
   if(corpusReady)return;
   searchable.passages=passages.filter(b=>b.role!=='fw');
   englishCorpus.passages=searchable.passages.filter(b=>translations.has(b.id)).map(b=>{
     const t=translations.get(b.id);
-    return {id:b.id,seq:b.seq,volume:b.volume,part:b.part,text:t.text,translationId:t.id,status:t.status};
+    return {id:b.id,seq:b.seq,volume:b.volume,part:b.part,text:t.text,translationId:t.id,status:t.status,latin:b};
   });
+  if(volume){
+    const roles=new Set();
+    for(const b of searchable.passages)if(b.discourse){
+      for(const m of CalovSearch.roleEvidence(b,annotationReview))roles.add(m.role);
+    }
+    argumentRoles=[...roles].sort();
+  }
   corpusReady=true;
+}
+function roleSelector(){
+  if(!argumentRoles.length)return '';
+  return '<select id="argument" aria-label="Argument role" aria-describedby="roleGuide"><option value="">Any argument role</option>'+
+    argumentRoles.map(role=>'<option value="'+esc(role)+'">'+esc(roleName(role))+'</option>').join('')+'</select>';
+}
+function roleSummary(cues,marked){
+  if(!cues?.length)return '';
+  const label=cues.some(m=>m.review==='candidate')?'Proposed '+cues[0].role.replaceAll('-',' '):roleName(cues[0].role);
+  const items=[...new Set(cues.filter(m=>m.start!==marked?.[0]||m.end!==marked?.[1]).map(m=>m.evidence))];
+  if(!items.length)return '<small class="role-cue">'+esc(label)+'</small>';
+  return '<small class="role-cue">'+esc(label)+' · <span lang="la">'+esc(items.slice(0,3).join(' · '))+'</span>'+
+    (items.length>3?' …':'')+'</small>';
 }
 async function gather(next,onlyIndex=false){
   dialog('Preparing '+(onlyIndex?'the index':'Volume I'),'<p id="loadingData" role="status">Loading '+(onlyIndex?'the index':'the complete reading text and index')+'…</p>');
@@ -704,10 +819,12 @@ function listResults(q,label,back){
   const corpus=en?englishCorpus:searchable;
   const lookup=en?id=>translations.get(id):byId;
   results=CalovSearch.query(corpus,q);
-  const unit=q.concept&&q.mode!=='mentions'?'passage':'match';
+  const byPassage=(q.concept&&q.mode!=='mentions')||(q.discourse&&!q.form&&!q.concept&&!q.entity);
+  const unit=byPassage?'passage':'match';
   const countLabel=results.hits+' '+unit+(results.hits===1?'':unit==='match'?'es':'s')+' in '+w.volumeLabel+
-    (volume?(en?' · English drafts only':''):' sample');
-  $('hits').innerHTML='<p class="weak" role="status">'+esc(countLabel)+
+    (volume?(en?' · Available English only':''):' sample');
+  $('hits').innerHTML=(argumentRoles.length?'<p class="weak" id="roleGuide"'+(q.discourse?'':' hidden')+'>'+esc(roleGuide)+'</p>':'')+
+    '<p class="weak" role="status">'+esc(countLabel)+
     (results.hits?' · <button id="export">Export</button>':'')+'</p><div id="hitRows"></div><button id="moreHits" hidden>Show more</button>';
   const rows=$('hitRows'),more=$('moreHits');
   let ri=0,i=0;
@@ -716,52 +833,72 @@ function listResults(q,label,back){
     const before=rows.childElementCount;
     for(let n=0;n<50&&ri<results.results.length;n++){
       const r=results.results[ri],b=byId(r.id),p=bySeq(b.seq);
-      const spans=(q.concept&&q.mode!=='mentions')||!r.ranges.length?[r.ranges[0]]:r.ranges;
+      const spans=byPassage||!r.ranges.length?[r.ranges[0]]:r.ranges;
       const range=spans[i],t=lookup(r.id);
+      if(r.discourse)html+='<div class="role-result">';
       html+='<button class="row result" data-hit="'+esc(b.id)+'" data-offset="'+(range?.[0]||0)+'"><small>'+
-        esc(folio(p)+(en?' · English · '+t.status:'')+' · '+p.label+' · '+b.part+(spans.length>1?' · '+(i+1)+' of '+spans.length:''))+'</small>'+snippet(t,range)+'</button>';
+        esc(folio(p)+(en?' · English · '+t.status:'')+' · '+p.label+' · '+b.part+(spans.length>1?' · '+(i+1)+' of '+spans.length:''))+'</small>'+
+        '<span lang="'+(en?'en':'la')+'">'+snippet(t,range)+'</span>'+roleSummary(r.discourse,en?null:range)+'</button>';
+      if(r.discourse)html+=headingControl(b.id,r.scope)+'</div>';
       if(++i>=spans.length){i=0;ri++}
     }
     rows.insertAdjacentHTML('beforeend',html);
     more.hidden=ri>=results.results.length;
-    if(before)rows.children[before]?.focus();
+    if(before)rows.querySelectorAll('[data-hit]')[before]?.focus();
   }
   more.onclick=append;append();
   rows.onclick=e=>{
-    const btn=e.target.closest('[data-hit]');
+    const btn=e.target.closest('[data-hit],[data-heading]');
     if(!btn)return;
-    const hit=results.results.find(r=>r.id===btn.dataset.hit);
     returnAction=back;
     $('return').lastChild.textContent='Results';
+    if(btn.dataset.heading){visit(btn.dataset.heading);return}
+    const hit=results.results.find(r=>r.id===btn.dataset.hit);
     visit(hit.id,{...hit,language:en?'en':'la',offset:Number(btn.dataset.offset)});
   };
   if($('export'))$('export').onclick=()=>{
-    const items=results.results.map(r=>({...r,page:bySeq(byId(r.id).seq),text:lookup(r.id).text,translationId:en?lookup(r.id).id:undefined,status:lookup(r.id).status}));
-    save(fileBase+'-search.json',JSON.stringify({label,snapshot:w.snapshot,language:en?'en':'la',translationVersion:en?english.version:undefined,query:q,annotationRun:run.id,reviewedOnly:data.reviewedOnly,coverage:w.coverage+' No inferred zeros in other volumes.',hits:results.hits,items},null,2),'application/json');
+    const items=results.results.map(r=>{
+      const b=byId(r.id),t=lookup(r.id);
+      return {...r,page:bySeq(b.seq),text:t.text,translationId:en?t.id:undefined,status:t.status,
+        translator:en?translator(t):undefined,latin:en&&r.discourse?b.text:undefined,
+        heading:r.scope?byId(r.scope)?.text:undefined};
+    });
+    save(fileBase+'-search.json',JSON.stringify({label,snapshot:w.snapshot,revision:w.revision,language:en?'en':'la',
+      translationVersion:en?english.version:undefined,query:q,annotationRun:run.id,reviewedOnly:data.reviewedOnly,
+      coverage:w.coverage+' No inferred zeros in other volumes.',hits:results.hits,unit,
+      offsets:'Half-open UTF-16 offsets. Match ranges refer to text. Argument cues always refer to Latin.',
+      roleGuide:q.discourse?roleGuide:undefined,items},null,2),'application/json');
   };
 }
-function search(initial='',part='all',partial=true,fold=true,language=shown('e')&&focusLang==='en'?'en':'la'){
-  if(volume&&!volume.complete)return gather(()=>search(initial,part,partial,fold,language));
+function search(initial='',part='all',partial=true,fold=true,language=shown('e')&&focusLang==='en'?'en':'la',discourse=''){
+  if(volume&&!volume.complete)return gather(()=>search(initial,part,partial,fold,language,discourse));
   prepareSearch();
   dialog('Search the text','<input type="search" id="term" placeholder="Find a word or phrase…" aria-label="Search the selected text" dir="auto" maxlength="180">'+
     '<div class="options"><select aria-label="Search language" id="language"><option value="la">Latin</option>'+
     (english?'<option value="en">English</option>':'')+'</select><select id="scope" aria-label="Search in"><option value="all">All sections</option><option value="body">Body text</option><option value="margin">Margins</option><option value="index">Indexes</option><option value="front">Front matter</option><option value="errata">Errata</option></select>'+
-    '<label><input type="checkbox" id="whole">Whole words</label><label><input type="checkbox" id="fold">Fold variants</label></div>'+
+    roleSelector()+'<label><input type="checkbox" id="whole">Whole words</label><label><input type="checkbox" id="fold">Fold variants</label></div>'+
     '<div id="hits"></div>');
   $('language').value=language;$('term').value=initial;$('scope').value=part;$('whole').checked=!partial;$('fold').checked=fold;
+  if($('argument'))$('argument').value=discourse;
   function run(){
     const val=$('term').value.trim(), scope=$('scope').value, sub=!$('whole').checked, norm=$('fold').checked;
-    const lang=$('language').value;
-    if(!val){
-      $('hits').innerHTML='<p class="weak">'+esc(w.coverage)+' Variant matching ignores accents and expands common ligatures. For linked names and subjects, open the Index.</p><div class="options">'+
+    const lang=$('language').value,role=$('argument')?.value;
+    if(!val&&!role){
+      $('hits').innerHTML=(argumentRoles.length?'<p id="roleGuide" class="weak">Choose an argument role to browse passages, or combine a role with a word or phrase. Roles use Latin evidence in both languages.</p>':'')+
+        '<p class="weak">'+esc(w.coverage)+' Variant matching ignores accents and expands common ligatures. For linked names and subjects, open the Index.</p><div class="options">'+
         (lang==='en'?['practical habit','predestination','knowledge of salvation','archetypal']:w.exampleSearches).map(t=>'<button data-example>'+esc(t)+'</button>').join('')+'</div>';
       all('[data-example]').forEach(btn=>btn.onclick=()=>{$('term').value=btn.textContent;run()});
-    }else listResults({form:val,part:scope,partial:sub,fold:norm,language:lang},val,()=>search(val,scope,sub,norm,lang));
+    }else{
+      const q={form:val,part:scope,partial:sub,fold:norm,language:lang};
+      if(role)Object.assign(q,{discourse:role,review:annotationReview});
+      listResults(q,[val,role&&roleName(role)].filter(Boolean).join(' · '),()=>search(val,scope,sub,norm,lang,role));
+    }
   }
   let pending;
   const input=$('term');
   const refresh=()=>{clearTimeout(pending);pending=null;if(input.isConnected)run()};
   for(const id of ['whole','fold','scope','language'])$(id).onchange=refresh;
+  if($('argument'))$('argument').onchange=refresh;
   input.oninput=()=>{
     if(!volume)return refresh();
     clearTimeout(pending);$('hits').textContent='Searching…';pending=setTimeout(refresh,180);
@@ -826,22 +963,40 @@ function index(){
   filter();
   query.focus();
 }
-function entity(code,mode='either'){
-  if(volume&&!volume.complete)return gather(()=>entity(code,mode));
+function entity(code,mode='either',discourse='',previous=null){
+  if(volume&&!volume.complete)return gather(()=>entity(code,mode,discourse,previous));
   prepareSearch();
   const a=authorities.find(a=>a.id===code);
   if(!a)return;
+  // These are editorial associations. Never broaden a concept query to its peers.
+  const related=!data.reviewedOnly&&a.related?.length?authorities.filter(item=>
+    item.kind==='Concept'&&item.id!==a.id&&a.related.includes(item.id)
+  ).sort((x,y)=>x.label.localeCompare(y.label,'en')):[];
   dialog(a.label,'<p class="weak">'+esc(a.kind)+' · '+esc(reviewLabel(a))+'<br>'+esc(a.run||run.id)+' / '+esc(a.id)+'</p><p>'+esc(a.info)+'</p>'+
+    (related.length?'<details class="relations"><summary>Related concepts ('+related.length+')</summary>'+
+      '<p class="weak">Proposed connections include contrasts. Each concept has its own results.</p><div class="options">'+
+      related.map(item=>'<button data-related="'+esc(item.id)+'">'+esc(item.label)+'</button>').join('')+'</div></details>':'')+
     '<div class="options"><button id="allIndex">← Index</button>'+
-    (a.kind==='Concept'?'<select id="kind" aria-label="Concept search mode"><option value="either">All linked passages</option><option value="mentions">Mentions</option><option value="discussion">All discussions</option><option value="main-treatment">Main treatments</option><option value="reference">Passing references</option></select>':'')+'</div><div id="hits"></div>');
+    (previous?'<button id="priorConcept">← '+esc(previous.label)+'</button>':'')+
+    (a.kind==='Concept'?'<select id="kind" aria-label="Concept search mode"><option value="either">All linked passages</option><option value="mentions">Mentions</option><option value="discussion">All discussions</option><option value="main-treatment">Main treatments</option><option value="reference">Passing references</option></select>':'')+
+    roleSelector()+'</div><div id="hits"></div>');
   $('allIndex').onclick=index;
-  if($('kind')){
-    $('kind').value=mode;
-    $('kind').onchange=()=>{entity(code,$('kind').value);$('kind').focus()};
+  if(previous)$('priorConcept').onclick=()=>entity(previous.code,previous.mode,previous.discourse);
+  if($('kind'))$('kind').value=mode;
+  if($('argument'))$('argument').value=discourse;
+  function filter(){
+    mode=$('kind')?.value||'either';
+    discourse=$('argument')?.value||'';
+    const q=a.kind==='Concept'?{concept:code,mode}:{entity:code};
+    if(mode==='main-treatment'||mode==='reference'){q.mode='discussion';q.role=mode}
+    if(discourse)q.discourse=discourse;
+    listResults({...q,review:annotationReview},a.label,()=>entity(code,mode,discourse,previous));
   }
-  const q=a.kind==='Concept'?{concept:code,mode}:{entity:code};
-  if(mode==='main-treatment'||mode==='reference'){q.mode='discussion';q.role=mode}
-  listResults({...q,review:data.reviewedOnly?'accepted':'all'},a.label,()=>entity(code,mode));
+  if($('kind'))$('kind').onchange=filter;
+  if($('argument'))$('argument').onchange=filter;
+  all('[data-related]').forEach(btn=>btn.onclick=()=>entity(btn.dataset.related,'either','',{code,label:a.label,mode,discourse}));
+  filter();
+  (one('.relations summary')||$('allIndex')).focus({preventScroll:true});
 }
 $('search').onclick=()=>search();
 $('browse').onclick=index;

@@ -1,0 +1,132 @@
+{
+  "packet": "v01-cal-v1-x0903-01",
+  "sha256": "cbc0121ec42abda56d593a7b8a1f002537d3ded57128b590ca0886cfd0c997bc",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0903-01": {
+      "text": "854"
+    },
+    "cal-v1-x0903-02": {
+      "text": "On faith’s"
+    },
+    "cal-v1-x0903-03": {
+      "text": "Arminians. Hence the ancient catholic church anathematized various heretics though they denied only scriptural inferences, leaving the express scriptural letter intact. Ecumenical and local councils, catalogs of heretics and church annals make this too clear to need proof."
+    },
+    "cal-v1-x0903-04": {
+      "text": "(2) Both doctrines whose denial constitutes heresy and those whose mere ignorance condemns include things beyond what Holy Scripture contains ῥητῶς, “expressly,” and literally. Some are contained there only κατὰ διάνοιαν, “in sense,” requiring proof by inference from Scripture, which Remonstrants acknowledge and we demonstrated above. How then could Acontius’s creed embrace all beliefs necessary for salvation if it omits everything established from Scripture by inference?"
+    },
+    "cal-v1-x0903-05": {
+      "text": "(3) Since all heretics protest that they deny nothing expressly presented in Scripture but inquire solely into Scripture’s meaning, what will Acontius’s creed be except a hiding place for every heretic? The Socinians’ example shows this regarding the first article, indeed all contained in his creed. “I add,” says Nicolaides in the cited passage, “this point from Acontius, that he begins the formula of the Christian creed from Scripture thus, ‘I know one only true God and Jesus Christ his Son whom he sent and the Holy Spirit,’ etc. Hence it appears only too plainly that, as he taught shortly before, he wishes included in the creed only what Holy Scripture expressly and explicitly contains in the very same words. Given this, he clearly acknowledges our churches as Christ’s churches. For we accept everything Holy Scripture contains and admit absolutely nothing contrary to it.” Every heretic who has stopped short of rejecting Holy Scripture itself will likewise say the same. Shall we then say all of them have admitted every necessary belief and should all be admitted to spiritual communion?"
+    },
+    "cal-v1-x0903-06": {
+      "text": "(4) If"
+    },
+    "cal-v1-x0904-01": {
+      "text": "articles"
+    },
+    "cal-v1-x0904-02": {
+      "text": "855"
+    },
+    "cal-v1-x0904-03": {
+      "text": "(4) Weigh the articles of Acontius’s creed and their purpose. As he frames them they are simply verbal buskins fitting either foot, whose ambiguity can conceal every heresy. They establish no certain meaning. Indeed they are deliberately conceived so generally as to admit to church fellowship those accepting only that creed’s words. You say these are Scripture’s words. I reply we certainly recognize Scripture’s words, but miss Scripture’s sense. The Holy Spirit’s words have a definite determined sense sometimes elicited by inference from preceding and following material and parallel passages. We must devoutly retain it. Yet Acontius admits no inferences among necessary beliefs, attending solely to the sound of words apart from their genuine scriptural meaning. Though people explain those words differently, since all admit them and none deny them, he admits all to his communion. Does he not therefore leave words ambiguous, excluding nobody by virtue of this creed whether they take them one way or another? Who fails to see mere wordplay and two-sided buskins being peddled here in place of a creed?"
+    },
+    "cal-v1-x0904-04": {
+      "text": "(5) Examine these articles individually according to the author’s sense. The first, that there is one true God and Jesus Christ whom he sent and the Holy Spirit, does not explain whether God is one numerically or specifically, whether there is one divine essence, whether the one God sent and the Holy Spirit are equally true God or one God with God the Father, or whether God and Jesus Christ whom he sent and the Holy Spirit are distinguished in persons, in names or merely in qualities. Thus by it the church cannot separate itself from ἀπολυθείᾳ, “polytheism,” or tritheism or the Triformians or the monstrosities of Valentinus Gentilis and his like, much less from Ebionites, Samosatenes, Arians, Photinians, Macedonians, Praxeans, Noetians, Sabellians, Servetians, Socinians or Anthropomorphites. All these and many others who spread heresies concerning God in the church and were condemned as",
+      "note": "The reading “ἀπολυθείᾳ” appears to combine a preposition with the Greek term for polytheism."
+    },
+    "cal-v1-x0904-05": {
+      "text": "here…"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-hist-deduction",
+      "kind": "Concept",
+      "label": "Articles of faith established by inference",
+      "info": "Dispute over whether necessary beliefs must be stated verbatim or may be derived by valid inference."
+    },
+    {
+      "id": "ai-hist-acontius-creed",
+      "kind": "Concept",
+      "label": "Acontius’s six-article creed",
+      "info": "Calov examines Jacob Acontius’s proposal to limit a confession to a few articles framed in biblical language."
+    },
+    {
+      "id": "ai-hist-polytheism",
+      "kind": "Concept",
+      "label": "Polytheism",
+      "info": "Worship of multiple deities, treated as a mark of false religion."
+    },
+    {
+      "id": "ai-hist-acontius",
+      "kind": "Person",
+      "label": "Jacob Acontius",
+      "info": "Author of the Stratagems of Satan and of a proposed concise confession discussed by Calov."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0903-05",
+      "authority": "ai-hist-acontius",
+      "form": "Acontio",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0904-03",
+      "authority": "ai-hist-acontius",
+      "form": "Acontius",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0904-04",
+      "authority": "ai-hist-polytheism",
+      "form": "ἀπολυθείᾳ",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0903-03",
+      "authority": "heresy",
+      "role": "reference",
+      "evidence": "variis haereticis"
+    },
+    {
+      "block": "cal-v1-x0903-04",
+      "authority": "ai-hist-deduction",
+      "role": "main-treatment",
+      "evidence": "per consequentiam è scripturis"
+    },
+    {
+      "block": "cal-v1-x0903-04",
+      "authority": "ai-hist-acontius-creed",
+      "role": "main-treatment",
+      "evidence": "Symbolum Acontianum"
+    },
+    {
+      "block": "cal-v1-x0903-05",
+      "authority": "ai-hist-acontius-creed",
+      "role": "main-treatment",
+      "evidence": "omnium haereticorum latibulum"
+    },
+    {
+      "block": "cal-v1-x0904-03",
+      "authority": "interpretation",
+      "role": "main-treatment",
+      "evidence": "certum habent, ac determinatum sensum"
+    },
+    {
+      "block": "cal-v1-x0904-04",
+      "authority": "trinity",
+      "role": "main-treatment",
+      "evidence": "personis distincti"
+    },
+    {
+      "block": "cal-v1-x0904-04",
+      "authority": "ai-hist-polytheism",
+      "role": "reference",
+      "evidence": "ἀπολυθείᾳ"
+    }
+  ]
+}

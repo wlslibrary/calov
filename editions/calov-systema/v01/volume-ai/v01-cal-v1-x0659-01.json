@@ -1,0 +1,103 @@
+{
+  "packet": "v01-cal-v1-x0659-01",
+  "sha256": "e888c6cebe7f3bfcb87e106eb8817bb6974a6f223c90ac15f60b3d006bad9adb",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0659-01": {
+      "text": "610"
+    },
+    "cal-v1-x0659-02": {
+      "text": "On Holy Scripture’s"
+    },
+    "cal-v1-x0659-03": {
+      "text": "in saying that the scriptural canon suffices in such a way that sometimes the church’s tradition or testimony must nevertheless be joined to it. Dreier approves this too (Discussion, p. 18). The authority of ecclesiastical understanding must be joined to Scripture because, given Scripture’s profundity, people do not all take it in one and the same sense. Thus amid so many twists and turns of such diverse error it is very NECESSARY that the line of prophetic and apostolic interpretation be directed according to the NORM of ecclesiastical and catholic consensus. Dreier asserts that church tradition is needed because heretics distort Scripture so that LITTLE can be achieved against them from it (p. 14). “This too is a suitable means to use against heretics and refute them, for they constantly misuse Scripture and so pervert, twist and tear apart even the clearest passages that one can accomplish little or bear little fruit against them from these.” But if tradition is needed because of heretics and the line of prophetic and apostolic interpretation must be directed according to the NORM of tradition, then Scripture alone will surely lack perfection or sufficiency for refuting and convicting heretics. To convict them church tradition will be required, and tradition will be more effective and powerful than Scripture and less exposed to heretical trickery and distortion. “Thus one can quite plainly bring all the heretics’ innovations to light and shut their mouths once and for all” (p. 19). If heretics’ mouths can be stopped only when tradition is employed and joined to Scripture, Scripture alone certainly cannot accomplish this sufficiently.",
+      "note": "The opening is textually uncertain. The rendering follows the qualified sufficiency described in what follows."
+    },
+    "cal-v1-x0659-04": {
+      "text": "Our view"
+    },
+    "cal-v1-x0659-05": {
+      "text": "We assert that Holy Scripture sufficiently and adequately contains everything necessary for Christian faith and life. We consider Scripture also to present openly and sufficiently what it contains in meaning and sense (κατὰ τὴν διάνοιαν) even where it is not given word for word (αὐτολεξεί), and what is deduced by clear inference from things expressly written,",
+      "note": "The contrast between wording and sense appears incomplete in the transcription. The translation supplies the implied qualification."
+    },
+    "cal-v1-x0659-06": {
+      "text": "deduced"
+    },
+    "cal-v1-x0660-01": {
+      "text": "Sufficiency"
+    },
+    "cal-v1-x0660-02": {
+      "text": "611"
+    },
+    "cal-v1-x0660-03": {
+      "text": "so that no unwritten tradition is needed to supplement Scripture or to gather and deduce from it what it virtually contains. All things can be obtained sufficiently from Holy Scripture alone without that tradition. Though we do not reject the church’s testimony, it is unnecessary. Scripture suffices for itself and the church’s witness must be regarded as human testimony, not God’s Word. It produces human faith alone, since divine faith is drawn exclusively from Scripture and can sufficiently be drawn from it, established and defended against heretics without tradition’s supporting help. We note these arguments."
+    },
+    "cal-v1-x0660-04": {
+      "text": "Arguments"
+    },
+    "cal-v1-x0660-05": {
+      "text": "(1) From the attribution of perfection. Scripture in Psalm 19:9 is called perfect (תמימה), a word denoting that which lacks nothing for perfection, from תמם, to be complete. This perfection must be assessed by its end, the conversion of souls, expressly mentioned there by the psalmist and attributed to Scripture itself. “The law of the Lord is perfect, converting souls.” A teaching so perfect and complete that it converts souls must contain everything necessary for Christian faith and life, because conversion of the soul cannot stand without knowledge of these things. Genebrard explains “spotless, perfect” as properly teaching what to believe as well as what to do, and so forth. Lorinus says the Hebrew word signifies “whole, perfect, complete, lacking nothing.”",
+      "note": "The number is retained as transcribed. The wording corresponds to Psalm 19:7 in common English numbering."
+    },
+    "cal-v1-x0660-06": {
+      "text": "(2) From the prohibition of addition and subtraction. Nothing must be added to Holy Scripture or taken away from it (Deuteronomy 4:2, 12:32, Proverbs 30:6, Ecclesiastes 12:11–12, Revelation 22:18–19). Nothing, I say, differing from Scripture. Do not object that only adding something contrary is forbidden. Contraries do not add, they destroy. Addition, opposed to subtraction, cannot be the introduction of contradictions, since these effect subtraction and remove something from the Scripture they contradict. What must neither be augmented nor diminished must be perfect. If nothing is to be added to Holy Scripture, joining or adding tradition to it is neither necessary nor permissible. If the innovators say it must be joined"
+    },
+    "cal-v1-x0660-07": {
+      "text": "not"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-suff-cal",
+      "kind": "Concept",
+      "label": "Sufficiency of Scripture",
+      "info": "Whether Scripture adequately contains all that is necessary for Christian faith and life without supplementary traditions."
+    },
+    {
+      "id": "ai-test-ch-cal",
+      "kind": "Concept",
+      "label": "Testimony of the church to Scripture",
+      "info": "The church’s witness as evidence in recognizing the canon and the divine authority of Scripture."
+    }
+  ],
+  "mentions": [],
+  "topics": [
+    {
+      "block": "cal-v1-x0659-03",
+      "authority": "interpretation",
+      "role": "main-treatment",
+      "evidence": "interpretationis linea"
+    },
+    {
+      "block": "cal-v1-x0659-03",
+      "authority": "ai-suff-cal",
+      "role": "main-treatment",
+      "evidence": "sola perfecta non erit"
+    },
+    {
+      "block": "cal-v1-x0659-05",
+      "authority": "ai-suff-cal",
+      "role": "main-treatment",
+      "evidence": "sufficienter et adaequatè"
+    },
+    {
+      "block": "cal-v1-x0660-03",
+      "authority": "ai-test-ch-cal",
+      "role": "main-treatment",
+      "evidence": "testimonium Ecclesiae"
+    },
+    {
+      "block": "cal-v1-x0660-05",
+      "authority": "ai-suff-cal",
+      "role": "main-treatment",
+      "evidence": "Lex Domini perfecta est"
+    },
+    {
+      "block": "cal-v1-x0660-06",
+      "authority": "ai-suff-cal",
+      "role": "main-treatment",
+      "evidence": "nihil addi, vel demi debet"
+    }
+  ]
+}

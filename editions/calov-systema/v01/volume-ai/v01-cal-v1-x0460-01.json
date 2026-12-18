@@ -1,0 +1,208 @@
+{
+  "packet": "v01-cal-v1-x0460-01",
+  "sha256": "81fb2fbd8ba9e0fde3b2c9961ceb828a930674de4cbf9a219e7860629fcfe3ed",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0460-01": {
+      "text": "and the Consensus of the Fathers"
+    },
+    "cal-v1-x0460-02": {
+      "text": "411"
+    },
+    "cal-v1-x0460-03": {
+      "text": "the absolute privilege of freedom from error. Warnings, predictions and numerous examples in both Testaments teach that particular churches can err. Although the universal church does not err in principal articles, since by the force of God’s promise some are always preserved in faith lest the whole church utterly fail, nothing prevents it from erring on secondary questions. Certainly no such privilege was given it. And where was infallibility ever promised to councils or fathers?"
+    },
+    "cal-v1-x0460-04": {
+      "text": "(4) If the Roman pontiff is fallible, as has been shown, surely neither the church’s judgment and custom nor conciliar decrees and patristic opinions confirmed by the Roman pontiff should be regarded as infallible. For if he himself lacks infallibility, how can he impart it to others?"
+    },
+    "cal-v1-x0460-05": {
+      "text": "(5) Since a principle must be better known than conclusions, the universal church’s consensus or custom cannot be held a principle of faith or things to be believed. Which church is true must be learned from Scripture, investigating from Scripture the truth of what this or that assembly calling itself the church believes or teaches. Thus the church’s faith cannot be called the principle of true faith, unless one calls something its own principle and makes it better known than itself."
+    },
+    "cal-v1-x0460-06": {
+      "text": "(6) Further, even were it clear which church is true, it must be regarded only as guardian, witness, herald and interpreter of truth, never as a principle of faith or judge of controversies. We must believe what the true church believes because Christ and the apostles so commanded or decided, as the church witnesses, not because the church itself believes it or defines it for belief. To believe things the church itself does not decree but believes the apostles decreed is simply to believe what the church believes and attests. It does not mean believing something on the church’s authority."
+    },
+    "cal-v1-x0460-07": {
+      "text": "(7) Even councils confirmed by the Roman pontiff have been liable to error. Elvira denied some people communion at life’s end and banned images outright. The First Council of Nicaea"
+    },
+    "cal-v1-x0460-08": {
+      "text": "Councils liable to errors"
+    },
+    "cal-v1-x0460-09": {
+      "text": "Canon"
+    },
+    "cal-v1-x0461-01": {
+      "text": "42",
+      "note": "The transcription gives 42 in the position expected for 412."
+    },
+    "cal-v1-x0461-02": {
+      "text": "On Councils, the Church"
+    },
+    "cal-v1-x0461-03": {
+      "text": "in canon 12 condemned military service (Si qui vero, case 33, question 3, distinction 5, On Penance). The First Council of Neocaesarea, approved by Leo IV (distinction 20, De libellis) and by the Nicene Synod according to Florence (session VII), condemned second marriages in canon 7 against Paul’s judgment (1 Corinthians 7:33). Laodicea (canon 1) ruled that by indulgence communion should be restored to those entering a second marriage. Carthage (canon 23) decreed that prayer must always be addressed to the Father when standing at the altar. The First Council of Toledo held by Leo I’s authority (canon 13) decided a man keeping a concubine might be admitted to communion provided he was unmarried.\nThe Third Council of Constantinople (distinction 16, Sextam synodum), confirmed by Adrian, admits rebaptism in ch. 2 and approved the eighty-five Apostolic Canons, which count the third book of Maccabees, Clement’s Constitutions and other apocryphal works among canonical ones. It also pronounced marriages with heretics invalid (ch. 80). The Second Council of Nicaea attributed bodily substance to angels (act V). The Fourth Council of Carthage decreed that a bishop should neither read pagan books nor manage household affairs (chs. 16 and 20), etc.",
+      "note": "Council names, attributions and canon references reflect Calov’s assertions. The numeral XXCV is taken as 85."
+    },
+    "cal-v1-x0461-04": {
+      "text": "(8) Councils often issued mutually opposing decrees. The Sixth Synod decrees (ch. 12) that those daring after ordination to deprive priests of relations with their existing wives should be deposed. Trent decided the contrary (session 24). The Second Council of Arles forbids in canon 2 admitting anyone bound in marriage to priesthood unless there is conversion to continence. Yet the Council of Gangra (canon 4) excommunicates those unwilling to attend the sacrifice offered by a married presbyter. The Second Synod of Constantinople and Frankfurt under Charlemagne condemn adoration of images. The Second Synod of Nicaea sanctions it. The Third Council of Carthage (canon 47) counts Wisdom, Ecclesiasticus, Tobit etc. in the canon. Laodicea, approved by Leo (De libellis, 20), excludes them. The former (canon 26) decreed that the bishop of the first see should not be called prince of priests, supreme bishop or anything similar. Yet we find the contrary sanctioned at the Synod of Florence under Eugene IV and elsewhere. A Roman council"
+    },
+    "cal-v1-x0461-05": {
+      "text": "under"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-qiv-papal",
+      "kind": "Concept",
+      "label": "Papal infallibility",
+      "info": "The claim that papal decrees constitute an infallible principle of theology, disputed by Calov."
+    },
+    {
+      "id": "ai-qiv-consensus",
+      "kind": "Concept",
+      "label": "Consensus of the fathers",
+      "info": "Controversy over the evidentiary and doctrinal authority of agreement among ancient church writers."
+    },
+    {
+      "id": "ai-qiv-paul",
+      "kind": "Person",
+      "label": "Paul the apostle",
+      "info": "New Testament apostle whose preaching and letters are frequently cited."
+    },
+    {
+      "id": "ai-qiv-nicaea2",
+      "kind": "Event",
+      "label": "Second Council of Nicaea",
+      "info": "Council cited in disputes concerning images and tradition."
+    },
+    {
+      "id": "ai-qiv-angels",
+      "kind": "Concept",
+      "label": "Angels",
+      "info": "Angels as objects of revealed knowledge and companions in blessedness."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0460-07",
+      "authority": "ai-calov-nicaea",
+      "form": "Nicenum I.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0461-03",
+      "authority": "ai-qiv-paul",
+      "form": "Pauli",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0461-03",
+      "authority": "ai-qiv-nicaea2",
+      "form": "Concilium Nicenum II.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0461-03",
+      "authority": "ai-qiv-angels",
+      "form": "Angelis",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0461-04",
+      "authority": "trent",
+      "form": "Synodus Tridentina",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0461-04",
+      "authority": "ai-qiv-nicaea2",
+      "form": "Synodus Nicena II.",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0460-03",
+      "authority": "infallibility",
+      "role": "main-treatment",
+      "evidence": "Ecclesias particulares errare posse"
+    },
+    {
+      "block": "cal-v1-x0460-03",
+      "authority": "church",
+      "role": "reference",
+      "evidence": "ne tota penitus deficiat Ecclesia"
+    },
+    {
+      "block": "cal-v1-x0460-04",
+      "authority": "ai-qiv-papal",
+      "role": "main-treatment",
+      "evidence": "Si Pontifex Rom. non est infallibilis"
+    },
+    {
+      "block": "cal-v1-x0460-04",
+      "authority": "ai-qiv-consensus",
+      "role": "reference",
+      "evidence": "Patrum suffragia"
+    },
+    {
+      "block": "cal-v1-x0460-05",
+      "authority": "church",
+      "role": "main-treatment",
+      "evidence": "quaenam sit vera Ecclesia"
+    },
+    {
+      "block": "cal-v1-x0460-05",
+      "authority": "faith",
+      "role": "reference",
+      "evidence": "fides Ecclesiae principium fidei verae"
+    },
+    {
+      "block": "cal-v1-x0460-06",
+      "authority": "church",
+      "role": "main-treatment",
+      "evidence": "custos, testis, praeco, & interpres veritatis"
+    },
+    {
+      "block": "cal-v1-x0460-06",
+      "authority": "interpretation",
+      "role": "reference",
+      "evidence": "interpres veritatis"
+    },
+    {
+      "block": "cal-v1-x0460-07",
+      "authority": "infallibility",
+      "role": "main-treatment",
+      "evidence": "Concilia erroribus obnoxia fuêre"
+    },
+    {
+      "block": "cal-v1-x0461-03",
+      "authority": "scriptural-canon",
+      "role": "reference",
+      "evidence": "Apocrypha Canonicis accensentur"
+    },
+    {
+      "block": "cal-v1-x0461-03",
+      "authority": "ai-qiv-angels",
+      "role": "reference",
+      "evidence": "Angelis substantiam corpoream"
+    },
+    {
+      "block": "cal-v1-x0461-03",
+      "authority": "baptism",
+      "role": "reference",
+      "evidence": "anabaptismum"
+    },
+    {
+      "block": "cal-v1-x0461-04",
+      "authority": "infallibility",
+      "role": "main-treatment",
+      "evidence": "Concilia non rarò contraria sibi invicem edidêre decreta"
+    },
+    {
+      "block": "cal-v1-x0461-04",
+      "authority": "scriptural-canon",
+      "role": "reference",
+      "evidence": "in Canone numerat"
+    }
+  ]
+}

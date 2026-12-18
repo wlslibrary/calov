@@ -20,6 +20,7 @@ from outline import pages_for
 from latin_volume import convert
 from volume_entities import enrich
 from volume_ai import integrate
+from semantics import annotate, write_graph, group_candidates
 
 OUTPUT=ROOT/'build-private'
 SCRIPTS=('search.js','render.js','media.js','volume.js','app.js')
@@ -48,24 +49,30 @@ def make_data():
         p.update(filename=name,blocks=[])
     source,records,qa=convert(raw,pilot,pages)
     work=deepcopy(pilot['work'])
-    work.update(full=True,edition='0.2.0',reader='0.3.0',snapshot='calov-v01-review-1',
+    work.update(full=True,edition='0.2.0',reader='0.4.0',snapshot='calov-v01-review-2',
                 pages=pages,chunkSize=CHUNK)
     authorities=deepcopy(pilot['authorities'])
     matches=enrich(records,authorities,pages,raw=raw)
     ledger=[]
     english,coverage=integrate(records,authorities,work,VOLUME/'volume-ai',ledger=ledger)
+    semantic=annotate(records,authorities,pages)
+    semantic.update(group_candidates(records,authorities,json.loads(read(VOLUME/'authority-groups.json'))))
+    translated={t['ids'][0] for t in work['translations']}
     for b in records:
         pages[b['seq']-1]['blocks'].append(b['id'])
-    counts={field:sum(len(b.get(field,())) for b in records) for field in ['mentions','topics','links','lines']}
+    for p in pages:
+        p['englishCount']=sum(id in translated for id in p['blocks'])
+        p['hasEnglish']=bool(p['englishCount'])
+    counts={field:sum(len(b.get(field,())) for b in records) for field in ['mentions','topics','links','lines','discourse','phrases']}
     counts.update(passages=len(records),authorities=len(authorities),textPages=sum(bool(p['blocks']) for p in pages))
     work.update(counts=counts,uncertain=len(qa['unresolvedJoins']),coverage=(
         f"Volume I · {counts['textPages']:,} positions with transcription out of {len(pages):,}. "
-        f"English drafts cover {coverage['completePages']} text pages. Linked terms are provisional. "
+        f"English drafts cover {coverage['completePages']:,} text pages. Linked terms are provisional. "
         "Volumes II–XII are outside this edition."))
     data=dict(work=work,passages=records,authorities=authorities,reviewedOnly=False,
-              annotationRun=dict(id='calov-v01-review-1',agent='Editorial pilot and automated candidate matching',
-                                 runs=[pilot['annotationRun'],matches['run']]))
-    report=dict(snapshot=work['snapshot'],counts=counts,conversion=qa,annotations=matches,english=coverage)
+              annotationRun=dict(id='calov-v01-review-2',agent='AI translation, candidate linking and discourse analysis',
+                                 runs=[pilot['annotationRun'],matches['run'],semantic['run']]))
+    report=dict(snapshot=work['snapshot'],counts=counts,conversion=qa,annotations=matches,semantics=semantic,english=coverage)
     return data,source,english,report,ledger
 
 
@@ -128,16 +135,21 @@ def write_site(folder,data,source,english,report):
     for b in data['passages']:
         chunks[(b['seq']-1)//CHUNK].append(b)
         on_page[b['seq']].append(b)
+    translations={t['ids'][0]:t for t in w['translations']}
+    def paired(items):
+        return [translations[b['id']] for b in items if b['id'] in translations]
     for name,items in [('authorities',data['authorities'])]+[('part-'+str(n),chunk) for n,chunk in chunks.items()]:
-        (base/(name+'.json')).write_bytes(dumps(dict(revision=w['revision'],items=items)).encode())
+        part=dict(revision=w['revision'],items=items)
+        if name.startswith('part-'):
+            part['translations']=paired(items)
+        (base/(name+'.json')).write_bytes(dumps(part).encode())
     (base/'source.xml').write_bytes(source)
     (base/'translation.en.xml').write_bytes(english)
     (base/'report.json').write_bytes(dumps(report).encode())
-    boot=dict(data,work=dict(w,offline=False),passages=on_page[w['opening']],authorities=[])
+    boot=dict(data,work=dict(w,offline=False,translations=paired(on_page[w['opening']])),passages=on_page[w['opening']],authorities=[])
     (folder/'index.html').write_bytes(shell(boot,source,english,{},False))
     reading=folder/'read'
     reading.mkdir()
-    translations={t['ids'][0]:t for t in w['translations']}
     for p in w['pages']:
         (reading/f"{p['seq']:04}.html").write_bytes(fallback(p,on_page[p['seq']],translations).encode())
     files={str(f.relative_to(folder)):digest(f.read_bytes()) for f in sorted(folder.rglob('*')) if f.is_file()}
@@ -155,6 +167,7 @@ def publish(output=OUTPUT,offline=True):
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         stage=Path(tmp)
         (stage/'volume-data.json').write_bytes(dumps(data).encode())
+        write_graph(data, stage/'volume-semantics.jsonld')
         (stage/'volume-review.json').write_bytes(dumps(ledger).encode())
         (stage/'volume-report.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
         files=write_site(stage/'site',data,source,english,report)
@@ -178,7 +191,7 @@ def publish(output=OUTPUT,offline=True):
                 require(digest(raw)==sha,'Pilot image changed '+str(n))
                 images[n]='data:image/jpeg;base64,'+base64.b64encode(raw).decode('ascii')
             doc=shell(dict(data,work=dict(w,offline=True)),source,english,images,True)
-            (stage/'Calov-Volume-I.html').write_bytes(doc)
+            (stage/'Calov-Volume-I-Review-2.html').write_bytes(doc)
         # Limit replacement to this builder's own directory. Never delete a source checkout.
         site=output/'site'
         if site.exists():
@@ -192,7 +205,7 @@ def publish(output=OUTPUT,offline=True):
     print('Reading data',w['counts'])
     print('English',report['english'])
     if offline:
-        print('Offline reader',output/'Calov-Volume-I.html')
+        print('Offline reader',output/'Calov-Volume-I-Review-2.html')
 
 
 if __name__=='__main__':

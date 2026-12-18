@@ -26,7 +26,7 @@ function coverage(){
   assert.deepEqual(w.pages.flatMap(p=>p.blocks),passages.map(b=>b.id));
   const counts={passages:passages.length,authorities:authorities.length,
     textPages:w.pages.filter(p=>p.blocks.length).length};
-  for(const k of ['lines','mentions','links','topics'])
+  for(const k of ['lines','mentions','links','topics','discourse','phrases'])
     counts[k]=passages.reduce((sum,b)=>sum+(b[k]?.length||0),0);
   assert.equal(counts.textPages,1331);
   assert.equal(counts.lines,52899);
@@ -173,6 +173,7 @@ async function loading(){
     if(!files.has(url)||fault==='offline')return {ok:false};
     const packet=JSON.parse(files.get(url));
     if(fault==='old')packet.revision='old';
+    if(fault==='English')packet.translations.pop();
     if(fault==='short')packet.items.pop();
     return {ok:true,json:async()=>packet};
   };
@@ -183,12 +184,19 @@ async function loading(){
   assert.equal(v.pageOf(dest.blocks[0]),dest);
   assert.equal(v.pageOf(dest.id),dest);
   assert.equal(v.byId(dest.blocks[0]),undefined);
+  assert.ok(data.work.translations.length<w.translations.length);
+  assert.ok(data.work.translations.every(t=>t.seq===w.opening));
+  assert.ok(!v.translations.has(dest.blocks[0]));
+  faults.set(part(dest),'English');
+  await assert.rejects(v.ensure(dest),/Incomplete English section/);
+  assert.ok(!v.ready(dest)&&!v.translations.has(dest.blocks[0]));
   faults.set(part(dest),'old');
   await assert.rejects(v.ensure(dest),/Edition changed/);
   assert.ok(!v.ready(dest));
   assert.deepEqual(v.onPage(dest),[]);
   await Promise.all([v.ensure(dest),v.ensure(dest)]);
-  assert.equal(calls.get(part(dest)),2);
+  assert.equal(calls.get(part(dest)),3);
+  assert.ok(v.translations.has(dest.blocks[0]));
   assert.deepEqual(v.onPage(dest).map(b=>b.id),dest.blocks);
   faults.set(part(other),'short');
   await assert.rejects(v.ensure(other),/Invalid reading order/);
@@ -215,6 +223,7 @@ async function loading(){
     for(const id of page.blocks)assert.equal(v.pageOf(id),page,id);
   }
   assert.deepEqual(data.passages,passages);
+  assert.deepEqual(data.work.translations,w.translations);
   const local=CalovVolume.create({work:{...w,offline:true},passages,authorities});
   assert.ok(local.complete && local.indexed && local.ready(local.bySeq(1346)));
   assert.equal(local.byId(w.openingPassage),byId.get(w.openingPassage));

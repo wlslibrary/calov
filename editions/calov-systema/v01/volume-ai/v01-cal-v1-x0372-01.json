@@ -1,0 +1,167 @@
+{
+  "packet": "v01-cal-v1-x0372-01",
+  "sha256": "a97524593a84fc3383c2094c667ad4b86ffba9ea11e38372d521b223670a30f1",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0372-01": {
+      "text": "Unwritten"
+    },
+    "cal-v1-x0372-02": {
+      "text": "323"
+    },
+    "cal-v1-x0372-03": {
+      "text": "(15) Chrysostom on 2 Thessalonians 2 says the apostles handed down many things without writing. He does not say these occur nowhere in Scripture. We should understand him chiefly of rites rather than doctrines, since he professes all doctrines are contained in Holy Scripture."
+    },
+    "cal-v1-x0372-04": {
+      "text": "15. Chrysostom"
+    },
+    "cal-v1-x0372-05": {
+      "text": "(16) Theophilus of Alexandria (Paschal Letters 1 and 3) expressly discusses the law of fasting, not any doctrine of faith."
+    },
+    "cal-v1-x0372-06": {
+      "text": "16. Theophilus of Alexandria"
+    },
+    "cal-v1-x0372-07": {
+      "text": "(17) Cyril in the Mystagogical Catecheses does present certain unwritten traditions, but he neither ascribes them to the apostles nor promotes them as necessary or universal. Even the Papists themselves do not observe most of them."
+    },
+    "cal-v1-x0372-08": {
+      "text": "17. Cyril of Jerusalem"
+    },
+    "cal-v1-x0372-09": {
+      "text": "(18) Epiphanius (Heresies 61) indeed asserts some things have been handed down in Scripture and some in tradition. Yet the Papists will never show what these latter are, much less that they still survive in the church. Those he lists in the Summary of Doctrine are not all accepted even by the Papists themselves and concern rites rather than doctrines of faith."
+    },
+    "cal-v1-x0372-10": {
+      "text": "18. Epiphanius"
+    },
+    "cal-v1-x0372-11": {
+      "text": "(19) The authority of John of Damascus, Oecumenius and Theophylact as later writers carries very little weight in this question."
+    },
+    "cal-v1-x0372-12": {
+      "text": "19. John of Damascus"
+    },
+    "cal-v1-x0372-13": {
+      "text": "As to the Latin fathers, (1) Tertullian’s book On the Soldier’s Crown, which they cite everywhere, was written against the Catholics by Tertullian as a heretic, as Pamelius attests in his notes. Yet it deals only with rites and ecclesiastical observances, most of which are no longer practiced even by our opponents. In On the Prescription of Heretics he appeals from Scripture to tradition only as from written doctrine to the same doctrine as handed down, to show it is no different, contrary to the Papists’ contention."
+    },
+    "cal-v1-x0372-14": {
+      "text": "From the Latins. Tertullian"
+    },
+    "cal-v1-x0372-15": {
+      "text": "(2) Cyprian (book 2, letter 3, on offering the cup) commends as the Lord’s tradition that wine be mixed with water, but he considered this written and strove, though in vain, to prove it from Scripture."
+    },
+    "cal-v1-x0372-16": {
+      "text": "Cyprian"
+    },
+    "cal-v1-x0372-17": {
+      "text": "(3) The letters of Fabian, bishop of Rome, are spurious. Possevino noted that the second is rejected as apocryphal. If they want it admitted here they must also admit its granting the sheep permission to rebuke a pastor who errs in faith, which Bellarmine (On the Clergy, ch. 28) considers absurd."
+    },
+    "cal-v1-x0372-18": {
+      "text": "Fabian"
+    },
+    "cal-v1-x0372-19": {
+      "text": "(4) Hi…"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-qiv-suff",
+      "kind": "Concept",
+      "label": "Sufficiency of Scripture",
+      "info": "The claim that Scripture contains all teaching necessary for Christian faith, life and salvation."
+    },
+    {
+      "id": "ai-qiv-trad",
+      "kind": "Concept",
+      "label": "Unwritten apostolic tradition",
+      "info": "Dispute over unwritten teachings allegedly handed down from the apostles and their authority alongside Scripture."
+    },
+    {
+      "id": "ai-qiv-fabian",
+      "kind": "Person",
+      "label": "Fabian of Rome",
+      "info": "Roman bishop to whom Calov says certain letters were wrongly attributed."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0372-07",
+      "authority": "ai-cyril-jerusalem",
+      "form": "Cyrill.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0372-09",
+      "authority": "ai-ded-epiphanius",
+      "form": "Epiphanius",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0372-11",
+      "authority": "ai-john-damascus",
+      "form": "Damasceni",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0372-15",
+      "authority": "cyprian",
+      "form": "Cyprian.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0372-17",
+      "authority": "ai-qiv-fabian",
+      "form": "Fabiani",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0372-03",
+      "authority": "ai-qiv-suff",
+      "role": "reference",
+      "evidence": "dogmata omnia s. literis contineri"
+    },
+    {
+      "block": "cal-v1-x0372-07",
+      "authority": "ai-qiv-trad",
+      "role": "main-treatment",
+      "evidence": "traditiones quidem nonnullas proponit non scriptas"
+    },
+    {
+      "block": "cal-v1-x0372-09",
+      "authority": "ai-qiv-trad",
+      "role": "reference",
+      "evidence": "aliqua in traditione"
+    },
+    {
+      "block": "cal-v1-x0372-13",
+      "authority": "ai-qiv-trad",
+      "role": "main-treatment",
+      "evidence": "à Scripturâ ad traditionem provocat"
+    },
+    {
+      "block": "cal-v1-x0372-13",
+      "authority": "heresy",
+      "role": "reference",
+      "evidence": "Tertulliano haeretico"
+    },
+    {
+      "block": "cal-v1-x0372-15",
+      "authority": "lords-supper",
+      "role": "reference",
+      "evidence": "vinum aquae misceatur"
+    },
+    {
+      "block": "cal-v1-x0372-15",
+      "authority": "ai-qiv-trad",
+      "role": "reference",
+      "evidence": "Dominicam traditionem"
+    },
+    {
+      "block": "cal-v1-x0372-17",
+      "authority": "faith",
+      "role": "reference",
+      "evidence": "Pastorem in fide errantem"
+    }
+  ]
+}

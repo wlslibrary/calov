@@ -75,6 +75,15 @@ def context(b, prior, before):
             'englishDraft':prior.get(b['id'],{}).get('text','')[edge]}
 
 
+def evidence_mentions(block):
+    """Keep the historical packet fingerprint when a pattern match is superseded."""
+    rows = [m for m in block['mentions'] if not m.get('packet') and m.get('run')!='calov-v01-semantics-001']
+    if block.get('supersededPatterns'):
+        rows.extend(block['supersededPatterns'])
+        rows.sort(key=lambda m:block['evidenceOrder'].index(m['id']))
+    return rows
+
+
 def packets(passages, authorities, work):
     """Stable groups independent of response order. Include only necessary text."""
     prior = {t['ids'][0]:t for t in work['translations'] if not t.get('packet')}
@@ -109,8 +118,8 @@ def packets(passages, authorities, work):
         for i in indices:
             b = passages[i]
             item = {k:b[k] for k in ('id','seq','role','target','text')}
-            item['marked'] = [[m['entity'],m['form']] for m in b['mentions'] if not m.get('packet')]
-            item['subjects'] = [[m['concept'],m['role']] for m in b['topics'] if not m.get('packet')]
+            item['marked'] = [[m['entity'],m['form']] for m in evidence_mentions(b)]
+            item['subjects'] = [[m['concept'],m['role']] for m in b['topics'] if not m.get('packet') and m.get('run')!='calov-v01-semantics-001']
             item['printedLinks'] = [b['text'][r['start']:r['end']] for r in b.get('links',[])]
             used.update(k for k,_ in item['marked']+item['subjects'])
             blocks.append(item)
@@ -133,6 +142,7 @@ def pilot_entries(work, by_id):
         check(key in by_id and key not in entries and not old.get('packet'),'Invalid pilot anchor '+key)
         b = by_id[key]
         entry = dict(old)
+        entry.setdefault('agent',work['english']['agent'])
         actual = 'urn:sha256:'+english.stamp(b)
         if entry['source']!=actual and key=='cal-v1-b000048' and b['text'].endswith('dispensatione'):
             clipped = dict(b,text=b['text'][:-5]+'¬')
@@ -233,7 +243,7 @@ def xml_for(work, passages, visible, agents):
     root = ET.parse(EDITION/'translation.en.xml').getroot()
     header = root.find(T+'teiHeader')
     meta = work['english']
-    header.find('.//'+T+'title').text = work['title']+', '+work['volumeLabel']+' · Partial working translation'
+    header.find('.//'+T+'title').text = work['title']+', '+work['volumeLabel']+(' · Partial working translation' if len(visible)<len(passages) else ' · English draft for review')
     header.find('.//'+T+'edition').set('n',meta['version'])
     header.find('.//'+T+'publicationStmt/'+T+'p').text = 'Wisconsin Lutheran Seminary Library. Private editorial review.'
     source = header.find('.//'+T+'bibl')
@@ -241,6 +251,7 @@ def xml_for(work, passages, visible, agents):
         source.remove(node)
     ET.SubElement(source,T+'idno',type='snapshot').text = work['snapshot']
     ET.SubElement(source,T+'idno',type='readingSHA256').text = meta['input']['readingSHA256']
+    ET.SubElement(source,T+'idno',type='responsesSHA256').text = meta['input']['responsesSHA256']
     revisions = header.find(T+'revisionDesc')
     ET.SubElement(revisions,T+'change',when=meta['date']).text = (
         'Full-volume alignment. Only available translations are included. The pilot wording '
@@ -341,7 +352,7 @@ def integrate(passages, authorities, work, folder, *, ledger=None):
     meta.update(total=len(by_id),accepted=accepted,translated=len(entries),
                 input=dict(snapshot=work['snapshot'],readingSHA256=english.digest(
                     ''.join(english.stamp(b) for b in passages)),responsesSHA256=digest(receipts)),
-                version='0.2.0+'+digest([work['snapshot'],work['translations']])[:12])
+                version='0.3.0+'+digest([work['snapshot'],work['translations']])[:12])
     if agents:
         names = sorted({meta['agent']}|{name for name,_ in agents.values()})
         meta.update(agent=' / '.join(names),date=max([meta['date']]+[when for _,when in agents.values()]))
@@ -379,9 +390,10 @@ if __name__=='__main__':
         data['work']['translations'] = base['work']['translations']
         data['work']['english'] = base['work']['english']
         for b in data['passages']:
-            for field in ('topics','mentions'):
-                b[field] = [m for m in b[field] if not m.get('packet')]
-        authorities = [a for a in data['authorities'] if not a.get('packet')]
+            b['mentions'] = evidence_mentions(b)
+            b.pop('supersededPatterns',None)
+            b['topics'] = [m for m in b['topics'] if not m.get('packet') and m.get('run')!='calov-v01-semantics-001']
+        authorities = [a for a in data['authorities'] if not a.get('packet') and a.get('run')!='calov-v01-semantics-001']
         ledger = []
         xml,report = integrate(data['passages'],authorities,data['work'],args.folder,ledger=ledger)
         args.out.mkdir(parents=True,exist_ok=True)

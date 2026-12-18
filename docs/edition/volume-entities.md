@@ -19,6 +19,10 @@ The first full pass, `calov-v01-patterns-001`, scanned 5,036 blocks outside the 
 | Index III | Use original first-level labels from the author index. Unclassified entries appear under **Index heading**. | The index includes councils, groups and books as well as individuals. Identical labels can denote distinct entries. Reconcile them before making identity claims. |
 | Printed locators | Match *p.* or *pag.* and separate numbers in comma lists. Link to the first eligible block of the uniquely numbered page. Earlier pilot links can land on an exact passage. | Compare the target with the index wording and scan. The initial pass left 51 ambiguous or unresolved locators unlinked. Do not silently infer a page number from file order. |
 
+## Later interpretation
+
+[Review 2](semantics.md) adds contextual reading, nested phrases, topic evidence and discourse cues. The initial figures above measure only the first pass. Read the current report for the combined totals. Keep a record of misleading forms, both for regression tests and for assessing the limitations of the matcher in another volume.
+
 ## Review and repeat
 
 1. Preserve the source text, passage IDs, original spelling and earlier decisions. Create the comparison string separately by folding case, accents and selected ligatures. Recover the exact source range for each visible match. The reader uses UTF-16 code units with an exclusive end. Convert offsets before exporting to a code-point-based annotation system.

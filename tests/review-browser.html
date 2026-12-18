@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Calov · Review 2 browser tests</title>
+<style>body{font:16px/1.6 system-ui;color:#102e47}iframe{border:1px solid #ccc;width:100%;height:800px}#out{white-space:pre-wrap}</style>
+<h1>Volume I review reader</h1><div id="out" role="status">Opening the reader…</div>
+<iframe title="Edition under test" id="book"></iframe>
+<script>
+'use strict';
+const frame=document.getElementById('book'), log=document.getElementById('out');
+const offline=location.search.includes('offline');
+const tick=()=>new Promise(resolve=>setTimeout(resolve,80));
+const find=s=>frame.contentDocument.querySelector(s);
+const check=(ok,why)=>{if(!ok)throw Error(why)};
+const click=s=>{check(find(s),'Missing '+s);find(s).click()};
+const say=s=>log.textContent+='\n'+s;
+async function wait(condition,msg){
+  for(let i=0;i<200;i++){
+    if(condition())return;
+    await tick();
+  }
+  throw Error('Timeout waiting for '+msg);
+}
+function input(s,value,type='input'){
+  const el=find(s);
+  check(el,'Missing field '+s);
+  el.value=value;
+  check(el.value===value,'Bad option '+value);
+  el.dispatchEvent(new Event(type,{bubbles:true}));
+}
+async function test(){
+  await wait(()=>find('#translated [data-en]'),'opening');
+  say('Opened the '+(offline?'standalone':'chunked')+' reader.');
+  click('#layout');click('[data-mode=tfe]');
+  check(!find('#latin').hidden&&!find('#translation').hidden&&!find('#fac').hidden,'Missing comparison pane');
+  if(offline)await wait(()=>find('#scan').naturalWidth>0,'pilot image');
+  click('#layout');click('[data-mode=te]');
+  say('Verified the three comparison panes.');
+  click('#about');click('#browseNotes');
+  await wait(()=>find('#noteQuery'),'loading the note list');
+  input('#noteQuery','visiones meas');
+  const note=find('[data-note-target]');check(note,'Missing note for John 21');
+  note.click();await tick();
+  const id=note.dataset.noteTarget;
+  check(frame.contentWindow.location.hash==='#'+id,'Wrong passage after selecting note');
+  const selector='[data-en="'+id+'"]';
+  check(find(selector).textContent.includes('My visions'),'Wrong English text');
+  click(selector+' .tn');
+  check(find('#panel').textContent.includes('Visiones meas'),'Wrong note');
+  click('#close');click('#return');check(find('#noteQuery').value==='visiones meas','Forgot note filter');
+  say('Located the note at '+id+' and returned to the filtered list.');
+  click('#close');click('#search');
+  await wait(()=>find('#language'),'search fields');
+  input('#language','en','change');input('#term','sanctify us in your truth');
+  await wait(()=>find('#hits [data-hit]'),'English search results');click('#hits [data-hit]');
+  await wait(()=>find('#translated mark'),'English highlight');
+  say('Found the English closing prayer and highlighted the words.');
+  click('#search');input('#language','en','change');input('#term','');input('#argument','objection','change');
+  await wait(()=>find('#hits [data-hit] .role-cue'),'objections');click('#close');
+  click('#browse');input('#indexQuery','implicit faith');
+  click('[data-record="implicit-faith"]');
+  await wait(()=>find('#kind'),'concept search');click('.relations summary');
+  click('[data-related]');click('#priorConcept');click('#close');
+  say('Verified English argument filters and related concept navigation.');
+  frame.style.width='390px';await tick();
+  click('#about');click('#browseNotes');input('#noteQuery','Latin');
+  const modal=find('#modal');
+  check(modal.scrollWidth<=modal.clientWidth+2,'Wide notes pane');
+  click('[data-note-target]');await tick();
+  check(!find('#translation').hidden,'Hidden English on mobile');
+  say('PASS · Narrow-screen note list and English view.');
+  document.title='PASS · Calov reader checks';
+}
+frame.src=offline?'Calov-Volume-I-Review-2.html':'index.html';
+test().catch(error=>{say('FAIL · '+error.message);document.title='FAIL · Calov reader checks'});
+</script></html>

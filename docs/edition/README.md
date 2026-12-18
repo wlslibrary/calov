@@ -4,7 +4,7 @@ Wisconsin Lutheran Seminary Library · Working guidelines · 18 December 2026
 
 **Edit one volume at a time. Let readers study all twelve as one work.** A reader should be able to find a theological distinction, see who is speaking, compare its use across volumes, check the Latin against the image, and cite exactly the passage examined. Each of those actions should still work after a correction or a change of host.
 
-The [Volume I review build](volume-build.md) covers all 1,346 positions, with partial English and provisional links. The [ten-page pilot](pilot.md) remains available for comparison. [Volume I](volume-01.md) records the source evidence. Synthetic examples are for testing only.
+The [Volume I review build](volume-build.md) covers all 1,346 positions, with an English draft for every transcribed block and provisional links. The [ten-page pilot](pilot.md) remains available for comparison. [Volume I](volume-01.md) records the source evidence. Synthetic examples are for testing only.
 
 **Who does what.** People make the initial transcription with Transkribus assistance. AI processes the files and proposes named entities, theological terms, subject assignments, Scripture references and links across passages. The same pass drafts an English translation with a shared glossary and links each translated block to the Latin. Editors review these proposals separately from later corrections to the transcription. The [volume AI workflow](volume-ai.md) records evidence and decisions. The [matching guide](volume-entities.md) distinguishes automated candidate selection from passage-by-passage interpretation.
 
@@ -14,14 +14,14 @@ The [Volume I review build](volume-build.md) covers all 1,346 positions, with pa
 | --- | --- |
 | Build and inspect Volume I | [Local setup](../../README.md) · [Outputs and checks](volume-build.md) · [Page map](pagination.md) |
 | Compare the original ten pages | [Pilot review guide](pilot.md) · [Regression checks](reader.md#reader-checks-for-every-edition) |
-| Read, translate or review a passage | [Combined work queue](volume-ai.md) · [Translation policy](translation.md) · [Pilot English TEI](../../editions/calov-systema/v01/translation.en.xml) |
+| Read, translate or review a passage | [Response and decision records](volume-ai.md) · [Translation policy](translation.md) · [Pilot English TEI](../../editions/calov-systema/v01/translation.en.xml) |
 | Run AI recognition and linking, then review the results | [Volume matching](volume-entities.md) · [AI review](volume-ai.md) · [Pilot enrichment](enrichment.md) |
 | Inspect the package, identify the witness and select pilot pages | [Volume 1 work sheet](volume-01.md) |
 | Export another volume, recover a backup or compare PAGE and TEI | [From Transkribus to the master](intake.md) |
 | Design the reader, citation tools, accessible views and About pages | [Reading and citing](reader.md) |
 | Find a person, a biblical passage or a concept anywhere in the work | [Searching all twelve volumes](discovery.md) |
 | Encode structure, corrections, multilingual text, names and references | [Editorial and TEI practice](encoding.md) |
-| Study theological language or publish linked data | [Corpus and ontology](research.md) |
+| Study theological language or publish linked data | [Semantic evidence and graph](semantics.md) · [Corpus and ontology](research.md) |
 | Build and host the reader or adapt it for another edition | [Platform design](platform.md) · [Private Cloudflare staging](cloudflare.md) |
 | Review a proposed change, release a version or recover an earlier one | [Change and release procedure](releases.md) |
 | Record evidence and test the design | [Working forms](forms.md) · [Package checker](examples/check-package.py) · [Synthetic search cases](examples/search-cases.json) · [TEI example](examples/passage.xml) |

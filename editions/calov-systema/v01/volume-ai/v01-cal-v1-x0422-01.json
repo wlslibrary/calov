@@ -1,0 +1,128 @@
+{
+  "packet": "v01-cal-v1-x0422-01",
+  "sha256": "a2bbcd51537835f7b502de5fb58852ac0e0973f8d5d55b853c0cf6afb2bbc423",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0422-01": {
+      "text": "a Principle of Theology?"
+    },
+    "cal-v1-x0422-02": {
+      "text": "373"
+    },
+    "cal-v1-x0422-03": {
+      "text": "and hence on the truth of propositions in mixed controversies, cannot be rendered by the discipline that considers only one term, namely philosophy. It belongs to the discipline dealing with the terms’ coherence or mutual combination, namely theology. Only theology knows the terms in this connection, whereas philosophy is ignorant of it. If a philosopher happens to understand, he does so insofar as he is also imbued with theological knowledge, not simply as a philosopher. Hence only reason enlightened by God’s Word understands.\nYet we should not therefore hold that principles of reason concerning things themselves, or of philosophy proper, are entirely useless. We must rather distinguish general or transcendental philosophical principles from special ones, as advised above. The former must be formulated with regard both to what is presented in nature and to what Scripture presents. Thus the propositions “What is proper to one nature cannot be communicated to another,” “The finite cannot contain the infinite,” “Each person has his own essence” and the like must be taken and explained as required by what Scripture reveals as well as what is observed in nature. If Scripture presents anything proper to one nature yet speaks of its being communicated in some respect to another, Scripture must not be denied on the basis of that axiom taken absolutely, “What is proper to one nature cannot be communicated to another.” The axiom must be qualified so it can stand without impairing scriptural truth.\nSpecial principles, particularly those of physics chiefly disputed with the Calvinists, must not be extended beyond nature’s sphere to the higher sphere outside and above nature. Thus conclusions about a natural body insofar as it is natural may not be applied to a body placed in a more exalted state, whose situation and condition physics does not know at all. Doing otherwise commits a most grievous illegitimate passage to another genus and confuses the boundaries of disciplines with very serious danger. For example, principles of physics are indiscriminately dragged into the doctrine concerning the glorified body or even Christ’s body subsisting in the person of the Son of God,"
+    },
+    "cal-v1-x0422-04": {
+      "text": "…subsisting"
+    },
+    "cal-v1-x0423-01": {
+      "text": "374"
+    },
+    "cal-v1-x0423-02": {
+      "text": "Whether Human Reason"
+    },
+    "cal-v1-x0423-03": {
+      "text": "its nature and particular condition disclosed in Scripture. For in this way higher things placed in a more eminent state are assessed by the condition of ordinary natural things, often contradicting Scripture’s express oracles on the prerogatives and gifts of the glorified body and the divine glory and majesty of Christ’s body.\nThis also exposes the falsehood of certain principles opponents would thrust upon us. Among many such are these of Vedelius, “Every natural body is in some one place. No natural body can be in several places at once. No true man can be omnipotent, omnipresent, etc. Every natural body is perceptible to the senses. A true and natural body cannot be in, with and under the bread.” These and similar false theorems are promoted as philosophical axioms, indeed as rules and the truth of connections (thus Vedelius foolishly confuses logic with physics, instrumental principles with those concerning things themselves). They are employed as principles in theological conclusions, but ineptly, since this moves from genus to genus and judges mysteries above nature by natural laws.\nBy this manner of disputing any mysteries could surely be called in doubt or overturned. Why, for instance, should we not equally be allowed to conclude “No true man can be God,” as Vedelius concludes “No true man can be omnipotent, omnipresent”? Thus the mystery of the personal union would be emptied and denied, just as Vedelius wishes by that false theorem to overthrow the mystery of the communication of majesty in Christ’s person. There is no ground for distinguishing them if it is permissible to produce such axioms or thus transfer physical principles to theological objects.\nKeckermann on the contrary most rightly warns in his Preliminaries to Logic, “Philosophical propositions and axioms should not be extended outside philosophy. Whatever philosophy affirms or denies must be understood to concern the matters it treats and only insofar as it treats them, without extending to what theology treats or the way theology treats it. Each discipline has its own bounds and limits,”"
+    },
+    "cal-v1-x0423-04": {
+      "text": "…limits"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-qiv-reason",
+      "kind": "Concept",
+      "label": "Human reason in theology",
+      "info": "Theological use of the intellect, logical principles and claims of natural philosophy."
+    },
+    {
+      "id": "ai-qiv-majesty",
+      "kind": "Concept",
+      "label": "Communication of majesty",
+      "info": "Communication of divine majesty to Christ’s humanity in the personal union."
+    },
+    {
+      "id": "ai-qiv-vedel",
+      "kind": "Person",
+      "label": "Nicolaus Vedelius",
+      "info": "Author cited on logical inference in theology."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "ai-qiv-majesty",
+      "form": "communicationis maiestatis",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "ai-hypostatic-union",
+      "form": "unionis personalis",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "real-presence",
+      "form": "in, cum et sub pane",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "ai-qiv-vedel",
+      "form": "Vedelius",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "ai-bartholomaeus-keckermann",
+      "form": "Keckerm.",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0422-03",
+      "authority": "ai-qiv-reason",
+      "role": "main-treatment",
+      "evidence": "ratio, solùm è verbo Dei illustrata"
+    },
+    {
+      "block": "cal-v1-x0422-03",
+      "authority": "philosophy",
+      "role": "reference",
+      "evidence": "Principia Philosophica generalia"
+    },
+    {
+      "block": "cal-v1-x0422-03",
+      "authority": "ai-hypostatic-union",
+      "role": "reference",
+      "evidence": "in hypostasi Filii Dei subsistentis"
+    },
+    {
+      "block": "cal-v1-x0422-03",
+      "authority": "ai-qiv-majesty",
+      "role": "reference",
+      "evidence": "proprium unius naturae non potest communicari alteri"
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "ai-qiv-majesty",
+      "role": "main-treatment",
+      "evidence": "mysterium communicationis maiestatis in personâ Christi"
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "ai-hypostatic-union",
+      "role": "reference",
+      "evidence": "mysterium unionis personalis"
+    },
+    {
+      "block": "cal-v1-x0423-03",
+      "authority": "real-presence",
+      "role": "reference",
+      "evidence": "in, cum et sub pane"
+    }
+  ]
+}

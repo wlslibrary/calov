@@ -1,0 +1,132 @@
+{
+  "packet": "v01-cal-v1-x0634-01",
+  "sha256": "a4b1147a7f1c810ab5331180f264313ac42363f2372461703f4fc990753135f4",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v1-x0634-01": {
+      "text": "of Holy Scripture"
+    },
+    "cal-v1-x0634-02": {
+      "text": "585"
+    },
+    "cal-v1-x0634-03": {
+      "text": "(3) Even those unacquainted with the church’s authority or witness can believe the divine Word. They can both conceive faith in the things the Word sets forth and believe the Word by which they are set forth. Thus they believe the articles of faith and also recognize by divine faith the Word itself, which is the principle."
+    },
+    "cal-v1-x0634-04": {
+      "text": "(4) If no evidence for recognizing Scripture’s authority is available besides the church’s testimony, gentiles cannot recognize Scripture’s authority, since they set no value on the church’s authority."
+    },
+    "cal-v1-x0634-05": {
+      "text": "(5) If other and more fundamental marks besides the church’s testimony enable us to recognize the divine authority of God’s Word, it will be utterly false that the church’s testimony alone demonstrates it and makes it known. We showed above that other such criteria remain."
+    },
+    "cal-v1-x0634-06": {
+      "text": "(6) If the church is known with certainty only from the Scriptures, then either the claim that Scripture’s canonical authority is known only from the church’s testimony is false, or the argument runs in a thoroughly vicious circle."
+    },
+    "cal-v1-x0634-07": {
+      "text": "(7) If the canonical authority of the sacred books has no other basis, the authority of several truly divine writings will be quite precarious and altogether uncertain. Take, for example, the Epistle to the Hebrews or John’s Revelation. Calixtus, Reply against Mainz, thesis 75, proves from Jerome that the Latins reject the former and the Greek churches did not receive the latter. He adds Amphilochius’s judgment. “Some call the Epistle to the Hebrews spurious, but wrongly. Again, some approve John’s Revelation, but more pronounce it spurious.” How then will one prove the divine and canonical authority of Hebrews or Revelation (which Hornejus acknowledges with Calixtus) if Scripture’s divine authority becomes known solely by the unanimous testimony of the ancients, when no unanimous ancient testimony exists concerning these books? Indeed according to Amphilochius more ancients rejected than approved Revelation, which, as Calixtus observes, neither Gregory Nazianzen"
+    },
+    "cal-v1-x0634-08": {
+      "text": "Nazianzen"
+    },
+    "cal-v1-x0635-01": {
+      "text": "586"
+    },
+    "cal-v1-x0635-02": {
+      "text": "On the Authority"
+    },
+    "cal-v1-x0635-03": {
+      "text": "nor the Synod of Laodicea in its last canon numbers among genuine writings. According to Calixtus the same applies to the Epistle of James, Peter’s second and John’s last two, whose genuineness many ancients denied. It applies also to Esther. Calixtus asserts in the same place that Nazianzen in his poem and Melito in his letter to Onesimus pass it over without numbering it among the canonical books, and Athanasius in his Synopsis and Festal Letter separates it from the canonical books. If tradition concerning the canonical books is so uncertain, how shall tradition alone make us certain of the canon?"
+    },
+    "cal-v1-x0635-04": {
+      "text": "Is the question of the canon of little importance?"
+    },
+    "cal-v1-x0635-05": {
+      "text": "But perhaps this question of the canon should be deemed of little importance. Calixtus certainly seems to think so. He holds that a canonical book or part of a book can be questioned or even rejected without impairing the integrity of faith or harmony among those whose opinions happen to differ. Indeed, given reason for doubt, no one can be blamed for questioning or FLATLY DENYING the canonical authority of any writing or part of it. Grant this once and very much indeed may be blamelessly rejected from the scriptural canon, since reasons for doubt readily present themselves. Rejecting some canonical books would be no heresy. Indeed all might easily be rejected without incurring the charge of heresy, since all are equal in dignity and authority in this respect. But how can a question touching the very principle and foundation of faith, the writings of prophets and apostles and their divine authority, be held of little importance (Ephesians 2:20)?"
+    },
+    "cal-v1-x0635-06": {
+      "text": "(8) Finally, if the canonical authority of the divine books is established solely from the Fathers’ tradition, will our faith not ultimately be traced to human authority? Will it not rest on a precarious and doubtful foundation? Will the divine authority of the divine writings not be gravely endangered?"
+    },
+    "cal-v1-x0635-07": {
+      "text": "Testimonies of the Fathers"
+    },
+    "cal-v1-x0635-08": {
+      "text": "(9) Indeed the Fathers themselves assessed canonical writings and distinguished them from the Apocrypha on grounds beyond the tradition or witness of the church or their predecessors alone,",
+      "note": "The transcription has “reprobârint” (rejected). The contrast with the Apocrypha suggests a reading such as “probârint” (approved)."
+    },
+    "cal-v1-x0635-09": {
+      "text": "namely"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-test-ch-cal",
+      "kind": "Concept",
+      "label": "Testimony of the church to Scripture",
+      "info": "The church’s witness as evidence in recognizing the canon and the divine authority of Scripture."
+    },
+    {
+      "id": "ai-ded-jerome",
+      "kind": "Person",
+      "label": "Jerome",
+      "info": "The dedication draws on Jerome’s catalogue and letters in its survey of Christian authors."
+    },
+    {
+      "id": "ai-ded-nazianzen",
+      "kind": "Person",
+      "label": "Gregory of Nazianzus",
+      "info": "Known as the Theologian. Calov assesses two disputed treatises attributed to him."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v1-x0634-07",
+      "authority": "ai-ded-jerome",
+      "form": "Hieronymo",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0634-07",
+      "authority": "ai-ded-nazianzen",
+      "form": "Nazianzenum",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v1-x0635-03",
+      "authority": "ai-ded-nazianzen",
+      "form": "Nazianzenum",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v1-x0634-05",
+      "authority": "ai-test-ch-cal",
+      "role": "main-treatment",
+      "evidence": "praeter Ecclesiae testificationem"
+    },
+    {
+      "block": "cal-v1-x0634-06",
+      "authority": "divine-authority",
+      "role": "main-treatment",
+      "evidence": "Scripturae Canonicam autoritatem"
+    },
+    {
+      "block": "cal-v1-x0634-07",
+      "authority": "scriptural-canon",
+      "role": "main-treatment",
+      "evidence": "Epistolam ad Ebraeos, vel Apocalypsin Johannis"
+    },
+    {
+      "block": "cal-v1-x0635-05",
+      "authority": "scriptural-canon",
+      "role": "main-treatment",
+      "evidence": "à Canone Scripturae"
+    },
+    {
+      "block": "cal-v1-x0635-06",
+      "authority": "ai-test-ch-cal",
+      "role": "main-treatment",
+      "evidence": "traditione Patrum"
+    }
+  ]
+}
