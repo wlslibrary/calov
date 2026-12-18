@@ -1,0 +1,270 @@
+{
+  "description": "Synthetic only. No text, attribution, count or volume coverage here is evidence about Calov. Exclude from publication.",
+  "release": "test-1",
+  "volumes": [
+    {
+      "volume": 1,
+      "text": "complete",
+      "concepts": "reviewed"
+    },
+    {
+      "volume": 2,
+      "text": "complete",
+      "concepts": "partial"
+    },
+    {
+      "volume": 3,
+      "text": "complete",
+      "concepts": "reviewed"
+    }
+  ],
+  "unavailableVolumes": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "passages": [
+    {
+      "id": "test-v1-p1",
+      "volume": 1,
+      "part": "body",
+      "text": "Fides fidem quaerit.",
+      "mentions": [
+        {
+          "id": "m1",
+          "kind": "term",
+          "form": "Fides",
+          "lemma": "fides",
+          "concept": "c-act",
+          "review": "accepted"
+        },
+        {
+          "id": "m2",
+          "kind": "term",
+          "form": "fidem",
+          "lemma": "fides",
+          "concept": "c-content",
+          "review": "accepted"
+        }
+      ],
+      "topics": [
+        {
+          "concept": "c-act",
+          "role": "main-treatment",
+          "review": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "test-v1-p2",
+      "volume": 1,
+      "part": "index",
+      "text": "Fides.",
+      "mentions": [
+        {
+          "id": "m3",
+          "kind": "term",
+          "form": "Fides",
+          "lemma": "fides",
+          "review": "accepted"
+        }
+      ],
+      "topics": []
+    },
+    {
+      "id": "test-v2-p1",
+      "volume": 2,
+      "part": "body",
+      "text": "Actus credendi.",
+      "mentions": [],
+      "topics": [
+        {
+          "concept": "c-act",
+          "role": "reference",
+          "review": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "test-v2-p2",
+      "volume": 2,
+      "part": "body",
+      "text": "Fide et fide.",
+      "mentions": [
+        {
+          "id": "m4",
+          "kind": "term",
+          "form": "Fide",
+          "lemma": "fides",
+          "concept": "c-act",
+          "review": "accepted"
+        },
+        {
+          "id": "m5",
+          "kind": "term",
+          "form": "fide",
+          "lemma": "fides",
+          "concept": "c-act",
+          "review": "candidate"
+        }
+      ],
+      "topics": []
+    },
+    {
+      "id": "test-v3-p1",
+      "volume": 3,
+      "part": "body",
+      "text": "Vide Rom. VIII, 1–3.",
+      "mentions": [
+        {
+          "id": "m6",
+          "kind": "scripture",
+          "form": "Rom. VIII, 1–3",
+          "scheme": "test",
+          "book": "Rom",
+          "chapter": 8,
+          "first": 1,
+          "last": 3,
+          "review": "accepted"
+        }
+      ],
+      "topics": []
+    }
+  ],
+  "defaults": {
+    "part": "body",
+    "volumes": [
+      1,
+      2,
+      3
+    ],
+    "review": "accepted",
+    "caseSensitive": false
+  },
+  "checks": [
+    {
+      "query": {
+        "form": "fides"
+      },
+      "hits": 1,
+      "passages": [
+        "test-v1-p1"
+      ]
+    },
+    {
+      "query": {
+        "form": "fides",
+        "part": "all"
+      },
+      "hits": 2,
+      "passages": [
+        "test-v1-p1",
+        "test-v1-p2"
+      ]
+    },
+    {
+      "query": {
+        "form": "fide"
+      },
+      "hits": 2,
+      "passages": [
+        "test-v2-p2"
+      ]
+    },
+    {
+      "query": {
+        "lemma": "fides"
+      },
+      "hits": 3,
+      "passages": [
+        "test-v1-p1",
+        "test-v2-p2"
+      ]
+    },
+    {
+      "query": {
+        "concept": "c-act",
+        "mode": "mentions"
+      },
+      "hits": 2,
+      "passages": [
+        "test-v1-p1",
+        "test-v2-p2"
+      ]
+    },
+    {
+      "query": {
+        "concept": "c-act",
+        "mode": "discussion"
+      },
+      "hits": 2,
+      "passages": [
+        "test-v1-p1",
+        "test-v2-p1"
+      ]
+    },
+    {
+      "query": {
+        "concept": "c-act",
+        "mode": "discussion",
+        "role": "main-treatment"
+      },
+      "hits": 1,
+      "passages": [
+        "test-v1-p1"
+      ]
+    },
+    {
+      "query": {
+        "concept": "c-act",
+        "mode": "either"
+      },
+      "hits": 3,
+      "unit": "unique passage",
+      "passages": [
+        "test-v1-p1",
+        "test-v2-p1",
+        "test-v2-p2"
+      ]
+    },
+    {
+      "query": {
+        "concept": "c-act",
+        "mode": "either",
+        "volumes": [
+          2
+        ]
+      },
+      "hits": 2,
+      "unit": "unique passage",
+      "passages": [
+        "test-v2-p1",
+        "test-v2-p2"
+      ]
+    },
+    {
+      "query": {
+        "scripture": "test:Rom.8.2",
+        "match": "overlap"
+      },
+      "hits": 1,
+      "passages": [
+        "test-v3-p1"
+      ]
+    },
+    {
+      "query": {
+        "scripture": "test:Rom.8.2",
+        "match": "exact"
+      },
+      "hits": 0,
+      "passages": []
+    }
+  ]
+}

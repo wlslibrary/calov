@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="example-cal-v1">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Calov, Systema I, printed page 1. Selected lines for testing</title>
+        <author>Abraham Calov</author>
+      </titleStmt>
+      <publicationStmt>
+        <p>Working example only. Proposed identifiers and interpretation.
+        This extract is not a released edition.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <author>Abraham Calov</author>,
+          <title>Systema locorum theologicorum</title>,
+          <biblScope unit="volume">1</biblScope>
+          (<pubPlace>Witebergae</pubPlace>, <date when="1655">1655</date>),
+          <biblScope unit="page">1</biblScope>.
+          SUB Göttingen, 8 TH TH I, 476/39:1.
+          <ref target="https://gdz.sub.uni-goettingen.de/id/PPN787615269">GDZ</ref>.
+          Transkribus 3926004, local image 0050, Git source 505f958.
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Selected headings, definition and marginal note in the wording of the
+        export. Line-end division is represented by break="no". The page marker
+        locates the extract. Material before and after it is omitted. Zone
+        coordinates refer to the local 2479 by 3508 pixel image.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-18">Created a documentation example from the export.</change>
+    </revisionDesc>
+  </teiHeader>
+  <facsimile>
+    <surface xml:id="cal-v1-s0050" ulx="0" uly="0" lrx="2479" lry="3508">
+      <zone xml:id="facs_50_r_21" points="265,1135 1821,1135 1821,1317 265,1317"/>
+      <zone xml:id="facs_50_r_18" points="259,1495 1816,1495 1816,1837 259,1837"/>
+      <zone xml:id="facs_50_tr_1_tl_12" points="372,1479 1804,1479 1804,1633 372,1633"/>
+      <zone xml:id="facs_50_tr_1_tl_14" points="532,1582 2053,1582 2053,1696 532,1696"/>
+      <zone xml:id="facs_50_tr_1_tl_15" points="563,1663 1811,1663 1811,1784 563,1784"/>
+      <zone xml:id="facs_50_tr_1_tl_16" points="301,1750 1528,1750 1528,1858 301,1858"/>
+      <zone xml:id="facs_50_r_94" points="1813,1526 2096,1526 2096,1695 1813,1695"/>
+    </surface>
+  </facsimile>
+  <text xml:lang="la">
+    <body>
+      <pb xml:id="cal-v1-pb0050" n="1" facs="#cal-v1-s0050"/>
+      <div xml:id="cal-v1-d0001" type="chapter" n="I">
+        <head facs="#facs_50_r_21">Caput I. De Natura Theologiae.</head>
+        <div xml:id="cal-v1-d0002" type="section">
+          <head>Sectio Prior Theoremata Didactica.</head>
+          <p xml:id="cal-v1-p000001" facs="#facs_50_r_18"><lb facs="#facs_50_tr_1_tl_12"/>Theologia est Habitus Practicus cogni<lb break="no" facs="#facs_50_tr_1_tl_14"/>tionis è revelatione divinâ haustae, de verà <lb facs="#facs_50_tr_1_tl_15"/>Religione, qua homo post lapsum per fidem <lb facs="#facs_50_tr_1_tl_16"/>ad salutem aeternam perducendus.</p>
+          <note xml:id="cal-v1-n000001" place="margin" target="#cal-v1-p000001" facs="#facs_50_r_94">Theologiae definitio.</note>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>
