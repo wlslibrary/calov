@@ -71,16 +71,17 @@ def text_record(el, page, boxes, config):
             lines.append([offset, target, boxes[target], e.get('break') == 'no'])
             return
         if name == 'hi':
-            flags += ['italic']
+            flags += ('italic',)
         lang = e.get(XML+'lang')
         if lang:
-            flags += ['lang:'+lang]
+            flags += ('lang:'+lang,)
         append(e.text, flags)
         for child in e:
             walk(child, flags)
             append(child.tail, flags)
 
-    walk(el, [])
+    # Tuple concatenation keeps a child's italic/language flags out of its siblings.
+    walk(el, ())
     text = ''.join(parts)
     if not text or not lines:
         raise ValueError('Empty or unanchored block '+el.attrib[ID])
@@ -194,7 +195,7 @@ def digest(raw):
 
 
 def render(data, xml, translation, images, output):
-    script = '\n'.join(read(ROOT/'reader'/f) for f in ('search.js','app.js'))
+    script = '\n'.join(read(ROOT/'reader'/f) for f in ('search.js','render.js','app.js'))
     template = read(ROOT/'reader/index.html')
     values = dict(style=read(ROOT/'reader/style.css'), script=script, data=dumps(data),
                   title=escape(data['work']['title']), fallback=fallback(data),
@@ -262,7 +263,8 @@ def build(out, offline=False, audit_files=False, reviewed_only=False):
                                     ROOT/'publisher/intake.py',VOLUME/'decisions.json',
                                     ROOT/'publisher/annotation-task.md',ROOT/'publisher/enrich.py',
                                     ROOT/'publisher/build.py',ROOT/'reader/index.html',
-                                    ROOT/'reader/style.css',ROOT/'reader/search.js',ROOT/'reader/app.js')}
+                                    ROOT/'reader/style.css',ROOT/'reader/search.js',
+                                    ROOT/'reader/render.js',ROOT/'reader/app.js')}
     (out/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode())
     if offline:
         private = ROOT/'build-private'

@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const original = require("../docs/edition/examples/search-cases.json");
 require("../reader/search.js");
-const {query} = globalThis.CalovSearch;
+const {query, createIndex} = globalThis.CalovSearch;
 const exercise = corpus => {
   for (const check of original.checks) {
     const response = query(corpus, check.query);
@@ -40,6 +40,27 @@ assert.deepEqual(slices("Aben Ezr"), ["Aben Ezr"]);
 assert.deepEqual(slices("Aben Ezr", {partial:true}), ["Aben Ezr","Aben Ezr"]);
 assert.deepEqual(slices("  "), []);
 assert.deepEqual(slices("Aben Ezra",{volumes:[]}), []);
+
+const theology = {kind:"Concept", label:"Theology", aliases:["Sacred doctrine"],
+  terms:[["p1","Theologiæ   ſacrâ"],["p2","Theologiæ   ſacrâ"],["p3","Θεόλογος"]]};
+const luther = {kind:"Person", label:"Martin Luther", info:"Professor of theology"};
+const matthew = {kind:"Scripture", label:"Matthew 16:16–17",
+  bible:{scheme:"test",book:"Matt",chapter:16,first:16,last:17}};
+const records = [theology, matthew, luther];
+const index = createIndex(records);
+assert.deepEqual(index().map(r => r.record), [luther, matthew, theology]);
+assert.equal(records[0],theology);
+assert.deepEqual(index("  THEOLOGY  "), [{record:theology, matchedForm:""}]);
+assert.deepEqual(index("theologiae,  sacra","Concept"), [{record:theology, matchedForm:"Theologiæ   ſacrâ"}]);
+assert.deepEqual(index("θεολογοσ"), [{record:theology, matchedForm:"Θεόλογος"}]);
+assert.deepEqual(index("sacred-doc"), [{record:theology, matchedForm:"Sacred doctrine"}]);
+assert.deepEqual(index("sacred","Person"), []);
+assert.deepEqual(index("","Person"), [{record:luther, matchedForm:""}]);
+assert.deepEqual(index("Matt 16"), [{record:matthew, matchedForm:""}]);
+assert.deepEqual(index("Matt. 16:17"), [{record:matthew, matchedForm:""}]);
+assert.deepEqual(index("Matthew 16.17–18"), [{record:matthew, matchedForm:""}]);
+assert.deepEqual(index("Matthew 16:1"), []);
+assert.deepEqual(index("Matt 16:18"), []);
 
 const person = {id:"m7",entity:"ibn-ezra",review:"accepted",form:"Aben Ezr"};
 const name = text.lastIndexOf("Aben Ezra");
@@ -91,6 +112,13 @@ if (process.argv.includes("--benchmark")) {
 if (require("node:fs").existsSync(require("node:path").resolve(__dirname, "../dist/passages.json"))) {
   const pilot = require("../dist/passages.json");
   const corpus = {passages:pilot.passages.filter(p=>p.part!=="furniture")};
+  const filter = createIndex(pilot.authorities);
+  assert.equal(filter().length,pilot.authorities.length);
+  assert.deepEqual(filter("salutem aeternam").map(r=>r.record.label),["Eternal salvation"]);
+  assert.deepEqual(filter("γνωσις").map(r=>r.record.label),["Knowledge of salvation"]);
+  assert.deepEqual(filter("konigs","Place").map(r=>r.record.label),["Königsberg"]);
+  assert.deepEqual(filter("Matt 16:17","Scripture").map(r=>r.record.label),["Matthew 16:16–17"]);
+  assert.deepEqual(filter("2 Tim 1:13").map(r=>r.record.label),["2 Timothy 1:13"]);
   assert.equal(query(corpus,{form:"De Messia exponitur",part:"body"}).hits,1);
   assert.equal(query(corpus,{form:"nitur"}).hits,0);
   assert.equal(query(corpus,{form:"θεόλογος"}).hits,1);

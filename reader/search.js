@@ -72,6 +72,41 @@
     };
   }
 
+  // Fold the authority vocabulary once, retaining original spellings for display.
+  function createIndex(authorities) {
+    const fold = normalizer({fold:true});
+    const key = text => fold(text).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const bookKey = text => key(text).replace(/ /g, "");
+    const rows = [...authorities].sort((a,b) => a.label.localeCompare(b.label,"en")).map(record => {
+      const forms = new Set(record.aliases || []);
+      for (const [,form] of record.terms || []) forms.add(form);
+      const label = key(record.label);
+      const books = record.bible && [bookKey(record.bible.book), bookKey(label.replace(/ \d+.*$/u, ""))];
+      return {record, label, books, forms:[...forms].map(form => ({form, value:key(form)}))};
+    });
+
+    return (text = "", kind = "") => {
+      const needle = key(text);
+      // A complete verse reference should match a range, but 16:1 must not match 16:16.
+      const ref = /^((?:\d ?)?\p{L}+) (\d+)(?: (\d+)(?: (\d+))?)?$/u.exec(needle);
+      const results = [];
+      for (const {record,label,books,forms} of rows) {
+        if (kind && kind !== record.kind) continue;
+        let match = label.includes(needle);
+        if (ref && books) {
+          const [,book,ch,first,last = first] = ref;
+          const b = record.bible;
+          match = books.includes(bookKey(book)) && (first
+            ? scriptureMatcher(`${b.scheme}:${b.book}.${ch}.${first}-${last}`)(b)
+            : String(b.chapter).startsWith(ch));
+        }
+        const matchedForm = match ? "" : forms.find(f => f.value.includes(needle))?.form;
+        if (match || matchedForm) results.push({record, matchedForm});
+      }
+      return results;
+    };
+  }
+
   function linkedFinder(q, normalize) {
     const eligible = item => item.review === "accepted" ||
       (q.review === "all" && item.review === "candidate");
@@ -136,5 +171,5 @@
     }
     return {hits, passages:results.map(r => r.id), results};
   }
-  globalThis.CalovSearch = Object.freeze({query});
+  globalThis.CalovSearch = Object.freeze({query, createIndex});
 })();

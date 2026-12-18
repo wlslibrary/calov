@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const one = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
-const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {esc,reviewLabel}=CalovRender;
 const data = JSON.parse($('records').textContent);
 const images = JSON.parse($('pictures').textContent);
 const {work:w,passages,authorities} = data;
@@ -15,7 +15,6 @@ let focusLang='la', hitLang='la', lastMode='tf';
 const defaultMode = () => phone()?'t':(english?'te':(hasScans?'tf':'t'));
 const run = data.annotationRun;
 const countBy = key => passages.reduce((count,b)=>count+(b[key]?.length||0),0);
-const reviewLabel = item => item.review==='accepted'?'Editor accepted':'AI proposal · awaiting review';
 const provider = esc(w.provider);
 const notice = images[w.sourceNotice.sequence];
 const fileBase = w.slug+'-v'+w.volume;
@@ -239,45 +238,7 @@ $('lines').onclick=()=>{lined=!lined;draw();reveal(selected)};
 function rich(b){
   const active=found===b.id&&hitLang==='la';
   const ranges=active?results?.results.find(r=>r.id===b.id)?.ranges||[]:[];
-  const cuts=new Set([0,b.text.length]);
-  const styles=b.styles;
-  const mentions=links?b.mentions:[];
-  const references=links?(b.links||[]):[];
-  for(const [a,z] of [...styles,...ranges,...mentions.map(m=>[m.start,m.end]),...references.map(r=>[r.start,r.end])]){
-    cuts.add(a);cuts.add(z);
-  }
-  const lines=b.lines.map(l=>l[0]);
-  for(const a of lines)cuts.add(a);
-  const boundaries=Array.from(cuts).sort((a,b)=>a-b);
-  let html='',line=0,prev=-1;
-  for(let i=0;i<boundaries.length-1;i++){
-    const start=boundaries[i], end=boundaries[i+1];
-    while(lines[line+1]<=start)line++;
-    if(prev!==line){
-      if(prev>=0)html+='</span>';
-      const separate=lined || (b.role==='index-column'&&!b.lines[line][3]);
-      html+='<span data-line="'+line+'" class="'+(separate?'line':'run')+'">';
-      prev=line;
-    }
-    const style=styles.find(([a,z])=>a<=start&&start<z);
-    const mention=mentions.find(m=>m.start<=start&&start<m.end);
-    const stop=lined&&b.continuation?Math.min(end,b.originalText.length):end;
-    let piece=esc(b.text.slice(start,stop));
-    if(lined&&b.preceding&&start===0)piece=esc(b.startOfWord)+' '+piece;
-    if(style){
-      if(italic&&style.includes('italic'))piece='<em>'+piece+'</em>';
-      const lang=style.find(s=>String(s).startsWith('lang:'));
-      if(lang)piece='<bdi lang="'+esc(lang.slice(5))+'">'+piece+'</bdi>';
-    }
-    if(active&&ranges.some(([a,z])=>a<=start&&start<z))piece='<mark'+(start===hitOffset?' class="current-hit"':'')+'>'+piece+'</mark>';
-    if(mention)piece='<button class="annot" title="'+esc(reviewLabel(mention))+'" data-entity="'+esc(mention.entity)+'">'+piece+'</button>';
-    const ref=references.find(r=>r.start<=start&&start<r.end);
-    if(ref)piece='<button class="xref" title="'+esc(reviewLabel(ref))+'" data-ref="'+esc(ref.id)+'">'+piece+'</button>';
-    html+=piece;
-    if(lined&&i===boundaries.length-2&&b.continuation)html+='¬';
-    if(lined&&lines[line+1]===end&&b.lines[line+1][3])html+='¬';
-  }
-  return html+'</span>';
+  return CalovRender.rich(b,{lined,italic,links,ranges,hitOffset});
 }
 function visibleBlock(b){
   return b.role==='note'?notes:!['fw','prefix'].includes(b.role)||prefixes;
@@ -428,10 +389,23 @@ function selectBlock(b,line=0,indicate=true,lang='la'){
   updateCitation();
   updateHash(false);
 }
+// Resolve a click to a printed line without putting a node boundary in a word.
+function clickedLine(b,e){
+  const run=e.target.closest('[data-start]')||e.target.querySelector('[data-start]');
+  if(!run)return Number(e.target.closest('[data-line]')?.dataset.line||0);
+  const start=Number(run.dataset.start);
+  if(lined||e.type!=='click'||!e.detail)return lineAt(b,start);
+  const {clientX:x,clientY:y}=e;
+  const caret=document.caretPositionFromPoint?.(x,y);
+  const range=caret?null:document.caretRangeFromPoint?.(x,y);
+  const node=caret?.offsetNode||range?.startContainer;
+  const offset=caret?.offset??range?.startOffset;
+  if(node?.nodeType!==Node.TEXT_NODE||!run.contains(node))return lineAt(b,start);
+  return lineAt(b,start+Math.min(offset,node.length-1));
+}
 function chooseText(el,e){
   const b=byId(el.dataset.b);
-  const line=Number(e.target.closest('[data-line]')?.dataset.line||0);
-  selectBlock(b,line);
+  selectBlock(b,clickedLine(b,e));
   const ref=b.links?.find(r=>r.id===e.target.closest('[data-ref]')?.dataset.ref);
   if(ref){
     const target=ref.target;
@@ -460,6 +434,10 @@ $('article').onclick=e=>{
 };
 $('article').onkeydown=e=>{
   if(e.key==='Enter'&&e.target.matches('[data-b]')){e.preventDefault();chooseText(e.target,e)}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-entity],[data-ref]')){
+    e.preventDefault();
+    if(!e.repeat)chooseText(e.target.closest('[data-b]'),e);
+  }
 };
 function updateHash(push){
   const hash='#'+(selected||page.id);
@@ -612,7 +590,7 @@ function about(){
   if($('downloadEnglish'))$('downloadEnglish').onclick=()=>save('translation.en.xml',Uint8Array.from(atob($('englishXML').textContent),c=>c.charCodeAt(0)),'application/xml');
   $('xml').onclick=()=>save('source.xml',Uint8Array.from(atob($('master').textContent),c=>c.charCodeAt(0)),'application/xml');
   $('json').onclick=()=>save(fileBase+'-reading-data.json',JSON.stringify(data,null,2),'application/json');
-  $('help').onclick=()=>dialog('Reader guide','<p>Use Contents to select a leaf. The arrows move between sample pages, which are sometimes far apart in the book. Use View to compare panes or read one at a time.</p><p>Select a word to locate its source line. Highlighted words open proposed identifications. Superscript numbers reveal the printed marginalia. Use Show or Hide at the edge of the text to toggle opening lines and page furniture. Aa also controls both readings. Choose the search language before entering a query.</p><p>Use / to search, the left and right arrow keys to move between samples, and Escape to close dialogs. Drag the divider or use its arrow keys. Zoom is relative to the available width. Drag or scroll a magnified scan to pan it.</p><p>Report corrections to the WLS Library with the passage ID shown under Cite.</p>');
+  $('help').onclick=()=>dialog('Reader guide','<p>Use Contents to select a leaf. The arrows move between sample pages, which are sometimes far apart in the book. Use View to compare panes or read one at a time.</p><p>Select a word to locate its source line. Highlighted words open proposed identifications. Superscript numbers reveal the printed marginalia. Use Show or Hide at the edge of the text to toggle opening lines and page furniture. Aa also controls both readings. Use browser Find for the visible page in continuous view. To find words across the sample, choose a language in Search. In the Index, search by label, original wording or Scripture reference and narrow by type.</p><p>Use / to search, the left and right arrow keys to move between samples, and Escape to close dialogs. Drag the divider or use its arrow keys. Zoom is relative to the available width. Drag or scroll a magnified scan to pan it.</p><p>Report corrections to the WLS Library with the passage ID shown under Cite.</p>');
 }
 $('about').onclick=$('status').onclick=about;
 const searchable={passages:passages.filter(b=>b.role!=='fw')};
@@ -672,22 +650,60 @@ function search(initial='',part='all',partial=true,fold=true,language=shown('e')
   $('term').onkeydown=e=>{if(e.key==='Enter')one('[data-hit]')?.click()};
   run();$('term').focus();
 }
+const filterIndex=CalovSearch.createIndex(authorities);
+const indexKinds=[...new Set(authorities.map(a=>a.kind))].sort();
+let indexQuery='',indexType='';
 function index(){
   const printed=pages.find(p=>p.part==='index');
-  const sorted=[...authorities].sort((a,b)=>a.label.localeCompare(b.label,'en'));
-  const kinds=[...new Set(sorted.map(a=>a.kind))].sort();
-  dialog('Index of selected passages','<p class="weak">'+
-    (data.reviewedOnly?'Showing only editor-accepted records.':'AI proposed these identifications and links. Each record shows its review status.')+' Counts cover only the pilot.</p>'+
-    '<div class="options">'+(printed?'<button id="printed">Open '+esc(printed.label)+' →</button>':'')+
-    '<select id="category" aria-label="Filter index by type"><option value="">All types</option>'+
-    kinds.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select></div>'+
-    (sorted.length?'':'<p>No reviewed records are available for this selection.</p>')+
-    sorted.map(a=>'<button class="row" data-kind="'+esc(a.kind)+'" data-record="'+esc(a.id)+'"><span>'+esc(a.label)+'</span><small>'+esc(a.kind)+'</small></button>').join(''));
+  dialog('Index of selected passages',
+    '<input id="indexQuery" type="search" aria-label="Search index" placeholder="Search names, terms or references…" dir="auto" maxlength="180">'+
+    '<div class="options"><select id="category" aria-label="Filter index by type"><option value="">All types</option>'+
+    indexKinds.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select>'+
+    '<button id="resetIndex">Reset</button>'+(printed?'<button id="printed">Open '+esc(printed.label)+' →</button>':'')+'</div>'+
+    '<p class="weak">'+(data.reviewedOnly?'Only editor-accepted records are included.':'AI proposals for editorial review.')+' Coverage is limited to this sample.</p>'+
+    '<div role="status" id="indexCount"></div><div id="indexRows"></div><button id="moreIndex" hidden>Show more</button>');
   if(printed)$('printed').onclick=()=>go(printed);
-  $('category').onchange=()=>{
-    for(const row of all('[data-record]'))row.hidden=!!$('category').value&&row.dataset.kind!==$('category').value;
+  const query=$('indexQuery'),kind=$('category'),rows=$('indexRows'),more=$('moreIndex');
+  query.value=indexQuery;
+  kind.value=indexType;
+  let matches,shownCount;
+  function append(){
+    const batch=matches.slice(shownCount,shownCount+50);
+    rows.insertAdjacentHTML('beforeend',batch.map(({record:a,matchedForm})=>
+      '<button class="row" data-record="'+esc(a.id)+'"><span>'+esc(a.label)+
+        (matchedForm?'<small><bdi>'+esc(matchedForm)+'</bdi></small>':'')+'</span><small>'+esc(a.kind)+'</small></button>'
+    ).join(''));
+    shownCount+=batch.length;
+    more.hidden=shownCount>=matches.length;
+    $('indexCount').textContent=!authorities.length?'No index records are available for this selection.':
+      !matches.length?'No matches. Try another spelling or reset the filters.':
+      (more.hidden?'':shownCount+' of ')+matches.length+(matches.length===1?' entry':' entries');
+  }
+  function filter(){
+    indexQuery=query.value;
+    indexType=kind.value;
+    $('resetIndex').disabled=!indexQuery&&!indexType;
+    rows.replaceChildren();
+    matches=filterIndex(indexQuery,indexType);
+    shownCount=0;
+    append();
+  }
+  more.onclick=()=>{
+    const first=shownCount;
+    append();
+    rows.children[first]?.focus();
   };
-  all('[data-record]').forEach(btn=>btn.onclick=()=>entity(btn.dataset.record));
+  rows.onclick=e=>{
+    const row=e.target.closest('[data-record]');
+    if(row)entity(row.dataset.record);
+  };
+  query.oninput=kind.onchange=filter;
+  query.onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing)rows.firstElementChild?.click();
+  };
+  $('resetIndex').onclick=()=>{query.value=kind.value='';filter();query.focus()};
+  filter();
+  query.focus();
 }
 function entity(code,mode='either'){
   const a=authorities.find(a=>a.id===code);
@@ -698,7 +714,7 @@ function entity(code,mode='either'){
   $('allIndex').onclick=index;
   if($('kind')){
     $('kind').value=mode;
-    $('kind').onchange=()=>entity(code,$('kind').value);
+    $('kind').onchange=()=>{entity(code,$('kind').value);$('kind').focus()};
   }
   const q=a.kind==='Concept'?{concept:code,mode}:{entity:code};
   if(mode==='main-treatment'||mode==='reference'){q.mode='discussion';q.role=mode}

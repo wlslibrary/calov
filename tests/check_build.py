@@ -67,12 +67,29 @@ class Pilot(unittest.TestCase):
             self.assertNotIn('test-v1-p1',page)
             self.assertIn('Theologia est Habitus Practicus',page.split('</div>')[0])
 
+    def test_style_boundaries(self):
+        paragraph=self.by_zone['facs_50_tr_1']
+        def styles_at(phrase):
+            offset=paragraph['text'].index(phrase)
+            return {flag for a,z,*flags in paragraph['styles'] if a<=offset<z for flag in flags}
+        self.assertEqual(styles_at('ἐξετασει'),{'italic','lang:grc'})
+        self.assertEqual(styles_at('Verè'),{'italic'})
+        self.assertEqual(styles_at('revelationem divinam'),set())
+
     def test_integrity(self):
         manifest=json.loads((self.folder/'manifest.json').read_bytes())
         for name,sha in manifest['sha256'].items():
             self.assertEqual(hashlib.sha256((self.folder/name).read_bytes()).hexdigest(),sha)
         for path,sha in manifest['inputs'].items():
             self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
+
+    def test_browser_fixture(self):
+        # srcdoc keeps the local visual check independent of a server or file URL permissions.
+        template=(ROOT/'tests/reader.html').read_text(encoding='utf8')
+        marker='/* built reader */""'
+        self.assertEqual(template.count(marker),1)
+        reader=json.dumps((self.folder/'index.html').read_text(encoding='utf8')).replace('<',r'\u003c')
+        (ROOT/'build-private/reader-check.html').write_text(template.replace(marker,reader),encoding='utf8')
 
 
 if __name__=='__main__':

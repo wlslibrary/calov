@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reader checks · Volume I</title>
+<style>
+ body{font:16px/1.45 system-ui;color:#002140;margin:1.5rem}
+ h1{font-size:1.25rem}iframe{border:1px solid #b3c0bf}
+ .fail{color:#8e231c}
+</style>
+<h1>Volume I · Reader checks</h1>
+<ol id="checks"></ol>
+<iframe title="Pilot reader under test" width="1160" height="720"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+function report(message,fail=false){
+  const item=document.createElement('li');
+  item.textContent=message;
+  if(fail)item.className='fail';
+  document.getElementById('checks').append(item);
+}
+function check(pass,message){
+  report((pass?'PASS · ':'FAIL · ')+message,!pass);
+}
+frame.onload=()=>{
+  try{
+    const win=frame.contentWindow, doc=frame.contentDocument;
+    const one=selector=>doc.querySelector(selector);
+    const controls=()=>[...doc.querySelectorAll('#article [data-entity="eternal-salvation"]')];
+    const isPair=()=>controls().length===2&&controls().every(el=>el.getAttribute('aria-label')==='salutem aeternam');
+    const definition=one('[data-b="cal-v1-p000001"]');
+    if(!definition)throw Error('Missing opening definition');
+    const sel=win.getSelection();
+    if(win.find){
+      sel.collapse(definition,0);
+      check(win.find('cognitionis',false,false,true)&&sel.toString()==='cognitionis'&&definition.contains(sel.anchorNode),
+        'Browser Find selects all of cognitionis in the opening definition.');
+      sel.removeAllRanges();
+    }else report('Manual check required · Try browser Find for cognitionis in continuous text.');
+    check(isPair()&&controls().every(el=>el.textContent==='salutem aeternam'),
+      'One control for each of the two occurrences of salutem aeternam.');
+    one('#lines').click();
+    check(isPair()&&controls()[1].querySelector('br')&&one('[data-b="cal-v1-p000001"]').textContent.includes('cogni¬tionis'),
+      'Lines restores the printed break within a single control.');
+    one('#lines').click();
+    one('#browse').click();
+    function set(selector,value,event='input'){
+      const el=one(selector);
+      el.value=value;
+      el.dispatchEvent(new win.Event(event,{bubbles:true}));
+    }
+    set('#indexQuery','SALUTEM');
+    set('#category','Concept','change');
+    check(one('#indexRows').childElementCount===1&&one('#indexRows [data-record="eternal-salvation"]'),
+      'The original Latin form and type filter locate one index entry.');
+    one('#indexRows button').click();
+    check(one('#dialogTitle').textContent==='Eternal salvation'&&doc.querySelectorAll('[data-hit]').length===2,
+      'The concept opens two linked passages.');
+    one('#allIndex').click();
+    check(one('#indexQuery').value==='SALUTEM'&&one('#category').value==='Concept',
+      'Returning to the index preserves the search and type.');
+    set('#indexQuery','zzzzzz');
+    check(!one('#indexRows').childElementCount&&one('#indexCount').textContent.includes('No matches'),'Empty search results are explained.');
+    one('#resetIndex').click();
+    check(one('#indexRows').childElementCount>1&&!one('#category').value&&!one('#indexQuery').value,'Reset restores the list.');
+    one('#close').click();
+    controls()[1].dispatchEvent(new win.KeyboardEvent('keydown',{bubbles:true,key:'Enter'}));
+    function checkSelect(){
+      const el=one('#kind'),css=win.getComputedStyle(el);
+      const rect=el.getBoundingClientRect();
+      const room=css.appearance==='auto'||(parseFloat(css.paddingRight)>=40&&css.backgroundImage!=='none'&&css.backgroundPosition.includes('12px'));
+      check(el.value==='either'&&rect.width>0&&room&&rect.left>=0&&rect.right<=win.innerWidth&&one('#modal').scrollWidth<=one('#modal').clientWidth,
+        'Concept dropdown fits at '+win.innerWidth+' px with space for its arrow.');
+    }
+    checkSelect();
+    frame.width=320;
+    win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{
+      checkSelect();
+      report('Inspect the arrow and longest option below. Test the reader with keyboard and pointer as described in the handbook.');
+    }));
+  }catch(error){report('FAIL · '+error.message,true)}
+};
+frame.srcdoc=/* built reader */"";
+</script>
+</html>
