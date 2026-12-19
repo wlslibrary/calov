@@ -77,7 +77,7 @@ def context(b, prior, before):
 
 def evidence_mentions(block):
     """Keep the historical packet fingerprint when a pattern match is superseded."""
-    rows = [m for m in block['mentions'] if not m.get('packet') and m.get('run')!='calov-v01-semantics-001']
+    rows = [m for m in block['mentions'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001')]
     if block.get('supersededPatterns'):
         rows.extend(block['supersededPatterns'])
         rows.sort(key=lambda m:block['evidenceOrder'].index(m['id']))
@@ -119,14 +119,14 @@ def packets(passages, authorities, work):
             b = passages[i]
             item = {k:b[k] for k in ('id','seq','role','target','text')}
             item['marked'] = [[m['entity'],m['form']] for m in evidence_mentions(b)]
-            item['subjects'] = [[m['concept'],m['role']] for m in b['topics'] if not m.get('packet') and m.get('run')!='calov-v01-semantics-001']
+            item['subjects'] = [[m['concept'],m['role']] for m in b['topics'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001')]
             item['printedLinks'] = [b['text'][r['start']:r['end']] for r in b.get('links',[])]
             used.update(k for k,_ in item['marked']+item['subjects'])
             blocks.append(item)
         def neighbor(r, before):
             return next((context(passages[i],prior,before) for i in r
                          if passages[i]['role'] not in ('note','fw')), None)
-        packet = dict(packet='v01-'+blocks[0]['id'], task=task, glossary=glossary,
+        packet = dict(packet=f"v{work.get('volume',1):02}-"+blocks[0]['id'], task=task, glossary=glossary,
                       before=neighbor(range(indices[0]-1,-1,-1),True), blocks=blocks,
                       after=neighbor(range(indices[-1]+1,len(passages)),False),
                       authorities={k:[known[k]['kind'],known[k]['label']] for k in sorted(used)})
@@ -243,6 +243,17 @@ def xml_for(work, passages, visible, agents):
     root = ET.parse(EDITION/'translation.en.xml').getroot()
     header = root.find(T+'teiHeader')
     meta = work['english']
+    if work.get('volume') == 2:
+        root.set(ID,'calov-systema-v2-en')
+        header.find(T+'revisionDesc').clear()
+        # Remove inherited pilot credits and declarations. Attach only this volume's agents.
+        for node in list(header):
+            if node.tag not in (T+'fileDesc',T+'revisionDesc'):
+                header.remove(node)
+        title_stmt = header.find('.//'+T+'titleStmt')
+        for node in title_stmt.findall(T+'respStmt'):
+            title_stmt.remove(node)
+        root.find(T+'text/'+T+'body').clear()
     header.find('.//'+T+'title').text = work['title']+', '+work['volumeLabel']+(' · Partial working translation' if len(visible)<len(passages) else ' · English draft for review')
     header.find('.//'+T+'edition').set('n',meta['version'])
     header.find('.//'+T+'publicationStmt/'+T+'p').text = 'Wisconsin Lutheran Seminary Library. Private editorial review.'
@@ -254,6 +265,8 @@ def xml_for(work, passages, visible, agents):
     ET.SubElement(source,T+'idno',type='responsesSHA256').text = meta['input']['responsesSHA256']
     revisions = header.find(T+'revisionDesc')
     ET.SubElement(revisions,T+'change',when=meta['date']).text = (
+        'English aligned to the transcribed regions in Volume II. Missing regions have no translation.'
+        if work.get('volume') == 2 else
         'Full-volume alignment. Only available translations are included. The pilot wording '
         '“dispensation” covers dispensatione across pp. 227–228. Editorial decisions are separate.')
     for resp, (name,when) in sorted(agents.items()):
@@ -382,6 +395,8 @@ if __name__=='__main__':
     parser.add_argument('--out',type=Path,default=PRIVATE/'ai-queue')
     args = parser.parse_args()
     data = read(args.data)
+    if data["work"].get("volume")==2:
+        parser.error("Use publisher/volume_two.py --queue to prepare, or rebuild it to validate Volume II")
     if args.action=='prepare':
         queue = prepare(data,args.out,args.folder)
         print(len(queue),'pending packets covering',sum(r['count'] for r in queue),'blocks.')
@@ -392,7 +407,7 @@ if __name__=='__main__':
         for b in data['passages']:
             b['mentions'] = evidence_mentions(b)
             b.pop('supersededPatterns',None)
-            b['topics'] = [m for m in b['topics'] if not m.get('packet') and m.get('run')!='calov-v01-semantics-001']
+            b['topics'] = [m for m in b['topics'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001')]
         authorities = [a for a in data['authorities'] if not a.get('packet') and a.get('run')!='calov-v01-semantics-001']
         ledger = []
         xml,report = integrate(data['passages'],authorities,data['work'],args.folder,ledger=ledger)

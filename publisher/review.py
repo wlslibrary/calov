@@ -46,11 +46,12 @@ def check_pair(d,data):
         require(digest((ROOT/path).read_bytes())==sha,'Build input changed '+path)
     b={v['id']:v for v in data['passages']}
     t={r['ids'][0]:r for r in w['translations']}
-    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==8896,
+    second=w['volume']==2
+    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==(4135 if second else 8896),
             'Check English coverage, order and duplicates')
     require(len({r['id'] for r in t.values()})==len(b),'Duplicate English ID')
     require([k for p in w['pages'] for k in p['blocks']]==list(b),'Page order')
-    require(sum(bool(p['blocks']) for p in w['pages'])==1331,'Unexpected text coverage')
+    require(sum(bool(p['blocks']) for p in w['pages'])==(671 if second else 1331),'Unexpected text coverage')
     folder=site/w['base']
     source_ids={e.attrib[ID] for _,e in ET.iterparse(folder/'source.xml') if ID in e.attrib}
     en=ET.parse(folder/'translation.en.xml').getroot()
@@ -88,6 +89,10 @@ def check_pair(d,data):
                 if m['entity']=='augustine':
                     tail=src['text'].encode('utf-16-le')[m['end']*2:].decode('utf-16-le')
                     require(not tail.startswith(' Steuch'),'Steuco and Augustine '+key)
+    if second:
+        require('middle knowledge' in t['cal-v2-x0535-04']['text'].lower(),'Check question on middle knowledge')
+        require(all(b[k]['seq']<=677 for k in t),'Text beyond the end of the transcription')
+        return b,t
     require('pagan' in t['cal-v1-x0179-03']['text'].lower() and
             len(t['cal-v1-x0179-03']['text'])<100 and len(t['cal-v1-x0179-04']['text'])>150,
             'Recheck the note and continuation at leaf 179')
@@ -98,7 +103,7 @@ def export(d=ROOT/'build-private'):
     data=json.loads((d/'volume-data.json').read_bytes())
     w=data['work']
     b,t=check_pair(d,data)
-    write_copy(d/'Calov-Volume-I-English.html',w,b,t)
+    write_copy(d/('Calov-Volume-II-English.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
     folder=d/'tables'
     folder.mkdir(exist_ok=True)
     authorities={a['id']:a for a in data['authorities']}
@@ -182,4 +187,8 @@ def export(d=ROOT/'build-private'):
 
 
 if __name__=='__main__':
-    export()
+    from argparse import ArgumentParser
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--volume',type=int,choices=(1,2),default=1)
+    opts=parser.parse_args()
+    export(ROOT/'build-private'/('v02' if opts.volume==2 else ''))

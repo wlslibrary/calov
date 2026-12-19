@@ -1,0 +1,88 @@
+{
+  "packet": "v02-cal-v2-x0476-01",
+  "sha256": "c1b1ecccade06960f5d0dd63ced33fa85c753d5a98230225be18b40ad871d232",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v2-x0476-01": {
+      "text": "of God."
+    },
+    "cal-v2-x0476-02": {
+      "text": "457"
+    },
+    "cal-v2-x0476-03": {
+      "text": "since it implies imperfection. Moreover, Vorstius wrongly makes God’s free will contingent and, as it were, accidental to God, since God admits of no accidents. Further, Vorstius also calls this will of God mutable on p. 366, though he is hardly consistent. For shortly before, p. 365, he confessed, “That this will often appears to change indicates no immutability or inconstancy of God, but shows that the very effects or objects of the divine will vary.” The Calvinists too err when on account of divine freedom of action they frequently attribute to God things conflicting with the other divine attributes of goodness, justice and wisdom. For example, sins happen through God’s procurement and his absolutely willing them to occur thus, Piscator on Vorstius’s Treatise, p. 17. Something unjust accords with God’s will, at p. 96. God procures sins themselves, at p. 291. Likewise they err when they contend that not every free will of God, even though already disclosed in the Word, is to be considered the rule of justice, and except certain decrees of God, Piscator at p. 67. The same writer at p. 368 asserts that God predestined men to sins because he has power to do whatever pleases him with his creatures. Vorstius censures this blasphemy in his Reply, p. 180. Conversely those who introduce a sort of Stoic fate, invent absolute and fatal necessity or even dare to bind God to second causes impiously deprive God of freedom of action. He is the freest being, holds all second causes in his power and can change them as he wills. Finally, God’s utterly free power must be asserted in such a way that under its pretext the freedom of human choice is not overturned and the contingency of things abolished, as the Calvinists do when they assert that all things happen through God’s absolute and efficacious decree. Thus Piscator, Notes on Vorstius’s Treatise, at p. 308, judges it ἀθεόλογον, theologically unsound, to deny that with respect to the first cause everything happens necessarily. And at p. 116 he rejects Vorstius’s contention that some things were predetermined by God with contingency of outcome. “But,” he says, “whatever God predetermines happens necessarily, even if by nature it could happen otherwise.”",
+      "note": "Vorstius’s quotation reads “immutabilitatem,” immutability, where the argument appears to require “mutabilitatem,” mutability."
+    },
+    "cal-v2-x0476-04": {
+      "text": "By which"
+    },
+    "cal-v2-x0477-01": {
+      "text": "458"
+    },
+    "cal-v2-x0477-02": {
+      "text": "On the freedom"
+    },
+    "cal-v2-x0477-03": {
+      "text": "On this basis no freedom of created choice, no contingency of things, will remain, as Vorstius rightly infers in his Friendly Conference, p. 262. Thus Piscator with other followers of Calvin makes even sins necessary, at p. 120, “Since God decreed to permit sins, it is therefore necessary that they happen, because otherwise God would have decreed in vain to permit them.” But there is no inference here. For the will to permit is never and can never be the true cause of the thing permitted, or rather to be permitted, much less does the thing permitted necessarily exist by virtue of it. The true aim and use of the permissive decree must be located solely in the possibility of sin or freedom of the act, neither in the very existence of sin nor, much less, in its necessity. Indeed, with respect to sins the Calvinist hypotheses imply an effective as well as a permissive decree, namely that God destined men to sins, procures sins, etc. Thus they introduce the necessity of sin and establish God as the cause of sin, as has been shown more than once."
+    },
+    "cal-v2-x0477-04": {
+      "text": "Use of this doctrine."
+    },
+    "cal-v2-x0477-05": {
+      "text": "The use of this doctrine is first exhortatory. Let us imitate God’s life in practice as well as meditate upon it speculatively, that is, pursue divine life and aspire to blessed immortality, so that our mind and will may be renewed in God’s image and we may be restored to true freedom, which consists in freedom from sin and the free exercise of holy acts. Let us credit every good to God’s utterly free will. Secondly it is consolatory. The living and immortal God can save us amid all the dangers of life and in death itself, and preserve us unto eternal life. From the rich store of his immense intellect and most gracious will he knows how to provide help and come most freely to our aid, and he wills finally to make his own like himself in immortal life, mind, will and true freedom of choice."
+    },
+    "cal-v2-x0477-06": {
+      "text": "Excita–",
+      "note": "The catchword preserves only a fragment. Compare it with the adjoining text."
+    }
+  },
+  "new": [
+    {
+      "id": "ai-v2-wisdom",
+      "kind": "Concept",
+      "label": "Wisdom of God",
+      "info": "A proposed subject supported by the quoted wording. Check its use in the surrounding argument."
+    },
+    {
+      "id": "ai-v2-second",
+      "kind": "Concept",
+      "label": "Secondary causes",
+      "info": "A proposed subject supported by the quoted wording. Check its use in the surrounding argument."
+    },
+    {
+      "id": "ai-v2-images",
+      "kind": "Concept",
+      "label": "Image of God",
+      "info": "A proposed subject supported by the quoted wording. Check its use in the surrounding argument."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v2-x0476-03",
+      "authority": "ai-v2-wisdom",
+      "form": "sapientiâ Dei",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v2-x0476-03",
+      "authority": "ai-v2-second",
+      "form": "causis secundis",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v2-x0477-05",
+      "authority": "ai-v2-images",
+      "form": "imaginem Dei",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v2-x0477-03",
+      "authority": "sin-cause",
+      "role": "reference",
+      "evidence": "causa peccati"
+    }
+  ]
+}

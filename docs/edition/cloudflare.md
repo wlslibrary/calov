@@ -1,6 +1,27 @@
 [Handbook](README.md) / [Platform](platform.md) / Private review hosting
 
-# Deliver Volume I for private review
+# Private review of Volumes I and II
+
+## Current two-volume installation
+
+The protected dashboard Worker serves Volume I at the root and [Volume II](volume-02.md) under `/v02/`. Both use Reader 0.5.0 and private R2 storage. Select a volume in Contents. Search and Index apply to the open volume. Keep the same Access rules across all paths.
+
+[Volume I Review 2](volume-01-review-2.json) was built with reader version 0.4.0. The later 0.5.0 build included that version number in the data fingerprint. Its prefix is `9a30c66a5862ab25069f`. Changing just that field in the Review 2 data reproduces the deployed revision. Use the running reader's data path when linking the volumes. An incorrect path lets the opening page display while later sections fail to load.
+
+Run the [Volume II build and checks](volume-02.md#rebuild-and-check) and build the Volume I site. Run `node tests/add-volume.cjs`. Keep all generated deployment files outside the repository. Set `PREVIOUS` to the trusted read-only module and `PRIVATE_STAGE` to a new private directory.
+
+```sh
+python3 hosting/add-volume.py --site build-private/v02/site \
+  --first-site build-private/site --previous "$PREVIOUS" --out "$PRIVATE_STAGE"
+```
+
+With `--previous`, the generator reads the active Volume I data path, preserves both current readers during transfer and checks for a recognized revision. For a fragment-only build, omit `--previous` and supply `--first-data-prefix` with the 20 hexadecimal characters from the original Volume I directory. The fragments require the original dashboard module and its Access checks. The new menu overlays the first-volume entry page, manifest and an empty text section for the two closing images. All previous text and image objects stay in place.
+
+1. Keep the working read-only release for rollback. Activate the temporary module only on the protected installation. Use the authenticated transfer form and confirm each numbered storage receipt. Existing verified packets with identical hashes can be reused.
+2. Activate the read-only module. Check that the temporary `/stage` and `/_import` routes return 404 for an authorized reviewer. Check that anonymous requests cannot reach the reader.
+3. Follow both volume links. In Volume I, open the index of authors on leaf 1296 and run a full Latin search. In Volume II, search English for “middle knowledge,” open the question on printed page 516, and inspect the text-free errata on leaf 720. Confirm that moving panes leaves the scan on the same page.
+
+## Original Volume I hosting plan
 
 **Design adopted 18 December 2026.** Keep versioned TEI, translations, authority records, build code, tests and manifests in GitHub. Use Cloudflare Workers Static Assets for the generated reader and a dedicated private R2 Standard bucket for the images. The browser requests one page at a time. The Worker reads images through a private binding. Only WLS-approved reviewers may reach the reader, its data or its images.
 

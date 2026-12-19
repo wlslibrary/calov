@@ -51,6 +51,20 @@ def block(text,key='test1',part='body',role='p'):
 
 
 class TestSemantics(unittest.TestCase):
+    def test_steuco_in_second_volume(self):
+        record=block('Augustinus Steuchus Eugubinus', 'cal-v2-x0635-05')
+        record['mentions']=[dict(id='first-name',start=0,end=10,entity='augustine',
+                                  kind='person',form='Augustinus',review='candidate',
+                                  run='calov-v02-patterns-001')]
+        catalog=[dict(id='augustine',kind='Person',label='Augustine of Hippo',terms=[]),
+                 dict(id='ai-qiv-steuco',kind='Person',label='Agostino Steuco',terms=[])]
+        run='calov-v02-semantics-001'
+        annotate([record],catalog,[],headings={},method=dict(id=run))
+        self.assertEqual(record['evidenceOrder'],['first-name'])
+        self.assertEqual(record['supersededPatterns'][0]['entity'],'augustine')
+        self.assertEqual([(m['form'],m['entity'],m['run']) for m in record['mentions']],
+                         [('Augustinus Steuchus','ai-qiv-steuco',run)])
+
     def test_scopes(self):
         # Repeated numbers legitimately point to different questions.
         q1=block('Quaestio XI. Num Theologiae Obiectum sit Deus?', 'cal-v1-x0106-03',role='level-1-topic-heading')

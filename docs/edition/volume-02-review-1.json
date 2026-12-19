@@ -1,0 +1,131 @@
+{
+  "snapshot": "calov-v02-review-1",
+  "revision": "56b1f5ae7680e3000eb84a1b29fde25d317641029ec975e78928601d85fba6cd",
+  "reader": "0.5.0",
+  "sourceCommit": "e837f44ed4f7de2e1048d6399f4ae3a293be9a49",
+  "sourceSHA256": "db842cde466596bd9d40a6789895f2b5158d40231a480f2f709b81d9ff633243",
+  "date": "2026-12-18",
+  "status": "private-review",
+  "repositoryBase": "1cbb995cd8caeeb5e0c7b9d37ba59d81212cc2ba",
+  "assets": 755,
+  "counts": {
+    "mentions": 10375,
+    "topics": 1157,
+    "links": 99,
+    "lines": 24927,
+    "discourse": 1603,
+    "phrases": 29,
+    "passages": 4135,
+    "authorities": 1553,
+    "textPages": 671
+  },
+  "english": {
+    "translated": 4135,
+    "total": 4135,
+    "pending": 0,
+    "accepted": 0,
+    "completePages": 671,
+    "batches": 307,
+    "extraMentions": 786,
+    "extraTopics": 256
+  },
+  "englishVersion": "0.3.0+690e0fba395d",
+  "semantics": {
+    "run": {
+      "id": "calov-v02-semantics-001",
+      "agent": "OpenAI Codex (GPT-6) and deterministic rules",
+      "method": "Volume II heading analysis, local subject evidence and discourse markers"
+    },
+    "roles": {
+      "application": 10,
+      "argument": 23,
+      "classification": 26,
+      "concession": 129,
+      "conclusion": 12,
+      "definition": 30,
+      "distinction": 46,
+      "inference": 581,
+      "objection": 62,
+      "proof": 34,
+      "proposition": 11,
+      "question": 75,
+      "reply": 103,
+      "reported-speech": 438,
+      "rubric": 23
+    },
+    "relatedPairs": 134,
+    "pagesWithAdditions": 645,
+    "mentions": 796,
+    "topics": 862,
+    "phrases": 29,
+    "newAuthorities": 47,
+    "discourse": 1603,
+    "headings": 160,
+    "scopedBlocks": 1806,
+    "groupedIds": 0,
+    "coincidentSubjects": 0
+  },
+  "reviewTables": {
+    "revision": "56b1f5ae7680e3000eb84a1b29fde25d317641029ec975e78928601d85fba6cd",
+    "aligned": 4135,
+    "notes": 677,
+    "questions": 75,
+    "roles": 1603,
+    "subjects": 1157,
+    "authorities": 1553,
+    "occurrences": 10404,
+    "superseded": 1,
+    "locators": 99,
+    "blocksExcludingFurniture": 2143,
+    "occurrenceKinds": {
+      "Concept": 5646,
+      "Date": 19,
+      "Event": 6,
+      "Group": 379,
+      "Organization": 176,
+      "Person": 2136,
+      "Place": 33,
+      "Scripture": 1962,
+      "Work": 47
+    },
+    "kinds": {
+      "Concept": 141,
+      "Date": 16,
+      "Event": 3,
+      "Group": 13,
+      "Organization": 7,
+      "Person": 71,
+      "Place": 7,
+      "Scripture": 1285,
+      "Work": 10
+    },
+    "textLeavesWithNotes": 485,
+    "mainTreatments": 901,
+    "sourceWordsExcludingFurniture": 200113,
+    "englishWordsExcludingFurniture": 259573
+  },
+  "pendingRequests": 0,
+  "sha256": {
+    "site/manifest.json": "d65f359d466d1c1be3ac2e79d2988e69f263ef389d572f422b4dc5f35646f25e",
+    "site/index.html": "5b077aaa3b6d6bc817683d9a0a321ed3b86fe3415c71f96060d770fda917575b",
+    "site/data/56b1f5ae7680e3000eb8/source.xml": "7185a7d7d1b5ebadab8dea0d461ed2fa8cb7bb280d4123030635c5b9b2779e42",
+    "site/data/56b1f5ae7680e3000eb8/translation.en.xml": "0807c0e24f13ce855d6269d2d3dc4f1425ec0cb662ae46975602deeadfdd2030",
+    "volume-data.json": "8337f2d74c0382dad046b1b9efd20e8280f225b72ebff9c299082b64dbed533d",
+    "volume-report.json": "00bb8cad272b5cb417827c2a62cbbca30bcdb566ce2f3381dfebd79433621d0f",
+    "volume-review.json": "f7de9b49b24571c942125012c35028733a0263de188fcb495f52988aa2071e94",
+    "volume-semantics.jsonld": "213f427d978c7f1a8e01232d36078c00a8df8d67e7c23c39ce7fa4d674cf61ce",
+    "Calov-Volume-II-English.html": "853e686f59196946f7470b09b091671b64b6fac9e9813218281cb038e635b0d3",
+    "Calov-Volume-II-Reader-0.5.0.html": "6ee512f57615e4be8238edf96e222338c213e3c69360323c5f21177b51390ed6"
+  },
+  "images": {
+    "originals": 726,
+    "bytes": 665992493,
+    "metsSHA256": "1a449111fd4ae32bb931c75736b3fc4678a08293fe1b54dcbb8c4fe7721f438b"
+  },
+  "exceptions": {
+    "pageXmlMetsMd5Disagreements": 726,
+    "transcribedLinesAgreeingWithTEI": 24927,
+    "unresolvedJoins": 11,
+    "facsimileOnlyPrintedMatter": "0678–0720. Transcription ends partway through Index I on 0677."
+  }
+}

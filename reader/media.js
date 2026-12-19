@@ -83,7 +83,8 @@
       return '../'+[...parts,name].map(encodeURIComponent).join('/');
     }
     function noticeSrc(){
-      const n=work.sourceNotice.sequence;
+      const n=work.sourceNotice?.sequence;
+      if(!n)return '';
       if(!offline)return hosted(n,'full.jpg');
       if(images[n])return images[n];
       const file=files.get(work.pages.find(p=>p.seq===n)?.filename);

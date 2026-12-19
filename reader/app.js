@@ -29,7 +29,9 @@ const folio = p => p.printed ? 'Page '+p.printed : scanLabel(p);
 const pageOf = volume?.pageOf||(id=>bySeq(byId(id)?.seq) || pages.find(p=>p.id===id));
 const phone = () => matchMedia('(max-width:670px)').matches;
 const small = () => matchMedia('(max-width:1050px)').matches;
-const shown = key => !$({t:'latin',f:'fac',e:'translation'}[key]).hidden;
+const paneIds={t:'latin',e:'translation',f:'fac'};
+const paneNames={t:w.languageName,e:'English',f:'Facsimile'};
+const shown = key => !$(paneIds[key]).hidden;
 let page=bySeq(w.opening), imagePage=page, selected, pinned=false, mode='', ratio=52, zoom=100;
 let lined=false, notes=false, links=true, prefixes=false, italic=false, size=20, leading=1.64, showRoles=false;
 let results=null, returnAction=null, timer, found=null, hitOffset=0;
@@ -102,15 +104,97 @@ function listPages(){
 }
 $('jump').onclick=listPages;
 $('volumes').onclick=()=>{
-  dialog('Volumes in this edition','<p>'+esc(w.coverage)+'</p><button class="row" id="select-volume"><span>'+esc(w.volumeLabel)+' · '+esc(w.year)+'</span>Browse pages →</button><p class="weak">Search covers only this selection.</p>');
+  const related=volume&&!w.offline?(w.relatedVolumes||[]):[];
+  dialog('Volumes in this edition','<p>'+esc(w.coverage)+'</p>'+
+    '<button class="row" id="select-volume" aria-current="page"><span>'+esc(w.volumeLabel)+' · '+esc(w.year)+'</span>Browse pages →</button>'+
+    related.filter(v=>/^\/(v\d{2}\/)?$/.test(v.href)).map(v=>
+      '<a class="row" href="'+esc(v.href)+'"><span>'+esc(v.label)+'</span>Open volume →</a>').join('')+
+    '<p class="weak">Search covers only this selection.</p>');
   $('select-volume').onclick=listPages;
 };
+// Mode controls visibility. Keep the preferred order separate so citations,
+// language switches and the pinned image do not depend on screen position.
+const orderKey='calov.paneOrder.v1';
+let preferredOrder='';
+try{
+  const saved=localStorage.getItem(orderKey);
+  if(saved?.length===3 && [...saved].sort().join('')==='eft')preferredOrder=saved;
+}catch{} // Storage can be unavailable, particularly for a local HTML file.
+function saveOrder(order){
+  preferredOrder=order;
+  try{
+    if(order)localStorage.setItem(orderKey,order);
+    else localStorage.removeItem(orderKey);
+  }catch{} // The current tab still keeps the order.
+}
+const paneOrder=()=>[...(preferredOrder||(mode==='fe'?'tfe':'tef'))];
+const visiblePanes=()=>paneOrder().filter(k=>mode.includes(k));
+const stacked=()=>getComputedStyle($('panes')).flexDirection==='column';
+const orderLabel=()=>visiblePanes().map(k=>paneNames[k]).join(', ');
+function arrangePanes(){
+  const host=$('panes'), keys=visiblePanes();
+  host.className=keys.length===3?'triple':keys.length===2?'split':'';
+  // Keep the DOM, visual and keyboard reading orders identical. The divider
+  // resizes the first visible pane regardless of its language.
+  const nodes=keys.map(k=>$(paneIds[k]));
+  nodes.splice(1,0,$('divider'));
+  nodes.forEach((node,i)=>{
+    const next=host.children[i];
+    if(next!==node)host.insertBefore(node,next);
+  });
+  renderOrderControls();
+}
+function orderButtons(key,index,keys,vertical){
+  const directions=vertical?['up','down']:['left','right'];
+  return directions.map((direction,i)=>{
+    const delta=i?1:-1,label=esc('Move '+paneNames[key]+' '+direction);
+    return '<button type="button" data-pane="'+key+'" data-step="'+delta+'" title="'+label+'" aria-label="'+label+'"'+
+      (keys[index+delta]?'':' disabled')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+
+      (i?'M4 12h16m-7-7 7 7-7 7':'M20 12H4m7-7-7 7 7 7')+'"/></svg></button>';
+  }).join('');
+}
+for(const id of Object.values(paneIds)){
+  $(id).querySelector('.rail h2').insertAdjacentHTML('afterend','<span class="paneMoves"></span>');
+}
+function renderOrderControls(){
+  const keys=visiblePanes(),vertical=stacked();
+  $('panes').classList.toggle('stacked',vertical);
+  const editor=$('paneOrder');
+  if(editor){
+    editor.classList.toggle('stacked',vertical);
+    $('orderDirection').textContent=vertical?'Top to bottom':'Left to right';
+    editor.innerHTML=keys.map((k,i)=>'<li><strong>'+esc(paneNames[k])+'</strong><span class="paneMoves">'+
+      orderButtons(k,i,keys,vertical)+'</span></li>').join('');
+  }
+  for(const [k,id] of Object.entries(paneIds)){
+    $(id).querySelector('.paneMoves').innerHTML=keys.length>1&&keys.includes(k)?orderButtons(k,keys.indexOf(k),keys,vertical):'';
+  }
+  all('.paneMoves button').forEach(b=>b.onclick=()=>movePane(b));
+}
+function movePane(button){
+  const {pane:key,step}=button.dataset,keys=visiblePanes(),other=keys[keys.indexOf(key)+Number(step)];
+  if(!other)return;
+  const inDialog=!!button.closest('#paneOrder');
+  const order=paneOrder(),a=order.indexOf(key),b=order.indexOf(other);
+  [order[a],order[b]]=[order[b],order[a]];
+  // Reposition existing nodes without reloading a scan or resetting a passage.
+  const offsets=['reading','englishScroll','canvas'].map(id=>[$(id),$(id).scrollLeft,$(id).scrollTop]);
+  saveOrder(order.join(''));
+  arrangePanes();
+  if(shown('f'))scale(zoom,false);
+  for(const [el,x,y] of offsets)el.scrollTo(x,y);
+  const scope=inDialog?'#paneOrder':'#panes';
+  const selector=scope+' [data-pane="'+key+'"]:enabled';
+  (one(selector+'[data-step="'+step+'"]')||one(selector))?.focus({preventScroll:true});
+  if(inDialog)$('orderAnnounce').textContent=orderLabel();
+  else toast(orderLabel());
+}
 function showMode(m){
   if(!translationCount) m=m.replace('e','');
   if(!hasScans&&m==='tf') m='t';
   mode=m||'t';
-  for (const [k,v] of Object.entries({t:'latin',f:'fac',e:'translation'})) $(v).hidden=!mode.includes(k);
-  $('panes').className=mode.length===3?'triple':(mode==='tf'||mode==='te'?'split':'');
+  for (const [k,v] of Object.entries(paneIds)) $(v).hidden=!mode.includes(k);
+  arrangePanes();
   if(mode!=='f')lastMode=mode;
   if(!shown('e'))focusLang='la';
   if(!shown('t')&&shown('e'))focusLang='en';
@@ -132,12 +216,17 @@ function chooseMode(){
     choices.push(['e','English only'],['te',w.languageName+' and English']);
     if(hasScans)choices.push(['fe','Facsimile and English'],['tfe','All three']);
   }
-  dialog('Reading panes','<div class="options">'+choices.filter(a=>hasScans||a[0]!=='tf').map(([k,l])=>
-    '<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+l+'</button>').join('')+'</div>'+
+  dialog('Reading panes','<div class="options">'+choices.map(([k,l])=>
+    '<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+esc(l)+'</button>').join('')+'</div>'+
+    (mode.length>1?'<div class="orderHead"><h3 id="orderHeading">Pane order</h3><small id="orderDirection"></small></div>'+
+      '<ol id="paneOrder" aria-labelledby="orderHeading"></ol><span id="orderAnnounce" role="status"></span>':
+      '<p class="weak">Choose two or three panes to arrange them.</p>')+
     (english?'<p class="weak">English '+esc(english.version)+' · '+(english.accepted===english.total?'Editor reviewed':'AI translation for editorial review')+'</p>':'<p class="weak">No English passages are available in this build.</p>')+
-    '<div class="options"><button id="resetView">Reset layout</button></div>');
+    '<div class="options layoutActions"><button id="resetView">Reset layout</button><button id="doneView" class="primary">Done</button></div>');
+  renderOrderControls();
+  $('doneView').onclick=close;
   all('[data-mode]').forEach(e=>e.onclick=()=>{showMode(e.dataset.mode);close()});
-  $('resetView').onclick=()=>{resize(52);pinned=false;showMode(defaultMode());setImage(page);scale(100);close()};
+  $('resetView').onclick=()=>{saveOrder('');resize(52);pinned=false;showMode(defaultMode());setImage(page);scale(100);close()};
 }
 $('layout').onclick=chooseMode;
 $('englishSwitch').hidden=!english;
@@ -363,7 +452,7 @@ function inspectRole(b,role){
   dialog(roleName(role),'<p class="weak">'+esc(folio(pageOf(b.id)))+' · '+esc(b.id)+'</p><p>'+esc(roleGuide)+'</p>'+
     cues.map((m,i)=>'<button class="row result" data-cue="'+i+'"><small>'+esc(reviewLabel(m))+' · Show in text</small>'+
       '<span lang="la">'+snippet(b,[m.start,m.end])+'</span></button>').join('')+
-    '<div class="options"><button id="roleSearch" class="primary">Find this role in Volume I</button>'+
+    '<div class="options"><button id="roleSearch" class="primary">Find this role in '+esc(w.volumeLabel)+'</button>'+
       headingControl(b.id,b.scope)+'</div>');
   $('roleSearch').onclick=()=>search('','all',true,true,'la',role);
   const from=one('[data-heading]');
@@ -698,20 +787,21 @@ $('enInfo').onclick=glossary;
 function volumeAbout(){
   const count=n=>Number(n).toLocaleString('en-US');
   const src=media.noticeSrc(), c=w.counts;
+  const review=w.sourceReview??(w.volume===1?'The pilot PAGE XML files differ from the historic METS checksums.':'');
   const downloads=[['master','Latin TEI','source.xml'],['englishXML','English TEI','translation.en.xml']];
   dialog('About this edition',
-    '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>Volume I · Private review '+esc(w.edition)+' · Reader '+esc(w.reader)+'</p>'+
+    '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>'+esc(w.volumeLabel)+' · Private review '+esc(w.edition)+' · Reader '+esc(w.reader)+'</p>'+
     '<p>'+esc(w.coverage)+'</p>'+
     '<div class="options"><button id="guide" class="primary">Reader guide</button><button id="terms">English glossary</button><button id="jumps">Browse pages</button></div>'+
     '<h3>Text and editorial responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. The text follows the transcribed witness. A separate AI review for possible transcription errors and editorial approval of changes are still to come.</p>'+
-    '<p>The edition preserves '+count(c.lines)+' transcribed lines in '+count(c.passages)+' blocks. It joins words in continuous reading and keeps line locations for comparison. '+w.uncertain+' possible joins remain unresolved. Marginal note positions outside the pilot are inferred. '+(pages.length-c.textPages)+' positions have no transcribed lines, including the provider notice. Some leaves may be blank.</p>'+
-    '<p>Asterisks mark inferred Göttingen scan numbers. The printed numbering is preserved, including discrepancies. The pilot PAGE XML files differ from the historic METS checksums. Editorial collation, witness checks and individual credits remain in progress.</p>'+
+    '<p>The edition preserves '+count(c.lines)+' transcribed lines in '+count(c.passages)+' blocks. It joins words in continuous reading and keeps line locations for comparison. '+w.uncertain+' possible joins remain unresolved. Marginal note positions '+(w.volume===1?'outside the pilot ':'')+'are inferred. '+(pages.length-c.textPages)+' positions have no transcribed lines. Some leaves may be blank.</p>'+
+    '<p>Asterisks mark inferred '+provider+' scan numbers. The printed numbering is preserved, including discrepancies. '+esc(review)+' Editorial collation, witness checks and individual credits remain in progress.</p>'+
     '<h3>English translation</h3>'+translationInfo()+
     '<h3>Names, terms and references</h3><p>AI-assisted editorial work and automated matching against a curated vocabulary and citation patterns proposed '+count(c.mentions)+' occurrences, '+count(c.topics)+' subject assignments and '+count(c.links)+' printed references. The '+count(c.authorities)+' index entries include unresolved headings. All proposals require review. A match does not establish Calov’s position.</p>'+
     (c.discourse?'<h3>Structure of the argument</h3><p>'+count(c.discourse)+' Latin cues suggest the roles of passages in the argument. '+esc(roleGuide)+' Related concepts in the index are proposed connections. They may differ or stand in opposition.</p>'+
       (c.phrases?'<p>'+count(c.phrases)+' longer phrases include words that already have a link. Search for the phrase in the Index to inspect the full wording.</p>':''):'')+
     '<h3>Images and rights</h3><p>'+esc(w.imageCredit)+' Shelfmark '+esc(w.shelfmark)+'. <a href="'+esc(w.source)+'" target="_blank" rel="noopener">Source record ↗</a></p><p>For private editorial use. Retain the provider’s notice. Do not redistribute scans while WLS checks the terms.</p>'+
-    (src?'<details id="noticePanel"><summary>Göttingen source notice</summary><img id="notice" alt="Source information and original conditions of use"></details>':'')+
+    (src?'<details id="noticePanel"><summary>'+provider+' source notice</summary><img id="notice" alt="Source information and original conditions of use"></details>':'')+
     '<h3>Reading data</h3><p>Generated from TEI XML. '+(w.offline?'This offline reader uses local files.':'The review site loads text and scans on demand.')+' Following an external link contacts the named provider.</p>'+
     '<div class="options">'+downloads.map(([id,label])=>'<button id="'+id+'Download">'+label+'</button>').join('')+
     '<button id="allData">Reading data</button></div><p class="weak">Revision '+esc(w.revision.slice(0,16))+' · <a href="'+esc(w.handbook)+'" target="_blank" rel="noopener">Editorial handbook ↗</a></p>');
@@ -719,8 +809,9 @@ function volumeAbout(){
   $('terms').onclick=glossary;
   connectNotes();
   $('jumps').onclick=listPages;
-  $('guide').onclick=()=>dialog('Reader guide','<p>Open the page number to find a printed page, a scan, an export leaf or a chapter. The arrows turn one leaf at a time. Use View to compare Latin, a scan and English. Pages with English drafts are listed in the page finder.</p>'+
-    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect the folder of original JPEGs in your GitHub Desktop checkout. Files stay on this device. The sample images work without the folder.</p>':'')+
+  $('guide').onclick=()=>dialog('Reader guide','<p>Open the page number to find a printed page, a scan, an export leaf or a chapter. The page arrows turn one leaf at a time. Pages with English drafts are listed in the page finder.</p>'+
+    '<p>Use View to choose a comparison. Move panes with the arrows beside their titles or under View → Pane order. On narrow screens the panes stack vertically. This browser remembers the order when storage is available. Reset layout restores the defaults.</p>'+
+    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect this volume’s folder of original JPEGs. Files stay on this device.'+(images[w.opening]?' The sample images work without the folder.':'')+'</p>':'')+
     '<p>Select Latin text to highlight the corresponding line. Numbered buttons reveal marginal notes. Choose Lines to display original divisions. Aa controls spacing, italics, links and page furniture. Use Cite for the selected passage.</p>'+
     '<p>Use / for volume search. Search Latin or the available English separately. Page furniture is excluded. Browser Find works on the visible text. The index accepts original spellings, English labels and Scripture references. Use Escape to close a dialog.</p>'+
     (c.discourse?'<p>In Search, choose an argument role with the search field empty to browse passages. Enter a word or phrase to narrow the results. English results use the role of the corresponding Latin passage. Choose Aa to show roles above the Latin. Select one to inspect the evidence. In the Index, open a concept to explore related concepts and filter its discussions by role.</p>':''));
@@ -795,7 +886,7 @@ function roleSummary(cues,marked){
     (items.length>3?' …':'')+'</small>';
 }
 async function gather(next,onlyIndex=false){
-  dialog('Preparing '+(onlyIndex?'the index':'Volume I'),'<p id="loadingData" role="status">Loading '+(onlyIndex?'the index':'the complete reading text and index')+'…</p>');
+  dialog('Preparing '+(onlyIndex?'the index':w.volumeLabel),'<p id="loadingData" role="status">Loading '+(onlyIndex?'the index':'the complete reading text and index')+'…</p>');
   const marker=$('loadingData');
   try{await (onlyIndex?volume.index():volume.all())}
   catch{
@@ -886,7 +977,7 @@ function search(initial='',part='all',partial=true,fold=true,language=shown('e')
     if(!val&&!role){
       $('hits').innerHTML=(argumentRoles.length?'<p id="roleGuide" class="weak">Choose an argument role to browse passages, or combine a role with a word or phrase. Roles use Latin evidence in both languages.</p>':'')+
         '<p class="weak">'+esc(w.coverage)+' Variant matching ignores accents and expands common ligatures. For linked names and subjects, open the Index.</p><div class="options">'+
-        (lang==='en'?['practical habit','predestination','knowledge of salvation','archetypal']:w.exampleSearches).map(t=>'<button data-example>'+esc(t)+'</button>').join('')+'</div>';
+        examples(lang).map(t=>'<button data-example>'+esc(t)+'</button>').join('')+'</div>';
       all('[data-example]').forEach(btn=>btn.onclick=()=>{$('term').value=btn.textContent;run()});
     }else{
       const q={form:val,part:scope,partial:sub,fold:norm,language:lang};
@@ -906,6 +997,12 @@ function search(initial='',part='all',partial=true,fold=true,language=shown('e')
   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){if(pending)refresh();one('[data-hit]')?.click()}};
   run();$('term').focus();
 }
+function examples(lang){
+  if(lang!=='en')return w.exampleSearches||[];
+  const terms=w.englishSearches??(w.volume===1?['practical habit','predestination','knowledge of salvation','archetypal']:
+    ['knowledge of God','divine','attributes','names','God']);
+  return terms.filter(term=>englishCorpus.passages.some(p=>p.text.toLowerCase().includes(term.toLowerCase()))).slice(0,4);
+}
 let filterIndex;
 let indexQuery='',indexType='';
 function index(){
@@ -913,7 +1010,7 @@ function index(){
   filterIndex??=CalovSearch.createIndex(authorities);
   const indexKinds=[...new Set(authorities.map(a=>a.kind))].sort();
   const printed=pages.find(p=>p.part==='index');
-  dialog(volume?'Index of Volume I':'Index of selected passages',
+  dialog(volume?'Index of '+w.volumeLabel:'Index of selected passages',
     '<input id="indexQuery" type="search" aria-label="Search index" placeholder="Search names, terms or references…" dir="auto" maxlength="180">'+
     '<div class="options"><select id="category" aria-label="Filter index by type"><option value="">All types</option>'+
     indexKinds.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select>'+
@@ -1012,6 +1109,7 @@ window.addEventListener('keydown',e=>{
 let wasSmall=small();
 window.addEventListener('resize',()=>{
   if(wasSmall!==small()){wasSmall=small();contents(!small())}
+  if(stacked()!==$('panes').classList.contains('stacked'))renderOrderControls();
   scale(zoom,false);
 });
 $('app').hidden=false;

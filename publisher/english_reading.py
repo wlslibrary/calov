@@ -12,6 +12,17 @@ CONTENTS = {
     1293: 'II. Scripture', 1296: 'III. Authors', 1327: 'IV. Subjects and words',
     1340: 'Errata',
 }
+SECOND = {
+    6:'Title page', 8:'Dedication', 18:'Preface to the reader', 22:'The division of theology',
+    46:'I. Natural knowledge of God', 128:'II. The existence and names of God',
+    197:'III. The description of God', 242:'IV. The divine attributes in general',
+    296:'V. Unity and simplicity', 329:'VI. Truth and immutability',
+    350:'VII. Goodness and holiness', 398:'VIII. Immensity and eternity',
+    452:'IX. Immortality, life, intellect, will and freedom',
+    505:'X. Omnipotence and omniscience', 575:'XI. Grace, justice and veracity',
+    631:'XII. Omnipresence', 670:'Conclusion on the attributes of God',
+    674:'I. Chapters, subjects and questions (partial)',
+}
 STYLE = """
 *{box-sizing:border-box}html{scroll-padding-top:1.25rem;background:#fdfbf6;color:#1d2c3d}
 body{margin:0;font:1.2rem/1.61 Georgia,serif;overflow-wrap:anywhere}
@@ -41,16 +52,20 @@ summary{cursor:pointer;color:#005961}.translator{border-color:#629593}
 
 def write_copy(target: Path, work, blocks, english):
     pages=work['pages']
+    second=work['volume']==2
+    label=escape(work['volumeLabel'])
+    gap=('The transcription ends on leaf 677, partway through Index I. The remaining indexes and errata are available as facsimiles in the parallel edition.' if second else
+         'The 15 positions without transcribed text have no English passage here.')
     out=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
-         '<title>Calov · Volume I · English draft</title><style>'+STYLE+'</style>',
+         '<title>Calov · '+label+' · English draft</title><style>'+STYLE+'</style>',
          '<header id="top"><div><p class="imprint">Wisconsin Lutheran Seminary Library &nbsp; · &nbsp; Private review</p>',
          '<h1>A System of Theological Commonplaces</h1>',
-         '<p>Abraham Calov &nbsp; · &nbsp; Volume I &nbsp; · &nbsp; 1655</p>',
+         '<p>Abraham Calov &nbsp; · &nbsp; '+label+' &nbsp; · &nbsp; '+str(work['year'])+'</p>',
          '<p>English draft &nbsp; · &nbsp; '+escape(work['english']['version'])+'</p></div></header>',
          '<div class="book"><nav aria-label="Contents"><div class="rubric">Contents</div>']
-    for n,label in CONTENTS.items():
-        if n==1270:
+    for n,label in (SECOND if second else CONTENTS).items():
+        if n==(674 if second else 1270):
             out.append('<div class="rubric">Indexes</div>')
         out.append('<a href="#'+pages[n-1]['id']+'">'+escape(label)+'</a>')
     out.extend(['<a href="#top">Back to title ↑</a></nav><main>',
@@ -60,7 +75,7 @@ def write_copy(target: Path, work, blocks, english):
                 'Leaf numbers follow export order. Select a label to link to a leaf. '
                 'Expand marginal notes and translator’s notes as needed. '
                 'The parallel edition also contains running heads, catchwords and other page furniture. '
-                'The 15 positions without transcribed text have no English passage here.</p></div>'])
+                +escape(gap)+'</p></div>'])
     visible=0
     for p in pages:
         ids=[k for k in p['blocks'] if blocks[k]['role']!='fw']

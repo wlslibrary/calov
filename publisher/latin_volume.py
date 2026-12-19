@@ -109,14 +109,14 @@ def transform(block, page, uid, comments):
             previous = None
 
 
-def zone_map(doc, pages):
+def zone_map(doc, pages, prefix=PREFIX):
     boxes = {}
     ids = set()
     facs = doc.find(T+'facsimile')
     for surface,page in zip(facs.findall(T+'surface'),pages,strict=True):
         n = page['seq']
         require(surface.get(ID) == 'facs_'+str(n),'Wrong surface '+str(n))
-        page.update(id=PREFIX+f'pb{n:04}',surface=PREFIX+f's{n:04}',
+        page.update(id=prefix+f'pb{n:04}',surface=prefix+f's{n:04}',
                     width=int(surface.get('lrx')),height=int(surface.get('lry')))
         surface.set(ID,page['surface'])
         surface.set('n',str(n))
@@ -210,7 +210,7 @@ def join_regions(rows,blocks,markers,qa):
         same = seq == b['seq']
         suffix,space,rest = b['text'].partition(' ')
         reason = None
-        if seq == 156 and not same:
+        if seq == 156 and a.get('volume', 1) == 1 and not same:
             # Two incomplete paragraphs precede this catchword in export order.
             reason = 'Competing fragments on the preceding page'
         elif not space or not rest or not suffix[0].isalpha() or '¬' in suffix:
