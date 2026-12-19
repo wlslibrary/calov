@@ -6,14 +6,15 @@
       <author>Abraham Calov</author>
       <respStmt xml:id="wls"><resp>Human transcription with Transkribus assistance and editorial coordination</resp><orgName>Wisconsin Lutheran Seminary Library</orgName></respStmt>
       <respStmt xml:id="encoding"><resp>AI-assisted encoding and programmatic conversion</resp><name>OpenAI Codex</name></respStmt>
+      <respStmt xml:id="ai-scans"><resp>Unverified image transcription and indexing of leaves 678–720</resp><name>OpenAI Codex (GPT-6)</name></respStmt>
     </titleStmt>
-    <editionStmt><edition n="0.2.0">Volume II, full export with provisional markup</edition></editionStmt>
+    <editionStmt><edition n="0.3.0">Volume II, Review 2 with provisional indexes and errata</edition></editionStmt>
     <publicationStmt>
       <publisher>Wisconsin Lutheran Seminary Library</publisher>
       <availability><p>Working transcription for editorial review. Publication and reuse terms are under review. This file contains no images.</p></availability>
     </publicationStmt>
     <notesStmt>
-      <note>The text stops in the entry for chapter IV in the first index. The remaining scans include further indexes, errata and end matter.</note>
+      <note>The deposited transcription ends on leaf 677. AI transcribed leaves 678–720 from the images. Human reviewers must verify the supplement against the scans. Printed corrections have not been applied to the body.</note>
     </notesStmt>
     <sourceDesc>
       <bibl xml:lang="la">
@@ -31,11 +32,12 @@
     </sourceDesc>
   </fileDesc>
   <encodingDesc>
-    <samplingDecl><p>This edition includes every text region in the export. A gap marks an image without transcribed lines.</p></samplingDecl>
+    <samplingDecl><p>This edition includes every text region in the export. The supplement records the subsequent printed matter. A gap marks each remaining image without text.</p></samplingDecl>
     <editorialDecl>
       <p>Surface numbers follow export order. Page numbers follow transcribed page furniture. The export sequence passes from page 253 to page 256. The reader retains unusual readings and offers alternate locators from the surrounding sequence.</p>
       <p>The text follows the export in region order. An inferred note target records a provisional association based on vertical position. Untyped questions on leaves 93 and 126 are tagged as topic headings. The running titles on leaves 158, 210 and 222 are classified as headers.</p>
       <p>Line breaks marked break="no" record word divisions. A cross-page continuation belongs to the preceding page in continuous reading. Unresolved division signs remain. Transcriber comments refer to the marked segments in the text.</p>
+      <p>Supplemental entries follow column order. The n attribute indicates the column. Printed ligatures may be expanded, long s is regularized and divided words are joined at line boundaries. Question marks in square brackets denote uncertain readings. Layout estimates refer to line segments, sometimes shared by multiple entries. Index terms and links are provisional. Keep printed readings and recommendations separate.</p>
     </editorialDecl>
   </encodingDesc>
   <profileDesc><langUsage>
@@ -45,5 +47,5 @@
     <language ident="de">German</language>
     <language ident="en">English editorial metadata</language>
   </langUsage></profileDesc>
-  <revisionDesc><change when="2026-12-18" who="#encoding">Projected the Volume II export and assigned stable surface and passage identifiers.</change></revisionDesc>
+  <revisionDesc><change when="2026-12-18" who="#ai-scans">Completed Index I and added Indexes II–IV and the printed errata from scans. Human verification pending.</change><change when="2026-12-18" who="#encoding">Projected the Volume II export and assigned stable surface and passage identifiers.</change></revisionDesc>
 </teiHeader>

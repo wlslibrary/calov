@@ -376,6 +376,11 @@ function enMarkup(t,sourceID){
   return (html+esc(t.text.slice(cursor))).replace(/[\u0591-\u05f4]+(?: [\u0591-\u05f4]+)*/gu,'<bdi lang="he" dir="rtl">$&</bdi>')
     .replace(/[\u0370-\u03ff\u1f00-\u1fff]+(?: [\u0370-\u03ff\u1f00-\u1fff]+)*/gu,'<bdi lang="grc">$&</bdi>');
 }
+function verificationNotice(){
+  if(!page.aiTranscription)return '';
+  return '<aside lang="en" class="turn"><strong>AI transcription · Human review required</strong><br>'+
+    (page.part==='errata'?'Verify each correction against the scan and its destination. The body retains the original reading.':'Check the wording, numbers and links against the scan.')+'</aside>';
+}
 function drawEnglish(blocks,margin){
   if(!english)return;
   if(volume&&blocks.length&&!blocks.some(b=>translations.has(b.id))){
@@ -386,7 +391,7 @@ function drawEnglish(blocks,margin){
     $('enPages').onclick=()=>{listPages();$('pageType').value='en';$('pageType').onchange()};
     return;
   }
-  let html='';
+  let html=verificationNotice();
   if(!blocks.length)html='<h1 class="heading">'+esc(page.label)+'</h1><div class="special">'+esc(page.description)+'</div>';
   if(page.indexHeading)html+='<h1 class="heading">'+esc(page.indexHeading)+' <em>· continued</em></h1>';
   for(const b of blocks){
@@ -472,7 +477,7 @@ function inspectRole(b,role){
 function draw(){
   $('lines').setAttribute('aria-pressed',String(lined));
   const blocks=onPage(page), margin=blocks.filter(b=>b.role==='note');
-  let html='';
+  let html=verificationNotice();
   if(!blocks.length)html='<h1 class="heading" lang="en">'+esc(page.label)+'</h1><div class="special" lang="en">'+esc(page.description||'No transcription is available for this page.')+'</div>';
   if(!volume&&page.part==='body'&&!blocks.some(b=>b.role==='chapter')){
     html+='<h1 class="heading" lang="'+esc(w.language)+'">'+esc(page.label)+'</h1>';
@@ -772,7 +777,7 @@ function browseNotes(query='',limit=30,restore=0){
 function translationInfo(){
   if(!english)return '';
   return '<p>English '+esc(english.version)+' · '+esc(english.agent)+' · '+esc(english.date)+'</p>'+
-    '<p>AI generated this translation from the human transcription during file processing and entity linking. '+
+    '<p>AI translated the Latin reading text. '+
     (volume?english.translated+' of '+english.total+' source blocks have drafts. ':'')+english.accepted+' blocks have received editorial approval. '+
     (data.reviewedOnly?'This build shows only accepted blocks.':'Unreviewed blocks are drafts.')+'</p>'+
     '<p>Select a paragraph to compare languages. Numbers open printed marginal notes. A dagger (†) opens a translator’s note. The Latin is the reference text.</p>'+noteButton();
@@ -793,8 +798,8 @@ function volumeAbout(){
     '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>'+esc(w.volumeLabel)+' · Private review '+esc(w.edition)+' · Reader '+esc(w.reader)+'</p>'+
     '<p>'+esc(w.coverage)+'</p>'+
     '<div class="options"><button id="guide" class="primary">Reader guide</button><button id="terms">English glossary</button><button id="jumps">Browse pages</button></div>'+
-    '<h3>Text and editorial responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. The text follows the transcribed witness. A separate AI review for possible transcription errors and editorial approval of changes are still to come.</p>'+
-    '<p>The edition preserves '+count(c.lines)+' transcribed lines in '+count(c.passages)+' blocks. It joins words in continuous reading and keeps line locations for comparison. '+w.uncertain+' possible joins remain unresolved. Marginal note positions '+(w.volume===1?'outside the pilot ':'')+'are inferred. '+(pages.length-c.textPages)+' positions have no transcribed lines. Some leaves may be blank.</p>'+
+    '<h3>Text and editorial responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. '+(w.supplement?'The original transcription ends on leaf 677. The rest of the indexes and the errata are unverified AI readings from the scans. Line positions in this supplement are approximate. ':'')+'The text follows the transcribed witness. A separate AI review for possible transcription errors and editorial approval of changes are still to come.</p>'+
+    '<p>The edition preserves '+count(c.lines)+(w.supplement?' lines and line segments in ':' transcribed lines in ')+count(c.passages)+' blocks. It joins words in continuous reading and keeps line locations for comparison. '+w.uncertain+' possible joins remain unresolved. Marginal note positions '+(w.volume===1?'outside the pilot ':'')+'are inferred. '+(pages.length-c.textPages)+' positions have no transcribed lines. Some leaves may be blank.</p>'+
     '<p>Asterisks mark inferred '+provider+' scan numbers. The printed numbering is preserved, including discrepancies. '+esc(review)+' Editorial collation, witness checks and individual credits remain in progress.</p>'+
     '<h3>English translation</h3>'+translationInfo()+
     '<h3>Names, terms and references</h3><p>AI-assisted editorial work and automated matching against a curated vocabulary and citation patterns proposed '+count(c.mentions)+' occurrences, '+count(c.topics)+' subject assignments and '+count(c.links)+' printed references. The '+count(c.authorities)+' index entries include unresolved headings. All proposals require review. A match does not establish Calov’s position.</p>'+
@@ -811,7 +816,7 @@ function volumeAbout(){
   $('jumps').onclick=listPages;
   $('guide').onclick=()=>dialog('Reader guide','<p>Open the page number to find a printed page, a scan, an export leaf or a chapter. The page arrows turn one leaf at a time. Pages with English drafts are listed in the page finder.</p>'+
     '<p>Use View to choose a comparison. Move panes with the arrows beside their titles or under View → Pane order. On narrow screens the panes stack vertically. This browser remembers the order when storage is available. Reset layout restores the defaults.</p>'+
-    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect this volume’s folder of original JPEGs. Files stay on this device.'+(images[w.opening]?' The sample images work without the folder.':'')+'</p>':'')+
+    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect this volume’s folder of original JPEGs. Files stay on this device.'+(w.supplement&&pages.slice(677,720).every(p=>images[p.seq])?' All images for leaves 678–720 are included.':images[w.opening]?' The sample images work without the folder.':'')+'</p>':'')+
     '<p>Select Latin text to highlight the corresponding line. Numbered buttons reveal marginal notes. Choose Lines to display original divisions. Aa controls spacing, italics, links and page furniture. Use Cite for the selected passage.</p>'+
     '<p>Use / for volume search. Search Latin or the available English separately. Page furniture is excluded. Browser Find works on the visible text. The index accepts original spellings, English labels and Scripture references. Use Escape to close a dialog.</p>'+
     (c.discourse?'<p>In Search, choose an argument role with the search field empty to browse passages. Enter a word or phrase to narrow the results. English results use the role of the corresponding Latin passage. Choose Aa to show roles above the Latin. Select one to inspect the evidence. In the Index, open a concept to explore related concepts and filter its discussions by role.</p>':''));

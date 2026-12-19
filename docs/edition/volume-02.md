@@ -26,9 +26,9 @@ python3 docs/edition/examples/check-volume-02.py
 
 The check accepts the recorded PAGE exceptions only with a matching SHA-256 inventory. It does not validate a TEI schema, establish transcription accuracy against the printing or prove a Transkribus restore. The 12 editorial comments include corrected readings and page labels. Retain them as evidence.
 
-## Reading map and gaps
+## Reading map and gaps in the Transkribus export
 
-The following numbers are export positions. Visual inspection covered every position without lines and selected text-bearing images. **43 printed pages at the back have images but no transcription.** PAGE status changes from GT to NEW at 0678 and remains NEW through 0726. The six preliminary images without lines carry GT status.
+The following numbers are export positions. Visual inspection covered every position without lines and selected text-bearing images. The original export lacks the final 43 printed pages of text. Review 2 supplies them from the images. PAGE status changes from GT to NEW at 0678 and remains NEW through 0726. The six preliminary images without lines carry GT status.
 
 | Positions | Contents |
 | --- | --- |
@@ -43,9 +43,9 @@ The following numbers are export positions. Visual inspection covered every posi
 | 0720 | Errata. Facsimile only. |
 | 0721–0726 | Endpapers including a handwritten mark at 0724, back cover and color target. No lines. |
 
-Transcribe and check 0678–0720 before claiming coverage of the full indexes or errata. Reconcile a later export against this snapshot and preserve the link between each line and its source.
+Keep this evidence about the original export distinct from the later editorial transcription. Reconcile a later export against this snapshot and preserve the link between each line and its source.
 
-## Review 1
+## Review 1 (historical)
 
 The [build receipt](volume-02-review-1.json) records the exact inputs and outputs. The reader opens on the *Ingressus*, printed page 1 on leaf 22. Choose the volume in Contents to switch on the protected site. Use View to rearrange the Latin, English and facsimile panes. To inspect a source gap, open leaf 678 and then leaf 720. Use the facsimile pane for both. The offline copy embeds the source notice and ten samples. The Scans control accepts the inner directory of original JPEGs.
 
@@ -55,9 +55,27 @@ The aligned English includes marginalia, running titles and catchwords. Fragment
 
 OpenAI Codex prepared the English drafts and proposed links in ChatGPT. Coverage measures the presence of aligned readings. Human editorial review is pending.
 
+## Review 2 · Indexes and errata
+
+The [Review 2 receipt](volume-02-review-2.json) records 714 leaves with aligned text. The original 4,135 blocks and English drafts remain unchanged. The [43 supplementary records](../../editions/calov-systema/v02/supplement) contain the Latin transcribed from each image, an English draft, the source image SHA-256, approximate line boxes and provisional annotations. The reader marks this material for human review. The standalone reader built with the originals embeds every image from 678 through 720. Use **View → All three** to see both texts and the scan together.
+
+| Leaves | Review work |
+| --- | --- |
+| 678–683 | Check the continuation of Index I, especially the questions and conclusions. |
+| 684–687 | Check 147 Scripture entries, including inherited book names, repeated citations and historic numbering. |
+| 688–705 | Check the 312 author headings against the print. A heading can refer to a group or an ambiguous surname. |
+| 706–719 | Check 183 subject headwords, each headword’s scope and entries that continue from the previous column or leaf. |
+| 720 | Compare the 108 erratum records with the print and the destination passages. Check Greek and Hebrew characters, line counts and instructions in particular. The body retains the earlier readings. |
+
+The new material comprises 1,082 blocks, including page furniture. The 2,831 line segments can share a printed baseline, especially in the errata. They have estimated coordinates and separate attribution in the TEI. Latin line breaks, column numbers and entry identifiers connect the readings to the images. The English TEI aligns by passage. The Latin TEI uses taxonomy pointers and stand-off links. The JSON-LD graph records the text spans and the proposed semantic relationships.
+
+The supplement proposes 2,467 index links and 108 erratum links. Check all destinations. The page labels on the destination leaves can differ from the sequence, and erratum line targets are estimates. Eight problematic locators remain unlinked, including the apparent “p5.76” under Fulgentius and “p.4447” on leaf 719. A proposed emendation of a reference is not evidence of its intended destination.
+
+Begin with `tables/verification.csv`, or use `tables/errata.csv` to review just the printer’s corrections. Import the files as UTF-8 text. Record the reviewer, date, judgment and comments. Read the notes and compare the Latin, English, named entities, subjects, Scripture references and page links with the scan. Apply agreed changes to the versioned records. Recheck character offsets, line boxes and printed page references after changing a reading. Preserve the deposited text and scans.
+
 ### Rebuild and check
 
-Run these from the repository root. Build into the separate, ignored Volume II directory. Use the original Latin witness alongside the glossary, 307 versioned response packets and heading evidence. Each packet is checked against its source fingerprint before the reading copy is written. Only complete, checked releases belong on the private site.
+Run these from the repository root. Build into the separate, ignored Volume II directory. Use the original Latin witness alongside the glossary, 307 versioned response packets, heading evidence and 43 image-based records. Each packet is checked against its source fingerprint before the reading copy is written. Only complete, checked releases belong on the private site.
 
 ```sh
 python3 publisher/volume_two.py
@@ -68,7 +86,7 @@ node tests/reader-panes.cjs
 node tests/add-volume.cjs
 ```
 
-The expected queue is empty. The full review check requires 4,135 English entries and verifies each source fingerprint and TEI pointer. Use the CSV files in `build-private/v02/tables/` for comparison. Keep corrections in the versioned source responses or decision records. Generated files are replaced on the next build. To produce a text-only build with no embedded examples, omit the source JPEGs. The full audit and image importer require the originals or the appropriate pinned inventory.
+The expected queue is empty. The full review check requires 5,217 English entries and verifies each source fingerprint and TEI pointer. Use the CSV files in `build-private/v02/tables/` for comparison. Keep corrections in the versioned source responses or decision records. Generated files are replaced on the next build. To produce a text-only build with no embedded examples, omit the source JPEGs. The full audit and image importer require the originals or the appropriate pinned inventory.
 
 ### Preserve the protected installation
 

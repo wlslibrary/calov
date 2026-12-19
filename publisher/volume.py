@@ -92,6 +92,8 @@ def fallback(page,blocks,translations,total=1346):
             body.append('<details><summary>English · '+escape(translations[b['id']]['status'])+'</summary><p>'+
                         escape(translations[b['id']]['text'])+'</p></details>')
     label=escape(page['label'])+' · '+('Page '+escape(page['printed']) if page['printed'] else 'Leaf '+str(seq))
+    if page.get('aiTranscription'):
+        body.insert(0,'<p><strong>AI transcription from the scan. Human verification required.</strong></p>')
     if not body:
         body.append('<p>'+escape(page.get('description') or 'No transcription is recorded for this position.')+'</p>')
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
@@ -195,6 +197,8 @@ def publish(output=OUTPUT,offline=True, *, builder=make_data, edition=VOLUME,
             intake=json.loads(read(edition/'intake.json'))
             selected={p['sequence']:p['jpeg']['sha256'] for p in intake['pages']}
             selected[1]=w['sourceNotice']['sha256']
+            if w.get('supplement'):
+                selected.update({p['seq']:p['imageSHA256'] for p in w['pages'] if p.get('aiTranscription')})
             for n,sha in selected.items():
                 path=ROOT/w['directory']/w['pages'][n-1]['filename']
                 if not path.exists():

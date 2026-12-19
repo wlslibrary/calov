@@ -19,7 +19,7 @@ With `--previous`, the generator reads the active Volume I data path, preserves 
 
 1. Keep the working read-only release for rollback. Activate the temporary module only on the protected installation. Use the authenticated transfer form and confirm each numbered storage receipt. Existing verified packets with identical hashes can be reused.
 2. Activate the read-only module. Check that the temporary `/stage` and `/_import` routes return 404 for an authorized reviewer. Check that anonymous requests cannot reach the reader.
-3. Follow both volume links. In Volume I, open the index of authors on leaf 1296 and run a full Latin search. In Volume II, search English for “middle knowledge,” open the question on printed page 516, and inspect the text-free errata on leaf 720. Confirm that moving panes leaves the scan on the same page.
+3. Follow both volume links. In Volume I, open the index of authors on leaf 1296 and run a full Latin search. In Volume II, search English for “middle knowledge,” open the question on printed page 516, and compare the Latin, English and scan on leaf 678, and follow an erratum on leaf 720 to its proposed destination and back. Confirm that moving panes leaves the scan on the same page.
 
 ## Original Volume I hosting plan
 
