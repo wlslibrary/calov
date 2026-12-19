@@ -4,7 +4,7 @@ Wisconsin Lutheran Seminary Library · Working guidelines · 18 December 2026
 
 **Edit one volume at a time. Let readers study all twelve as one work.** A reader should be able to find a theological distinction, see who is speaking, compare its use across volumes, check the Latin against the image, and cite exactly the passage examined. Each of those actions should still work after a correction or a change of host.
 
-The [Volume I review build](volume-build.md) covers all 1,346 positions, with an English draft for every transcribed block and provisional links. The [ten-page pilot](pilot.md) remains available for comparison. [Volume I](volume-01.md) records the source evidence. Synthetic examples are for testing only.
+The [Volume I review build](volume-build.md) covers all 1,346 positions, with an English draft for every transcribed block and provisional links. The [Volume II build](volume-02.md) covers 726 images, with aligned text on 671 leaves. The [ten-page pilot](pilot.md) remains available for comparison. [Volume I](volume-01.md) records the source evidence. Synthetic examples are for testing only.
 
 **Who does what.** People make the initial transcription with Transkribus assistance. AI processes the files and proposes named entities, theological terms, subject assignments, Scripture references and links across passages. The same pass drafts an English translation with a shared glossary and links each translated block to the Latin. Editors review these proposals separately from later corrections to the transcription. The [volume AI workflow](volume-ai.md) records evidence and decisions. The [matching guide](volume-entities.md) distinguishes automated candidate selection from passage-by-passage interpretation.
 
@@ -13,6 +13,7 @@ The [Volume I review build](volume-build.md) covers all 1,346 positions, with an
 | I need to… | Start here |
 | --- | --- |
 | Build and inspect Volume I | [Local setup](../../README.md) · [Outputs and checks](volume-build.md) · [Page map](pagination.md) |
+| Build and inspect Volume II | [Raw package, coverage and checks](volume-02.md) · [Build receipt](volume-02-review-1.json) |
 | Compare the original ten pages | [Pilot review guide](pilot.md) · [Regression checks](reader.md#reader-checks-for-every-edition) |
 | Read, translate or review a passage | [Response and decision records](volume-ai.md) · [Translation policy](translation.md) · [Pilot English TEI](../../editions/calov-systema/v01/translation.en.xml) |
 | Run AI recognition and linking, then review the results | [Volume matching](volume-entities.md) · [AI review](volume-ai.md) · [Pilot enrichment](enrichment.md) |

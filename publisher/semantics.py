@@ -619,15 +619,15 @@ def _structure(records, headings=HEADINGS):
 
 def suppress_pattern(b,m):
     """Retain initial machine evidence for reproducible input hashes and comparison."""
-    if m.get('run')!='calov-v01-patterns-001' or m.get('review')!='candidate':
+    if m.get('run') not in ('calov-v01-patterns-001','calov-v02-patterns-001') or m.get('review')!='candidate':
         return
-    b.setdefault('evidenceOrder',[v['id'] for v in b['mentions'] if not v.get('packet') and v.get('run')!=RUN])
+    b.setdefault('evidenceOrder',[v['id'] for v in b['mentions'] if not v.get('packet') and v.get('run') not in (RUN,'calov-v02-semantics-001')])
     b['mentions'].remove(m)
     b.setdefault('supersededPatterns',[]).append(m)
 
 
 
-def contextual_matches(records, catalog):
+def contextual_matches(records, catalog, run_id=RUN):
     """Retain historical evidence separately for misleading lexical matches."""
     # Keys are exact pattern occurrence IDs, including the passage and form.
     exclusions={
@@ -669,8 +669,8 @@ def contextual_matches(records, catalog):
             # Respect pre-existing packet mentions and author-index links.
             if any(m['start']<end and start<m['end'] for m in b['mentions']+b.get('links',[])):
                 continue
-            b['mentions'].append(dict(id='sem-'+_short(RUN,b['id'],start,hit[0],key),
-                start=start,end=end,form=hit[0],entity=key,kind='person',review='candidate',run=RUN))
+            b['mentions'].append(dict(id='sem-'+_short(run_id,b['id'],start,hit[0],key),
+                start=start,end=end,form=hit[0],entity=key,kind='person',review='candidate',run=run_id))
             catalog[key]['terms'].append([b['zone'],hit[0]])
             total+=1
     removed={(m['entity'],m['form']) for b in records for m in b.get('supersededPatterns',[])}
@@ -685,7 +685,7 @@ def annotate(records,authorities,pages, *, headings=HEADINGS, method=METHOD,
     """Add independent evidence after packet validation and before chunking."""
     run_id=method["id"]
     catalog={a['id']:a for a in authorities}
-    replacements=contextual_matches(records,catalog)
+    replacements=contextual_matches(records,catalog,run_id)
     labels=defaultdict(list)
     spellings=defaultdict(set)
     for a in authorities:
@@ -962,11 +962,13 @@ def write_graph(data,destination):
     runs={m['run']:_uid(rev+'/process',m['run']) for b in passages for field in FIELDS for m in b.get(field,[])}
     for role,uri in sorted(roles.items()):
         graph.append({'@id':uri,'@type':'cal:DiscourseRole','iid':role,'dct:title':role.replace('-',' ')})
+    method=next((r for r in data.get('annotationRun',{}).get('runs',[])
+                 if '-semantics-' in r.get('id','')),METHOD)
     for run,uri in sorted(runs.items()):
         node={'@id':uri,'@type':'prov:Activity','iid':run}
-        if run==RUN:
-            node['method']=METHOD['method']
-            node['dct:description']=METHOD['agent']
+        if run==method['id']:
+            node['method']=method['method']
+            node['dct:description']=method['agent']
         graph.append(node)
     for a in data['authorities']:
         node={'@id':auth[a['id']],'iid':a['id'],'cal:kind':a['kind'],'status':a.get('review','candidate')}
@@ -975,7 +977,7 @@ def write_graph(data,destination):
             if a.get('related'):
                 node['related']=[auth[id_] for id_ in a['related']]
                 node['cal:relationStatus']='candidate'
-                node['cal:relationMethod']=RUN
+                node['cal:relationMethod']=method['id']
         else:
             node.update({'@type':'cal:AuthorityRecord','dct:title':a['label']})
         if a.get('info'):

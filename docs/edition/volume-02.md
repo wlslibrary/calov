@@ -44,3 +44,36 @@ The following numbers are export positions. Visual inspection covered every posi
 | 0721–0726 | Endpapers including a handwritten mark at 0724, back cover and color target. No lines. |
 
 Transcribe and check 0678–0720 before claiming coverage of the full indexes or errata. Reconcile a later export against this snapshot and preserve the link between each line and its source.
+
+## Review 1
+
+The [build receipt](volume-02-review-1.json) records the exact inputs and outputs. The reader opens on the *Ingressus*, printed page 1 on leaf 22. Choose the volume in Contents to switch on the protected site. Use View to rearrange the Latin, English and facsimile panes. To inspect a source gap, open leaf 678 and then leaf 720. Use the facsimile pane for both. The offline copy embeds the source notice and ten samples. The Scans control accepts the inner directory of original JPEGs.
+
+The Latin projection keeps region and line geometry, the 12 comments, printed labels and the order of the export. It joins divided words where the catchword and continuation permit. Inspect the 11 uncertain joins separately. The sequence jumps from printed 253 to 256. Every intervening export position is accounted for. Preserve that distinction when citing a page. The page map infers the Göttingen image numbers by allowing for the first, modern notice. Check the original before citing an inferred number.
+
+The aligned English includes marginalia, running titles and catchwords. Fragments of words may survive as fragments in the English furniture. The continuous English reading copy hides furniture. The semantic index uses provisional names and terms, biblical citations, printed page references, evidence for the subjects of headings and cues for stages in the argument. A proposed authority is an aid to review. For example, the index keeps an unqualified Crocius separate from Johann and Ludwig Crocius. The question on middle knowledge is on leaf 535. What Calov reports or asks there must be distinguished from his conclusion.
+
+OpenAI Codex prepared the English drafts and proposed links in ChatGPT. Coverage measures the presence of aligned readings. Human editorial review is pending.
+
+### Rebuild and check
+
+Run these from the repository root. Build into the separate, ignored Volume II directory. Use the original Latin witness alongside the glossary, 307 versioned response packets and heading evidence. Each packet is checked against its source fingerprint before the reading copy is written. Only complete, checked releases belong on the private site.
+
+```sh
+python3 publisher/volume_two.py
+python3 publisher/volume_two.py --queue
+python3 publisher/review.py --volume 2
+node tests/volume.cjs --volume-2
+node tests/reader-panes.cjs
+node tests/add-volume.cjs
+```
+
+The expected queue is empty. The full review check requires 4,135 English entries and verifies each source fingerprint and TEI pointer. Use the CSV files in `build-private/v02/tables/` for comparison. Keep corrections in the versioned source responses or decision records. Generated files are replaced on the next build. To produce a text-only build with no embedded examples, omit the source JPEGs. The full audit and image importer require the originals or the appropriate pinned inventory.
+
+### Preserve the protected installation
+
+The host remains behind the existing Cloudflare Access policy and the Worker checks the host and reviewer identity. No DNS changes, new sharing links or public R2 endpoints are required. All 726 originals were copied into the private bucket and checked against METS during the initial intake. The original Git source commits remain the fallback for missing JPEGs. Replace this recovery path before removing the source history.
+
+Build the first volume with `python3 publisher/volume.py --site-only` and retain its Review 2 text revision. Run `python3 hosting/add-volume.py --site build-private/v02/site --first-site build-private/site --previous "$PREVIOUS" --out "$PRIVATE_STAGE"` with the trusted current read-only module and an empty private staging directory, both outside Git. Save the prior read-only deployment for rollback. The linked first-volume shell uses the same Volume I reading data and pages. Recheck the revision before each update.
+
+Follow the [protected staging procedure](cloudflare.md). Store the numbered packets through the authenticated staging page, verify every receipt and replace the temporary code with the generated read-only module. Verify both volumes and a distant image in each. Check that the temporary transfer forms do not resolve. Keep generated modules, site addresses, staging data and detailed access settings out of public version control. When necessary, return to the previous read-only version using its original stored objects.

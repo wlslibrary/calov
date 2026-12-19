@@ -1,10 +1,31 @@
 # Abraham Calov · Systema locorum theologicorum
 
-**Wisconsin Lutheran Seminary Library · Volume I · Private editorial review · Reader 0.4.0 · Review 2**
+**Wisconsin Lutheran Seminary Library · Private editorial review · Reader 0.5.0**
 
-Read the 1655 volume from the preliminaries through the indexes and errata. The transcription covers 52,899 lines at 1,331 of the 1,346 export positions. All 8,896 transcribed blocks have an aligned English draft. The translation, identification of people and concepts, and analysis of the argument await editorial review. Review 2 is the current private review edition. The repository is public and includes the versioned draft text. The hosted reader and its R2 objects require authorization. Volumes II–XII are outside this build.
+The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the two hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search and the index cover the open volume. Both volumes await editorial review.
 
-[Volume I guide](docs/edition/volume-build.md) · [Editorial handbook](docs/edition/README.md) · [Source inventory](docs/edition/volume-01.md) · [Private hosting](docs/edition/cloudflare.md)
+| Edition | Scans | Leaves with transcription | Lines | Draft blocks |
+| --- | ---: | ---: | ---: | ---: |
+| [Volume I · Review 2](docs/edition/volume-build.md) | 1,346 | 1,331 | 52,899 | 8,896 |
+| [Volume II · Review 1](docs/edition/volume-02.md) | 726 | 671 | 24,927 | 4,135 |
+
+Volume II includes all twelve chapters and the *Coronis*. Its transcription ends partway through Index I on leaf 677. The rest of the indexes and the errata on leaves 678–720 are available as images.
+
+The hosted reader and R2 require authorization. This public repository includes the raw Transkribus deposits and versioned draft text. WLS is reviewing the image conditions with Göttingen. Retain the separate preservation copies and keep generated reading files private.
+
+[Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Private hosting](docs/edition/cloudflare.md)
+
+## Open Volume II locally
+
+Use Python 3.11 or later in the repository root. The second export is nested inside the outer directory of the first one as deposited. Leave the two source paths intact.
+
+```sh
+python3 publisher/volume_two.py
+python3 publisher/review.py --volume 2
+open build-private/v02/Calov-Volume-II-Reader-0.5.0.html
+```
+
+The opening is printed page 1, leaf 22. Try **leaf 535** for the question on middle knowledge or **leaf 720** for the errata scan. The offline reader embeds selected images. Choose **Scans** and select the inner Volume II JPEG folder for the rest. Read the continuous English at `build-private/v02/Calov-Volume-II-English.html`.
 
 ## Open Volume I locally
 
@@ -22,7 +43,7 @@ For continuous English, open `build-private/Calov-Volume-I-English.html`. For pa
 - Use **Search** for Latin or English. In **Index**, try *salutem* or *Matt 16:17*. Check the context of proposed links. Browser Find covers the displayed page.
 - Try **Search → Argument role → Objection** with the query empty, or **Index → Implicit faith** to see related concepts. Open **About → Browse translator’s notes** to check difficult passages. About also provides both TEI files and the reading data. **Cite** records the selected passage.
 
-The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and editorial decisions. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. The original image deposit remains in place pending a separate decision. Keep new scans outside Git.
+The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and editorial decisions. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. Both image deposits remain in place pending a separate decision. The private reader can recover missing originals from the recorded commits.
 
 ## How the edition is made
 
