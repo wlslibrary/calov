@@ -109,19 +109,19 @@ def fallback(page,blocks,translations,total=1346):
 def shell(data,source,english,images,offline):
     # Reader upgrades must not change the fingerprint of the Volume I text.
     # The new shell can still use all of the previous revision's data chunks.
-    if data['work']['volume']==1:
+    if not data['work'].get('review3') and data['work']['volume']==1:
         data=dict(data,work=dict(data['work'],reader='0.5.0',
                   relatedVolumes=[dict(label='Volume II',href='/v02/'),dict(label='Volume III',href='/v03/')],
                   coverage=data['work']['coverage'].replace('Volumes II–XII are outside this edition.',
                        'The search and index apply to the current volume.')))
-    if data['work']['volume']==2:
+    if not data['work'].get('review3') and data['work']['volume']==2:
         data=dict(data,work=dict(data['work'],relatedVolumes=[
                   dict(label='Volume I',href='/'),dict(label='Volume III',href='/v03/')]))
     w=data['work']
     label=escape(w["volumeLabel"])
     template=read(ROOT/'reader/index.html')
     template=template.replace('Selected pages for editorial review',label+' · Private editorial review')
-    for a,b in [('sample page','page'),('<!--title--> · <!--author-->', '<!--title--> · '+label+' · <!--author-->'),('<!--count-->-page pilot',label+' · Review'),
+    for a,b in [('sample page','page'),('<!--title--> · <!--author-->', '<!--title--> · '+label+' · <!--author-->'),('<!--count-->-page pilot',label+(' · Review 3' if w.get('review3') else ' · Review')),
                 ('<meta charset="UTF-8">','<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">')]:
         template=template.replace(a,b)
     if offline:
@@ -193,7 +193,11 @@ def publish(output=OUTPUT,offline=True, *, builder=make_data, edition=VOLUME,
         inputs+=sorted((ROOT/'publisher').glob('*.py'))+sorted((ROOT/'publisher').glob('*.md'))
         inputs+=sorted(f for f in PROJECT.rglob('*') if f.is_file() and f.suffix in ('.xml','.json')
                        and (f.parent==PROJECT or f.is_relative_to(edition) or f==VOLUME/"translation.en.xml"))
-        manifest=dict(snapshot=w['snapshot'],revision=stamped,reader='0.5.0',sourceCommit=w['sourceCommit'],
+        if w.get('review3'):
+            inputs+=sorted((PROJECT/'review-3').glob('*.json'))
+            inputs+=sorted(PROJECT.glob('v*/reading-terms.json'))
+            inputs+=sorted((ROOT/'docs/edition').glob('volume-*.sha256'))
+        manifest=dict(snapshot=w['snapshot'],revision=stamped,reader=w['reader'] if w.get('review3') else '0.5.0',sourceCommit=w['sourceCommit'],
                       sourceSHA256=report['conversion']['sourceSHA256'],sha256=files,
                       inputs={str(f.relative_to(ROOT)):digest(f.read_bytes()) for f in inputs})
         (stage/'site/manifest.json').write_bytes(dumps(manifest).encode())

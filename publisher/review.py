@@ -48,11 +48,11 @@ def check_pair(d,data):
     t={r['ids'][0]:r for r in w['translations']}
     second=w['volume']==2
     third=w['volume']==3
-    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==(7856+w['supplement']['blocks'] if third else 4135+w['supplement']['blocks'] if second else 8896),
+    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==w.get('review3',{}).get('blocks',7856+w['supplement']['blocks'] if third else 4135+w['supplement']['blocks'] if second else 8896),
             'Check English coverage, order and duplicates')
     require(len({r['id'] for r in t.values()})==len(b),'Duplicate English ID')
     require([k for p in w['pages'] for k in p['blocks']]==list(b),'Page order')
-    require(sum(bool(p['blocks']) for p in w['pages'])==(1283 if third else 714 if second else 1331),'Unexpected text coverage')
+    require(sum(bool(p['blocks']) for p in w['pages'])==w.get('review3',{}).get('textPages',1283 if third else 714 if second else 1331),'Unexpected text coverage')
     folder=site/w['base']
     source_ids={e.attrib[ID] for _,e in ET.iterparse(folder/'source.xml') if ID in e.attrib}
     en=ET.parse(folder/'translation.en.xml').getroot()
@@ -113,6 +113,8 @@ def check_pair(d,data):
         require(sum(v['seq']<=677 for v in b.values())==4135, 'Check original transcription')
         require(any(v.get('correction') and v.get('links') for v in added),'Check errata links')
         return b,t
+    if w['volume']!=1:
+        return b,t
     require('pagan' in t['cal-v1-x0179-03']['text'].lower() and
             len(t['cal-v1-x0179-03']['text'])<100 and len(t['cal-v1-x0179-04']['text'])>150,
             'Recheck the note and continuation at leaf 179')
@@ -123,7 +125,10 @@ def export(d=ROOT/'build-private'):
     data=json.loads((d/'volume-data.json').read_bytes())
     w=data['work']
     b,t=check_pair(d,data)
-    write_copy(d/('Calov-Volume-III-English-Review-2.html' if w['volume']==3 else 'Calov-Volume-II-English-Review-2.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
+    if w.get('review3'):
+        write_copy(d/('Calov-Volume-'+w['volumeRoman']+'-English-Review-3.html'),w,b,t)
+    else:
+        write_copy(d/('Calov-Volume-III-English-Review-2.html' if w['volume']==3 else 'Calov-Volume-II-English-Review-2.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
     folder=d/'tables'
     folder.mkdir(exist_ok=True)
     authorities={a['id']:a for a in data['authorities']}
@@ -200,7 +205,7 @@ def export(d=ROOT/'build-private'):
         require(len(verification)==w['supplement']['blocks']+(w['volume']==3) and len(corrections)==w['supplement']['errata'],
                 'Incomplete supplement tables')
         table(folder/'verification.csv',fields,verification)
-        if w['volume']==3:
+        if w['volume']==3 and not w.get('review3'):
             conversion=json.loads((d/'volume-report.json').read_bytes())['conversion']
             joins=conversion['unresolvedJoins']
             citations=conversion['pendingCitations']
@@ -221,7 +226,7 @@ def export(d=ROOT/'build-private'):
                 'Start','Reason','Proposed reading from scan','Status','Reviewer','Date','Comments'],
                 ([j['source'],j['next'],j['seq'],j['end'],j['catch'],j['start'],j['reason'],
                   readings[j['seq']],'Awaiting human verification','','',''] for j in joins))
-        else:
+        elif corrections and not w.get('review3'):
             table(folder/'errata.csv',fields,corrections)
     occurrence_fields=location+['Governing heading','Layer','Authority','Kind','Label','Latin form',
                   'UTF-16 start','UTF-16 end','Annotation ID','Run','Original ID','Review','Decision SHA256']
@@ -248,7 +253,9 @@ def export(d=ROOT/'build-private'):
             sourceWordsExcludingFurniture=sum(len(row[6].split()) for row in aligned if row[4]!='fw'),
             englishWordsExcludingFurniture=sum(len(row[7].split()) for row in aligned if row[4]!='fw'))
     (folder/'counts.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(json.dumps(summary,ensure_ascii=False))
+    if not w.get('review3'):
+        print(json.dumps(summary,ensure_ascii=False))
+    return summary
 
 
 if __name__=='__main__':

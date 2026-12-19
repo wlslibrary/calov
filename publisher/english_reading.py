@@ -30,6 +30,60 @@ def linked_entry(txt,links):
     return ''.join(result)+txt[end:]
 
 
+def review_entry(text, block, destinations):
+    """Render ranges in the original draft before HTML escaping changes lengths."""
+    refs = {link['id']: link for link in block.get('links', [])}
+    raw = text.encode('utf-16-le')
+    result = []
+    end = 0
+    for anchor in block['englishLinks']:
+        ref = refs[anchor['id']]
+        start, stop = 2 * anchor['start'], 2 * anchor['end']
+        require(end <= start < stop <= len(raw), 'Check English range ' + ref['id'])
+        require(ref['target'] in destinations, 'Missing English destination ' + ref['id'])
+        cue = escape(raw[start:stop].decode('utf-16-le'))
+        result.append(escape(raw[end:start].decode('utf-16-le')))
+        result.append('<a href="#' + escape(ref['target']) + '" title="' +
+                      escape(ref['note']) + '">' + cue + '</a>')
+        end = stop
+    return ''.join(result) + escape(raw[end:].decode('utf-16-le'))
+
+
+def review_targets(blocks, work):
+    """Leave targeted margins open and include any explicitly linked furniture."""
+    targets = {term['id'] for term in work['readingTerms']}
+    for block in blocks.values():
+        if block.get('englishLinks'):
+            links = {r['id']: r for r in block['links']}
+            targets.update(links[a['id']]['target'] for a in block['englishLinks'])
+    ids = [key for page in work['pages'] for key in page['blocks']]
+    require(len(ids) == len(set(ids)) and set(ids) == set(blocks), 'Check English page coverage')
+    require(targets <= set(ids), 'Check English destinations')
+    return targets
+
+
+def editorial_notes(keys, blocks, visible):
+    """Keep review evidence apart from the translated text, including hidden cues."""
+    notes = []
+    for key in keys:
+        block = blocks[key]
+        pairs = [('Word division', block.get('divisionReview')),
+                 ('Printed reference', block.get('locatorReview'))]
+        for c in block.get('scriptureChecks', []):
+            pairs.append((c['form'], ' '.join(filter(None, [c['reason'], c.get('proposal')]))))
+        for label, value in pairs:
+            if not value:
+                continue
+            head = ('<a href="#' + escape(key) + '">' + escape(label) + '</a>'
+                    if key in visible else escape(label))
+            notes.append('<li><strong>' + head + '</strong> · ' + escape(value) + '</li>')
+    if not notes:
+        return ''
+    count = str(len(notes)) + (' note' if len(notes) == 1 else ' notes')
+    return ('<details><summary>Editorial review · ' + count + '</summary><ul>' +
+            ''.join(notes) + '</ul><p>Check these proposals against the scan.</p></details>')
+
+
 CONTENTS = {
     7: 'Preliminaries', 50: 'I. The nature of theology', 140: 'II. Religion',
     317: 'III. Divine revelation', 497: 'IV. Holy Scripture', 816: 'V. Articles of faith',
@@ -80,23 +134,28 @@ def write_copy(target: Path, work, blocks, english):
     pages=work['pages']
     second=work['volume']==2
     third=work['volume']==3
+    review3=bool(work.get('review3'))
+    targets=review_targets(blocks,work) if review3 else set()
+    edition=' · Review 3' if review3 else ''
+    imprint='Private &nbsp; · &nbsp; Review 3' if review3 else 'Private review'
+    terms=bool(work.get('readingTerms')) if review3 else third
     label=escape(work['volumeLabel'])
     gap=('AI supplied the index on leaves 1276–1289 and a catchword on leaf 978. Check these against the scans. Printed index numbers remain visible even where a link leads to a different page.' if third else
          'AI transcribed leaves 678–720 directly from the scans. Check the transcription, English and links against the images. The errata are reported separately and have not been applied.' if second else
          'The 15 positions without transcribed text have no English passage here.')
     out=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
-         '<title>Calov · '+label+' · English draft</title><style>'+STYLE+'</style>',
-         '<header id="top"><div><p class="imprint">Wisconsin Lutheran Seminary Library &nbsp; · &nbsp; Private review</p>',
+         '<title>Calov · '+label+' · English draft'+edition+'</title><style>'+STYLE+'</style>',
+         '<header id="top"><div><p class="imprint">Wisconsin Lutheran Seminary Library &nbsp; · &nbsp; '+imprint+'</p>',
          '<h1>A System of Theological Commonplaces</h1>',
-         '<p>Abraham Calov &nbsp; · &nbsp; '+label+' &nbsp; · &nbsp; '+str(work['year'])+'</p>',
+         '<p>Abraham Calov &nbsp; · &nbsp; '+label+' &nbsp; · &nbsp; '+escape(str(work['year']))+'</p>',
          '<p>English draft &nbsp; · &nbsp; '+escape(work['english']['version'])+'</p></div></header>',
          '<div class="book"><nav aria-label="Contents"><div class="rubric">Contents</div>']
     for n,label in (THIRD if third else SECOND if second else CONTENTS).items():
         if n==(1276 if third else 674 if second else 1270):
             out.append('<div class="rubric">Indexes</div>')
-        out.append('<a href="#'+pages[n-1]['id']+'">'+escape(label)+'</a>')
-    if third:
+        out.append('<a href="#'+escape(pages[n-1]['id'])+'">'+escape(label)+'</a>')
+    if terms:
         out.append('<a href="#terms">Reading terms</a>')
     out.extend(['<a href="#top">Back to title ↑</a></nav><main>',
                 '<div class="meta"><p>AI translated the Latin text. '
@@ -106,39 +165,55 @@ def write_copy(target: Path, work, blocks, english):
                 'Expand marginal notes and translator’s notes as needed. '
                 'The parallel edition also contains running heads, catchwords and other page furniture. '
                 +escape(gap)+'</p></div>'])
-    if third:
+    if review3:
+        out.append('<p class="meta">Linked numbers lead to proposed passages. '
+                   'The printed number may differ from the destination. Use Back to return to the index. '
+                   'Verify the readings and references against the scans before relying on them.</p>')
+    if terms:
         out.append('<details id="terms"><summary>Reading terms · Latin and English</summary><dl>')
         for term in work['readingTerms']:
-            out.append('<dt><a href="#'+term['id']+'"><i lang="la">'+escape(term['term'])+'</i></a> · '+
+            out.append('<dt><a href="#'+escape(term['id'])+'"><i lang="la">'+escape(term['term'])+'</i></a> · '+
                        escape(term['english'])+'</dt><dd>'+escape(term['note'])+'</dd>')
         out.append('</dl></details>')
     visible=0
     for p in pages:
-        ids=[k for k in p['blocks'] if blocks[k]['role']!='fw']
+        ids=[k for k in p['blocks'] if blocks[k]['role']!='fw' or k in targets]
         if not ids:
             continue
         title=('Page '+str(p['printed'])+' · ' if p['printed'] else '')+'Leaf '+str(p['seq'])
-        out.append('<article id="'+p['id']+'"><div class="leaf"><a href="#'+p['id']+'">'+escape(title)+'</a></div>')
+        out.append('<article id="'+escape(p['id'])+'"><div class="leaf"><a href="#'+escape(p['id'])+'">'+escape(title)+'</a></div>')
         if p.get('aiTranscription'):
             out.append('<p class="meta">AI transcription from the scan · Human verification required</p>')
+        if review3:
+            notes=editorial_notes(p['blocks'],blocks,ids)
+            if notes:
+                out.append(notes)
         for k in ids:
             role=blocks[k]['role']
             t=english[k]
             txt=escape(t['text'])
-            if third and p.get('aiTranscription'):
+            if review3 and blocks[k].get('englishLinks'):
+                txt=review_entry(t['text'],blocks[k],targets)
+            elif not review3 and third and p.get('aiTranscription'):
                 txt=linked_entry(txt,blocks[k].get('links',[]))
             if role=='note':
-                node='<details id="'+k+'"><summary>Marginal note</summary><p>'+txt+'</p></details>'
+                expanded=' open' if k in targets else ''
+                node='<details id="'+escape(k)+'"'+expanded+'><summary>Marginal note</summary><p>'+txt+'</p></details>'
             else:
                 tag='h2' if role in ('chapter','chapter-heading') else 'h3' if role in ('part-heading','section','section-heading') else 'p'
-                node='<'+tag+' id="'+k+'">'+txt+'</'+tag+'>'
+                node='<'+tag+' id="'+escape(k)+'">'+txt+'</'+tag+'>'
             out.append(node)
             visible+=1
             if t.get('note'):
                 out.append('<details class="translator"><summary>Translator’s note · '+escape(k)+'</summary><p>'+
                            escape(t['note'])+'</p></details>')
         out.append('</article>')
-    require(visible==sum(v['role']!='fw' for v in blocks.values()),'Incomplete reading copy')
+    require(visible==sum(v['role']!='fw' or k in targets for k,v in blocks.items()),'Incomplete reading copy')
     out.append('<footer><a href="#top">Return to the title</a><p>WLS Library · '+escape(work['snapshot'])+
-               ' · Private review<br>Edition fingerprint '+work['revision']+'</p></footer></main></div></html>')
+               ' · Private review<br>Edition fingerprint '+escape(work['revision'])+'</p></footer></main></div></html>')
+    if review3:
+        markup='\n'.join(out)
+        ids=re.findall(r' id="([^"]+)"',markup)
+        require(len(ids)==len(set(ids)) and set(re.findall(r' href="#([^"]+)"',markup)) <= set(ids),
+                'Duplicate or broken HTML anchors in English copy')
     target.write_text('\n'.join(out),encoding='utf8')

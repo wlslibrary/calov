@@ -2,7 +2,27 @@
 
 # Private review of Volumes I, II and III
 
-## Current three-volume installation
+## Review 3 and subsequent series updates
+
+The [series build](review-3.md) creates the three private sites together. The root serves Volume I. The paths `/v02/` and `/v03/` serve II and III. Each data revision has its own URL. Earlier data paths continue to work for readers with a previously loaded page. Keep Access on the entire hostname and keep the existing signed-assertion, audience, host and reviewer checks.
+
+Run this from the repository root after the full build, using a fresh private directory outside the checkout.
+
+```sh
+PRIVATE_STAGE="$(mktemp -d)"
+python3 hosting/series.py --out "$PRIVATE_STAGE"
+node tests/series.mjs "$PRIVATE_STAGE"
+```
+
+The generator checks the declared build inputs and asset hashes, then compresses each asset independently. The test uses a synthetic reviewer, rejects unauthorized and damaged transfers, and reconstructs every static response. The new text sits in immutable, digest-addressed R2 packets. These files contain private reading data. Keep them and the configured Worker outside Git.
+
+1. Record the current read-only version for rollback. Verify the active editor matches that version. Preserve the existing protected three-volume media and earlier reader module. For a new volume, first extend and verify its private image mapping under the same checks. The series generator handles only the reading files.
+2. For the first update replace the single `export default {` in that trusted module with `stage.fragment`. For later releases start with the current module and replace the complete wrapper from `// BEGIN CALOV SERIES` through `const previousCalov = {` inclusive. Preserve any earlier data routes still in use, or schedule the refresh and tell reviewers to reload. Construct staging and final versions independently. Never nest a staging wrapper inside a final deployment.
+3. Deploy the staging version. The preceding base reader stays online. Use the protected `/stage` page to paste each numbered text file in full. Verify the corresponding Stored receipt for every packet. The form accepts only this release's exact digest and length at each position. No image writes are part of this update.
+4. Deploy the independently assembled `read-only.fragment` version. Test every Contents menu, a distant section, bilingual links, cross-volume navigation, the image viewer and the source notice. Confirm `/stage` and `/_import` are closed. Verify that sign-in still protects media as well as text. Restore the previous read-only deployment if any check fails, including an interrupted transfer.
+5. Record the active version, release fingerprints and checks privately. Keep earlier objects for rollback. Retain independent backups of all scans. I and II have a pinned GitHub fallback for missing originals. III requires restoration to R2. No change to reviewer access or source retention is implicit in a series update.
+
+## Earlier three-volume installation · Review 2
 
 The same protected Worker serves the first volume at the root, [Volume II](volume-02.md) under `/v02/` and [Volume III](volume-03.md) under `/v03/`. The Contents menu links all three. Search and Index apply to the open volume. Keep Access in place across the entire installation, including media and staging paths.
 

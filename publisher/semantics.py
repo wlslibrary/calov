@@ -956,7 +956,9 @@ def write_graph(data,destination):
                   'cal:revision':rev,'dct:title':w['title'],'status':'private-review'})
     graph.append({'@id':scheme,'@type':'skos:ConceptScheme','dct:title':'Theological concepts for review',
                   'status':'provisional'})
-    auth={a['id']:_uid('record',a['id']) for a in data['authorities']}
+    # A local ID is never evidence that two records in different volumes coincide.
+    scope='record/v%02d'%w['volume'] if w.get('review3') else 'record'
+    auth={a['id']:_uid(scope,a['id']) for a in data['authorities']}
     source={b['id']:_uid(rev+'/passage',b['id']) for b in passages}
     roles={m['role']:_uid('role',m['role']) for b in passages for m in b.get('discourse',[])}
     runs={m['run']:_uid(rev+'/process',m['run']) for b in passages for field in FIELDS for m in b.get(field,[])}
@@ -980,6 +982,13 @@ def write_graph(data,destination):
                 node['cal:relationMethod']=method['id']
         else:
             node.update({'@type':'cal:AuthorityRecord','dct:title':a['label']})
+        if a.get('authorityKey'):
+            node['cal:proposedAuthorityKey']=a['authorityKey']
+        if a.get('withheld'):
+            node['status']='withheld'
+        if a.get('crossVolume'):
+            node['cal:proposedParallel']=[{'@id':_uid('record/v%02d'%x['volume'],x['authority'])}
+                                          for x in a['crossVolume']]
         if a.get('info'):
             node['dct:description']=a['info']
         if a.get('groupedRecords'):

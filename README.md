@@ -1,14 +1,14 @@
 # Abraham Calov · Systema locorum theologicorum
 
-**Wisconsin Lutheran Seminary Library · Private editorial review · Reader 0.5.0**
+**Wisconsin Lutheran Seminary Library · Private editorial review · Review 3 · Reader 0.6.0**
 
-The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the three hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search and the index cover the open volume. All three volumes await editorial review.
+The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the three hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search covers the open volume. In **Index**, use entries marked **Across volumes** to compare linked passages in other volumes. All three volumes await editorial review.
 
 | Edition | Scans | Leaves with transcription | Lines or segments | Draft blocks |
 | --- | ---: | ---: | ---: | ---: |
-| [Volume I · Review 2](docs/edition/volume-build.md) | 1,346 | 1,331 | 52,899 | 8,896 |
-| [Volume II · Review 2](docs/edition/volume-02.md) | 726 | 714 | 27,758 | 5,217 |
-| [Volume III · Review 2](docs/edition/volume-03.md) | 1,294 | 1,283 | 50,021 | 8,093 |
+| [Volume I · Review 3](docs/edition/volume-build.md) | 1,346 | 1,331 | 52,899 | 8,896 |
+| [Volume II · Review 3](docs/edition/volume-02.md) | 726 | 714 | 27,758 | 5,217 |
+| [Volume III · Review 3](docs/edition/volume-03.md) | 1,294 | 1,283 | 50,021 | 8,093 |
 
 Volume III covers the Trinity, the Father, the Son, the Holy Spirit, creation, providence and the enjoyment of God. **Verify the supplied catchword on 978 and the printed index on 1276–1289.** The index links all 73 questions to proposed headings.
 
@@ -18,11 +18,28 @@ The hosted reader and R2 require authorization. This public repository includes 
 
 [Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Volume III inventory](docs/edition/volume-03.md) · [Private hosting](docs/edition/cloudflare.md)
 
-## Open Volume III locally
+## Build and review the series
+
+The [Review 3 handbook](docs/edition/review-3.md) defines the workflow for **every subsequent volume**. Its [release record](docs/edition/review-3.json) gives source checks, text fingerprints and coverage. The [decision records](editions/calov-systema/review-3/) and [series builder](publisher/review3.py) preserve the evidence and repeat the checks across all volumes. Editorial approval remains a separate step.
+
+With Python 3.11 or later and the verified deposits, run these commands from the repository root. Use an empty destination for each build. The generated series is private.
+
+```sh
+python3 publisher/review3.py
+open build-private/review-3/v01/Calov-Volume-I-Reader-Review-3.html
+```
+
+Open the other standalone readers and continuous English copies in `v02` and `v03` under the same directory. Use **Scans** for local originals. For a text-only rebuild or the entire test sequence, see the [handbook](docs/edition/review-3.md). The [hosting procedure](docs/edition/cloudflare.md) publishes the three volumes together.
+
+## Earlier builds for comparison
+
+The following commands reproduce the per-volume data used as inputs to Review 3. They do not build the series edition.
+
+### Open Volume III locally
 
 [Rebuild and check Volume III](docs/edition/volume-03.md#rebuild-and-check) from its own Transkribus directory. The offline reader includes the full text and 31 sample images. The hosted version uses all 1,294 images.
 
-## Open Volume II locally
+### Open Volume II locally
 
 Use Python 3.11 or later in the repository root. The second export is nested inside the outer directory of the first one as deposited. Leave the two source paths intact.
 
@@ -34,7 +51,7 @@ open build-private/v02/Calov-Volume-II-Reader-0.5.0-Review-2.html
 
 The opening is printed page 1, leaf 22. Try **leaf 535** for the question on middle knowledge or **leaf 720** for the errata. With the full source present, the offline reader embeds all 43 supplementary scans and ten other images. Choose **Scans** and select the inner Volume II JPEG folder for the rest. Read the continuous English at `build-private/v02/Calov-Volume-II-English-Review-2.html`.
 
-## Open Volume I locally
+### Open Volume I locally
 
 In GitHub Desktop, open the repository in Terminal. From the repository root, with the original export present and Python 3.11 or later, run the following commands on macOS.
 
@@ -50,7 +67,7 @@ For continuous English, open `build-private/Calov-Volume-I-English.html`. For pa
 - Use **Search** for Latin or English. In **Index**, try *salutem* or *Matt 16:17*. Check the context of proposed links. Browser Find covers the displayed page.
 - Try **Search → Argument role → Objection** with the query empty, or **Index → Implicit faith** to see related concepts. Open **About → Browse translator’s notes** to check difficult passages. About also provides both TEI files and the reading data. **Cite** records the selected passage.
 
-The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and editorial decisions. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. Both image deposits remain in place pending a separate decision. The private reader can recover missing originals from the recorded commits.
+The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and editorial decisions. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. All three image deposits remain in place. The current media routes for I and II can recover missing originals from the recorded commits. Volume III depends on its private R2 objects. Preserve verified backups and restore missing objects before release.
 
 ## How the edition is made
 
