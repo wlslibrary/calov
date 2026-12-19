@@ -14,21 +14,31 @@ METS = "7d6a0abd9f2ed757cc5d97236ee2c4cb6647f519e5c37b3073e5d18e65da5e44"
 SIZES = "369e43c2791ac987a14a56e715469a6ef0efcf0c70e8e2d71265061298668266"
 
 
-def generate(inventory=None):
-    raw = (SOURCE / 'mets.xml').read_bytes()
-    if sha256(raw).hexdigest() != METS:
+def scan_rows(folder, expected_mets, expected_sizes, count, inventory=None):
+    """Pin METS and JPEG lengths independently before using any filenames."""
+    raw = (folder / 'mets.xml').read_bytes()
+    if sha256(raw).hexdigest() != expected_mets:
         raise ValueError('Unexpected METS snapshot')
     if inventory:
-        entries = json.loads(inventory.read_bytes())['images']
-        sizes = {entry['path']:entry['size'] for entry in entries}
+        snapshot = json.loads(inventory.read_bytes())
+        if 'tree' in snapshot:
+            directory = folder.relative_to(HERE.parent)
+            entries = [(Path(e['path']).name, e['size']) for e in snapshot['tree']
+                       if e['type']=='blob' and e['path'].endswith('.jpg')
+                       and Path(e['path']).parent==directory]
+        else:
+            entries = [(entry['path'],entry['size']) for entry in snapshot['images']]
+        sizes = dict(entries)
+        if len(sizes)!=len(entries):
+            raise ValueError('Duplicate JPEG in inventory')
     else:
-        sizes = {p.name:p.stat().st_size for p in SOURCE.glob('*.jpg') if not p.is_symlink()}
+        sizes = {p.name:p.stat().st_size for p in folder.glob('*.jpg') if not p.is_symlink()}
     canonical = json.dumps(sizes, sort_keys=True, separators=(',',':')).encode()
-    if sha256(canonical).hexdigest() != SIZES:
+    if len(sizes)!=count or sha256(canonical).hexdigest() != expected_sizes:
         raise ValueError('JPEG lengths differ from the pinned source inventory')
     images = {e.get('ID'):e for e in ET.fromstring(raw).iterfind('.//{*}file')}
     rows = []
-    for n in range(1,1347):
+    for n in range(1,count+1):
         image = images[f'IMG_{n}']
         name = unquote(image.find('{*}FLocat').attrib['{http://www.w3.org/1999/xlink}href'])
         md5 = image.attrib['CHECKSUM'].lower()
@@ -38,6 +48,11 @@ def generate(inventory=None):
                 and re.fullmatch(f'{n:04d}_[A-Za-z_0-9 ]+\\.jpg',name)):
             raise ValueError(f'Unexpected JPEG record at {n}')
         rows.append([name,md5,sizes[name]])
+    return rows
+
+
+def generate(inventory=None):
+    rows = scan_rows(SOURCE, METS, SIZES, 1346, inventory)
     template = (HERE / 'import-scans.mjs').read_text(encoding='utf8')
     marker = '/* PINNED_SCAN_INVENTORY */[]'
     if template.count(marker) != 1 or METS not in template:

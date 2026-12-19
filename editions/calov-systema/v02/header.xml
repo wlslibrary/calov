@@ -1,0 +1,49 @@
+<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
+  <fileDesc>
+    <titleStmt>
+      <title>Systema locorum theologicorum, tomus secundus</title>
+      <title type="sub">Volume II. Transcription for editorial review</title>
+      <author>Abraham Calov</author>
+      <respStmt xml:id="wls"><resp>Human transcription with Transkribus assistance and editorial coordination</resp><orgName>Wisconsin Lutheran Seminary Library</orgName></respStmt>
+      <respStmt xml:id="encoding"><resp>AI-assisted encoding and programmatic conversion</resp><name>OpenAI Codex</name></respStmt>
+    </titleStmt>
+    <editionStmt><edition n="0.2.0">Volume II, full export with provisional markup</edition></editionStmt>
+    <publicationStmt>
+      <publisher>Wisconsin Lutheran Seminary Library</publisher>
+      <availability><p>Working transcription for editorial review. Publication and reuse terms are under review. This file contains no images.</p></availability>
+    </publicationStmt>
+    <notesStmt>
+      <note>The text stops in the entry for chapter IV in the first index. The remaining scans include further indexes, errata and end matter.</note>
+    </notesStmt>
+    <sourceDesc>
+      <bibl xml:lang="la">
+        <author>Abraham Calov</author>, <title>Systema locorum theologicorum</title>,
+        <biblScope unit="volume">2</biblScope>, <title>De cognitione, nominibus, naturâ et attributis Dei</title>.
+        <pubPlace>Witebergae</pubPlace>, <publisher>Sumptibus Andreae Hartmanni, typis Johannis Röhneri</publisher>, <date when="1655">MDCLV</date>.
+        Niedersächsische Staats- und Universitätsbibliothek Göttingen, <idno type="shelfmark">8 TH TH I, 476/39:2</idno>.
+        <idno type="GDZ">PPN787619213</idno>
+      </bibl>
+      <bibl>
+        <title>Systema Locorum Theologicorum Vol 2: De Cognitione, Nominibus, Natura &amp; Attributis Dei</title>.
+        Transkribus <idno type="Transkribus">3978183</idno>, METS timestamp <date>2026-12-19T02:32:08.881+01:00</date>.
+        wlslibrary/calov, <idno type="git"/>. Original TEI <idno type="sha256"/>.
+      </bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <samplingDecl><p>This edition includes every text region in the export. A gap marks an image without transcribed lines.</p></samplingDecl>
+    <editorialDecl>
+      <p>Surface numbers follow export order. Page numbers follow transcribed page furniture. The export sequence passes from page 253 to page 256. The reader retains unusual readings and offers alternate locators from the surrounding sequence.</p>
+      <p>The text follows the export in region order. An inferred note target records a provisional association based on vertical position. Untyped questions on leaves 93 and 126 are tagged as topic headings. The running titles on leaves 158, 210 and 222 are classified as headers.</p>
+      <p>Line breaks marked break="no" record word divisions. A cross-page continuation belongs to the preceding page in continuous reading. Unresolved division signs remain. Transcriber comments refer to the marked segments in the text.</p>
+    </editorialDecl>
+  </encodingDesc>
+  <profileDesc><langUsage>
+    <language ident="la">Latin</language>
+    <language ident="grc">Greek</language>
+    <language ident="he">Hebrew</language>
+    <language ident="de">German</language>
+    <language ident="en">English editorial metadata</language>
+  </langUsage></profileDesc>
+  <revisionDesc><change when="2026-12-18" who="#encoding">Projected the Volume II export and assigned stable surface and passage identifiers.</change></revisionDesc>
+</teiHeader>
