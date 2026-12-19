@@ -33,12 +33,21 @@ const stage=await fixture('stage'),final=await fixture('edition');
   }
   const token=await sign(email),other=await sign('other@example.org');
 let contents=read('editions/calov-systema/corrections.json'),remoteOK=true;
-const fileId=()=>sha(contents).slice(0,40);
+const fileId=()=>sha(contents);
+let apiStatus=200,rawRequests=new Set();
 global.fetch=async (url,opts)=>{
  if(url===iss+'/cdn-cgi/access/certs')return Response.json({keys:[key]});
+ assert.equal(opts.redirect,'manual');
+ if(url.startsWith('https://raw.githubusercontent.com/')){
+   assert.equal(url.split('?')[0],'https://raw.githubusercontent.com/wlslibrary/calov/refs/heads/main/editions/calov-systema/corrections.json');
+   assert(!rawRequests.has(url));
+   rawRequests.add(url);
+   return remoteOK?new Response(contents):new Response('',{status:503});
+ }
  assert.equal(url,'https://api.github.com/repos/wlslibrary/calov/contents/editions/calov-systema/corrections.json?ref=main');
  if(!remoteOK)return new Response('',{status:403});
- return Response.json({type:'file',encoding:'base64',sha:fileId(),size:Buffer.byteLength(contents),
+ if(apiStatus!==200)return new Response('',{status:apiStatus});
+ return Response.json({type:'file',encoding:'base64',sha:fileId().slice(0,40),size:Buffer.byteLength(contents),
    content:Buffer.from(contents).toString('base64')});
 };
 const storage=new Map(),origin='https://example.org';
@@ -112,6 +121,10 @@ for(const v of receipt.volumes){
 const before=await get('/edition.json');
 assert.equal(before.compiled.length,before.source.changes.length);
 assert.equal((await get('/editor/github')).version,fileId());
+for(apiStatus of [403,429,503])assert.equal((await get('/editor/github')).version,fileId());
+for(apiStatus of [301,404])assert.equal((await request('/editor/github')).status,503);
+assert.equal(rawRequests.size,3);
+apiStatus=200;
 const v=catalog[0],pkt=JSON.parse(await inflate(v.base+'part-2.json'));
 const b=pkt.items.find(x=>x.id==='cal-v1-x0071-05'),t=pkt.translations.find(x=>x.ids[0]===b.id);
 const change={volume:1,leaf:71,passage:b.id,baseLatin:b.text,baseEnglish:t.text,latin:b.text,english:t.text+' Example.'};
@@ -125,7 +138,9 @@ remoteOK=false;
 assert.equal((await publish(before.version)).status,503);
 remoteOK=true;
 assert.equal((await get('/edition.json')).version,before.version);
+apiStatus=403;
 const result=await publish(before.version);
+apiStatus=200;
 assert.equal(result.status,200);
 const live=await get('/edition.json');
 assert.equal(live.compiled[0].translation.text,change.english);

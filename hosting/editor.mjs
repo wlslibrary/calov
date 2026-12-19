@@ -57,14 +57,28 @@ async function decisions(bucket,input){
   return obj?jsonResponse({version:obj.etag,items}):problem(409,'Another editor saved first. Reload and compare.');
 }
 async function github(){
-  const path='wlslibrary/calov/contents/editions/calov-systema/corrections.json?ref=main';
-  const response=await fetch('https://api.github.com/repos/'+path,{redirect:'error',
-    headers:{'User-Agent':'WLS-Calov-Edition','Accept':'application/vnd.github+json','Cache-Control':'no-cache'}});
-  if(!response.ok)throw Error('GitHub unavailable');
-  const file=await response.json();
-  if(file.type!=='file'||file.encoding!=='base64'||!(file.size<=900000)||!/^[0-9a-f]{40}$/.test(file.sha))throw Error();
-  const source=JSON.parse(utf8.decode(Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
-  return {version:file.sha,source};
+  const path='editions/calov-systema/corrections.json';
+  const headers={'User-Agent':'WLS-Calov-Edition','Cache-Control':'no-cache'};
+  const api='https://api.github.com/repos/wlslibrary/calov/contents/'+path+'?ref=main';
+  const response=await fetch(api,{redirect:'manual',headers:{...headers,Accept:'application/vnd.github+json'}}).catch(()=>null);
+  let bytes;
+  if(response?.ok){
+    const file=await response.json();
+    if(file.type!=='file'||file.encoding!=='base64'||!(file.size<=900000)||!/^[0-9a-f]{40}$/.test(file.sha))throw Error();
+    bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
+    if(bytes.length!==file.size)throw Error();
+  }else{
+    // Public API limits may be shared by Workers. Check the same fixed file on main,
+    // using a fresh cache key for each comparison, including the final publish check.
+    if(response&&![403,429].includes(response.status)&&response.status<500)throw Error('GitHub unavailable');
+    const raw='https://raw.githubusercontent.com/wlslibrary/calov/refs/heads/main/'+path;
+    const res=await fetch(raw+'?check='+crypto.randomUUID(),{redirect:'manual',headers});
+    if(!res.ok||Number(res.headers.get('Content-Length'))>900000)throw Error('GitHub unavailable');
+    bytes=new Uint8Array(await res.arrayBuffer());
+  }
+  if(bytes.length>900000)throw Error();
+  const text=utf8.decode(bytes);
+  return {version:await readingDigest(text),source:JSON.parse(text)};
 }
 async function live(bucket){
   const result=await prior(bucket,editionKey);
