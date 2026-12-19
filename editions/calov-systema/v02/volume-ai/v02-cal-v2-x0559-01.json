@@ -1,0 +1,77 @@
+{
+  "packet": "v02-cal-v2-x0559-01",
+  "sha256": "05e3de676a23adfa1c125a3a88dab55418b3d07734229625abaf86d30a83403f",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-18",
+  "entries": {
+    "cal-v2-x0559-01": {
+      "text": "540"
+    },
+    "cal-v2-x0559-02": {
+      "text": "On the omniscience"
+    },
+    "cal-v2-x0559-03": {
+      "text": "as it is an act of a will turning away from God, surely God will be the author of hatred of God itself. Indeed, would this not make God the sole cause of sin? God, predetermining actions to exist in one way or another, alone acts in the proper sense when he predetermines people to will or do this or that and, as Chamier puts it following his predecessors Zwingli, Calvin, and Beza (vol. 2, book 2, chap. 5, no. 5), uses a person as an instrument to execute eternal decrees. The one whose action it is is the efficient cause. But on their own account the action belongs to God, not the human being. God predetermines, moves, bends, inclines, and hence acts. The human being is determined, moved, bent, inclined, and hence acted upon. You say that at least a decree permitting sins must be conceded. I answer that permission neither necessarily follows nor precedes the futurity of sin but coincides with the bringing forth of sin from the human will or with the movement of the will itself. For sin does not always follow upon permission, although judicial permission follows foresight of sin. Our opponents, however, posit no ethical permission by which something is granted but a physical one consisting in withdrawal of assisting help and grace necessary for avoiding sin, a permission necessarily followed by sin. This is a gross abuse of language, for in the judgment of all who think and speak correctly to permit means simply to refrain from preventing. It also imputes the guilt of sin to God. It presents God as withdrawing grace and abandoning a person before that person abandons God, and in such a way that sin necessarily follows that withdrawal of grace or divine permission. Hence, since the cause of a cause is the cause of its effect, God, who causes permission or withdrawal of grace, will also cause its effect, sin itself, which necessarily follows. It remains that on our opponents' view God is both the physical and the moral cause of sin. He is the physical cause insofar as he predetermines the created will and thus compels it to sin by force of an efficacious and inescapable decree, and the moral cause insofar as without antecedent desert he withdraws his grace, which is necessary for avoiding"
+    },
+    "cal-v2-x0559-04": {
+      "text": "…tandum",
+      "note": "The catchword preserves only a fragment. Compare it with the adjoining text."
+    },
+    "cal-v2-x0560-01": {
+      "text": "of God."
+    },
+    "cal-v2-x0560-02": {
+      "text": "541"
+    },
+    "cal-v2-x0560-03": {
+      "text": "sin and upon whose withdrawal sin cannot fail to follow. If the created will causes sin when determined by the divine will as a first cause it cannot resist, much more will the latter cause sin, since it determines the will to sin. Hence it is no wonder that Calvin asserts in Institutes 3.AAIII.9 that God's ordination subjects the reprobate to the necessity of sinning, and at 2.4.5 that in acting the unclean spirit is more God's instrument than an author acting on its own initiative. Beza likewise professed above that God's immutable will and decree must be joined to his foreknowledge in evil things as well as good, and in Works, vol. 1, Reply to Castellio, p. 373, that God acts through instruments in such a way that he not only lets them act and governs the outcome but also arouses, impels, moves them, etc. Piscator, On Predestination 1, p. 87, says that human injustice depends on God's absolute decree as effect on cause, and on p. 160 that the divine will causes human impiety. Bucer on Romans 1 says that God causes sin to a greater extent than one who refuses a blind man guidance causes him to fall, since he created us with this perversity of disposition and necessity of sinning, etc. Likewise Zwingli, their patriarch, says that the Deity is the author of what is injustice for us (On Providence 5). Such φορτικά (offensive statements) occur throughout this school, though others express the same things more gently. Similarly in the papal synagogue Tanner (Scholastic Theology, vol. 2, disputation 4, question 9, doubt 4, no. 95 ff.) charges not only Ockham and Gabriel, who assert that God wills evil, but also the Dominicans Rispolis, Ripa, and others with making God the cause of sin by their predetermination. Johannes Matthaeus Rispolis, On Foreordination, p. 62, says, “We must say that in foreordination and his will he knows both good and evil, since just as he foreordained good, he also foreordained evil. This is what the Angelic Doctor often teaches, that God knows all things in his will, and what theologians most versed in St. Thomas's teaching also teach, namely that God knows evils and sins by the knowledge of vision which follows the act of will.” And on p. 356, “We concede to the Coimbra commentators that God concurs in the act of sin, indeed more principally than the will itself.” Pedro de Ledesma, On the Aids of Divine Grace, article 17, p. 381, speaks thus on the subject.",
+      "note": "The export's “AAIII” probably represents XXIII."
+    },
+    "cal-v2-x0560-04": {
+      "text": "Volun–",
+      "note": "The catchword preserves only a fragment. Compare it with the adjoining text."
+    }
+  },
+  "new": [
+    {
+      "id": "ai-v2-cause",
+      "kind": "Concept",
+      "label": "First cause",
+      "info": "A proposed subject supported by the quoted wording. Check its use in the surrounding argument."
+    },
+    {
+      "id": "ai-v2-intuition",
+      "kind": "Concept",
+      "label": "Knowledge of vision",
+      "info": "A proposed subject supported by the quoted wording. Check its use in the surrounding argument."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v2-x0560-03",
+      "authority": "ai-v2-cause",
+      "form": "causâ primâ",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v2-x0560-03",
+      "authority": "ai-v2-intuition",
+      "form": "scientia visionis",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v2-x0559-03",
+      "authority": "sin-cause",
+      "role": "reference",
+      "evidence": "causam peccati"
+    },
+    {
+      "block": "cal-v2-x0560-03",
+      "authority": "sin-cause",
+      "role": "reference",
+      "evidence": "causa peccati"
+    }
+  ]
+}

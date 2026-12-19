@@ -8,6 +8,7 @@ import argparse
 from base64 import b64encode
 from hashlib import sha256
 import json
+import gzip
 import os
 from pathlib import Path
 import re
@@ -98,8 +99,11 @@ def volume_service(inventory, index, packets, stage):
         index = {}
     else:
         template = re.sub(LIMITED,'',template,flags=re.S)
-        access = """if(url.pathname==='/v02')return protect(new Response(null,{status:307,headers:{Location:'/v02/'+url.search}}));
-      if(url.pathname.startsWith('/v02/'))return await asset(url.pathname.slice(4),head,env.SCANS);"""
+        access = """if(['/', '/index.html', '/manifest.json'].includes(url.pathname))
+        return await asset('/first'+(url.pathname==='/'?'/index.html':url.pathname),head,env.SCANS);
+      """ if '/first/index.html' in index else ''
+        access += """if(url.pathname==='/v02')return protect(new Response(null,{status:307,headers:{Location:'/v02/'+url.search}}));
+      if(url.pathname.startsWith('/v02/') && !url.pathname.startsWith('/v02/first/'))return await asset(url.pathname.slice(4),head,env.SCANS);"""
         template = once(template, "if(!url.pathname.startsWith('/media/'))return await asset(url.pathname,head,env.SCANS);",access)
         template = template.replace('v01','v02').replace('>1346','>'+str(COUNT))
         require('>726' in template and '/stage' not in template and '/_import' not in prefix,
@@ -111,11 +115,13 @@ def volume_service(inventory, index, packets, stage):
     return '(() => {\n'+prefix+'\n'+once(template,EXPORT,'return {')+'\n})();'
 
 
-def mount(handler, stage):
+def mount(handler, stage, first=False):
     if stage:
         match = "p==='/_import'||p==='/stage'||p.startsWith('/stage/')"
     else:
         match = "p==='/v02'||p.startsWith('/v02/')||p.startsWith('/media/v02/')"
+        if first:
+            match += "||p==='/'||p==='/index.html'||p==='/manifest.json'"
     return f"""{START}
 const volumeTwo = {handler}
 export default {{
@@ -156,6 +162,25 @@ def verify_site(site):
     return index,chunks
 
 
+def add_navigation(first, index, chunks):
+    """Overlay just the Volume I shell and manifest. Keep all text and scans pinned."""
+    manifest = json.loads((first/'manifest.json').read_bytes())
+    receipt = json.loads((ROOT/'docs/edition/volume-01-review-2.json').read_bytes())
+    require(manifest['revision']==receipt['revision'] and
+            manifest['sourceCommit']==receipt['sourceCommit'], 'Unexpected first edition')
+    for name, fingerprint in manifest['sha256'].items():
+        require(sha256((first/name).read_bytes()).hexdigest()==fingerprint,
+                'Changed first-edition asset: '+name)
+    head = (first/'index.html').read_bytes()
+    require(b'/v02/' in head and receipt['revision'].encode() in head, 'Missing second volume link')
+    stream=bytearray(b''.join(chunks))
+    for name in ('index.html','manifest.json'):
+        payload = gzip.compress((first/name).read_bytes(),compresslevel=7,mtime=0)
+        index['/first/'+name] = [len(stream),len(payload)]
+        stream.extend(payload)
+    return [stream[n:n+CHUNK] for n in range(0,len(stream),CHUNK)]
+
+
 def generate(args):
     out = args.out.resolve()
     require(not out.is_relative_to(ROOT) and not args.out.is_symlink(),'Keep private output outside the checkout')
@@ -163,6 +188,9 @@ def generate(args):
     require(not any(out.iterdir()),'Use an empty private output directory')
     out.chmod(0o700)
     index, chunks = verify_site(args.site.resolve()) if args.site else ({},[])
+    if args.first_site:
+        require(args.site, 'A reader build is required for the volume menu')
+        chunks = add_navigation(args.first_site.resolve(),index,chunks)
     packets = [[sha256(c).hexdigest(),len(c)] for c in chunks]
     if args.previous:
         require(not args.previous.resolve().is_relative_to(ROOT),'Keep previous deployment outside checkout')
@@ -170,7 +198,7 @@ def generate(args):
         base = baseline(previous)
     for stage in ([True,False] if args.site else [True]):
         name = 'stage-update' if stage else 'read-only'
-        block = mount(volume_service(args.inventory,index,packets,stage),stage)
+        block = mount(volume_service(args.inventory,index,packets,stage),stage,bool(args.first_site))
         if args.previous:
             if stage and START in previous:
                 # Continue to serve *both* earlier volumes through a text update.
@@ -199,6 +227,7 @@ if __name__=='__main__':
     src = cli.add_mutually_exclusive_group(required=True)
     src.add_argument('--site',type=Path,help='Volume II private build site directory')
     src.add_argument('--scans-only',action='store_true',help='Only enable the temporary image transfer')
+    cli.add_argument('--first-site',type=Path,help='Mount linked Volume I navigation over the original Review 2 data')
     cli.add_argument('--out',type=Path,required=True)
     cli.add_argument('--inventory',type=Path,help='Pinned Git tree with file sizes if JPEGs are absent')
     cli.add_argument('--previous',type=Path,help='Trusted running dashboard read-only.mjs. Without this file produce fragments only.')

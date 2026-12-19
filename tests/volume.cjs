@@ -3,8 +3,10 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {work:w,passages,authorities}=require('../build-private/volume-data.json');
-const root=path.resolve(__dirname,'../build-private/site');
+const two=process.argv.includes('--volume-2'),endLeaf=two?726:1346,opening=two?22:50;
+const dir=path.resolve(__dirname,'../build-private',two?'v02':'');
+const {work:w,passages,authorities}=require(path.join(dir,'volume-data.json'));
+const root=path.join(dir,'site');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const boot=html.match(/<script [^>]*id="records"[^>]*>(.*?)<\/script>/s)[1];
 const files=new Map();
@@ -20,18 +22,19 @@ const entities=new Set(authorities.map(a=>a.id));
 
 // Count the real coverage independently. English and linked data may grow.
 function coverage(){
-  assert.equal(w.pages.length,1346);
-  assert.equal(byId.size,8896);
+  assert.equal(w.pages.length,endLeaf);
+  assert.equal(byId.size,two?4135:8896);
   assert.equal(entities.size,authorities.length);
   assert.deepEqual(w.pages.flatMap(p=>p.blocks),passages.map(b=>b.id));
   const counts={passages:passages.length,authorities:authorities.length,
     textPages:w.pages.filter(p=>p.blocks.length).length};
   for(const k of ['lines','mentions','links','topics','discourse','phrases'])
     counts[k]=passages.reduce((sum,b)=>sum+(b[k]?.length||0),0);
-  assert.equal(counts.textPages,1331);
-  assert.equal(counts.lines,52899);
+  assert.equal(counts.textPages,two?671:1331);
+  assert.equal(counts.lines,two?24927:52899);
   assert.equal(new Set(passages.flatMap(b=>b.lines.map(l=>l[1]))).size,counts.lines);
-  assert.ok(counts.mentions>20000 && counts.links>3000 && counts.authorities>2000);
+  if(two)assert.ok(counts.mentions>9500&&counts.links>=95&&counts.authorities>1500);
+  else assert.ok(counts.mentions>20000 && counts.links>3000 && counts.authorities>2000);
   assert.deepEqual(counts,w.counts);
   const translated=new Set();
   for(const t of w.translations){
@@ -130,7 +133,7 @@ function navigation(){
   rows.insertAdjacentHTML=(_,markup)=>{
     for(const m of markup.matchAll(/data-jump="(\d+)"/g))shown.push(Number(m[1]));
   };
-  CalovVolume.chooser(w,()=>{},p=>{target=p},w.pages[49]);
+  CalovVolume.chooser(w,()=>{},p=>{target=p},w.pages[opening-1]);
   assert.equal(shown.length,40);
   more.onclick();
   assert.equal(shown.length,80);
@@ -139,13 +142,13 @@ function navigation(){
     q.oninput();
     return shown;
   }
-  for(const term of ['1','page 1','scan 49','leaf 0050'])assert.deepEqual(search(term),[50]);
-  assert.deepEqual(search('leaf 1346'),[1346]);
+  for(const term of ['1','page 1','scan '+(opening-1),'leaf '+String(opening).padStart(4,'0')])assert.deepEqual(search(term),[opening]);
+  assert.deepEqual(search('leaf '+endLeaf),[endLeaf]);
   rows.onclick({target:{closest:()=>({dataset:{jump:String(shown[0])}})}});
   assert.equal(target,w.pages.at(-1));
-  assert.deepEqual(search('leaf 1347'),[]);
+  assert.deepEqual(search('leaf '+(endLeaf+1)),[]);
   currentPage.onclick();
-  assert.deepEqual(shown,[50]);
+  assert.deepEqual(shown,[opening]);
   q.value='';
   scope.value='en';
   scope.onchange();
@@ -178,8 +181,8 @@ async function loading(){
     return {ok:true,json:async()=>packet};
   };
   const part=p=>w.base+'part-'+Math.floor((p.seq-1)/w.chunkSize)+'.json';
-  const first=v.bySeq(w.opening),dest=v.bySeq('198'),other=v.bySeq(1296);
-  assert.ok(!v.complete&&!v.indexed&&v.ready(first)&&v.ready(v.bySeq(1346)));
+  const first=v.bySeq(w.opening),dest=v.bySeq(two?'128':'198'),other=v.bySeq(two?670:1296);
+  assert.ok(!v.complete&&!v.indexed&&v.ready(first)&&v.ready(v.bySeq(endLeaf)));
   assert.equal(v.pageOf(w.openingPassage),first);
   assert.equal(v.pageOf(dest.blocks[0]),dest);
   assert.equal(v.pageOf(dest.id),dest);
@@ -225,7 +228,7 @@ async function loading(){
   assert.deepEqual(data.passages,passages);
   assert.deepEqual(data.work.translations,w.translations);
   const local=CalovVolume.create({work:{...w,offline:true},passages,authorities});
-  assert.ok(local.complete && local.indexed && local.ready(local.bySeq(1346)));
+  assert.ok(local.complete && local.indexed && local.ready(local.bySeq(endLeaf)));
   assert.equal(local.byId(w.openingPassage),byId.get(w.openingPassage));
   const prior=new Map(calls);
   await Promise.all([v.all(),v.index(),v.ensure(dest),local.all(),local.index()]);
@@ -233,9 +236,16 @@ async function loading(){
   const corpus={passages:data.passages.filter(b=>b.role!=='fw')};
   const find=CalovSearch.createIndex(data.authorities);
   assert.ok(find('salutem aeternam').some(r=>r.record.id==='eternal-salvation'));
+  if(two){
+    assert.ok(find('middle knowledge').some(r=>r.record.id==='middle-knowledge'));
+    assert.ok(CalovSearch.query(corpus,{form:'scientia media'}).hits>0);
+    assert.equal(w.pages.filter(p=>!p.blocks.length).length,55);
+    assert.ok(w.pages.slice(677).every(p=>!p.blocks.length && !p.hasEnglish && p.description));
+  }else{
   assert.ok(find('Matt 16:17').some(r=>r.record.label==='Matthew 16:16–17'));
   assert.equal(CalovSearch.query(corpus,{form:'cognitionis'}).hits,19);
   assert.equal(CalovSearch.query(corpus,{form:'salutem aeternam'}).hits,35);
+  }
   assert.equal(CalovSearch.query(corpus,{entity:'eternal-salvation',review:'all'}).hits,
     passages.reduce((n,b)=>n+b.mentions.filter(m=>m.entity==='eternal-salvation').length,0));
   console.log('Verified page navigation, revision isolation, retries, deduplication and whole-volume search.');

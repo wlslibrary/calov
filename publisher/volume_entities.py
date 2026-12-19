@@ -351,7 +351,7 @@ def _short(*args):
     return sha256('\0'.join(str(x) for x in args).encode()).hexdigest()[:16]
 
 
-def enrich(passages,authorities,pages,raw=None):
+def enrich(passages,authorities,pages,raw=None, *, run=RUN, patterns=PATTERNS, lex=LEX):
     """Append provisional links, preserving all existing spans and review states."""
     known = {a['id']:a for a in authorities}
     bible_ids = {(d['book'],d['chapter'],d['first'],d['last']):a['id']
@@ -392,7 +392,7 @@ def enrich(passages,authorities,pages,raw=None):
             form = text[i:j]
             if code not in known:
                 record = dict(id=code,kind=kind,label=label,info=INFO[kind],terms=[],
-                              run=RUN,review='candidate')
+                              run=run,review='candidate')
                 if bible:
                     record['bible']=bible
                 known[code]=record
@@ -407,7 +407,7 @@ def enrich(passages,authorities,pages,raw=None):
                 record.setdefault('terms',[]).append([b['zone'],form])
                 forms[code][form]=True
             m = dict(id='m-'+_short(b['id'],start,form,code),entity=code,form=form,
-                     kind=kind.lower(),start=start,end=end,review='candidate',run=RUN)
+                     kind=kind.lower(),start=start,end=end,review='candidate',run=run)
             if kind=='Concept':
                 m['concept']=code
             if bible:
@@ -433,7 +433,7 @@ def enrich(passages,authorities,pages,raw=None):
                         id='p-'+_short(b['id'],start,text[i:j],locators[0]),kind='index',
                         quote=text[i:j],start=start,end=end,target=locators[0],
                         note='Proposed destination from the printed page number. Check the wording on the target page.',
-                        review='candidate',run=RUN))
+                        review='candidate',run=run))
                     slots.append((start,end))
                     count['indexLinks'] += 1
 
@@ -442,8 +442,8 @@ def enrich(passages,authorities,pages,raw=None):
         for m in YEAR.finditer(shadow):
             if int(m[1])<=1655:
                 mention(origin[m.start()],origin[m.end()],m[1],'Date',m[1])
-        for m in LEX.finditer(shadow):
-            code,kind,label,_ = PATTERNS[m.lastindex-1]
+        for m in lex.finditer(shadow):
+            code,kind,label,_ = patterns[m.lastindex-1]
             mention(origin[m.start()],origin[m.end()],code,kind,label)
         start_at=0
         for label in headings.get(b['zone'],()):
@@ -463,11 +463,11 @@ def enrich(passages,authorities,pages,raw=None):
                 code=next(iter(concepts))
                 if not any(t['concept']==code for t in b.get('topics',[])):
                     b.setdefault('topics',[]).append(dict(id='t-'+_short(b['id'],code),
-                        concept=code,role='main-treatment',review='candidate',run=RUN))
+                        concept=code,role='main-treatment',review='candidate',run=run))
                     count['topics'] += 1
         if counts_before!=(len(b.get('mentions',[])),len(b.get('links',[]))):
             touched.add(b['seq'])
-    return dict(run=dict(id=RUN,agent='AI-curated lexicon and deterministic citation rules',
+    return dict(run=dict(id=run,agent='AI-curated lexicon and deterministic citation rules',
                          method='Candidate matching on a folded projection with exact source offsets'),
                 pagesWithNewLinks=len(touched),mentionsByKind=dict(sorted(kinds.items())),**count)
 

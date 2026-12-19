@@ -76,11 +76,11 @@ def make_data():
     return data,source,english,report,ledger
 
 
-def fallback(page,blocks,translations):
+def fallback(page,blocks,translations,total=1346):
     seq=page['seq']
     nav='<a href="../index.html#'+page['id']+'">Interactive edition</a>'
     for delta,label in [(-1,'Previous'),(1,'Next')]:
-        if 1<=seq+delta<=1346:
+        if 1<=seq+delta<=total:
             nav+=f' · <a href="{seq+delta:04}.html">{label}</a>'
     body=[]
     for b in blocks:
@@ -103,19 +103,27 @@ def fallback(page,blocks,translations):
 
 
 def shell(data,source,english,images,offline):
+    # Reader upgrades must not change the fingerprint of the Volume I text.
+    # The new shell can still use all of the previous revision's data chunks.
+    if data['work']['volume']==1:
+        data=dict(data,work=dict(data['work'],reader='0.5.0',
+                  relatedVolumes=[dict(label='Volume II',href='/v02/')],
+                  coverage=data['work']['coverage'].replace('Volumes II–XII are outside this edition.',
+                       'The search and index apply to the current volume.')))
     w=data['work']
+    label=escape(w["volumeLabel"])
     template=read(ROOT/'reader/index.html')
-    template=template.replace('Selected pages for editorial review','Volume I · Private editorial review')
-    for a,b in [('sample page','page'),('<!--count-->-page pilot','Volume I · Review'),
+    template=template.replace('Selected pages for editorial review',label+' · Private editorial review')
+    for a,b in [('sample page','page'),('<!--title--> · <!--author-->', '<!--title--> · '+label+' · <!--author-->'),('<!--count-->-page pilot',label+' · Review'),
                 ('<meta charset="UTF-8">','<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">')]:
         template=template.replace(a,b)
     if offline:
         template=template.replace('img-src data:',"img-src data: blob: file:").replace('id="records"','id="records" data-packed="gzip"')
     else:
         template=template.replace('img-src data:',"img-src 'self' data:; connect-src 'self'")
-    initial='<h2>Volume I</h2><p>Opening the private review edition…</p>'
+    initial='<h2>'+label+'</h2><p>Opening the private review edition…</p>'
     if not offline:
-        initial+='<p><a href="read/0050.html">Read the basic HTML edition</a></p>'
+        initial+='<p><a href="read/'+str(w["opening"]).zfill(4)+'.html">Read the basic HTML edition</a></p>'
     values=dict(style='\n'.join(read(ROOT/'reader'/f) for f in ('style.css','media.css')),
                 script='\n'.join(read(ROOT/'reader'/f) for f in SCRIPTS),
                 source=packed(source) if offline else '',translation=packed(english) if offline else '',
@@ -135,6 +143,8 @@ def write_site(folder,data,source,english,report):
     for b in data['passages']:
         chunks[(b['seq']-1)//CHUNK].append(b)
         on_page[b['seq']].append(b)
+    for i in range((len(w["pages"])+CHUNK-1)//CHUNK):
+        chunks.setdefault(i,[])
     translations={t['ids'][0]:t for t in w['translations']}
     def paired(items):
         return [translations[b['id']] for b in items if b['id'] in translations]
@@ -151,15 +161,16 @@ def write_site(folder,data,source,english,report):
     reading=folder/'read'
     reading.mkdir()
     for p in w['pages']:
-        (reading/f"{p['seq']:04}.html").write_bytes(fallback(p,on_page[p['seq']],translations).encode())
+        (reading/f"{p['seq']:04}.html").write_bytes(fallback(p,on_page[p['seq']],translations,len(w['pages'])).encode())
     files={str(f.relative_to(folder)):digest(f.read_bytes()) for f in sorted(folder.rglob('*')) if f.is_file()}
     require(len(files)<20000 and max((folder/f).stat().st_size for f in files)<25*1024**2,'Static hosting limit')
     return files
 
 
-def publish(output=OUTPUT,offline=True):
+def publish(output=OUTPUT,offline=True, *, builder=make_data, edition=VOLUME,
+            filename="Calov-Volume-I-Review-2.html"):
     output.mkdir(exist_ok=True,parents=True)
-    data,source,english,report,ledger=make_data()
+    data,source,english,report,ledger=builder()
     w=data['work']
     stamped=digest((digest(source)+digest(english)+digest(dumps(data).encode())).encode())
     w.update(revision=stamped,base='data/'+stamped[:20]+'/')
@@ -173,14 +184,15 @@ def publish(output=OUTPUT,offline=True):
         files=write_site(stage/'site',data,source,english,report)
         inputs=[ROOT/'reader'/f for f in (*SCRIPTS,'style.css','media.css','index.html')]
         inputs+=sorted((ROOT/'publisher').glob('*.py'))+sorted((ROOT/'publisher').glob('*.md'))
-        inputs+=sorted(f for f in PROJECT.rglob('*') if f.is_file() and f.suffix in ('.xml','.json'))
-        manifest=dict(snapshot=w['snapshot'],revision=stamped,reader=w['reader'],sourceCommit=w['sourceCommit'],
+        inputs+=sorted(f for f in PROJECT.rglob('*') if f.is_file() and f.suffix in ('.xml','.json')
+                       and (f.parent==PROJECT or f.is_relative_to(edition) or f==VOLUME/"translation.en.xml"))
+        manifest=dict(snapshot=w['snapshot'],revision=stamped,reader='0.5.0',sourceCommit=w['sourceCommit'],
                       sourceSHA256=report['conversion']['sourceSHA256'],sha256=files,
                       inputs={str(f.relative_to(ROOT)):digest(f.read_bytes()) for f in inputs})
         (stage/'site/manifest.json').write_bytes(dumps(manifest).encode())
         if offline:
             images={}
-            intake=json.loads(read(VOLUME/'intake.json'))
+            intake=json.loads(read(edition/'intake.json'))
             selected={p['sequence']:p['jpeg']['sha256'] for p in intake['pages']}
             selected[1]=w['sourceNotice']['sha256']
             for n,sha in selected.items():
@@ -191,7 +203,7 @@ def publish(output=OUTPUT,offline=True):
                 require(digest(raw)==sha,'Pilot image changed '+str(n))
                 images[n]='data:image/jpeg;base64,'+base64.b64encode(raw).decode('ascii')
             doc=shell(dict(data,work=dict(w,offline=True)),source,english,images,True)
-            (stage/'Calov-Volume-I-Review-2.html').write_bytes(doc)
+            (stage/filename).write_bytes(doc)
         # Limit replacement to this builder's own directory. Never delete a source checkout.
         site=output/'site'
         if site.exists():
@@ -205,7 +217,7 @@ def publish(output=OUTPUT,offline=True):
     print('Reading data',w['counts'])
     print('English',report['english'])
     if offline:
-        print('Offline reader',output/'Calov-Volume-I-Review-2.html')
+        print('Offline reader',output/filename)
 
 
 if __name__=='__main__':

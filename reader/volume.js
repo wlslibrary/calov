@@ -114,12 +114,14 @@
   function chooser(w,dialog,go,current){
     const norm=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
     const captions=p=>p.scan==null?'Provider notice':'Scan '+p.scan;
+    const sample=w.pages.find(p=>p.seq===w.opening&&p.scan!=null)||w.pages.find(p=>p.scan!=null);
+    const scan='scan '+sample.scan;
     dialog('Go to a page',
-      '<input type="search" id="pageQuery" maxlength="120" aria-label="Find page" placeholder="Page number, scan 49 or chapter…">'+
+      '<input type="search" id="pageQuery" maxlength="120" aria-label="Find page" placeholder="Page number, '+esc(scan)+' or chapter…">'+
       '<div class="options"><select id="pageType" aria-label="Browse section"><option value="">All sections</option>'+
       [['toc','Contents'],['front','Front matter'],['body','Main text'],['index','Printed indexes'],['errata','Errata'],['en','With English drafts']].map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join('')+
       '</select><button id="currentPage">Current page</button></div>'+
-      '<p class="weak">Use the printed number, “scan 49” for Göttingen or “leaf 50” for the export sequence. Inferred numbers are marked.</p>'+
+      '<p class="weak">Use the printed number, “'+esc(scan)+'” for '+esc(w.provider)+' or “leaf '+esc(sample.seq)+'” for the export sequence. Inferred numbers are marked.</p>'+
       '<div role="status" id="pageCount"></div><div id="pageRows"></div><button id="morePages">Show more</button>');
     const input=$('pageQuery'),scope=$('pageType'),rows=$('pageRows'),more=$('morePages');
     let entries,n;

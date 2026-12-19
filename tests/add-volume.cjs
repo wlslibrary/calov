@@ -32,6 +32,14 @@ d.generate(SimpleNamespace(team="fixture",aud="${aud}",email="${email}",host="${
   run(...args,'--site',site,'--out',tmp('both'));
   run('hosting/add-volume.py','--previous',tmp('both','read-only.mjs'),'--site',site,'--out',tmp('update'),...extra);
   assert.deepEqual(fs.readFileSync(tmp('both','read-only.mjs')),fs.readFileSync(tmp('update','read-only.mjs')));
+  // The optional menu overlay replaces only the first reader shell and its manifest.
+  const {revision,sourceCommit}=require('../docs/edition/volume-01-review-2.json');
+  const shell='Volume I '+revision+' Open /v02/';
+  write(tmp('nav','index.html'),shell);
+  write(tmp('nav','manifest.json'),JSON.stringify({revision,sourceCommit,sha256:{'index.html':checksum(shell)}}));
+  run(...args,'--site',site,'--first-site',tmp('nav'),'--out',tmp('nav-both'));
+  write(tmp('nav','index.html'),'different');
+  assert.throws(()=>run(...args,'--site',site,'--first-site',tmp('nav'),'--out',tmp('bad-nav')));
   write(tmp('site',src),'altered');
   assert.throws(()=>run(...args,'--site',site,'--out',tmp('bad')));
   const old=await load('before/worker.mjs'),scan=await load('scan/stage-update.mjs'),
@@ -114,6 +122,17 @@ d.generate(SimpleNamespace(team="fixture",aud="${aud}",email="${email}",host="${
     assert.equal(await read(w,'/v02/read/0726.html'),'Leaf 726');
     assert.equal(await read(w,'/v02/'+src),'<TEI/>');
   }
+  const menuStage=await load('nav-both/stage-update.mjs'),menu=await load('nav-both/read-only.mjs');
+  await upload(menuStage,'nav-both');
+  assert.equal(await read(menuStage,'/'),'First');
+  assert.equal(await read(menu,'/'),shell);
+  assert.equal(await read(menu,'/index.html'),shell);
+  assert.equal(JSON.parse(await read(menu,'/manifest.json')).revision,revision);
+  assert.equal(await read(menu,'/v02/'),'Second');
+  assert.equal((await req(menu,'/v02/first/index.html')).status,404);
+  assert.equal((await req(menu,'/stage')).status,404);
+  assert.equal((await req(menu,'/')).status,200);
+  assert.equal((await req(menu,'/',null,'')).status,403);
   console.log('Verified protected two-volume routing, original recovery, scoped staging, update continuity and rollback paths.');
 }
 check().finally(()=>fs.rmSync(dir,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1});
