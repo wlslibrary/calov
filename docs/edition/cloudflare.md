@@ -1,8 +1,29 @@
 [Handbook](README.md) / [Platform](platform.md) / Private review hosting
 
-# Private review of Volumes I and II
+# Private review of Volumes I, II and III
 
-## Current two-volume installation
+## Current three-volume installation
+
+The same protected Worker serves the first volume at the root, [Volume II](volume-02.md) under `/v02/` and [Volume III](volume-03.md) under `/v03/`. The Contents menu links all three. Search and Index apply to the open volume. Keep Access in place across the entire installation, including media and staging paths.
+
+Build all three readers. Run the [Volume III checks](volume-03.md#rebuild-and-check) and confirm that the first two data revisions agree with their review receipts. The first volume uses an earlier data prefix on the running installation, as described below. Verify it against the current module. Keep the trusted read-only deployment for rollback. Use a fresh private directory outside the checkout.
+
+```sh
+python3 publisher/volume.py --site-only
+python3 publisher/volume_two.py --site-only
+python3 hosting/add-volume.py --volume 3 --site build-private/v03/site \
+  --first-site build-private/site --second-site build-private/v02/site \
+  --first-data-prefix 9a30c66a5862ab25069f --out "$PRIVATE_STAGE"
+```
+
+The third-volume generator produces two fragments, each to replace the single `export default {` in the same trusted two-volume read-only module. Build each version from that baseline independently. It requires the existing private R2 images at the Volume III METS fingerprint. It never imports images.
+
+1. Deploy the temporary staging version under the existing Access checks. The two earlier readers remain available. Use the protected transfer page for the numbered reader packets. Check every receipt.
+2. Deploy the read-only version. Check all three Contents menus, a distant text section, a scan and an index link. Confirm the temporary paths `/stage` and `/_import` return 404 to an authorized reviewer. Keep the route protected against anonymous requests.
+3. If a check fails, restore the saved read-only deployment. Retain earlier text and image objects for rollback. Keep generated modules, storage packets and review copies outside Git.
+
+## Earlier two-volume installation
+
 
 The protected dashboard Worker serves Volume I at the root and [Volume II](volume-02.md) under `/v02/`. Both use Reader 0.5.0 and private R2 storage. Select a volume in Contents. Search and Index apply to the open volume. Keep the same Access rules across all paths.
 

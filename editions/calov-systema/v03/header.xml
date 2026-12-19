@@ -1,0 +1,51 @@
+<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
+  <fileDesc>
+    <titleStmt>
+      <title>Systema locorum theologicorum, tomus tertius</title>
+      <title type="sub">Volume III. Transcription for editorial review</title>
+      <author>Abraham Calov</author>
+      <respStmt xml:id="wls"><resp>Human transcription with Transkribus assistance and editorial coordination</resp><orgName>Wisconsin Lutheran Seminary Library</orgName></respStmt>
+      <respStmt xml:id="encoding"><resp>AI-assisted encoding and programmatic conversion</resp><name>OpenAI Codex</name></respStmt>
+      <respStmt xml:id="ai-scans"><resp>Provisional catchword on leaf 978 and transcription and indexing of leaves 1276–1289</resp><name>OpenAI Codex (GPT-6)</name></respStmt>
+    </titleStmt>
+    <editionStmt><edition n="0.3.0">Volume III, Review 2 with provisional index</edition></editionStmt>
+    <publicationStmt>
+      <publisher>Wisconsin Lutheran Seminary Library</publisher>
+      <availability><p>Working transcription for editorial review. Publication and reuse terms are under review. This file contains no images.</p></availability>
+    </publicationStmt>
+    <notesStmt>
+      <note>The deposited transcription ends on leaf 1275. AI transcribed leaves 1276–1289 from the images. Human reviewers must verify the supplement against the scans. The empty catchword on leaf 978 has a provisional reading from the scan.</note>
+    </notesStmt>
+    <sourceDesc>
+      <bibl xml:lang="la">
+        <author>Abraham Calov</author>, <title>Systema locorum theologicorum</title>,
+        <biblScope unit="volume">3</biblScope>, <title>De personis et operibus divinis, deque salutari Dei fruitione</title>.
+        <pubPlace>Witebergae</pubPlace>, <publisher>Sumptibus Andreae Hartmanni, typis Michaelis Werde</publisher>, <date when="1659">MDCLIX</date>.
+        Niedersächsische Staats- und Universitätsbibliothek Göttingen, <idno type="shelfmark">8 TH TH I, 476/39:3</idno>.
+        <idno type="GDZ">PPN787620203</idno>
+      </bibl>
+      <bibl>
+        <title>Systema Locorum Theologicorum Vol 3: Quo continentur Articuli fidei De S.S. Trinitate Deo Patre, Filio Dei, Spiritu Sancto: Creatione, Providentia, Fruitione Dei.</title>.
+        Transkribus <idno type="Transkribus">3995343</idno>, METS timestamp <date>2026-12-19T04:51:27.650+01:00</date>.
+        wlslibrary/calov, <idno type="git"/>. Original TEI <idno type="sha256"/>.
+      </bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <samplingDecl><p>This edition includes every text region in the export. The supplement records the subsequent printed matter. A gap marks each remaining image without text.</p></samplingDecl>
+    <editorialDecl>
+      <p>Surface numbers follow export order. Page numbers follow transcribed page furniture. Numbering restarts on leaf 40. The reader retains unusual readings and offers alternate locators from the surrounding sequence.</p>
+      <p>The text follows the export in region order. An inferred note target records a provisional association based on vertical position. The supplied catchword and index require human review.</p>
+      <p>Line breaks marked break="no" record word divisions. A cross-page continuation belongs to the preceding page in continuous reading. Unresolved division signs remain. Transcriber comments refer to the marked segments in the text.</p>
+      <p>Supplemental entries follow column order. The n attribute indicates the column. Printed ligatures may be expanded, long s is regularized and divided words are joined at line boundaries. Question marks in square brackets denote uncertain readings. Layout estimates refer to line segments, sometimes shared by multiple entries. Index terms and links are provisional. Keep printed readings and recommendations separate.</p>
+    </editorialDecl>
+  </encodingDesc>
+  <profileDesc><langUsage>
+    <language ident="la">Latin</language>
+    <language ident="grc">Greek</language>
+    <language ident="he">Hebrew</language>
+    <language ident="de">German</language>
+    <language ident="en">English editorial metadata</language>
+  </langUsage></profileDesc>
+  <revisionDesc><change when="2026-12-19" who="#ai-scans">Added the printed index and an empty catchword reading from scans. Human verification pending.</change><change when="2026-12-19" who="#encoding">Projected the Volume III export and assigned stable surface and passage identifiers.</change></revisionDesc>
+</teiHeader>

@@ -1,8 +1,33 @@
 """Generate a script-free English reading copy alongside the complete alignment."""
 from html import escape
+import re
 from pathlib import Path
 
 from intake import require
+
+
+THIRD = {
+    6:'Title',8:'Dedication',38:'Preface',40:'I. The most holy Trinity',
+    46:'Plurality of persons',100:'The Trinity',192:'II. God the Father',
+    230:'Personal character of the Father',274:'III. The Son of God',391:'Deity of the Son',
+    574:'Eternal generation',734:'IV. The Holy Spirit',797:'Deity of the Holy Spirit',
+    842:'Procession and sending',921:'V. Creation',966:'The works of the six days',
+    1166:'VI. Providence',1228:'Preservation and governance',1255:'VII. Enjoyment of God',
+    1276:'Chapters, subjects and questions'
+}
+
+
+def linked_entry(txt,links):
+    result=[]
+    end=0
+    for link in links:
+        number=str(link['page'])
+        match=re.search(r'(?<!\d)'+number+r'(?!\d)',txt[end:])
+        require(match,'Check the translated page reference '+link['id'])
+        start=end+match.start()
+        result.extend((txt[end:start],'<a href="#'+link['target']+'" title="'+escape(link['note'])+'">'+number+'</a>'))
+        end=start+len(number)
+    return ''.join(result)+txt[end:]
 
 
 CONTENTS = {
@@ -54,8 +79,10 @@ summary{cursor:pointer;color:#005961}.translator{border-color:#629593}
 def write_copy(target: Path, work, blocks, english):
     pages=work['pages']
     second=work['volume']==2
+    third=work['volume']==3
     label=escape(work['volumeLabel'])
-    gap=('AI transcribed leaves 678–720 directly from the scans. Check the transcription, English and links against the images. The errata are reported separately and have not been applied.' if second else
+    gap=('AI supplied the index on leaves 1276–1289 and a catchword on leaf 978. Check these against the scans. Printed index numbers remain visible even where a link leads to a different page.' if third else
+         'AI transcribed leaves 678–720 directly from the scans. Check the transcription, English and links against the images. The errata are reported separately and have not been applied.' if second else
          'The 15 positions without transcribed text have no English passage here.')
     out=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -65,10 +92,12 @@ def write_copy(target: Path, work, blocks, english):
          '<p>Abraham Calov &nbsp; · &nbsp; '+label+' &nbsp; · &nbsp; '+str(work['year'])+'</p>',
          '<p>English draft &nbsp; · &nbsp; '+escape(work['english']['version'])+'</p></div></header>',
          '<div class="book"><nav aria-label="Contents"><div class="rubric">Contents</div>']
-    for n,label in (SECOND if second else CONTENTS).items():
-        if n==(674 if second else 1270):
+    for n,label in (THIRD if third else SECOND if second else CONTENTS).items():
+        if n==(1276 if third else 674 if second else 1270):
             out.append('<div class="rubric">Indexes</div>')
         out.append('<a href="#'+pages[n-1]['id']+'">'+escape(label)+'</a>')
+    if third:
+        out.append('<a href="#terms">Reading terms</a>')
     out.extend(['<a href="#top">Back to title ↑</a></nav><main>',
                 '<div class="meta"><p>AI translated the Latin text. '
                 'This draft awaits human review. Check the Latin before quoting.</p>'
@@ -77,6 +106,12 @@ def write_copy(target: Path, work, blocks, english):
                 'Expand marginal notes and translator’s notes as needed. '
                 'The parallel edition also contains running heads, catchwords and other page furniture. '
                 +escape(gap)+'</p></div>'])
+    if third:
+        out.append('<details id="terms"><summary>Reading terms · Latin and English</summary><dl>')
+        for term in work['readingTerms']:
+            out.append('<dt><a href="#'+term['id']+'"><i lang="la">'+escape(term['term'])+'</i></a> · '+
+                       escape(term['english'])+'</dt><dd>'+escape(term['note'])+'</dd>')
+        out.append('</dl></details>')
     visible=0
     for p in pages:
         ids=[k for k in p['blocks'] if blocks[k]['role']!='fw']
@@ -90,6 +125,8 @@ def write_copy(target: Path, work, blocks, english):
             role=blocks[k]['role']
             t=english[k]
             txt=escape(t['text'])
+            if third and p.get('aiTranscription'):
+                txt=linked_entry(txt,blocks[k].get('links',[]))
             if role=='note':
                 node='<details id="'+k+'"><summary>Marginal note</summary><p>'+txt+'</p></details>'
             else:

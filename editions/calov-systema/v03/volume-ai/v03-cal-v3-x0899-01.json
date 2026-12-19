@@ -1,0 +1,87 @@
+{
+  "packet": "v03-cal-v3-x0899-01",
+  "sha256": "b73d1d39f1d5d3b39c49bb24d534e36d027f9ac1927c928415a1a484ec60bca7",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-19",
+  "entries": {
+    "cal-v3-x0899-01": {
+      "text": "860"
+    },
+    "cal-v3-x0899-02": {
+      "text": "On the Spirit"
+    },
+    "cal-v3-x0899-03": {
+      "text": "Anti-Tirinus, controversy III On the Trinity, p. 82, and Johannes Hoornbeeck, who declares that the matter is not so great or so clearly decided in the holy Word of God that for its sake either mutual anathemas should be pronounced or the churches torn apart, Summary of Controversies, book XI, p. 852. Then among the innovators Calixtus, admitting the Greeks into the fellowship of mystical communion and repeatedly saying everywhere that that controversy concerning procession of the Holy Spirit from the Son by no means concerns an article of faith. And especially Marco Antonio de Dominis, by whom Calixtus was led astray in most matters, who in On the Ecclesiastical Commonwealth, book VII, chapter X, §119, laboriously contends that despite that controversy spiritual peace can be maintained with the Greeks and that even if the Greeks positively deny that the Holy Spirit proceeds from the Son they should not be condemned for heresy. “I would not readily call it heresy,” he says, “nor do I see from what source it is known that this is an article of faith. For neither do the Scriptures clearly contain it nor is it deduced by necessary consequence from the Scriptures, nor did the ancient church hold this article and consequently could it be known from true and legitimate tradition.”"
+    },
+    "cal-v3-x0899-04": {
+      "text": "But although the charge of heresy or schism must not be rashly drawn up against anyone, nevertheless in articles of faith we ought not to be so yielding as readily to admit that things Holy Scripture proposes for us to believe can without loss of salvation be both denied and attacked and thus permit our faith to be turned into skeptical and Academic disputations. That this doctrine concerning the procession of the Holy Spirit from the Father is found clearly enough in Holy Scripture, since the Holy Spirit receives from the Son whatever he has and thus owes his BEING to the Son and the Holy Spirit is equally the breath of the Son as of the Father and thus is also breathed forth by him, then that it is established by legitimate consequence from the fact that the Holy Spirit is sent by the Son and from the many further proofs of it adduced in the preceding question, we think now clear. How the ancient church too held this doctrine as an article of faith is manifest from the testimonies already adduced.",
+      "note": "The text gives “from the Father” here, although the discussion concerns procession also from the Son."
+    },
+    "cal-v3-x0899-05": {
+      "text": "Hence not many words are needed here, so let it suffice briefly to have noted the following."
+    },
+    "cal-v3-x0899-06": {
+      "text": "Catchword “(1.) Si”"
+    },
+    "cal-v3-x0900-01": {
+      "text": "the Holy One."
+    },
+    "cal-v3-x0900-02": {
+      "text": "861"
+    },
+    "cal-v3-x0900-03": {
+      "text": "(1) If the procession of the Holy Spirit from the Son is denied, it will be denied that the Holy Spirit receives his being from the Son, and Christ’s clear words, “He will receive of MINE,” which he twice pressed home so earnestly in John 16:14–15 when explaining what we must believe about the Holy Spirit, will be contradicted. For if he receives knowledge, power, or might from the Son, he must receive his essence from him too. In God, knowledge, power, might, and essence are one and the same."
+    },
+    "cal-v3-x0900-04": {
+      "text": "(2) If procession from the Son is denied, the truth of Christ’s words and inference will be denied, “All that the Father has is mine. Therefore I said, he will receive of mine.” For on this showing the Son will neither have all that the Father has, if he does not have the power of spirating or producing the Holy Spirit and have the Holy Spirit proceed from him, nor will it be possible to infer from this, “Therefore the Holy Spirit will receive of MINE.” But can one deny or attack the truth of Christ’s words in so great a mystery without danger?"
+    },
+    "cal-v3-x0900-05": {
+      "text": "(3) If procession from the Son is denied, that truth of Scripture and article of faith is imperiled, namely that the Holy Spirit is the Spirit or breath of the Son just as much as of the Father. M. Antonius says that we must most certainly believe with firm faith that the Holy Spirit proceeds from the Father and is the Spirit of the Son, but that it is damnable curiosity to inquire too anxiously how he proceeds from the Father, how he is also said to be the Spirit of the Son, whether by procession or in some other way. But when in articles of faith the sense of the words of Scripture is drawn from Scripture, should this be called curiosity, and damnable curiosity at that? The manner of procession, I grant, is ἀνεξερεύτητος, “unsearchable,” as is that of the generation of the Son of God. This alone is the intent of the passages cited from Nazianzen and Athanasius. But we must deny neither the truth of procession itself nor the principle from which the Holy Spirit proceeds, the point at issue. M. Antonius insists, “What this proceeding is we know next to nothing about, and theologians explain it only by a sort of metaphysics of subtleties drawn from relations and by a science of the soul drawn from acts of intellect and will. If, then, what procession is has not been established as a matter of faith, it will never be a matter of faith that the Spirit proceeds from the Son.” I reply that on this showing neither will procession from the Father be a matter of faith, since that too is not understood. Yet although"
+    },
+    "cal-v3-x0900-06": {
+      "text": "Catchword “pro¬”"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-ded-nazianzen",
+      "label": "Gregory of Nazianzus",
+      "kind": "Person",
+      "info": "Proposed identification from the form of the name. Check abbreviated and disputed attributions."
+    },
+    {
+      "id": "ai-v3-procession-both",
+      "label": "Procession from the Father and the Son",
+      "kind": "Concept",
+      "info": "Thematic candidate supported by the quoted phrase. The position may belong to an interlocutor."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v3-x0899-03",
+      "authority": "ai-v3-procession-both",
+      "form": "procedere à Filio",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v3-x0900-05",
+      "authority": "ai-ded-nazianzen",
+      "form": "Nazianzen.",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v3-x0900-05",
+      "authority": "athanasius",
+      "form": "Athanas.",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v3-x0899-03",
+      "authority": "ai-v3-procession-both",
+      "role": "reference",
+      "evidence": "procedere à Filio"
+    }
+  ]
+}

@@ -77,7 +77,7 @@ def context(b, prior, before):
 
 def evidence_mentions(block):
     """Keep the historical packet fingerprint when a pattern match is superseded."""
-    rows = [m for m in block['mentions'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001')]
+    rows = [m for m in block['mentions'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001','calov-v03-semantics-001')]
     if block.get('supersededPatterns'):
         rows.extend(block['supersededPatterns'])
         rows.sort(key=lambda m:block['evidenceOrder'].index(m['id']))
@@ -119,7 +119,7 @@ def packets(passages, authorities, work):
             b = passages[i]
             item = {k:b[k] for k in ('id','seq','role','target','text')}
             item['marked'] = [[m['entity'],m['form']] for m in evidence_mentions(b)]
-            item['subjects'] = [[m['concept'],m['role']] for m in b['topics'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001')]
+            item['subjects'] = [[m['concept'],m['role']] for m in b['topics'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001','calov-v03-semantics-001')]
             item['printedLinks'] = [b['text'][r['start']:r['end']] for r in b.get('links',[])]
             used.update(k for k,_ in item['marked']+item['subjects'])
             blocks.append(item)
@@ -243,8 +243,8 @@ def xml_for(work, passages, visible, agents):
     root = ET.parse(EDITION/'translation.en.xml').getroot()
     header = root.find(T+'teiHeader')
     meta = work['english']
-    if work.get('volume') == 2:
-        root.set(ID,'calov-systema-v2-en')
+    if work.get('volume') in (2,3):
+        root.set(ID,f"calov-systema-v{work['volume']}-en")
         header.find(T+'revisionDesc').clear()
         # Remove inherited pilot credits and declarations. Attach only this volume's agents.
         for node in list(header):
@@ -265,6 +265,8 @@ def xml_for(work, passages, visible, agents):
     ET.SubElement(source,T+'idno',type='responsesSHA256').text = meta['input']['responsesSHA256']
     revisions = header.find(T+'revisionDesc')
     ET.SubElement(revisions,T+'change',when=meta['date']).text = (
+        'Aligned to Volume III. The index on leaves 1276–1289 and the catchword on leaf 978 were supplied from images by AI and require verification.'
+        if work.get('volume') == 3 else
         'Aligned to Volume II. Leaves 678–720 derive from unverified AI transcription of the scans. Human review required. Corrections are reported separately.'
         if work.get('volume') == 2 else
         'Full-volume alignment. Only available translations are included. The pilot wording '
@@ -407,7 +409,7 @@ if __name__=='__main__':
         for b in data['passages']:
             b['mentions'] = evidence_mentions(b)
             b.pop('supersededPatterns',None)
-            b['topics'] = [m for m in b['topics'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001')]
+            b['topics'] = [m for m in b['topics'] if not m.get('packet') and m.get('run') not in ('calov-v01-semantics-001','calov-v02-semantics-001','calov-v03-semantics-001')]
         authorities = [a for a in data['authorities'] if not a.get('packet') and a.get('run')!='calov-v01-semantics-001']
         ledger = []
         xml,report = integrate(data['passages'],authorities,data['work'],args.folder,ledger=ledger)

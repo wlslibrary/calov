@@ -1,0 +1,77 @@
+{
+  "packet": "v03-cal-v3-x1079-01",
+  "sha256": "de12e15b13992d2b07ee47d00a54d24a4524c10126126c31a30f94b1fee2e3ca",
+  "agent": "OpenAI Codex (GPT-6)",
+  "date": "2026-12-19",
+  "entries": {
+    "cal-v3-x1079-01": {
+      "text": "1040"
+    },
+    "cal-v3-x1079-02": {
+      "text": "On the motion"
+    },
+    "cal-v3-x1079-03": {
+      "text": "Ps. 104:19."
+    },
+    "cal-v3-x1079-04": {
+      "text": "Gen. 1:16."
+    },
+    "cal-v3-x1079-05": {
+      "text": "to stand unmoved but the sun to revolve around it, Scripture declares it thus. I reply that when Scripture speaks of something as it were in its proper place it sets it forth not according to appearance or men’s perception but according to the truth of the matter. That this happens in Ps. 104, where the divine works are recounted in order, is manifest. Nor should one think that the Holy Spirit constantly speaks on this matter according to appearance and mere common perception. Indeed the very words of the Holy Spirit teach that this is the true opinion. For in Ps. 104 he explains how God made the moon, not the earth, for seasons, how the sun, not the earth, knew its setting, how the sun, not the earth, rises. And from this he magnifies the praise of God, certainly drawing the material of divine glory not from appearance or popular perception but from the very nature of things and the divine ordering. And does not Solomon speak clearly enough when, having said that the earth stands (does not move), he says, “The sun rises and sets and again returns to its place”? Who here will say that he speaks only according to appearance or in a popular sense? Thus when Sirach draws an argument for divine greatness from the exceedingly swift motion of the sun, what is more evident than that this argument was taken not from popular perception or mere appearance but from the thing itself as it is in truth? That point about human members attributed to God is quite ἀπροσδιόνυσον, irrelevant, for neither are those attributed to God according to popular perception. Who does not know that there figurative speech and ἀνθρωποπάθεια, attribution of human properties, have their place? Will you posit that also in sayings treating the rising and setting of the sun? But when the moon is called the other greater light, it is certainly so designated not merely from popular perception but from the truth of the matter. For even though other stars may be larger, nevertheless none but the moon obtains the name of the other great LUMINARY, since it is called a great luminary because of the light it gives us. That apart from the sun no other heavenly bodies give us such light is not only the people’s perception but the very truth. Scripture therefore speaks most accurately there, because it treats not the size of bodies but that of LUMINARIES insofar as they are luminaries and shine on the earth. But if those new natural philosophers are to be believed"
+    },
+    "cal-v3-x1079-06": {
+      "text": "Catchword “hibenda”"
+    },
+    "cal-v3-x1080-01": {
+      "text": "of the earth."
+    },
+    "cal-v3-x1080-02": {
+      "text": "1041"
+    },
+    "cal-v3-x1080-03": {
+      "text": "in preference to Moses, the moon will not even obtain the name of luminary, and the earth will have to be called a luminary instead. For they make the moon dark, the earth bright. The earth itself would be brighter than the moon now is to us if we were placed upon the globe of the moon, says Master Nicolai, p. 22. The Holy Spirit denies that the height of heaven and depth of earth can be measured not only from popular perception but because they truly cannot be measured exactly. What mathematician, I will not say has ever determined, but will even presume to determine exactly and demonstratively the height of the highest heaven? Who will measure exactly the depth of the earth everywhere? That man consists of earth and that he consists of four elements are not opposites. Nor is he said to consist of earth inaccurately or only according to common perception, but most truly. Surely when Master Nicolai infers from these and other examples that Scripture teaches many things that in the truth of the matter stand quite otherwise (I quote the man’s words, p. 32), does he not wrong Scripture and blaspheme the Holy Spirit? But it does not appear that the Holy Spirit sets this forth (about the sun’s motion) not as right or sound on careful examination but as received by popular and common perception. For he speaks from his own judgment, not from popular perception. He presents his own judgment, which cannot but be the soundest and most accurate of all, not that of others, as the passages themselves testify."
+    },
+    "cal-v3-x1080-04": {
+      "text": "Since Master Nicolai sees this very well, he is finally compelled, abandoning that little explanation, to acknowledge what is the case, that the motion of the sun is asserted by those testimonies. “Scripture,” he says, “says this truly,” p. 30. For some motion proper to the stars too is left. But (2) his objection that the earth too is granted its own motion, that Scripture tells part of the truth, leaving aside and omitting the other part because it does not teach these things expressly and as it were in their proper place and discipline, is frivolous. For Scripture not only says nothing about the earth’s motion but also openly contradicts it. It teaches not just part of the truth when it says that the sun rises and sets and determines times by its rising and setting, but also denies this to the earth, claiming it uniquely and exclusively for the luminaries of heaven, and that in its proper"
+    },
+    "cal-v3-x1080-05": {
+      "text": "seat"
+    }
+  },
+  "new": [
+    {
+      "id": "ai-v3-motion-earth",
+      "label": "Motion of the earth",
+      "kind": "Concept",
+      "info": "Thematic candidate supported by the quoted phrase. The position may belong to an interlocutor."
+    },
+    {
+      "id": "ai-v3-solomon",
+      "label": "Solomon",
+      "kind": "Person",
+      "info": "Proposed identification from the form of the name. Check abbreviated and disputed attributions."
+    }
+  ],
+  "mentions": [
+    {
+      "block": "cal-v3-x1079-05",
+      "authority": "ai-v3-solomon",
+      "form": "Salomo",
+      "occurrence": 1
+    },
+    {
+      "block": "cal-v3-x1080-04",
+      "authority": "ai-v3-motion-earth",
+      "form": "terrae motu",
+      "occurrence": 1
+    }
+  ],
+  "topics": [
+    {
+      "block": "cal-v3-x1080-04",
+      "authority": "ai-v3-motion-earth",
+      "role": "reference",
+      "evidence": "terrae motu"
+    }
+  ]
+}

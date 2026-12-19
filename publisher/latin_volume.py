@@ -91,7 +91,7 @@ def transform(block, page, uid, comments):
             else:
                 continued = 'true'
         else:
-            require(name in ('lb','choice','abbr','expan'),'Unmapped tag '+name)
+            require(name in ('lb','choice','abbr','expan','supplied'),'Unmapped tag '+name)
         if continued == 'true':
             z.set('rend','continued')
     previous = None

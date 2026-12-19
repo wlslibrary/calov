@@ -1,4 +1,4 @@
-"""Mount Volume II in an existing private dashboard Worker. No network access.
+"""Mount Volume II or III in an existing private dashboard Worker. No network access.
 
 Keep the deployed read-only module for rollback. The optional replacement
 fragments fit only the unbundled dashboard.mjs template, replacing its single
@@ -151,16 +151,16 @@ def baseline(text):
     return text
 
 
-def verify_site(site):
+def verify_site(site,commit=COMMIT,count=COUNT):
     manifest = json.loads((site/'manifest.json').read_bytes())
-    require(manifest.get('sourceCommit')==COMMIT,'Unexpected Volume II source revision')
+    require(manifest.get('sourceCommit')==commit,'Unexpected source revision')
     index, chunks = assets(site)
     inventory = manifest['sha256']
     require(set(index)=={'/'+path for path in inventory}|{'/manifest.json'},'Site inventory mismatch')
     for path,digest in inventory.items():
         require(sha256((site/path).read_bytes()).hexdigest()==digest, 'Changed asset '+path)
-    require(all(f'/read/{n:04d}.html' in index for n in range(1,COUNT+1)),
-            'Incomplete Volume II basic edition')
+    require(all(f'/read/{n:04d}.html' in index for n in range(1,count+1)),
+            'Incomplete basic edition')
     require(0<len(chunks)<=999,'Review staging packet count')
     return index,chunks
 
@@ -233,12 +233,104 @@ def add_navigation(first, index, chunks, prefix):
     return [stream[n:n+CHUNK] for n in range(0,len(stream),CHUNK)]
 
 
+def third_navigation(second, index, chunks):
+    manifest = json.loads((second/'manifest.json').read_bytes())
+    receipt = json.loads((ROOT/'docs/edition/volume-02-review-2.json').read_bytes())
+    require(manifest['revision']==receipt['revision'] and
+            manifest['sourceCommit']==receipt['sourceCommit'], 'Unexpected Volume II revision')
+    for name, stamp in manifest['sha256'].items():
+        require(sha256((second/name).read_bytes()).hexdigest()==stamp,'Changed Volume II asset '+name)
+    require(b'/v03/' in (second/'index.html').read_bytes(),'Missing link to Volume III')
+    stream=bytearray(b''.join(chunks))
+    for name in ('index.html','manifest.json'):
+        payload=gzip.compress((second/name).read_bytes(),compresslevel=7,mtime=0)
+        index['/second/'+name]=[len(stream),len(payload)]
+        stream.extend(payload)
+    return [stream[n:n+CHUNK] for n in range(0,len(stream),CHUNK)]
+
+
+def mount_third(index, packets, stage):
+    """Add one volume without replacing either existing reader or its access checks."""
+    release='31b425a0b8847235c2d0051e3f17cf54a81b3452c233c2a820c8cc0a8e75f3a1'
+    inventory=json.loads((ROOT/'editions/calov-systema/v03/intake.json').read_bytes())
+    require(inventory['mets_sha256']==release and len(inventory['pages'])==1294,
+            'Unexpected Volume III image release')
+    template=once(DASHBOARD,'const settings = /* SETTINGS */{};', 'const RELEASE='+compact(release)+';')
+    if stage:
+        # Only immutable reader packets are accepted. Do not reopen the image importer.
+        template=template[:template.index('async function asset(')]+template[template.index('// BEGIN LIMITED STAGING'):]
+        template=template.split(GUARD)[0]+"return empty(404);\n    } catch { return empty(503) }\n  }\n};"
+        match="p==='/stage'||p.startsWith('/stage/')"
+        index={}
+    else:
+        template=re.sub(LIMITED,'',template,flags=re.S)
+        nav="""if(url.pathname==='/'||Object.hasOwn(directory,'/first'+url.pathname))
+        return await asset('/first'+(url.pathname==='/'?'/index.html':url.pathname),head,env.SCANS);
+      if(url.pathname==='/v02'||url.pathname==='/v02/'||url.pathname==='/v02/index.html')
+        return await asset('/second/index.html',head,env.SCANS);
+      if(url.pathname==='/v02/manifest.json')return await asset('/second/manifest.json',head,env.SCANS);
+      if(url.pathname==='/v03')return protect(new Response(null,{status:307,headers:{Location:'/v03/'+url.search}}));
+      if(url.pathname.startsWith('/v03/')){
+        const name=url.pathname.slice(4);
+        if(name.startsWith('/first/')||name.startsWith('/second/'))return empty(404);
+        return await asset(name,head,env.SCANS);
+      }"""
+        template=once(template,"if(!url.pathname.startsWith('/media/'))return await asset(url.pathname,head,env.SCANS);",nav)
+        template=template.replace('v01','v03').replace('>1346','>1294')
+        template=once(template,"if(!head&&m[2]==='full.jpg')await ensureScan(Number(m[1]),env);",'')
+        template=once(template,'err instanceof ScanError?err.status:503','503')
+        require('/stage' not in template and '.put(' not in template and 'ensureScan' not in template,
+                'Require read-only serving')
+        paths=['/v03','/','/index.html','/manifest.json','/v02/','/v02/index.html','/v02/manifest.json']
+        paths += [p[len('/first'):] for p in index if p.startswith('/first/data/')]
+        match="p.startsWith('/v03/')||p.startsWith('/media/v03/')||"+compact(paths)+'.includes(p)'
+    for key,value in [('/* DIRECTORY */{}',index),('/* PACKETS */[]',packets),('/* CHUNK */0',CHUNK)]:
+        template=once(template,key,compact(value))
+    require(template.index('if(!await allowed(request,env))') < template.index(
+            "return await stage(request,url,env.SCANS)" if stage else GUARD),'Require Access before routing')
+    handler=once(template,EXPORT,'return {')
+    return f"""// Begin mounted Calov Volume III
+const volumeThree=(()=>{{
+{handler}
+}})();
+export default {{
+  async fetch(request,bindings) {{
+    const p=new URL(request.url).pathname;
+    if({match})return volumeThree.fetch(request,bindings);
+    return earlierVolumes.fetch(request,bindings);
+  }}
+}};
+// End mounted Calov Volume III
+const earlierVolumes = {{"""
+
+
+def add_third(args,out):
+    require(args.site and args.first_site and args.second_site and args.first_data_prefix and
+            not args.previous and not args.inventory, 'Supply all three built sites and the live Volume I prefix')
+    site=args.site.resolve()
+    index,chunks=verify_site(site,commit='22bbdbc5c37bc35fce687d6679db68ceb6ab2670',count=1294)
+    require(b'/v03/' in (args.first_site/'index.html').read_bytes(),'Missing Volume III link')
+    chunks=add_navigation(args.first_site.resolve(),index,chunks,args.first_data_prefix)
+    chunks=third_navigation(args.second_site.resolve(),index,chunks)
+    packets=[[sha256(c).hexdigest(),len(c)] for c in chunks]
+    require(len(packets)<=999,'Volume III packet limit')
+    for stage,name in [(True,'stage-update'),(False,'read-only')]:
+        (out/f'{name}.fragment').write_text(mount_third(index,packets,stage),encoding='utf-8')
+    for n,c in enumerate(chunks,1):
+        payload=f'{n:03d}:'.encode()+b64encode(c)
+        require(len(payload)<=300000,'Packet too large')
+        (out/f'{n:03d}.txt').write_bytes(payload)
+    print(f'Volume III · {len(index)} assets · {len(packets)} reader packets')
+
+
 def generate(args):
     out = args.out.resolve()
     require(not out.is_relative_to(ROOT) and not args.out.is_symlink(),'Keep private output outside the checkout')
     out.mkdir(parents=True,mode=0o700,exist_ok=True)
     require(not any(out.iterdir()),'Use an empty private output directory')
     out.chmod(0o700)
+    if args.volume==3:
+        return add_third(args,out)
     index, chunks = verify_site(args.site.resolve()) if args.site else ({},[])
     base=None
     if args.previous:
@@ -278,8 +370,10 @@ def generate(args):
 
 if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--volume',type=int,choices=[2,3],default=2)
+    cli.add_argument('--second-site',type=Path,help='Verified Volume II navigation build')
     src = cli.add_mutually_exclusive_group(required=True)
-    src.add_argument('--site',type=Path,help='Volume II private build site directory')
+    src.add_argument('--site',type=Path,help='Private site of the volume being added')
     src.add_argument('--scans-only',action='store_true',help='Only enable the temporary image transfer')
     cli.add_argument('--first-site',type=Path,help='Mount linked Volume I navigation over the original Review 2 data')
     cli.add_argument('--first-data-prefix',help='20 hex characters in the deployed Volume I data path. Detected with --previous.')

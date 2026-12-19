@@ -368,6 +368,19 @@ function toggleFurniture(e){
 }
 function enMarkup(t,sourceID){
   const ranges=hitLang==='en'&&found===sourceID?results?.results.find(r=>r.id===sourceID)?.ranges||[]:[];
+  if(links&&!ranges.length&&w.volume===3&&page.aiTranscription){
+    let html='',cursor=0;
+    for(const ref of byId(sourceID).links||[]){
+      const number=String(ref.page);
+      if(!/^[0-9]+$/.test(number))return esc(t.text);
+      const match=new RegExp('(?<!\\d)'+number+'(?!\\d)').exec(t.text.slice(cursor));
+      if(!match)return esc(t.text);
+      const pos=cursor+match.index;
+      html+=esc(t.text.slice(cursor,pos))+'<button class="xref" data-ref="'+esc(ref.id)+'" title="'+esc(ref.note)+'">'+number+'</button>';
+      cursor=pos+number.length;
+    }
+    return html+esc(t.text.slice(cursor));
+  }
   let html='',cursor=0;
   for(const [start,end] of ranges){
     html+=esc(t.text.slice(cursor,start))+'<mark'+(start===hitOffset?' class="current-hit"':'')+'>'+esc(t.text.slice(start,end))+'</mark>';
@@ -377,6 +390,7 @@ function enMarkup(t,sourceID){
     .replace(/[\u0370-\u03ff\u1f00-\u1fff]+(?: [\u0370-\u03ff\u1f00-\u1fff]+)*/gu,'<bdi lang="grc">$&</bdi>');
 }
 function verificationNotice(){
+  if(page.suppliedCatchword)return '<aside class="turn" lang="en">One catchword was supplied by AI from the scan. Please verify it.</aside>';
   if(!page.aiTranscription)return '';
   return '<aside lang="en" class="turn"><strong>AI transcription · Human review required</strong><br>'+
     (page.part==='errata'?'Verify each correction against the scan and its destination. The body retains the original reading.':'Check the wording, numbers and links against the scan.')+'</aside>';
@@ -420,6 +434,16 @@ function pickEnglish(e){
   const b=byId(el.dataset.en);
   focusLang='en';
   selectBlock(b,0,true,'en');
+  const link=b.links?.find(r=>r.id===e.target.dataset.ref);
+  if(link){
+    dialog('Printed index reference','<p>'+esc(link.note)+'</p><button id="compare" class="primary">Compare '+esc(folio(pageOf(link.target)))+' →</button>');
+    $('compare').onclick=()=>{
+      returnAction=()=>{returnAction=null;go(pageOf(b.id),b.id)};
+      $('return').lastChild.textContent='Index';
+      go(pageOf(link.target),link.target);
+    };
+    return;
+  }
   const n=e.target.dataset.margin;
   if(n){
     flash(byId(n).lines[0][2],b.seq);
@@ -784,8 +808,11 @@ function translationInfo(){
 }
 function glossary(){
   const list=english.glossary;
-  dialog('English translation',translationInfo()+(list?'<h3>Working glossary · '+esc(list.version)+'</h3><dl>'+
+  const terms=w.readingTerms?'<h3>Volume III · Reading terms</h3><dl>'+w.readingTerms.map(x=>
+    '<dt><button data-term="'+esc(x.id)+'"><i lang="la">'+esc(x.term)+'</i> · '+esc(x.english)+'</button></dt><dd>'+esc(x.note)+'</dd>').join('')+'</dl>':'';
+  dialog('English translation',translationInfo()+terms+(list?'<h3>Working glossary · '+esc(list.version)+'</h3><dl>'+
     list.terms.map(x=>'<dt><i>'+esc(x.term)+'</i> · '+esc(x.english)+'</dt><dd>'+esc(x.note)+'</dd>').join('')+'</dl>':''));
+  for(const btn of all('[data-term]'))btn.onclick=()=>go(pageOf(btn.dataset.term),btn.dataset.term);
   connectNotes();
 }
 $('enInfo').onclick=glossary;
@@ -798,7 +825,7 @@ function volumeAbout(){
     '<p class="latin"><em>'+esc(w.title)+'</em></p><p>'+esc(w.author)+' · '+esc(w.imprint)+'<br>'+esc(w.volumeLabel)+' · Private review '+esc(w.edition)+' · Reader '+esc(w.reader)+'</p>'+
     '<p>'+esc(w.coverage)+'</p>'+
     '<div class="options"><button id="guide" class="primary">Reader guide</button><button id="terms">English glossary</button><button id="jumps">Browse pages</button></div>'+
-    '<h3>Text and editorial responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. '+(w.supplement?'The original transcription ends on leaf 677. The rest of the indexes and the errata are unverified AI readings from the scans. Line positions in this supplement are approximate. ':'')+'The text follows the transcribed witness. A separate AI review for possible transcription errors and editorial approval of changes are still to come.</p>'+
+    '<h3>Text and editorial responsibility</h3><p>Wisconsin Lutheran Seminary Library coordinated the human transcription with assistance from Transkribus. '+(w.volume===3?'AI supplied the index on leaves 1276–1289 and the empty catchword on leaf 978 from the images. Check these readings and the approximate index line positions. ':w.supplement?'The original transcription ends on leaf 677. The rest of the indexes and the errata are unverified AI readings from the scans. Line positions in this supplement are approximate. ':'')+'The text follows the transcribed witness. A separate AI review for possible transcription errors and editorial approval of changes are still to come.</p>'+
     '<p>The edition preserves '+count(c.lines)+(w.supplement?' lines and line segments in ':' transcribed lines in ')+count(c.passages)+' blocks. It joins words in continuous reading and keeps line locations for comparison. '+w.uncertain+' possible joins remain unresolved. Marginal note positions '+(w.volume===1?'outside the pilot ':'')+'are inferred. '+(pages.length-c.textPages)+' positions have no transcribed lines. Some leaves may be blank.</p>'+
     '<p>Asterisks mark inferred '+provider+' scan numbers. The printed numbering is preserved, including discrepancies. '+esc(review)+' Editorial collation, witness checks and individual credits remain in progress.</p>'+
     '<h3>English translation</h3>'+translationInfo()+
@@ -816,7 +843,7 @@ function volumeAbout(){
   $('jumps').onclick=listPages;
   $('guide').onclick=()=>dialog('Reader guide','<p>Open the page number to find a printed page, a scan, an export leaf or a chapter. The page arrows turn one leaf at a time. Pages with English drafts are listed in the page finder.</p>'+
     '<p>Use View to choose a comparison. Move panes with the arrows beside their titles or under View → Pane order. On narrow screens the panes stack vertically. This browser remembers the order when storage is available. Reset layout restores the defaults.</p>'+
-    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect this volume’s folder of original JPEGs. Files stay on this device.'+(w.supplement&&pages.slice(677,720).every(p=>images[p.seq])?' All images for leaves 678–720 are included.':images[w.opening]?' The sample images work without the folder.':'')+'</p>':'')+
+    (w.offline?'<p>Choose View → Latin and facsimile, then Scans to connect this volume’s folder of original JPEGs. Files stay on this device.'+(w.volume===3&&pages.slice(1275,1289).every(p=>images[p.seq])?' All 14 index images are included.':w.supplement&&pages.slice(677,720).every(p=>images[p.seq])?' All images for leaves 678–720 are included.':images[w.opening]?' The sample images work without the folder.':'')+'</p>':'')+
     '<p>Select Latin text to highlight the corresponding line. Numbered buttons reveal marginal notes. Choose Lines to display original divisions. Aa controls spacing, italics, links and page furniture. Use Cite for the selected passage.</p>'+
     '<p>Use / for volume search. Search Latin or the available English separately. Page furniture is excluded. Browser Find works on the visible text. The index accepts original spellings, English labels and Scripture references. Use Escape to close a dialog.</p>'+
     (c.discourse?'<p>In Search, choose an argument role with the search field empty to browse passages. Enter a word or phrase to narrow the results. English results use the role of the corresponding Latin passage. Choose Aa to show roles above the Latin. Select one to inspect the evidence. In the Index, open a concept to explore related concepts and filter its discussions by role.</p>':''));

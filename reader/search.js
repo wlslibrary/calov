@@ -8,8 +8,13 @@
   };
 
   function normalizer(q) {
+    // A retained division mark inside a word (III, 1118) is transparent
+    // to ordinary word search. Keep it for a diplomatic query. The same
+    // transform runs per unit to recover the original highlight offsets.
+    const ignoreDivision = typeof q.form === "string" && !q.form.includes("¬");
     return source => {
       let text = source.replace(/\s+/gu, " ");
+      if (ignoreDivision) text = text.replaceAll("¬", "");
       if (q.fold) {
         text = text.normalize("NFD").replace(/\p{M}+/gu, "")
           .replace(/[ÆæŒœſﬀ-ﬆ]/gu, ch => ligatures[ch]);

@@ -156,6 +156,45 @@ d.generate(SimpleNamespace(team="fixture",aud="${aud}",email="${email}",host="${
   assert.equal((await req(menu,'/stage')).status,404);
   assert.equal((await req(menu,'/')).status,200);
   assert.equal((await req(menu,'/',null,'')).status,403);
+  const thirdFiles={...files,'index.html':'Third'};
+  for(let n=727;n<=1294;n++)thirdFiles['read/'+String(n).padStart(4,'0')+'.html']='Leaf '+n;
+  const sums={};
+  for(const [k,value] of Object.entries(thirdFiles)){write(tmp('third',k),value);sums[k]=checksum(value)}
+  write(tmp('third','manifest.json'),JSON.stringify({sourceCommit:'22bbdbc5c37bc35fce687d6679db68ceb6ab2670',sha256:sums}));
+  const secondReceipt=require('../docs/edition/volume-02-review-2.json');
+  const secondMenu='Second /v03/',firstMenu=shell+' /v03/';
+  write(tmp('prev','index.html'),secondMenu);
+  write(tmp('prev','manifest.json'),JSON.stringify({sourceCommit:commit,revision:secondReceipt.revision,sha256:{'index.html':checksum(secondMenu)}}));
+  write(tmp('nav','index.html'),firstMenu);
+  write(tmp('nav','manifest.json'),JSON.stringify({revision,sourceCommit,sha256:{'index.html':checksum(firstMenu),[last]:checksum(empty)}}));
+  run('hosting/add-volume.py','--volume','3','--site',tmp('third'),'--first-site',tmp('nav'),
+      '--second-site',tmp('prev'),'--first-data-prefix',revision.slice(0,20),'--out',tmp('three'));
+  for(const name of ['stage-update','read-only']){
+    const previous=fs.readFileSync(tmp('nav-both','read-only.mjs'),'utf8');
+    const frag=fs.readFileSync(tmp('three',name+'.fragment'),'utf8');
+    write(tmp(name+'-three.mjs'),previous.replace('export default {',()=>frag));
+  }
+  const temp=await load('stage-update-three.mjs'),trio=await load('read-only-three.mjs');
+  assert.equal((await req(temp,'/_import')).status,404);
+  assert.equal(await read(temp,'/v02/'),'Second');
+  assert.equal(await read(temp,'/'),shell);
+  await upload(temp,'three');
+  for(const route of ['/','/v02/','/v03/','/media/v03/1294/full.jpg'])
+    for(const jwt of [other,''])assert.equal((await req(trio,route,null,jwt)).status,403);
+  for(const route of ['/v03/first/index.html','/v03/second/index.html','/media/v03/1295/full.jpg','/_import','/stage'])
+    assert.equal((await req(trio,route)).status,404,route);
+  assert.equal(await read(trio,'/'),firstMenu);
+  assert.equal(await read(trio,'/v02/'),secondMenu);
+  assert.equal(await read(trio,'/v03/'),'Third');
+  assert.equal(await read(trio,'/v02/read/0726.html'),'Leaf 726');
+  assert.equal(await read(trio,'/v03/read/1294.html'),'Leaf 1294');
+  assert.equal(await read(trio,'/v03/'+src),'<TEI/>');
+  assert.equal((await req(trio,'/media/v03/1294/reading.webp')).headers.get('Location'),'/media/v03/1294/full.jpg');
+  const key3='calov/'+require('../editions/calov-systema/v03/intake.json').mets_sha256+'/v03/1294/full.jpg';
+  store.set(key3,{size:4,data:Buffer.from('last'),httpEtag:'"test"'});
+  assert.equal(await (await req(trio,'/media/v03/1294/full.jpg')).text(),'last');
+  assert.equal(imageGets,1);
+  console.log('Verified all three menus, earlier and new assets, private media and closed transfer routes.');
   console.log('Verified protected two-volume routing, original recovery, scoped staging, update continuity and rollback paths.');
 }
 check().finally(()=>fs.rmSync(dir,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1});

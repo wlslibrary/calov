@@ -3,8 +3,9 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const two=process.argv.includes('--volume-2'),endLeaf=two?726:1346,opening=two?22:50;
-const dir=path.resolve(__dirname,'../build-private',two?'v02':'');
+const three=process.argv.includes('--volume-3');
+const two=process.argv.includes('--volume-2'),endLeaf=three?1294:two?726:1346,opening=three?40:two?22:50;
+const dir=path.resolve(__dirname,'../build-private',three?'v03':two?'v02':'');
 const {work:w,passages,authorities}=require(path.join(dir,'volume-data.json'));
 const root=path.join(dir,'site');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
@@ -23,17 +24,18 @@ const entities=new Set(authorities.map(a=>a.id));
 // Count the real coverage independently. English and linked data may grow.
 function coverage(){
   assert.equal(w.pages.length,endLeaf);
-  assert.equal(byId.size,two?4135+w.supplement.blocks:8896);
+  assert.equal(byId.size,three?8093:two?4135+w.supplement.blocks:8896);
   assert.equal(entities.size,authorities.length);
   assert.deepEqual(w.pages.flatMap(p=>p.blocks),passages.map(b=>b.id));
   const counts={passages:passages.length,authorities:authorities.length,
     textPages:w.pages.filter(p=>p.blocks.length).length};
   for(const k of ['lines','mentions','links','topics','discourse','phrases'])
     counts[k]=passages.reduce((sum,b)=>sum+(b[k]?.length||0),0);
-  assert.equal(counts.textPages,two?714:1331);
-  assert.equal(counts.lines,two?24927+w.supplement.segments:52899);
+  assert.equal(counts.textPages,three?1283:two?714:1331);
+  assert.equal(counts.lines,three?50021:two?24927+w.supplement.segments:52899);
   assert.equal(new Set(passages.flatMap(b=>b.lines.map(l=>l[1]))).size,counts.lines);
-  if(two)assert.ok(counts.mentions>9500&&counts.links>=95&&counts.authorities>1500);
+  if(three)assert.ok(counts.mentions>16000&&counts.links>=307&&counts.authorities>2000);
+  else if(two)assert.ok(counts.mentions>9500&&counts.links>=95&&counts.authorities>1500);
   else assert.ok(counts.mentions>20000 && counts.links>3000 && counts.authorities>2000);
   assert.deepEqual(counts,w.counts);
   const translated=new Set();
@@ -181,7 +183,7 @@ async function loading(){
     return {ok:true,json:async()=>packet};
   };
   const part=p=>w.base+'part-'+Math.floor((p.seq-1)/w.chunkSize)+'.json';
-  const first=v.bySeq(w.opening),dest=v.bySeq(two?'128':'198'),other=v.bySeq(two?670:1296);
+  const first=v.bySeq(w.opening),dest=v.bySeq(two?'128':'198'),other=v.bySeq(three?1276:two?670:1296);
   assert.ok(!v.complete&&!v.indexed&&v.ready(first)&&v.ready(v.bySeq(endLeaf)));
   assert.equal(v.pageOf(w.openingPassage),first);
   assert.equal(v.pageOf(dest.blocks[0]),dest);
@@ -236,7 +238,21 @@ async function loading(){
   const corpus={passages:data.passages.filter(b=>b.role!=='fw')};
   const find=CalovSearch.createIndex(data.authorities);
   assert.ok(find('salutem aeternam').some(r=>r.record.id==='eternal-salvation'));
-  if(two){
+  if(three){
+    const idx=passages.filter(b=>b.seq>=1276);
+    assert.equal(idx.length,237);
+    assert.equal(idx.filter(b=>b.indexQuestion).length,73);
+    assert.ok(idx.filter(b=>b.indexQuestion).every(b=>b.indexQuestion===b.links[0].target));
+    assert.equal(w.pages.filter(p=>p.aiTranscription).length,14);
+    assert.ok(w.pages.slice(1289).every(p=>!p.hasEnglish&&!p.blocks.length));
+    assert.ok(byId.get('cal-v3-x0978-04').verification==='pending');
+    assert.ok(CalovSearch.query(corpus,{form:'Trinitate'}).hits>10);
+    for(const form of ['Glauben','Glau¬ben']){
+      const german=CalovSearch.query(corpus,{form}).results.find(x=>x.id==='cal-v3-x1118-03');
+      assert.ok(german?.ranges.some(([a,z])=>byId.get(german.id).text.slice(a,z)==='Glau¬ben'));
+    }
+    assert.ok(w.readingTerms.every(t=>byId.get(t.id).seq===t.seq));
+  }else if(two){
     assert.ok(find('middle knowledge').some(r=>r.record.id==='middle-knowledge'));
     assert.ok(CalovSearch.query(corpus,{form:'scientia media'}).hits>0);
     assert.equal(w.pages.filter(p=>!p.blocks.length).length,12);

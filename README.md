@@ -2,18 +2,25 @@
 
 **Wisconsin Lutheran Seminary Library · Private editorial review · Reader 0.5.0**
 
-The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the two hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search and the index cover the open volume. Both volumes await editorial review.
+The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the three hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search and the index cover the open volume. All three volumes await editorial review.
 
 | Edition | Scans | Leaves with transcription | Lines or segments | Draft blocks |
 | --- | ---: | ---: | ---: | ---: |
 | [Volume I · Review 2](docs/edition/volume-build.md) | 1,346 | 1,331 | 52,899 | 8,896 |
 | [Volume II · Review 2](docs/edition/volume-02.md) | 726 | 714 | 27,758 | 5,217 |
+| [Volume III · Review 2](docs/edition/volume-03.md) | 1,294 | 1,283 | 50,021 | 8,093 |
+
+Volume III covers the Trinity, the Father, the Son, the Holy Spirit, creation, providence and the enjoyment of God. **Verify the supplied catchword on 978 and the printed index on 1276–1289.** The index links all 73 questions to proposed headings.
 
 Volume II includes all twelve chapters and the *Coronis*. Review 2 completes the four indexes and adds the printed errata. **Human verification is needed on leaves 678–720.** The image-based supplement adds 2,831 line segments to the original 24,927 lines. Check the readings, English and proposed links against the scans before citing or applying corrections.
 
 The hosted reader and R2 require authorization. This public repository includes the raw Transkribus deposits and versioned draft text. WLS is reviewing the image conditions with Göttingen. Retain the separate preservation copies and keep generated reading files private.
 
-[Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Private hosting](docs/edition/cloudflare.md)
+[Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Volume III inventory](docs/edition/volume-03.md) · [Private hosting](docs/edition/cloudflare.md)
+
+## Open Volume III locally
+
+[Rebuild and check Volume III](docs/edition/volume-03.md#rebuild-and-check) from its own Transkribus directory. The offline reader includes the full text and 31 sample images. The hosted version uses all 1,294 images.
 
 ## Open Volume II locally
 

@@ -619,9 +619,9 @@ def _structure(records, headings=HEADINGS):
 
 def suppress_pattern(b,m):
     """Retain initial machine evidence for reproducible input hashes and comparison."""
-    if m.get('run') not in ('calov-v01-patterns-001','calov-v02-patterns-001') or m.get('review')!='candidate':
+    if m.get('run') not in ('calov-v01-patterns-001','calov-v02-patterns-001','calov-v03-patterns-001') or m.get('review')!='candidate':
         return
-    b.setdefault('evidenceOrder',[v['id'] for v in b['mentions'] if not v.get('packet') and v.get('run') not in (RUN,'calov-v02-semantics-001')])
+    b.setdefault('evidenceOrder',[v['id'] for v in b['mentions'] if not v.get('packet') and v.get('run') not in (RUN,'calov-v02-semantics-001','calov-v03-semantics-001')])
     b['mentions'].remove(m)
     b.setdefault('supersededPatterns',[]).append(m)
 

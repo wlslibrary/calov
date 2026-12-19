@@ -47,11 +47,12 @@ def check_pair(d,data):
     b={v['id']:v for v in data['passages']}
     t={r['ids'][0]:r for r in w['translations']}
     second=w['volume']==2
-    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==(4135+w['supplement']['blocks'] if second else 8896),
+    third=w['volume']==3
+    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==(7856+w['supplement']['blocks'] if third else 4135+w['supplement']['blocks'] if second else 8896),
             'Check English coverage, order and duplicates')
     require(len({r['id'] for r in t.values()})==len(b),'Duplicate English ID')
     require([k for p in w['pages'] for k in p['blocks']]==list(b),'Page order')
-    require(sum(bool(p['blocks']) for p in w['pages'])==(714 if second else 1331),'Unexpected text coverage')
+    require(sum(bool(p['blocks']) for p in w['pages'])==(1283 if third else 714 if second else 1331),'Unexpected text coverage')
     folder=site/w['base']
     source_ids={e.attrib[ID] for _,e in ET.iterparse(folder/'source.xml') if ID in e.attrib}
     en=ET.parse(folder/'translation.en.xml').getroot()
@@ -89,6 +90,21 @@ def check_pair(d,data):
                 if m['entity']=='augustine':
                     tail=src['text'].encode('utf-16-le')[m['end']*2:].decode('utf-16-le')
                     require(not tail.startswith(' Steuch'),'Steuco and Augustine '+key)
+    if third:
+        extra=[v for v in b.values() if v['seq']>=1276]
+        require({v['seq'] for v in extra}==set(range(1276,1290)) and len(extra)==237 and
+                all(v.get('verification')=='pending' for v in extra), 'Changed index coverage')
+        require(sum(v['seq']<=1275 for v in b.values())==7856,'Changed transcription')
+        catch=b['cal-v3-x0978-04']
+        require(catch['text']=='in' and catch.get('verification')=='pending','Review supplied catchword')
+        qs=[v for v in extra if v.get('indexQuestion')]
+        require(len(qs)==len({v['indexQuestion'] for v in qs})==73 and
+                all(v['links'][0]['target']==v['indexQuestion'] for v in qs),'Check question links')
+        require(all(b[l['target']]['part']=='body' for v in extra for l in v.get('links',[])),
+                'Invalid printed locator')
+        require(all(x['id'] in b and b[x['id']]['seq']==x['seq'] for x in w['readingTerms']),
+                'Check reading terms')
+        return b,t
     if second:
         require('middle knowledge' in t['cal-v2-x0535-04']['text'].lower(),'Check question on middle knowledge')
         added=[v for v in b.values() if v['seq']>=678]
@@ -107,7 +123,7 @@ def export(d=ROOT/'build-private'):
     data=json.loads((d/'volume-data.json').read_bytes())
     w=data['work']
     b,t=check_pair(d,data)
-    write_copy(d/('Calov-Volume-II-English-Review-2.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
+    write_copy(d/('Calov-Volume-III-English-Review-2.html' if w['volume']==3 else 'Calov-Volume-II-English-Review-2.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
     folder=d/'tables'
     folder.mkdir(exist_ok=True)
     authorities={a['id']:a for a in data['authorities']}
@@ -172,7 +188,7 @@ def export(d=ROOT/'build-private'):
             if 'transcription' not in src:continue
             p=w['pages'][src['seq']-1]
             err=src.get('correction',{})
-            row=[key,p['seq'],p['printed'],p['group'],src['role'],src['sourceColumn'] or '',
+            row=[key,p['seq'],p['printed'],p['group'],src['role'],src.get('sourceColumn') or '',
                  src['text'],t[key]['text'],t[key].get('note',''),' | '.join(src.get('printedScripture',[])),
                  src.get('indexTerm',''),err.get('page',''),err.get('line',''),
                  ' | '.join(x['quote']+' → '+x['target'] for x in src.get('links',[])),
@@ -181,10 +197,32 @@ def export(d=ROOT/'build-private'):
                  p['href'],'Awaiting human verification','','','']
             verification.append(row)
             if err:corrections.append(row)
-        require(len(verification)==w['supplement']['blocks'] and len(corrections)==w['supplement']['errata'],
+        require(len(verification)==w['supplement']['blocks']+(w['volume']==3) and len(corrections)==w['supplement']['errata'],
                 'Incomplete supplement tables')
         table(folder/'verification.csv',fields,verification)
-        table(folder/'errata.csv',fields,corrections)
+        if w['volume']==3:
+            conversion=json.loads((d/'volume-report.json').read_bytes())['conversion']
+            joins=conversion['unresolvedJoins']
+            citations=conversion['pendingCitations']
+            require(len(citations)==4,'Review the flagged Scripture readings')
+            table(folder/'scripture-checks.csv',['Passage','Leaf','Printed reference','Withheld pattern',
+                'Translation note','Source scan','Status','Reviewer','Date','Comments'],
+                ([c['id'],c['seq'],c['form'],c['pattern'],t[c['id']].get('note',''),
+                  w['pages'][c['seq']-1]['href'],'Awaiting human verification','','',''] for c in citations))
+            readings={
+                508:'Read invisibilia. The printed cue appears to read visibi-. The export reads visbi-.',
+                574:'The heading ends with Patre and a stop. The next paragraph starts Egimus.',
+                746:'Read tertium from ter- and the catchword tium. The next page starts nec.',
+                800:'Read εὔδηλον across the break. The cue mixes Greek and Latin characters in the export.',
+                823:'Read suppositorum. The next page appears to start positorum, transcribed positurum.'
+            }
+            require({j['seq'] for j in joins}==set(readings),'Recheck proposed joins')
+            table(folder/'word-divisions.csv',['Passage','Next passage','Leaf','End','Catchword',
+                'Start','Reason','Proposed reading from scan','Status','Reviewer','Date','Comments'],
+                ([j['source'],j['next'],j['seq'],j['end'],j['catch'],j['start'],j['reason'],
+                  readings[j['seq']],'Awaiting human verification','','',''] for j in joins))
+        else:
+            table(folder/'errata.csv',fields,corrections)
     occurrence_fields=location+['Governing heading','Layer','Authority','Kind','Label','Latin form',
                   'UTF-16 start','UTF-16 end','Annotation ID','Run','Original ID','Review','Decision SHA256']
     table(folder/'occurrences.csv',occurrence_fields,occurrences)
@@ -216,6 +254,6 @@ def export(d=ROOT/'build-private'):
 if __name__=='__main__':
     from argparse import ArgumentParser
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('--volume',type=int,choices=(1,2),default=1)
+    parser.add_argument('--volume',type=int,choices=(1,2,3),default=1)
     opts=parser.parse_args()
-    export(ROOT/'build-private'/('v02' if opts.volume==2 else ''))
+    export(ROOT/'build-private'/('v03' if opts.volume==3 else 'v02' if opts.volume==2 else ''))

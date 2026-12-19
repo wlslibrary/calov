@@ -1,4 +1,4 @@
-"""Project the image-based Volume II supplement after checking the unmodified export."""
+"""Project the image-based Volume II and III supplements after checking the unmodified export."""
 from collections import defaultdict
 from hashlib import sha256
 import json
@@ -15,6 +15,7 @@ RUN='calov-v02-supplement-001'
 WHEN='2026-12-18'
 METHOD=dict(id=RUN,agent='OpenAI Codex (GPT-6)',
             method='Direct reading of page images with provisional index headings, citations and printed locators')
+THIRD=dict(METHOD,id='calov-v03-supplement-001')
 BACK=build.PROJECT/'v02'/'supplement'
 FURNITURE={'signature','page-number','catchword','header'}
 PRINTED=re.compile(r'(?<![A-Za-z])(?:p(?:ag)?[.:]?\s*)(\d{1,4}(?:\s*[,.:]\s*\d{1,4})*)',re.I)
@@ -23,7 +24,7 @@ BOOKS.update(Judg='Judges',Sir='Sirach',**{'2Macc':'2 Maccabees'})
 
 def zone(parent,kind,key,rect,boxes):
     x,y,X,Y=rect
-    require(0<=x<X<=1663 and 0<=y<Y<=2124 and key not in boxes,'Check image coordinates '+key)
+    require(0<=x<X and 0<=y<Y and key not in boxes,'Check image coordinates '+key)
     boxes[key]=rect
     return ET.SubElement(parent,T+'zone',{ID:key,'type':kind,'resp':'#ai-scans','cert':'low',
         'points':f'{x},{y} {X},{y} {X},{Y} {x},{Y}'})
@@ -31,6 +32,7 @@ def zone(parent,kind,key,rect,boxes):
 def region(div,surface,page,work,uid,row):
     boxes={}
     rects=row['boxes']
+    require(all(r[2]<=page['width'] and r[3]<=page['height'] for r in rects),'Zone exceeds surface')
     left,top,right,bottom=zip(*rects)
     key=uid+'-region'
     reg=zone(surface,'region',key,[min(left),min(top),max(right),max(bottom)],boxes)
@@ -51,7 +53,9 @@ def region(div,surface,page,work,uid,row):
         lb.tail=label[:-1] if joined else label
     node.tail='\n'
     b=build.text_record(node,page,boxes,work)
-    b.update(transcription=RUN,sourceColumn=row['column'],verification='pending')
+    if row.get('question'):
+        b['indexQuestion']=row['question']
+    b.update(transcription=THIRD['id'] if work['volume']==3 else RUN,sourceColumn=row['column'],verification='pending')
     if row.get('correction'):
         b['correction']=row['correction']
     if row.get('scripture'):
@@ -105,14 +109,16 @@ def link(b,start,end,number,numbered,bypage,line=None):
         review='candidate',run=RUN))
 
 def identify(additions,authorities,work,records,lexicon):
+    run=THIRD['id'] if work['volume']==3 else RUN
     numbered,bypage=targets(work,records)
+    byid={b['id']:b for b in records}
     known={a['id']:a for a in authorities}
     scriptures={(v['book'],v['chapter'],v['first'],v['last']):a['id'] for a in authorities if (v:=a.get('bible'))}
     def mark(b,lo,hi,key,label,kind,info,bible=None):
         if hi<=lo:return
         if any(m['start']<hi and m['end']>lo for m in b.get('links',[])+b['mentions']):return
         if key not in known:
-            a=dict(id=key,label=label,kind=kind,terms=[],topics=[],review='candidate',run=RUN,info=info)
+            a=dict(id=key,label=label,kind=kind,terms=[],topics=[],review='candidate',run=run,info=info)
             if bible:a['bible']=bible
             authorities.append(a)
             known[key]=a
@@ -120,7 +126,7 @@ def identify(additions,authorities,work,records,lexicon):
         term=b['text'][lo:hi]
         a['terms'].append([b['zone'],term])
         hit=dict(id=f"idx-{b['id']}-{lo}",entity=key,kind=kind.lower(),form=term,
-                 start=lo,end=hi,run=RUN,review='candidate')
+                 start=lo,end=hi,run=run,review='candidate')
         if bible:hit.update(bible)
         if kind=='Concept':hit['concept']=key
         b['mentions'].append(hit)
@@ -144,6 +150,26 @@ def identify(additions,authorities,work,records,lexicon):
                 require(t[start:end]==str(number),'Check secondary page reference '+b['id'])
                 link(b,start,end,number,numbered,bypage)
             if 'links' in b:b['links'].sort(key=lambda m:m['start'])
+            if work['volume']==3:
+                # A single printed locator can refer to one of several headings on a page.
+                for pos,item in enumerate(b.get('links',[])):
+                    item['run']=run
+                    target=None
+                    if not pos and 'indexQuestion' in b:
+                        target=b['indexQuestion']
+                    elif not b.get('indexQuestion'):
+                        target={(1276,32):'cal-v3-x0061-08' if 'distingvitur' in t else None,(1280,575):'cal-v3-x0414-07',
+                                (1281,574):'cal-v3-x0615-06'}.get((b['seq'],item['page']))
+                    if target:
+                        dest=byid[target]
+                        require(dest['part']=='body','Missing index destination')
+                        item['target']=target
+                        item['note']=(b.get('readingNote') or 'Linked to the corresponding heading.')+' Check against the scan.'
+                if 'indexQuestion' in b:
+                    m=re.match(r'Q\w*\.?(?:\s+[IVXL]+\.?)(?:\s*&\s*[IVXL]+\.?)?',t)
+                    require(m,'Missing question rubric')
+                    b['discourse']=[dict(id='cue-'+b['id'],role='question',start=0,end=m.end(),
+                        run=run,evidence=m[0],review='candidate',method='index rubric')]
         if refs:=b.get('printedScripture'):
             # A printed abbreviation or an ibidem may inherit book and chapter.
             book,ch,v=refs[0].split('.')
@@ -185,8 +211,8 @@ def identify(additions,authorities,work,records,lexicon):
             if m:
                 role='question' if t[0].lower()=='q' else 'conclusion'
                 b['discourse']=[dict(id='cue-'+b['id'],role=role,start=0,end=m.end(),
-                    run=RUN,evidence=m[0],review='candidate',method='index rubric')]
-    patterns.enrich(additions,authorities,work['pages'],patterns=lexicon[0],lex=lexicon[1],run=RUN)
+                    run=run,evidence=m[0],review='candidate',method='index rubric')]
+    patterns.enrich(additions,authorities,work['pages'],patterns=lexicon[0],lex=lexicon[1],run=run)
     known.update({a['id']:a for a in authorities})
     for b in additions:
         used=set()
@@ -194,7 +220,7 @@ def identify(additions,authorities,work,records,lexicon):
             if (concept:=m.get('concept')) and concept not in used:
                 used.add(concept)
                 b['topics'].append(dict(id='sub-'+m['id'],role='reference',concept=concept,
-                    evidence=m['form'],run=RUN,review='candidate'))
+                    evidence=m['form'],run=run,review='candidate'))
                 known[concept].setdefault('topics',[]).append([b['zone'],'reference'])
 
 def add_links(root,extra,nodes,authorities):
@@ -229,10 +255,15 @@ def extend(work,source,records,qa,authorities,coverage,ledger,lexicon):
     parents={el.get(ID):parent for parent in root.iter(T+'div') for el in parent.findall(T+'pb')}
     extra=[]; entries={}; boxes={}; nodes={}; receipts={}
     original=work['translations']
-    require(len(records)==len(original)==4135 and not coverage['pending'],'Incomplete base reading')
-    for n in range(678,721):
+    third=work['volume']==3
+    method=THIRD if third else METHOD
+    date='2026-12-19' if third else WHEN
+    first,last=(1276,1289) if third else (678,720)
+    folder=build.PROJECT/'v03'/'supplement' if third else BACK
+    require(len(records)==len(original)==(7856 if third else 4135) and not coverage['pending'],'Incomplete base reading')
+    for n in range(first,last+1):
         page=work['pages'][n-1]
-        obj=ai.read(BACK/f'{n:04}.json')
+        obj=ai.read(folder/f'{n:04}.json')
         require(obj['leaf']==n and obj['entries'] and not page['blocks'],'Check supplement order')
         image=build.ROOT/work['directory']/page['filename']
         if image.exists():require(build.digest(image.read_bytes())==obj['imageSHA256'],'Changed image '+str(n))
@@ -245,10 +276,10 @@ def extend(work,source,records,qa,authorities,coverage,ledger,lexicon):
         gap=group[index]
         require(gap.tag==T+'gap' and gap.get('reason')=='notTranscribed','Check gap on '+str(n))
         group.remove(gap)
-        packet=f'v02-scan-{n:04}'
+        packet=f"v{work['volume']:02}-scan-{n:04}"
         receipts[packet]=ai.digest(obj)
         for pos,row in enumerate(obj['entries'],1):
-            key=f'cal-v2-x{n:04}-{pos:02}'
+            key=f"cal-v{work['volume']}-x{n:04}-{pos:02}"
             if row['kind']=='page-number':
                 page.update(printed=row['latin'][0].rstrip('.'),printedRaw=row['latin'][0],printStatus='transcribed')
                 pb.set('n',page['printed'])
@@ -262,14 +293,14 @@ def extend(work,source,records,qa,authorities,coverage,ledger,lexicon):
             nodes[key]=node
             item=dict(id='en-'+key,ids=[key],seq=n,text=ai.text(row['english']),note=row.get('note',''),
                       source='urn:sha256:'+english.stamp(b),resp='translator-scans',
-                      packet=packet,run=RUN,agent=METHOD['agent'],date=WHEN,inputSHA256=receipts[packet])
+                      packet=packet,run=method['id'],agent=method['agent'],date=date,inputSHA256=receipts[packet])
             item['status']=ai.decision_for(item,{},ledger,'draft')
             entries[key]=item
     identify(extra,authorities,work,records,lexicon)
     add_links(root,extra,nodes,authorities)
     records.extend(extra)
     agents={t['resp']:(t['agent'],t['date']) for t in original}
-    agents['translator-scans']=(METHOD['agent']+' · image supplement',WHEN)
+    agents['translator-scans']=(method['agent']+' · image supplement',date)
     work['translations']=original+list(entries.values())
     visible={t['ids'][0]:t for t in work['translations']}
     meta=work['english']
@@ -278,10 +309,10 @@ def extend(work,source,records,qa,authorities,coverage,ledger,lexicon):
     evidence.update(readingSHA256=english.digest(''.join(english.stamp(b) for b in records)),
                     responsesSHA256=ai.digest([evidence['responsesSHA256'],receipts]))
     en=ai.xml_for(work,records,visible,agents)
-    coverage.update(translated=len(visible),total=len(records),completePages=714,supplementLeaves=len(receipts))
+    coverage.update(translated=len(visible),total=len(records),completePages=len({b["seq"] for b in records}),supplementLeaves=len(receipts))
     qa['exportUntranscribed']=qa['untranscribed']
-    qa['untranscribed']=[n for n in qa['untranscribed'] if not 678<=n<=720]
-    stats=dict(run=METHOD,first=678,last=720,review='pending',leaves=len(receipts),blocks=len(extra),
+    qa['untranscribed']=[n for n in qa['untranscribed'] if not first<=n<=last]
+    stats=dict(run=method,first=first,last=last,review='pending',leaves=len(receipts),blocks=len(extra),
         segments=sum(len(b['lines']) for b in extra),notes=sum(bool(t['note']) for t in entries.values()),
         errata=sum('correction' in b for b in extra),scriptureEntries=sum('printedScripture' in b for b in extra),
         authorEntries=sum('indexTerm' in b and b['seq']<706 for b in extra),

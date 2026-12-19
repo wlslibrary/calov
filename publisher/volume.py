@@ -92,6 +92,8 @@ def fallback(page,blocks,translations,total=1346):
             body.append('<details><summary>English · '+escape(translations[b['id']]['status'])+'</summary><p>'+
                         escape(translations[b['id']]['text'])+'</p></details>')
     label=escape(page['label'])+' · '+('Page '+escape(page['printed']) if page['printed'] else 'Leaf '+str(seq))
+    if page.get('suppliedCatchword'):
+        body.insert(0,'<p>The catchword in the parallel reader is provisional.</p>')
     if page.get('aiTranscription'):
         body.insert(0,'<p><strong>AI transcription from the scan. Human verification required.</strong></p>')
     if not body:
@@ -109,9 +111,12 @@ def shell(data,source,english,images,offline):
     # The new shell can still use all of the previous revision's data chunks.
     if data['work']['volume']==1:
         data=dict(data,work=dict(data['work'],reader='0.5.0',
-                  relatedVolumes=[dict(label='Volume II',href='/v02/')],
+                  relatedVolumes=[dict(label='Volume II',href='/v02/'),dict(label='Volume III',href='/v03/')],
                   coverage=data['work']['coverage'].replace('Volumes II–XII are outside this edition.',
                        'The search and index apply to the current volume.')))
+    if data['work']['volume']==2:
+        data=dict(data,work=dict(data['work'],relatedVolumes=[
+                  dict(label='Volume I',href='/'),dict(label='Volume III',href='/v03/')]))
     w=data['work']
     label=escape(w["volumeLabel"])
     template=read(ROOT/'reader/index.html')
@@ -196,6 +201,9 @@ def publish(output=OUTPUT,offline=True, *, builder=make_data, edition=VOLUME,
             images={}
             intake=json.loads(read(edition/'intake.json'))
             selected={p['sequence']:p['jpeg']['sha256'] for p in intake['pages']}
+            if w['volume']==3:
+                samples=(1,6,8,38,40,46,100,192,274,391,574,734,842,921,978,1166,1255)
+                selected={n:selected[n] for n in samples}
             selected[1]=w['sourceNotice']['sha256']
             if w.get('supplement'):
                 selected.update({p['seq']:p['imageSHA256'] for p in w['pages'] if p.get('aiTranscription')})
