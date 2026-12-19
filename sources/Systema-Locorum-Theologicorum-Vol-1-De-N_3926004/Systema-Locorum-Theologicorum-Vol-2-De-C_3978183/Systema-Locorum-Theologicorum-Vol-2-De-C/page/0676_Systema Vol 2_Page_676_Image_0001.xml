@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=READ-COOP:name=PyLaia@TranskribusPlatform:version=2.42.0:model_id=322473:lm=none:date=05_05_2026_21:24</Creator>
+        <Created>2024-09-03T23:48:31.317+02:00</Created>
+        <LastChange>2026-05-05T21:42:54.986+02:00</LastChange>
+        <TranskribusMetadata docId="3978183" pageId="77554090" pageNr="676" tsid="286125154" status="GT" userId="126334" imgUrl="https://files.transkribus.eu/Get?fileType=view&amp;id=MFHHNKQQSBXXPKRGHVQJRCYK" xmlUrl="https://files.transkribus.eu/Get?id=VLHZBNQIGYSNQAGSZWEJAZGI" imageId="63179054"/>
+    </Metadata>
+    <Page imageFilename="0676_Systema Vol 2_Page_676_Image_0001.jpg" imageWidth="1663" imageHeight="2124">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1797643916383" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="r"/>
+                <RegionRefIndexed index="1" regionRef="r_1"/>
+                <RegionRefIndexed index="2" regionRef="r_2"/>
+                <RegionRefIndexed index="3" regionRef="r_3"/>
+                <RegionRefIndexed index="4" regionRef="r_4"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="r" custom="readingOrder {index:0;} structure {type:header;}">
+            <Coords points="601,161 825,161 825,239 601,239"/>
+            <TextLine id="l" custom="readingOrder {index:0;}">
+                <Coords points="610,231 699,237 714,229 725,238 759,238 788,226 805,229 805,170 758,168 708,178 668,164 610,162"/>
+                <Baseline points="617,228 808,228"/>
+                <TextEquiv>
+                    <Unicode>Index</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_1" custom="readingOrder {index:1;} structure {type:page-number;}">
+            <Coords points="1139,165 1255,165 1255,245 1139,245"/>
+            <TextLine id="l_1" custom="readingOrder {index:0;}">
+                <Coords points="1143,243 1153,243 1161,237 1176,243 1183,240 1187,246 1200,238 1205,242 1232,239 1235,164 1227,162 1212,169 1200,161 1191,161 1175,173 1165,170 1160,176 1145,170"/>
+                <Baseline points="1150,233 1235,229"/>
+                <TextEquiv>
+                    <Unicode>657</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_2" custom="readingOrder {index:2;} structure {type:paragraph-continued;}">
+            <Coords points="184,267 1280,267 1280,1445 184,1445"/>
+            <TextLine id="l_2" custom="readingOrder {index:0;}">
+                <Coords points="192,324 1235,317 1235,274 1153,265 192,274"/>
+                <Baseline points="199,313 1238,311"/>
+                <TextEquiv>
+                    <Unicode>Nomina Ebraea: Jehovah p.117. vocis huius lectio, origo, impo¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_3" custom="readingOrder {index:1;}">
+                <Coords points="281,360 1225,367 1225,321 1154,309 1011,347 777,308 281,311"/>
+                <Baseline points="288,355 1228,355"/>
+                <TextEquiv>
+                    <Unicode>sitio, propria significatio, applicatio p.117. seqq:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_4" custom="readingOrder {index:2;}">
+                <Coords points="198,406 1226,399 1169,356 1078,389 975,356 760,390 707,356 198,361"/>
+                <Baseline points="205,398 1229,399"/>
+                <TextEquiv>
+                    <Unicode>Nomen Jah. p.120. et nomen El. p.121.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_5" custom="readingOrder {index:3;}">
+                <Coords points="195,443 1192,455 1225,402 196,403"/>
+                <Baseline points="204,442 1228,440"/>
+                <TextEquiv>
+                    <Unicode>Nomina personalia Elohim et Adonai p.122.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_6" custom="readingOrder {index:4;} greek {offset:18; length:4;}">
+                <Coords points="198,494 1230,488 1230,450 1119,441 198,450"/>
+                <Baseline points="205,488 1232,484"/>
+                <TextEquiv>
+                    <Unicode>Graeca Dei nomina θεός, Eius Etymon, significatio, et usus pag.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_7" custom="readingOrder {index:5;} greek {offset:22; length:6;}">
+                <Coords points="289,533 1232,545 1232,490 1154,485 941,520 740,486 289,494"/>
+                <Baseline points="296,531 1236,528"/>
+                <TextEquiv>
+                    <Unicode>p.125. seqq. Et Nomen κυριος p.128. seqq.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_8" custom="readingOrder {index:6;} textStyle {offset:0; length:20;italic:true;}">
+                <Coords points="192,584 1227,576 1227,543 1134,532 906,564 192,532"/>
+                <Baseline points="200,572 1230,572"/>
+                <TextEquiv>
+                    <Unicode>Usus huius doctrinae. p.129.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_9" custom="readingOrder {index:7;}">
+                <Coords points="239,625 493,653 541,620 909,651 1228,629 1228,576 1192,573 239,580"/>
+                <Baseline points="246,623 1232,612"/>
+                <TextEquiv>
+                    <Unicode>Quaestio I. An Deum esse, probandum sit in Theologiâ?</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_10" custom="readingOrder {index:8;}">
+                <Coords points="1117,667 1158,672 1173,663 1201,660 1214,672 1228,675 1231,632 1212,620 1197,630 1191,625 1184,628 1171,623 1167,627 1152,624 1140,630 1118,629"/>
+                <Baseline points="1124,663 1233,659"/>
+                <TextEquiv>
+                    <Unicode>p.140.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_11" custom="readingOrder {index:9;}">
+                <Coords points="226,714 994,720 1232,707 1234,675 862,634 228,660"/>
+                <Baseline points="233,706 1234,701"/>
+                <TextEquiv>
+                    <Unicode>Q.II. An dentur nomina Dei, essentiam eius aeternam de¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_12" custom="readingOrder {index:10;}">
+                <Coords points="283,749 1227,748 1227,706 1145,699 944,736 802,703 534,737 283,712"/>
+                <Baseline points="291,745 1231,746"/>
+                <TextEquiv>
+                    <Unicode>signantia? p.143.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_13" custom="readingOrder {index:11;}">
+                <Coords points="240,802 582,790 664,823 1227,792 1182,746 240,753"/>
+                <Baseline points="247,792 1230,787"/>
+                <TextEquiv>
+                    <Unicode>Q.III. Utrum nomina Dei propria aliis extrà Deum tribuan¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_14" custom="readingOrder {index:12;}">
+                <Coords points="277,841 1225,841 1212,789 887,824 277,803"/>
+                <Baseline points="284,833 1228,833"/>
+                <TextEquiv>
+                    <Unicode>tur? p.145.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_15" custom="readingOrder {index:13;}">
+                <Coords points="235,888 1228,875 1228,837 1166,833 235,831"/>
+                <Baseline points="242,881 1231,873"/>
+                <TextEquiv>
+                    <Unicode>Q.IV. An nomen tetragrammaton pronunciandum sit Jeho¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_16" custom="readingOrder {index:14;}">
+                <Coords points="280,926 1214,932 1214,872 732,913 672,885 280,888"/>
+                <Baseline points="287,923 1218,920"/>
+                <TextEquiv>
+                    <Unicode>vah. nec ne? p.134.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_17" custom="readingOrder {index:15;}">
+                <Coords points="237,967 1232,967 1232,933 1105,919 237,922"/>
+                <Baseline points="244,966 1235,964"/>
+                <TextEquiv>
+                    <Unicode>Q.V. Utrum nomen Jehova nihil aliud importet, quam pro¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_18" custom="readingOrder {index:16;}">
+                <Coords points="292,1011 1223,1017 1214,963 1020,994 292,975"/>
+                <Baseline points="299,1007 1226,1003"/>
+                <TextEquiv>
+                    <Unicode>missionum realem impletionem? p.156.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_19" custom="readingOrder {index:17;}">
+                <Coords points="237,1056 731,1078 838,1048 918,1079 1230,1050 1230,1017 1098,1004 237,1004"/>
+                <Baseline points="244,1053 1233,1045"/>
+                <TextEquiv>
+                    <Unicode>Q.VI. Utrum nomen Jehova Soli Deo proprium sit, et in¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_20" custom="readingOrder {index:18;}">
+                <Coords points="285,1097 1235,1097 1214,1046 933,1082 285,1056"/>
+                <Baseline points="292,1094 1238,1089"/>
+                <TextEquiv>
+                    <Unicode>communicabile? p.159.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_21" custom="readingOrder {index:19;}">
+                <Coords points="230,1149 1236,1134 1236,1101 1115,1088 230,1087"/>
+                <Baseline points="237,1137 1240,1131"/>
+                <TextEquiv>
+                    <Unicode>Q.VIII. Utrum nomen Elohim significatione propriâ de</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_22" custom="readingOrder {index:20;}">
+                <Coords points="281,1186 1234,1184 1234,1140 1161,1132 282,1153"/>
+                <Baseline points="288,1183 1237,1174"/>
+                <TextEquiv>
+                    <Unicode>vero Deo adhibitum pluralitatem aliquam personarum di¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_23" custom="readingOrder {index:21;}">
+                <Coords points="282,1223 1230,1231 1230,1183 1186,1175 881,1212 753,1179 282,1183"/>
+                <Baseline points="289,1223 1232,1220"/>
+                <TextEquiv>
+                    <Unicode>vinarum importet? p.167.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_24" custom="readingOrder {index:22;} greek {offset:18; length:4;}">
+                <Coords points="237,1282 580,1306 682,1273 1067,1297 1223,1270 1223,1235 1145,1221 237,1218"/>
+                <Baseline points="244,1273 1227,1266"/>
+                <TextEquiv>
+                    <Unicode>Q.IX. Utrum nomen θεός naturae, an verò officii, aut po¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_25" custom="readingOrder {index:23;}">
+                <Coords points="282,1310 1226,1312 1200,1265 928,1300 282,1275"/>
+                <Baseline points="289,1310 1229,1309"/>
+                <TextEquiv>
+                    <Unicode>testatis nomen sit? p.169.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_26" custom="readingOrder {index:24;}">
+                <Coords points="240,1356 1231,1358 1218,1312 1074,1339 980,1309 240,1308"/>
+                <Baseline points="247,1355 1234,1351"/>
+                <TextEquiv>
+                    <Unicode>Q.IX. An nomen Dei proprium sit uni Deo? p.172.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_27" custom="readingOrder {index:25;}">
+                <Coords points="243,1410 506,1399 550,1434 1227,1399 1212,1353 243,1356"/>
+                <Baseline points="250,1402 1231,1392"/>
+                <TextEquiv>
+                    <Unicode>Q.X. An nomen Domini absolutè usurpatum Deo summo</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_28" custom="readingOrder {index:26;}">
+                <Coords points="283,1444 1231,1447 1219,1394 900,1429 283,1412"/>
+                <Baseline points="290,1440 1234,1437"/>
+                <TextEquiv>
+                    <Unicode>proprium sit? p.174.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_3" custom="readingOrder {index:3;} structure {type:paragraph;}">
+            <Coords points="184,1446 1284,1446 1284,1735 184,1735"/>
+            <TextLine id="l_29" custom="readingOrder {index:0;}">
+                <Coords points="202,1504 1242,1498 1230,1438 1060,1488 885,1436 202,1442"/>
+                <Baseline points="209,1498 1245,1497"/>
+                <TextEquiv>
+                    <Unicode>CAPUT III. De Descriptione Dei. p.179.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_30" custom="readingOrder {index:1;}">
+                <Coords points="202,1550 1231,1547 1231,1505 1182,1498 202,1499"/>
+                <Baseline points="209,1547 1234,1539"/>
+                <TextEquiv>
+                    <Unicode>Descriptio DEI. Conceptus communis p.177. Errores Rabbino¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_31" custom="readingOrder {index:2;}">
+                <Coords points="287,1587 1235,1599 1235,1554 1119,1539 287,1548"/>
+                <Baseline points="295,1587 1238,1584"/>
+                <TextEquiv>
+                    <Unicode>rum, Tertuliani Manichaeorum, Machometan. Anthro¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_32" custom="readingOrder {index:3;}">
+                <Coords points="283,1635 1226,1644 1226,1598 1150,1582 283,1589"/>
+                <Baseline points="291,1628 1229,1626"/>
+                <TextEquiv>
+                    <Unicode>pomorphitar. Vorstii: et Calvin. nonnullorum p.177. seqq.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_33" custom="readingOrder {index:4;}">
+                <Coords points="285,1674 1232,1691 1232,1641 1176,1630 285,1635"/>
+                <Baseline points="292,1672 1235,1668"/>
+                <TextEquiv>
+                    <Unicode>Conceptus proprius p.102. Errores de infinitate Dei Socini,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="l_34" custom="readingOrder {index:5;}">
+                <Coords points="290,1722 1231,1732 1202,1673 646,1707 577,1672 290,1670"/>
+                <Baseline points="297,1715 1234,1716"/>
+                <TextEquiv>
+                    <Unicode>Vorstii, Mirandul: p.184.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="r_4" custom="readingOrder {index:4;} structure {type:catch-word;}">
+            <Coords points="1137,1748 1245,1748 1245,1810 1137,1810"/>
+            <TextLine id="l_35" custom="readingOrder {index:0;} textStyle {offset:0; length:4;italic:true;}">
+                <Coords points="1148,1785 1201,1812 1210,1821 1217,1816 1227,1819 1227,1733 1213,1729 1196,1741 1183,1737 1164,1746 1148,1746"/>
+                <Baseline points="1155,1793 1230,1793"/>
+                <TextEquiv>
+                    <Unicode>Usus</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>
