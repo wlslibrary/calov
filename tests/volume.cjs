@@ -23,15 +23,15 @@ const entities=new Set(authorities.map(a=>a.id));
 // Count the real coverage independently. English and linked data may grow.
 function coverage(){
   assert.equal(w.pages.length,endLeaf);
-  assert.equal(byId.size,two?4135:8896);
+  assert.equal(byId.size,two?4135+w.supplement.blocks:8896);
   assert.equal(entities.size,authorities.length);
   assert.deepEqual(w.pages.flatMap(p=>p.blocks),passages.map(b=>b.id));
   const counts={passages:passages.length,authorities:authorities.length,
     textPages:w.pages.filter(p=>p.blocks.length).length};
   for(const k of ['lines','mentions','links','topics','discourse','phrases'])
     counts[k]=passages.reduce((sum,b)=>sum+(b[k]?.length||0),0);
-  assert.equal(counts.textPages,two?671:1331);
-  assert.equal(counts.lines,two?24927:52899);
+  assert.equal(counts.textPages,two?714:1331);
+  assert.equal(counts.lines,two?24927+w.supplement.segments:52899);
   assert.equal(new Set(passages.flatMap(b=>b.lines.map(l=>l[1]))).size,counts.lines);
   if(two)assert.ok(counts.mentions>9500&&counts.links>=95&&counts.authorities>1500);
   else assert.ok(counts.mentions>20000 && counts.links>3000 && counts.authorities>2000);
@@ -239,8 +239,20 @@ async function loading(){
   if(two){
     assert.ok(find('middle knowledge').some(r=>r.record.id==='middle-knowledge'));
     assert.ok(CalovSearch.query(corpus,{form:'scientia media'}).hits>0);
-    assert.equal(w.pages.filter(p=>!p.blocks.length).length,55);
-    assert.ok(w.pages.slice(677).every(p=>!p.blocks.length && !p.hasEnglish && p.description));
+    assert.equal(w.pages.filter(p=>!p.blocks.length).length,12);
+    assert.ok(w.pages.slice(677,720).every(p=>p.blocks.length&&p.hasEnglish&&p.aiTranscription));
+    assert.ok(w.pages.slice(720).every(p=>!p.blocks.length && !p.hasEnglish && p.description));
+    assert.equal(passages.filter(b=>b.seq<=677).length,4135);
+    assert.ok(passages.some(b=>b.seq===720&&b.correction?.page===559&&b.links.length));
+    assert.ok(passages.some(b=>b.seq===684&&b.mentions.some(m=>m.book==='Gen'&&m.chapter===1)));
+    const supplement=passages.filter(b=>b.seq>=678);
+    assert.equal(supplement.filter(b=>b.correction).length,108);
+    assert.ok(supplement.every(b=>b.verification==='pending'&&(b.links||[]).every(l=>byId.get(l.target)?.part==='body')));
+    assert.ok(supplement.some(b=>b.unresolvedPages?.some(x=>x.form==='p5.76')&&!b.links.some(l=>l.page===5||l.page===76)));
+    assert.ok(byId.get('cal-v2-x0685-15').mentions.some(m=>m.book==='Ps'&&m.chapter===53));
+    assert.ok(byId.get('cal-v2-x0684-14').links.some(l=>l.page===607));
+    assert.ok(passages.some(b=>b.seq===688&&b.indexTerm));
+    assert.ok(passages.some(b=>b.seq===706&&b.indexTerm));
   }else{
   assert.ok(find('Matt 16:17').some(r=>r.record.label==='Matthew 16:16–17'));
   assert.equal(CalovSearch.query(corpus,{form:'cognitionis'}).hits,19);

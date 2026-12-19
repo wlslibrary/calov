@@ -5,6 +5,7 @@ import json
 import re
 
 import build
+import backmatter
 import english
 from latin_two import make_latin, VOLUME
 from volume import CHUNK, publish, OUTPUT
@@ -14,7 +15,7 @@ import semantics
 
 PRIVATE = OUTPUT/'v02'
 RESPONSES = VOLUME/'volume-ai'
-READER = 'Calov-Volume-II-Reader-0.5.0.html'
+READER = 'Calov-Volume-II-Reader-0.5.0-Review-2.html'
 PATTERN_RUN = 'calov-v02-patterns-001'
 METHOD = dict(id='calov-v02-semantics-001',agent='OpenAI Codex (GPT-6) and deterministic rules',
               method='Volume II heading analysis, local subject evidence and discourse markers')
@@ -117,7 +118,7 @@ def prepare_inputs():
     work.update(full=True,chunkSize=CHUNK,pages=pages,translations=[],volumeRoman='II',
                 relatedVolumes=[dict(label='Volume I',href='/')],
                 englishSearches=['natural knowledge','middle knowledge','divine will','omnipresence'],
-                sourceReview='All PAGE file checksums differ from the METS record. All transcribed lines agree with the TEI after whitespace normalization.',
+                sourceReview='All PAGE file checksums differ from the METS record. All 24,927 lines in the original PAGE export agree with the TEI after whitespace normalization.',
                 english=dict(agent='OpenAI Codex (GPT-6)',date='2026-12-18',glossary=read(english.GLOSSARY)))
     authorities=[]
     entries,lex=vocabulary()
@@ -138,6 +139,7 @@ def make_data():
     sem=semantics.annotate(records,authorities,pages,method=METHOD,headings=outline['anchors'],
                            labels_by_id=labels,kinds=kinds,edges_to_add=outline['related'])
     sem.update(semantics.group_candidates(records,authorities,[]))
+    source,en=backmatter.extend(work,source,records,qa,authorities,coverage,ledger,vocabulary())
     translated={t['ids'][0] for t in work['translations']}
     for b in records:
         pages[b['seq']-1]['blocks'].append(b['id'])
@@ -149,10 +151,10 @@ def make_data():
     work.update(counts=counts,uncertain=len(qa['unresolvedJoins']),coverage=(
         f"Volume II · {counts['textPages']} of {len(pages)} leaves carry transcribed text. "
         f"English drafts cover {coverage['translated']:,} of {len(records):,} blocks. "
-        "The transcription ends on leaf 677 in the first index. The remaining indexes and errata are available as scans."))
+        "Leaves 678–720 were transcribed directly from the images by AI. Check the Latin, English, references and errata against the scans before approval."))
     data=dict(work=work,passages=records,authorities=authorities,reviewedOnly=False,
               annotationRun=dict(id=work['snapshot'],agent='AI translation, candidate linking and discourse analysis',
-                                 runs=[matches['run'],sem['run']]))
+                                 runs=[matches['run'],sem['run'],backmatter.METHOD]))
     report=dict(snapshot=work['snapshot'],counts=counts,conversion=qa,annotations=matches,semantics=sem,english=coverage)
     return data,source,en,report,ledger
 

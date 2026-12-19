@@ -47,11 +47,11 @@ def check_pair(d,data):
     b={v['id']:v for v in data['passages']}
     t={r['ids'][0]:r for r in w['translations']}
     second=w['volume']==2
-    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==(4135 if second else 8896),
+    require(list(b)==list(t) and len(b)==len(w['translations'])==len(data['passages'])==(4135+w['supplement']['blocks'] if second else 8896),
             'Check English coverage, order and duplicates')
     require(len({r['id'] for r in t.values()})==len(b),'Duplicate English ID')
     require([k for p in w['pages'] for k in p['blocks']]==list(b),'Page order')
-    require(sum(bool(p['blocks']) for p in w['pages'])==(671 if second else 1331),'Unexpected text coverage')
+    require(sum(bool(p['blocks']) for p in w['pages'])==(714 if second else 1331),'Unexpected text coverage')
     folder=site/w['base']
     source_ids={e.attrib[ID] for _,e in ET.iterparse(folder/'source.xml') if ID in e.attrib}
     en=ET.parse(folder/'translation.en.xml').getroot()
@@ -91,7 +91,11 @@ def check_pair(d,data):
                     require(not tail.startswith(' Steuch'),'Steuco and Augustine '+key)
     if second:
         require('middle knowledge' in t['cal-v2-x0535-04']['text'].lower(),'Check question on middle knowledge')
-        require(all(b[k]['seq']<=677 for k in t),'Text beyond the end of the transcription')
+        added=[v for v in b.values() if v['seq']>=678]
+        require({v['seq'] for v in added}==set(range(678,721)) and
+                all(v.get('verification')=='pending' for v in added), 'Supplement gaps or unverified provenance')
+        require(sum(v['seq']<=677 for v in b.values())==4135, 'Check original transcription')
+        require(any(v.get('correction') and v.get('links') for v in added),'Check errata links')
         return b,t
     require('pagan' in t['cal-v1-x0179-03']['text'].lower() and
             len(t['cal-v1-x0179-03']['text'])<100 and len(t['cal-v1-x0179-04']['text'])>150,
@@ -103,7 +107,7 @@ def export(d=ROOT/'build-private'):
     data=json.loads((d/'volume-data.json').read_bytes())
     w=data['work']
     b,t=check_pair(d,data)
-    write_copy(d/('Calov-Volume-II-English.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
+    write_copy(d/('Calov-Volume-II-English-Review-2.html' if w['volume']==2 else 'Calov-Volume-I-English.html'),w,b,t)
     folder=d/'tables'
     folder.mkdir(exist_ok=True)
     authorities={a['id']:a for a in data['authorities']}
@@ -158,6 +162,29 @@ def export(d=ROOT/'build-private'):
         if note:
             notes.append(loc+[note,src['text'],en['text'],en['id'],en['status'],p['href']])
     location=['Passage','Leaf','Printed label','Section','Block type']
+    if w.get('supplement'):
+        fields=location+['Column','Latin','English','Reading note','Scripture','Index heading',
+            'Erratum page','Erratum line','Printed locator → proposed passage','Unresolved locators',
+            'Proposed annotations','Source scan','Review status','Reviewer','Date','Comments']
+        verification=[]
+        corrections=[]
+        for key,src in b.items():
+            if 'transcription' not in src:continue
+            p=w['pages'][src['seq']-1]
+            err=src.get('correction',{})
+            row=[key,p['seq'],p['printed'],p['group'],src['role'],src['sourceColumn'] or '',
+                 src['text'],t[key]['text'],t[key].get('note',''),' | '.join(src.get('printedScripture',[])),
+                 src.get('indexTerm',''),err.get('page',''),err.get('line',''),
+                 ' | '.join(x['quote']+' → '+x['target'] for x in src.get('links',[])),
+                 ' | '.join(x['form'] for x in src.get('unresolvedPages',[])),
+                 ' | '.join(x['form']+' → '+authorities[x['entity']]['label'] for x in src['mentions']),
+                 p['href'],'Awaiting human verification','','','']
+            verification.append(row)
+            if err:corrections.append(row)
+        require(len(verification)==w['supplement']['blocks'] and len(corrections)==w['supplement']['errata'],
+                'Incomplete supplement tables')
+        table(folder/'verification.csv',fields,verification)
+        table(folder/'errata.csv',fields,corrections)
     occurrence_fields=location+['Governing heading','Layer','Authority','Kind','Label','Latin form',
                   'UTF-16 start','UTF-16 end','Annotation ID','Run','Original ID','Review','Decision SHA256']
     table(folder/'occurrences.csv',occurrence_fields,occurrences)

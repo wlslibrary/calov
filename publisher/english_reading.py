@@ -21,7 +21,8 @@ SECOND = {
     452:'IX. Immortality, life, intellect, will and freedom',
     505:'X. Omnipotence and omniscience', 575:'XI. Grace, justice and veracity',
     631:'XII. Omnipresence', 670:'Conclusion on the attributes of God',
-    674:'I. Chapters, subjects and questions (partial)',
+    674:'I. Chapters, subjects and questions', 684:'II. Scripture',
+    688:'III. Authors', 706:'IV. Words and things', 720:'Errata',
 }
 STYLE = """
 *{box-sizing:border-box}html{scroll-padding-top:1.25rem;background:#fdfbf6;color:#1d2c3d}
@@ -54,7 +55,7 @@ def write_copy(target: Path, work, blocks, english):
     pages=work['pages']
     second=work['volume']==2
     label=escape(work['volumeLabel'])
-    gap=('The transcription ends on leaf 677, partway through Index I. The remaining indexes and errata are available as facsimiles in the parallel edition.' if second else
+    gap=('AI transcribed leaves 678–720 directly from the scans. Check the transcription, English and links against the images. The errata are reported separately and have not been applied.' if second else
          'The 15 positions without transcribed text have no English passage here.')
     out=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -69,7 +70,7 @@ def write_copy(target: Path, work, blocks, english):
             out.append('<div class="rubric">Indexes</div>')
         out.append('<a href="#'+pages[n-1]['id']+'">'+escape(label)+'</a>')
     out.extend(['<a href="#top">Back to title ↑</a></nav><main>',
-                '<div class="meta"><p>AI translated the human transcription made with Transkribus assistance. '
+                '<div class="meta"><p>AI translated the Latin text. '
                 'This draft awaits human review. Check the Latin before quoting.</p>'
                 '<p>Use your browser’s Find command to search the volume. Page labels are from the transcription. '
                 'Leaf numbers follow export order. Select a label to link to a leaf. '
@@ -83,6 +84,8 @@ def write_copy(target: Path, work, blocks, english):
             continue
         title=('Page '+str(p['printed'])+' · ' if p['printed'] else '')+'Leaf '+str(p['seq'])
         out.append('<article id="'+p['id']+'"><div class="leaf"><a href="#'+p['id']+'">'+escape(title)+'</a></div>')
+        if p.get('aiTranscription'):
+            out.append('<p class="meta">AI transcription from the scan · Human verification required</p>')
         for k in ids:
             role=blocks[k]['role']
             t=english[k]

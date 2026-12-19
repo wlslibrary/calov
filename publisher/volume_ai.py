@@ -265,7 +265,7 @@ def xml_for(work, passages, visible, agents):
     ET.SubElement(source,T+'idno',type='responsesSHA256').text = meta['input']['responsesSHA256']
     revisions = header.find(T+'revisionDesc')
     ET.SubElement(revisions,T+'change',when=meta['date']).text = (
-        'English aligned to the transcribed regions in Volume II. Missing regions have no translation.'
+        'Aligned to Volume II. Leaves 678–720 derive from unverified AI transcription of the scans. Human review required. Corrections are reported separately.'
         if work.get('volume') == 2 else
         'Full-volume alignment. Only available translations are included. The pilot wording '
         '“dispensation” covers dispensatione across pp. 227–228. Editorial decisions are separate.')
