@@ -11,7 +11,8 @@ const run=(...args)=>execFileSync('python3',args,{cwd:root,stdio:'pipe'});
 const extra=process.argv.slice(2);
 const load=async name=>(await import(pathToFileURL(tmp(name)))).default;
 const commit='e837f44ed4f7de2e1048d6399f4ae3a293be9a49';
-const site=tmp('site'),src='data/abcdef/source.xml';
+const {revision,sourceCommit}=require('../docs/edition/volume-01-review-2.json');
+const site=tmp('site'),src='data/abcdef/source.xml',part='data/'+revision.slice(0,20)+'/part-0.json';
 const host='example.org',origin='https://'+host,aud='b'.repeat(64),email='approved@example.org';
 async function check(){
   const files={'index.html':'Second','data/abcdef/source.xml':'<TEI/>','data/abcdef/part-1.json':'{}'};
@@ -19,7 +20,7 @@ async function check(){
   const sha256={};
   for(const [k,value] of Object.entries(files)){write(tmp('site',k),value);sha256[k]=checksum(value)}
   write(tmp('site','manifest.json'),JSON.stringify({sourceCommit:commit,sha256}));
-  write(tmp('first','index.html'),'First');write(tmp('first','manifest.json'),'{}');write(tmp('first',src),'<TEI/>');
+  write(tmp('first','index.html'),'First');write(tmp('first','manifest.json'),'{}');write(tmp('first',src),'<TEI/>');write(tmp('first',part),'{}');
   run('hosting/import_scans.py','--output',tmp('pin.mjs'),...extra);
   run('-c',`import sys
 sys.path.insert(0,"hosting")
@@ -32,12 +33,32 @@ d.generate(SimpleNamespace(team="fixture",aud="${aud}",email="${email}",host="${
   run(...args,'--site',site,'--out',tmp('both'));
   run('hosting/add-volume.py','--previous',tmp('both','read-only.mjs'),'--site',site,'--out',tmp('update'),...extra);
   assert.deepEqual(fs.readFileSync(tmp('both','read-only.mjs')),fs.readFileSync(tmp('update','read-only.mjs')));
-  // The optional menu overlay replaces only the first reader shell and its manifest.
-  const {revision,sourceCommit}=require('../docs/edition/volume-01-review-2.json');
+  // The shell and manifest overlay also fills a missing section of image-only leaves.
   const shell='Volume I '+revision+' Open /v02/';
   write(tmp('nav','index.html'),shell);
-  write(tmp('nav','manifest.json'),JSON.stringify({revision,sourceCommit,sha256:{'index.html':checksum(shell)}}));
+  const last=part.replace('part-0','part-42'),empty=JSON.stringify({revision,items:[],translations:[]});
+  write(tmp('nav',last),empty);
+  write(tmp('nav','manifest.json'),JSON.stringify({revision,sourceCommit,sha256:{'index.html':checksum(shell),[last]:checksum(empty)}}));
   run(...args,'--site',site,'--first-site',tmp('nav'),'--out',tmp('nav-both'));
+  assert.throws(()=>run(...args,'--site',site,'--first-site',tmp('nav'),
+    '--first-data-prefix','f'.repeat(20),'--out',tmp('wrong-prefix')));
+  const deployed='9a30c66a5862ab25069f';
+  const linked=shell+' data/'+revision.slice(0,20)+'/';
+  write(tmp('nav','index.html'),linked);
+  write(tmp('nav',part),revision);
+  write(tmp('nav','manifest.json'),JSON.stringify({revision,sourceCommit,sha256:{'index.html':checksum(linked),[part]:checksum(revision),[last]:checksum(empty)}}));
+  run('hosting/add-volume.py','--site',site,'--first-site',tmp('nav'),
+    '--first-data-prefix',deployed,'--out',tmp('reader050'),...extra);
+  const bytes=Buffer.concat(fs.readdirSync(tmp('reader050')).filter(x=>x.endsWith('.txt')).sort().map(
+      n=>Buffer.from(fs.readFileSync(tmp('reader050',n),'utf8').slice(4),'base64')));
+  const table=JSON.parse(fs.readFileSync(tmp('reader050','read-only.fragment'),'utf8').match(/const directory = (.*);/)[1]);
+  const overlay=k=>{const [i,l]=table['/first/'+k];return gunzipSync(bytes.subarray(i,i+l)).toString()};
+  const updated=JSON.parse(overlay('manifest.json'));
+  assert.equal(updated.revision.slice(0,20),deployed);
+  assert.deepEqual(JSON.parse(overlay('data/'+deployed+'/part-42.json')),{revision:updated.revision,items:[],translations:[]});
+  assert.equal(updated.sha256['data/'+deployed+'/part-0.json'],checksum(updated.revision));
+  assert.equal(checksum(overlay('index.html')),updated.sha256['index.html']);
+  assert.ok(overlay('index.html').includes('data/'+deployed+'/'));
   write(tmp('nav','index.html'),'different');
   assert.throws(()=>run(...args,'--site',site,'--first-site',tmp('nav'),'--out',tmp('bad-nav')));
   write(tmp('site',src),'altered');
@@ -127,6 +148,8 @@ d.generate(SimpleNamespace(team="fixture",aud="${aud}",email="${email}",host="${
   assert.equal(await read(menuStage,'/'),'First');
   assert.equal(await read(menu,'/'),shell);
   assert.equal(await read(menu,'/index.html'),shell);
+  assert.equal(await read(menu,'/'+last),empty);
+  assert.equal((await req(menu,'/v02/first/'+last)).status,404);
   assert.equal(JSON.parse(await read(menu,'/manifest.json')).revision,revision);
   assert.equal(await read(menu,'/v02/'),'Second');
   assert.equal((await req(menu,'/v02/first/index.html')).status,404);

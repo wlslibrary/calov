@@ -99,7 +99,7 @@ def volume_service(inventory, index, packets, stage):
         index = {}
     else:
         template = re.sub(LIMITED,'',template,flags=re.S)
-        access = """if(['/', '/index.html', '/manifest.json'].includes(url.pathname))
+        access = """if(url.pathname==='/' || Object.hasOwn(directory,'/first'+url.pathname))
         return await asset('/first'+(url.pathname==='/'?'/index.html':url.pathname),head,env.SCANS);
       """ if '/first/index.html' in index else ''
         access += """if(url.pathname==='/v02')return protect(new Response(null,{status:307,headers:{Location:'/v02/'+url.search}}));
@@ -115,13 +115,16 @@ def volume_service(inventory, index, packets, stage):
     return '(() => {\n'+prefix+'\n'+once(template,EXPORT,'return {')+'\n})();'
 
 
-def mount(handler, stage, first=False):
+def mount(handler, stage, first=False, tail=None):
     if stage:
         match = "p==='/_import'||p==='/stage'||p.startsWith('/stage/')"
     else:
         match = "p==='/v02'||p.startsWith('/v02/')||p.startsWith('/media/v02/')"
         if first:
             match += "||p==='/'||p==='/index.html'||p==='/manifest.json'"
+            if tail:
+                require(re.fullmatch(r'/data/[a-f0-9]{20}/part-42[.]json',tail), 'Unexpected closing section')
+                match += "||p==='"+tail+"'"
     return f"""{START}
 const volumeTwo = {handler}
 export default {{
@@ -162,8 +165,48 @@ def verify_site(site):
     return index,chunks
 
 
-def add_navigation(first, index, chunks):
-    """Overlay just the Volume I shell and manifest. Keep all text and scans pinned."""
+# The initial standalone 0.5.0 deployment included its reader number in
+# the Review 2 text fingerprint. Its corpus and translations are identical.
+READER_050 = '9a30c66a5862ab25069f532b581f0de3428f35ade3a7a1ff0e515ce0bf3ff5fe'
+
+
+def first_prefix(previous, supplied):
+    if not previous:
+        require(supplied, 'Set --first-data-prefix from the original dashboard directory')
+        return supplied
+    found=set(re.findall(r'"/data/([a-f0-9]{20})/part-\d+\.json"', previous))
+    require(len(found)==1, 'Check the original Volume I directory against the deployed edition')
+    prefix=found.pop()
+    require(not supplied or supplied==prefix, 'Wrong active Volume I data prefix')
+    return prefix
+
+
+def navigation_files(first, manifest, prefix):
+    original=manifest['revision']
+    if prefix==original[:20]:
+        return {name:(first/name).read_bytes() for name in ('index.html','manifest.json')}
+    require(prefix==READER_050[:20], 'Unrecognized Volume I deployment')
+    old='data/'+original[:20]+'/'
+    new='data/'+prefix+'/'
+    require(old+'part-0.json' in manifest['sha256'], 'Missing first text section')
+    # Only the shell and manifest are overlaid. Reproduce the checksums of
+    # the existing chunks and report with their original 0.5.0 stamp.
+    files={}
+    for name in manifest['sha256']:
+        raw=(first/name).read_bytes()
+        if name=='index.html' or (name.startswith(old) and name.endswith('.json')):
+            require(original.encode() in raw, 'Check first-volume stamp in '+name)
+            raw=raw.replace(original.encode(),READER_050.encode())
+            if name=='index.html':
+                require(old.encode() in raw, 'Missing first-volume data path')
+                head=raw=raw.replace(old.encode(),new.encode())
+        files[name.replace(old,new)]=sha256(raw).hexdigest()
+    modified=dict(manifest,revision=READER_050,sha256=files)
+    return {'index.html':head,'manifest.json':compact(modified).encode()}
+
+
+def add_navigation(first, index, chunks, prefix):
+    """Overlay navigation, its manifest and the empty closing section. Keep text and scans pinned."""
     manifest = json.loads((first/'manifest.json').read_bytes())
     receipt = json.loads((ROOT/'docs/edition/volume-01-review-2.json').read_bytes())
     require(manifest['revision']==receipt['revision'] and
@@ -174,8 +217,17 @@ def add_navigation(first, index, chunks):
     head = (first/'index.html').read_bytes()
     require(b'/v02/' in head and receipt['revision'].encode() in head, 'Missing second volume link')
     stream=bytearray(b''.join(chunks))
-    for name in ('index.html','manifest.json'):
-        payload = gzip.compress((first/name).read_bytes(),compresslevel=7,mtime=0)
+    overlay=navigation_files(first,manifest,prefix)
+    # The last two leaves are images only. The earliest readers omitted
+    # their empty section, leaving the current search unable to finish.
+    closing='data/'+prefix+'/part-42.json'
+    active=json.loads(overlay['manifest.json'])
+    if closing in active['sha256']:
+        raw=compact(dict(revision=active['revision'],items=[],translations=[])).encode()
+        require(sha256(raw).hexdigest()==active['sha256'][closing], 'Review closing section')
+        overlay[closing]=raw
+    for name,raw in overlay.items():
+        payload = gzip.compress(raw,compresslevel=7,mtime=0)
         index['/first/'+name] = [len(stream),len(payload)]
         stream.extend(payload)
     return [stream[n:n+CHUNK] for n in range(0,len(stream),CHUNK)]
@@ -188,17 +240,19 @@ def generate(args):
     require(not any(out.iterdir()),'Use an empty private output directory')
     out.chmod(0o700)
     index, chunks = verify_site(args.site.resolve()) if args.site else ({},[])
-    if args.first_site:
-        require(args.site, 'A reader build is required for the volume menu')
-        chunks = add_navigation(args.first_site.resolve(),index,chunks)
-    packets = [[sha256(c).hexdigest(),len(c)] for c in chunks]
+    base=None
     if args.previous:
         require(not args.previous.resolve().is_relative_to(ROOT),'Keep previous deployment outside checkout')
         previous = args.previous.read_text(encoding='utf-8')
         base = baseline(previous)
+    if args.first_site:
+        require(args.site, 'A reader build is required for the volume menu')
+        chunks = add_navigation(args.first_site.resolve(),index,chunks,first_prefix(base,args.first_data_prefix))
+    packets = [[sha256(c).hexdigest(),len(c)] for c in chunks]
     for stage in ([True,False] if args.site else [True]):
         name = 'stage-update' if stage else 'read-only'
-        block = mount(volume_service(args.inventory,index,packets,stage),stage,bool(args.first_site))
+        tail=next((p[len('/first'):] for p in index if p.startswith('/first/data/')),None)
+        block = mount(volume_service(args.inventory,index,packets,stage),stage,bool(args.first_site),tail)
         if args.previous:
             if stage and START in previous:
                 # Continue to serve *both* earlier volumes through a text update.
@@ -228,6 +282,7 @@ if __name__=='__main__':
     src.add_argument('--site',type=Path,help='Volume II private build site directory')
     src.add_argument('--scans-only',action='store_true',help='Only enable the temporary image transfer')
     cli.add_argument('--first-site',type=Path,help='Mount linked Volume I navigation over the original Review 2 data')
+    cli.add_argument('--first-data-prefix',help='20 hex characters in the deployed Volume I data path. Detected with --previous.')
     cli.add_argument('--out',type=Path,required=True)
     cli.add_argument('--inventory',type=Path,help='Pinned Git tree with file sizes if JPEGs are absent')
     cli.add_argument('--previous',type=Path,help='Trusted running dashboard read-only.mjs. Without this file produce fragments only.')
