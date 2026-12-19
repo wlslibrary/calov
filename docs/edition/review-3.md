@@ -21,7 +21,9 @@ verse has been identified, or that every link expresses Calov's own position.
 The systematic review of the entire transcription against the scans is still
 open. The private review grants no image distribution rights.
 
-## Where to start in the reader
+## Where to start in the editorial copy
+
+The following notes describe the original Review 3 research copies. Prepare the [separate reading edition and editor workspace](editor.md) before publication. Task prompts move to the dashboard. Keep the original review copies private for comparison.
 
 - Open **About → English glossary**. Select a term to see it in its argument.
   Compare the question, any reported position and Calov's reply.
@@ -319,7 +321,7 @@ that Volume IV has been deposited.
 
 ## Publish privately
 
-Follow the [series deployment and rollback procedure](cloudflare.md) only after
+Generate the [reading edition and private queue](editor.md) first. Follow the [deployment and rollback procedure](cloudflare.md) only after
 the build, reader and editorial checks pass. Record the tested source commit
 and deployment privately. Preserve all earlier source deposits, original
 images and review receipts. Updating the reader leaves the authorized

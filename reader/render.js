@@ -5,7 +5,7 @@
   const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const reviewLabel = item => item.review==='accepted'?'Editor accepted':'Proposed · awaiting review';
 
-  function rich(b,{lined=false,italic=false,links=true,ranges=[],hitOffset=0}={}){
+  function rich(b,{lined=false,italic=false,links=true,ranges=[],hitOffset=0,linkTitle=reviewLabel}={}){
     const limit=lined&&(b.continuation||b.columnEnd)?(b.lineEnd??b.originalText.length):b.text.length;
     const annotations=links?[...b.mentions,...(b.links||[])]:[];
     const cuts=new Set([0,limit]), breaks=new Map();
@@ -38,7 +38,7 @@
       html+=breaks.get(start)||'';
       if(link&&link.start===start){
         const attr=link.entity?'class="annot" data-entity="'+esc(link.entity)+'"':'class="xref" data-ref="'+esc(link.id)+'"';
-        html+='<span '+attr+' role="button" tabindex="0" aria-haspopup="dialog" title="'+esc(reviewLabel(link))+
+        html+='<span '+attr+' role="button" tabindex="0" aria-haspopup="dialog" title="'+esc(linkTitle(link))+
           '" aria-label="'+esc(b.text.slice(start,link.end))+'">';
       }
       let piece=esc(b.text.slice(start,end));

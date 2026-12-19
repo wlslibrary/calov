@@ -10,10 +10,37 @@
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     return new Response(stream).text();
   }
+  // Pin one published revision for the whole tab, including lazy-loaded pages.
+  const corrections=new Map();
+  function applyReadings(items,translations){
+    if(!corrections.size)return;
+    for(let i=0;i<items.length;i++){
+      const item=items[i],entry=corrections.get(item.id);
+      if(!entry)continue;
+      const t=translations.findIndex(row=>row.ids[0]===item.id);
+      if(t<0||entry.block.seq!==item.seq||entry.translation.ids[0]!==item.id||
+         entry.baseLatin!==item.text||entry.baseEnglish!==translations[t].text)
+        throw Error('This reading belongs to a different source edition.');
+      items[i]=entry.block;
+      translations[t]=entry.translation;
+    }
+  }
   async function start(launch){
     try{
       const packed=$('records').dataset.packed;
       const data=JSON.parse(packed?await inflate('records'):$('records').textContent);
+      const w=data.work;
+      if(w.audience==='reader'&&!w.offline){
+        const res=await fetch('/edition.json',{credentials:'same-origin',cache:'no-store'});
+        if(!res.ok)throw Error('Published readings unavailable');
+        const edition=await res.json();
+        if(edition.bases[String(w.volume)]!==w.revision)throw Error('Reload the reading edition.');
+        for(const row of edition.compiled)if(row.block.volume===w.volume)corrections.set(row.block.id,row);
+        if(corrections.size){
+          w.correctionVersion=edition.version.slice(0,12);
+          applyReadings(data.passages,w.translations);
+        }
+      }
       launch(data);
     }catch(error){
       console.error(error);
@@ -64,6 +91,7 @@
           if(!response.ok)throw Error('Unavailable '+part);
           const packet=await response.json();
           if(packet.revision!==w.revision)throw Error('Edition changed. Reload the reader.');
+          if(packet.translations)applyReadings(packet.items,packet.translations);
           accept(packet.items,packet.translations);
         }).catch(error=>{loading.delete(part);throw error});
         loading.set(part,task);
@@ -119,7 +147,7 @@
     dialog('Go to a page',
       '<input type="search" id="pageQuery" maxlength="120" aria-label="Find page" placeholder="Page number, '+esc(scan)+' or chapter…">'+
       '<div class="options"><select id="pageType" aria-label="Browse section"><option value="">All sections</option>'+
-      [['toc','Contents'],['front','Front matter'],['body','Main text'],['index','Printed indexes'],['errata','Errata'],['en','With English drafts']].map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join('')+
+      [['toc','Contents'],['front','Front matter'],['body','Main text'],['index','Printed indexes'],['errata','Errata'],['en',w.audience==='reader'?'With English translation':'With English drafts']].map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join('')+
       '</select><button id="currentPage">Current page</button></div>'+
       '<p class="weak">Use the printed number, “'+esc(scan)+'” for '+esc(w.provider)+' or “leaf '+esc(sample.seq)+'” for the export sequence. Inferred numbers are marked.</p>'+
       '<div role="status" id="pageCount"></div><div id="pageRows"></div><button id="morePages">Show more</button>');

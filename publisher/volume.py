@@ -76,7 +76,7 @@ def make_data():
     return data,source,english,report,ledger
 
 
-def fallback(page,blocks,translations,total=1346):
+def fallback(page,blocks,translations,total=1346,*,reading=False):
     seq=page['seq']
     nav='<a href="../index.html#'+page['id']+'">Interactive edition</a>'
     for delta,label in [(-1,'Previous'),(1,'Next')]:
@@ -89,12 +89,14 @@ def fallback(page,blocks,translations,total=1346):
         note='Margin · ' if b['role']=='note' else ''
         body.append(f'<p id="{b["id"]}" lang="la">{note}{escape(b["text"])}</p>')
         if b['id'] in translations:
-            body.append('<details><summary>English · '+escape(translations[b['id']]['status'])+'</summary><p>'+
+            body.append('<details><summary>English'+('' if reading else ' · '+escape(translations[b['id']]['status']))+'</summary><p>'+
                         escape(translations[b['id']]['text'])+'</p></details>')
     label=escape(page['label'])+' · '+('Page '+escape(page['printed']) if page['printed'] else 'Leaf '+str(seq))
     if page.get('suppliedCatchword'):
         body.insert(0,'<p>The catchword in the parallel reader is provisional.</p>')
-    if page.get('aiTranscription'):
+    if reading and page.get('aiTranscription'):
+        body.insert(0,'<p>This section was transcribed from the scan with AI assistance.</p>')
+    elif page.get('aiTranscription'):
         body.insert(0,'<p><strong>AI transcription from the scan. Human verification required.</strong></p>')
     if not body:
         body.append('<p>'+escape(page.get('description') or 'No transcription is recorded for this position.')+'</p>')
@@ -102,7 +104,7 @@ def fallback(page,blocks,translations,total=1346):
             '<meta name="robots" content="noindex,nofollow"><title>Calov · '+label+'</title>'
             '<style>body{max-width:36em;margin:2rem auto;padding:0 1rem;font:1.2rem/1.6 Georgia,serif;color:#002140}'
             'nav,summary{font:1rem system-ui}a,summary{color:#105f5b}h1{font-size:1.4em}</style>'
-            '<nav>'+nav+'</nav><h1>'+label+'</h1>'+''.join(body)+'<hr><footer>WLS Library · Private review · '
+            '<nav>'+nav+'</nav><h1>'+label+'</h1>'+''.join(body)+'<hr><footer>WLS Library · '+('Reading edition · ' if reading else 'Private review · ')+
             '<a href="'+escape(page['href'])+'">SUB Göttingen</a></footer></html>')
 
 
@@ -124,11 +126,16 @@ def shell(data,source,english,images,offline):
     for a,b in [('sample page','page'),('<!--title--> · <!--author-->', '<!--title--> · '+label+' · <!--author-->'),('<!--count-->-page pilot',label+(' · Review 3' if w.get('review3') else ' · Review')),
                 ('<meta charset="UTF-8">','<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">')]:
         template=template.replace(a,b)
+    if w.get('audience')=='reader':
+        template=template.replace(label+' · Private editorial review',label)
+        template=template.replace(label+' · Review 3 <i','About this edition <i')
     if offline:
         template=template.replace('img-src data:',"img-src data: blob: file:").replace('id="records"','id="records" data-packed="gzip"')
     else:
         template=template.replace('img-src data:',"img-src 'self' data:; connect-src 'self'")
     initial='<h2>'+label+'</h2><p>Opening the private review edition…</p>'
+    if w.get('audience')=='reader':
+        initial='<h2>'+label+'</h2><p>Opening the reading edition…</p>'
     if not offline:
         initial+='<p><a href="read/'+str(w["opening"]).zfill(4)+'.html">Read the basic HTML edition</a></p>'
     values=dict(style='\n'.join(read(ROOT/'reader'/f) for f in ('style.css','media.css')),
@@ -168,7 +175,7 @@ def write_site(folder,data,source,english,report):
     reading=folder/'read'
     reading.mkdir()
     for p in w['pages']:
-        (reading/f"{p['seq']:04}.html").write_bytes(fallback(p,on_page[p['seq']],translations,len(w['pages'])).encode())
+        (reading/f"{p['seq']:04}.html").write_bytes(fallback(p,on_page[p['seq']],translations,len(w['pages']),reading=w.get('audience')=='reader').encode())
     files={str(f.relative_to(folder)):digest(f.read_bytes()) for f in sorted(folder.rglob('*')) if f.is_file()}
     require(len(files)<20000 and max((folder/f).stat().st_size for f in files)<25*1024**2,'Static hosting limit')
     return files

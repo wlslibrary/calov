@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Text corrections · Calov · WLS Library</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="/editor/corrections.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#passage">Skip to passage</a>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M28 6v13m-5-8h10M8 21c7-2 15 1 20 6 6-5 14-8 20-6v22c-7-1-14 1-20 6-6-5-13-7-20-6zM28 27v22M8 25l-5 1v21q12-1 21 4h8q10-5 21-4V26l-5-1M13 27q6 0 11 4m-11 2q6 0 11 4m8-6q5-4 11-4m-11 10q5-4 11-4M19 17l-4-5m1 7-6-3m27 1 4-5m-1 7 6-3"/>
+      </svg>
+      <div><div class="over">WLS Library · Private</div><div class="book">Calov · Systema</div></div>
+    </div>
+    <nav aria-label="Edition">
+      <a href="/editor/">← Editorial review</a>
+      <a href="/" target="_blank" rel="noopener noreferrer">Reader ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar intro">
+    <div><div class="over">Review 3 · Volumes I–III</div><h1>Text corrections</h1></div>
+    <div class="actions">
+      <button id="save" class="primary" disabled>Save corrections.json…</button>
+      <button id="publish" disabled>Rebuild &amp; publish…</button>
+    </div>
+  </div>
+  <details id="help">
+    <summary>How to save and publish corrections</summary>
+    <ol>
+      <li>Check the scan and edit either text. You can move between passages. Your draft stays in this tab until you close or reload it.</li>
+      <li>Choose <b>Save corrections.json</b> to copy or download the complete file for all volumes. Review the changes before committing. The repository is public. Include only corrected text. Keep private notes and secrets out of this file.</li>
+      <li>In GitHub, replace the entire file and commit to <b>main</b>. If you use a local checkout, commit and push to <b>main</b>. Compare any newer changes before replacing the file.</li>
+      <li>Return here and choose <b>Rebuild &amp; publish</b>. Compare the latest commit with the live reader. Confirm only when every change is ready for the private reader.</li>
+    </ol>
+    <p>The base transcription and translation remain available for comparison. The file permits 300 corrections and 900,000 UTF-8 bytes. Publish in smaller batches if the changes span more than 15 reader data files.</p>
+  </details>
+  <noscript>Enable JavaScript to load the editor.</noscript>
+  <div id="notice" role="status">Loading the edition…</div>
+  <div id="problem" role="alert" hidden></div>
+  <button id="retry" hidden>Retry</button>
+  <div id="work" hidden>
+    <div class="bar sync">
+      <p id="source"></p>
+      <button id="refresh" class="plain">Check GitHub</button>
+    </div>
+    <div class="browse">
+      <label>Volume<select id="volume"></select></label>
+      <form id="jumpLeaf">
+        <label for="leaf">Leaf <span id="total"></span></label>
+        <div class="step">
+          <button type="button" id="prev" aria-label="Previous leaf">←</button>
+          <input type="number" inputmode="numeric" id="leaf" min="1" required>
+          <button type="button" id="next" aria-label="Next leaf">→</button>
+          <button>Go</button>
+        </div>
+      </form>
+      <label>Passage on this leaf<select id="pick"></select></label>
+      <form id="jumpId">
+        <label for="code">Passage or page ID</label>
+        <div class="step"><input id="code" required spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="cal-v2-x0535-04"><button>Go</button></div>
+      </form>
+    </div>
+    <section class="workspace" aria-label="Compare and edit">
+      <figure>
+        <figcaption class="bar">
+          <a id="scanLink" target="_blank" rel="noopener noreferrer">Open scan ↗</a>
+          <div class="actions" role="group" aria-label="Scan magnification">
+            <button id="zoomOut" aria-label="Zoom out">−</button>
+            <button id="fit" aria-label="Fit scan to width">Fit</button>
+            <button id="zoomIn" aria-label="Zoom in">+</button>
+          </div>
+        </figcaption>
+        <div id="viewer" data-zoom="1" tabindex="0" role="region" aria-label="Scan, scroll to inspect">
+          <img id="scan" alt="">
+          <p id="unavailable" hidden>Scan unavailable. Try opening the scan separately.</p>
+        </div>
+        <p id="caption"></p>
+      </figure>
+      <article id="passage" tabindex="-1" aria-labelledby="identifier">
+        <div class="bar">
+          <div class="over" id="position"></div>
+          <a id="reader" target="_blank" rel="noopener noreferrer">Open in reader ↗</a>
+        </div>
+        <h2 id="identifier"></h2>
+        <p id="context"></p>
+        <p id="empty" hidden>This leaf has no editable text. Inspect the scan or choose another leaf.</p>
+        <div id="fields" hidden>
+          <div id="conflict" class="warning" hidden>
+            <b>Someone changed this passage on GitHub.</b>
+            <p>Compare both versions below. Choose which one to keep in your file.</p>
+            <div id="theirs"></div>
+            <div class="actions"><button id="take">Use GitHub</button><button id="keep">Keep my version</button></div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="latin">Latin</label>
+              <textarea lang="la" spellcheck="false" rows="9" id="latin" aria-describedby="hint"></textarea>
+            </div>
+            <div>
+              <label for="english">English</label>
+              <textarea lang="en" rows="9" id="english" aria-describedby="hint"></textarea>
+            </div>
+          </div>
+          <p id="hint">Enter text only. Compare both languages with the scan before saving.</p>
+          <p id="invalid" role="alert" hidden></p>
+          <div class="bar tools">
+            <button id="preview">Preview changes</button>
+            <div class="actions">
+              <button id="reset" class="plain">Reset edits</button>
+              <button id="revert" class="plain">Restore base text</button>
+            </div>
+          </div>
+          <details id="base"><summary>Base text and translation note</summary>
+            <h3>Latin</h3><p lang="la" id="originalLatin"></p>
+            <h3>English</h3><p lang="en" id="originalEnglish"></p>
+            <p id="translator"></p>
+          </details>
+        </div>
+      </article>
+    </section>
+    <section id="drafts" aria-labelledby="draftHeading">
+      <div class="bar">
+        <h2 id="draftHeading">Working file</h2>
+        <span id="draftCount" role="status"></span>
+      </div>
+      <p id="draftInfo"></p>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+<dialog id="review" aria-labelledby="title">
+  <div class="bar">
+    <h2 id="title"></h2>
+    <button id="close" aria-label="Close dialog">Close</button>
+  </div>
+  <p id="summary"></p>
+  <div id="comparison"></div>
+  <div id="file" hidden>
+    <p class="warning"><strong>GitHub is public.</strong> Check the complete file for all volumes. Never include secrets or private notes.</p>
+    <ol>
+      <li>Copy the file below, or download it as <b>corrections.json</b>.</li>
+      <li>Open GitHub, replace the entire file and commit to <b>main</b>. Check that nobody has changed the file since you copied it.</li>
+      <li>Return to this tab and choose <b>Rebuild &amp; publish</b>.</li>
+    </ol>
+    <div class="actions">
+      <button id="copy" class="primary">Copy JSON</button>
+      <button id="download">Download JSON</button>
+      <button id="checkout" hidden>Save to checkout…</button>
+      <a id="github" target="_blank" rel="noopener noreferrer" href="https://github.com/wlslibrary/calov/edit/main/editions/calov-systema/corrections.json">Edit on GitHub ↗</a>
+    </div>
+    <p id="checkoutHint" hidden>For a local checkout, select the existing editions/calov-systema/corrections.json. Then commit and push the saved file to main.</p>
+    <label for="json">Complete corrections.json</label>
+    <textarea id="json" rows="6" readonly spellcheck="false"></textarea>
+  </div>
+  <div id="confirm" hidden>
+    <label><input type="checkbox" id="agree"> I reviewed every change and want to publish this GitHub version to the private reader.</label>
+    <button id="send" class="primary" disabled>Publish to private reader</button>
+  </div>
+  <p id="result" role="status"></p>
+</dialog>
+</body>
+</html>

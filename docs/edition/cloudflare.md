@@ -2,7 +2,32 @@
 
 # Private review of Volumes I, II and III
 
-## Review 3 and subsequent series updates
+## Current reading edition and private tools
+
+Complete the [editorial and reading builds](editor.md) first. The earlier configurations below are retained solely to reproduce historical releases. The reading release has a new set of routes. Do not deploy the old review files into the reader.
+
+- Readers use `/`, `/v02/` and `/v03/`. Their files contain the curated apparatus, the base texts, and the approved reading data at `/edition.json`. The fallback HTML also uses published corrections. Each loaded tab retains a consistent revision. Reload old tabs after an update.
+- Editorial staff use `/editor/` and `/editor/text/`. All editor files and APIs check the existing signed Access identity and specifically require the designated editor email. No reader link is required. Keeping the editor allowlist restricted remains essential if adding readers in the future. Current code uses a single editor. The Worker requires a matching Access policy and must keep the separate editor check when reader eligibility expands.
+- The dashboard stores its case decisions in private R2 at `calov/editor/decisions-v1.json`. A conditional write protects each update. Historical snapshots include pre-publication attempts and do not themselves indicate approval. Keep exports private. The active reading set is tied to the base release under `calov/reading/active/`. The dashboard reads only the fixed public GitHub corrections file for incremental publication. It has no GitHub write token.
+- The R2 binding, original JPEG keys and approved media handler remain unchanged. Deny all other paths, including earlier review JSON and any staging or administrative endpoints. Keep the Access application on the whole hostname. Never expose the R2 bucket or the Worker preview.
+
+### Full release
+
+Run the following from the repository root with a fresh destination outside the checkout.
+
+```sh
+PRIVATE_STAGE="$(mktemp -d)"
+python3 hosting/edition.py --out "$PRIVATE_STAGE"
+node tests/edition.mjs "$PRIVATE_STAGE"
+```
+
+1. Confirm that the checked-out correction file agrees with the intended GitHub revision and any already published changes. A full release packages that file. Resolve any discrepancy first. Record and retain the current known-good deployment, including configured media handler and private settings, outside Git.
+2. Assemble the temporary transfer Worker by replacing the single `export default {` of that current production module with `stage.fragment`. Deploy under the existing restrictions. Use the signed-in `/stage` form for every numbered packet, in full. Confirm its Stored receipt. Keep the earlier reader live during the transfer. An interruption calls for restoring the preceding production deployment.
+3. Independently assemble the final Worker from the original known-good production module. Replace the complete section from `// BEGIN CALOV EDITION` through `const previousCalov = {` inclusive with `edition.fragment`. For the first migration only, the old marker is `// BEGIN CALOV SERIES`. Keep the preceding authenticated configuration and following media handler intact. Never embed a transfer Worker in the production bundle.
+4. Check all reading routes, distant references, facsimiles, glossary and cross-volume destinations. Check the dashboard count, a private case and paired text in the editor. Confirm GitHub comparison loads. Exercise publication and conflict handling with the isolated test fixture. Avoid introducing synthetic edits into production. Verify the temporary transfer paths return 404 and unauthorized requests cannot reach the private register.
+5. Restore the preceding production version if any check fails. Retain earlier R2 objects. Preserve the source commit, version, checks and a separate decision backup privately. A correction-only rollback uses a reviewed GitHub revert and publication through the dashboard.
+
+## Earlier combined Review 3 installation
 
 The [series build](review-3.md) creates the three private sites together. The root serves Volume I. The paths `/v02/` and `/v03/` serve II and III. Each data revision has its own URL. Earlier data paths continue to work for readers with a previously loaded page. Keep Access on the entire hostname and keep the existing signed-assertion, audience, host and reviewer checks.
 

@@ -1,6 +1,6 @@
 # Abraham Calov · Systema locorum theologicorum
 
-**Wisconsin Lutheran Seminary Library · Private editorial review · Review 3 · Reader 0.6.0**
+**Wisconsin Lutheran Seminary Library · Private editorial review · Reading edition · Reader 0.7.0**
 
 The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the three hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search covers the open volume. In **Index**, use entries marked **Across volumes** to compare linked passages in other volumes. All three volumes await editorial review.
 
@@ -18,6 +18,10 @@ The hosted reader and R2 require authorization. This public repository includes 
 
 [Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Volume III inventory](docs/edition/volume-03.md) · [Private hosting](docs/edition/cloudflare.md)
 
+## Reading and editing
+
+The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Private decisions and reviewer notes stay out of GitHub.
+
 ## Build and review the series
 
 The [Review 3 handbook](docs/edition/review-3.md) defines the workflow for **every subsequent volume**. Its [release record](docs/edition/review-3.json) gives source checks, text fingerprints and coverage. The [decision records](editions/calov-systema/review-3/) and [series builder](publisher/review3.py) preserve the evidence and repeat the checks across all volumes. Editorial approval remains a separate step.
@@ -26,10 +30,12 @@ With Python 3.11 or later and the verified deposits, run these commands from the
 
 ```sh
 python3 publisher/review3.py
-open build-private/review-3/v01/Calov-Volume-I-Reader-Review-3.html
+python3 publisher/reader_release.py
+python3 publisher/reader_offline.py
+open build-private/reading-offline
 ```
 
-Open the other standalone readers and continuous English copies in `v02` and `v03` under the same directory. Use **Scans** for local originals. For a text-only rebuild or the entire test sequence, see the [handbook](docs/edition/review-3.md). The [hosting procedure](docs/edition/cloudflare.md) publishes the three volumes together.
+Use `build-private/reading-offline` for the three standalone reading editions. Files inside `build-private/review-3` remain editorial evidence and include task language. Use **Scans** for local originals. For a text-only rebuild or the entire test sequence, see the [handbook](docs/edition/review-3.md). The [hosting procedure](docs/edition/cloudflare.md) publishes the three volumes together.
 
 ## Earlier builds for comparison
 
@@ -88,7 +94,7 @@ Run `python3 publisher/build.py` for the pilot text reader in `dist/index.html`.
 
 ## Verify a checkout
 
-For full-volume checks, follow the [volume guide](docs/edition/volume-build.md#verify-the-build). To repeat the pilot comparison, use the original package and Node.js as well as Python.
+For series checks, follow the [release checklist](docs/edition/editor.md#build-the-next-volume). To repeat the pilot comparison, use the original package and Node.js as well as Python.
 
 ```sh
 python3 tests/check_tei.py

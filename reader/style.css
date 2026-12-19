@@ -239,6 +239,7 @@ input[type=checkbox]{accent-color:var(--teal);height:16px;width:16px}
 
 #englishSwitch{color:var(--teal);border:1px solid #cedad3;padding:0 11px;margin-right:9px;font-size:14px}
 #enInfo{color:#794f10;font-size:12px;white-space:nowrap}
+.readerEdition #enInfo{color:var(--teal);font-weight:600}
 #englishScroll{min-width:0}
 #translated [data-en]{white-space:pre-line}
 #translated .tn{display:inline;min-height:0;color:#805419;vertical-align:super;font:600 14px var(--serif);padding:0 3px}
