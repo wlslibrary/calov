@@ -14,7 +14,7 @@ The [Volume I review build](volume-build.md) covers all 1,346 positions, with an
 
 | I need to… | Start here |
 | --- | --- |
-| Review decisions, edit text and publish | [Dashboard and reading edition](editor.md) · [Deployment](cloudflare.md) |
+| Review decisions, save drafts, publish and check private history | [Dashboard and reading edition](editor.md) · [Deployment](cloudflare.md) |
 | Add another volume, rerun the series or inspect open findings | [Review 3 workflow](review-3.md) · [Decision records](../../editions/calov-systema/review-3/) |
 | Build and inspect Volume I | [Local setup](../../README.md) · [Outputs and checks](volume-build.md) · [Page map](pagination.md) |
 | Build and inspect Volume II | [Raw package, coverage and checks](volume-02.md) · [Build receipt](volume-02-review-2.json) |

@@ -17,19 +17,27 @@ The initial register has 494 flagged checks and 1,737 routine checks. Several ca
 
 ## Change a reading
 
-**Edit text** opens `/editor/text/` at the relevant passage. The editor also accepts a volume and leaf or an exact passage ID. Changes in this tab remain local until exported. Save or download them before leaving the page.
+All volume editors work in the private dashboard with their authorized Library sign-in. The dashboard handles the source update and reader rebuild. A GitHub account is needed only for administration.
 
-1. Compare Latin, English and the scan. Edit the desired wording and use **Preview changes**. Check the paired language and the scope of the passage. A proposal must match both base texts. The editor rejects changed identifiers, unsafe changes to marked spans, stale offsets and incompatible line breaks. A change to a marked entity, printed locator, structure or alignment belongs in the full editorial build with a review of all affected references.
-2. **Save corrections.json** prepares the complete versioned [reading source](../../editions/calov-systema/corrections.json). It contains only passage identifiers, volume and leaf, the base texts and amended texts. The deposited witness and the original translation remain intact. The file is public once committed. Exclude comments, reviewer names, unpublished research and credentials.
-3. Use **Save to checkout** in a compatible browser to select the matching file in an up-to-date local checkout. Review the diff in GitHub Desktop, commit and push. Alternatively use **Copy JSON** and **Edit on GitHub**, replace the file contents, inspect the diff and commit with the appropriate GitHub account. If your repository requires a pull request, wait for it to merge into `main`. The dashboard has no GitHub write credential. Saving a file locally alone cannot update GitHub.
-4. From **Rebuild & publish**, compare the committed version with the live reader. Check every change, including changes by others. Confirm with **Publish to private reader**. The Worker reads the same fixed file again, checks both versions, validates the anchors, rebuilds affected reading records and replaces the active set together. It refuses a changed source or a concurrent publication. If GitHub is unavailable, leave the current edition in place and try again later.
-5. Reload the reader and verify the passage, searches in both languages, scan and citation. Mark the case resolved separately. To reverse an edit, restore the base reading or revert the correction source in GitHub and repeat the comparison and publication. Open reading tabs retain their loaded revision until reloaded.
+1. Select a case and choose **Edit text**. You can also open `/editor/text/` and choose a volume and leaf or enter a passage ID. Compare both languages against the scan. Choose **Preview changes** to see the difference in that passage.
+2. Choose **Save draft** before leaving the page. It saves the whole working draft privately. You can reopen it later with the same account. Unsaved changes exist only in this tab. Saving a draft leaves the reader and the public repository unchanged.
+3. Choose **Publish** when every listed passage is ready. Review all differences across **all volumes**. The public [reading source](../../editions/calov-systema/corrections.json) includes the passage identifiers, original wording and revised wording in both languages. Keep private commentary, reviewer names and research notes in the review area. Check the approval box and select **Publish corrections**.
+4. The app verifies the draft and the current reading, commits the approved source and activates the rebuilt readings together. Wait for confirmation. Reload the reader and verify the passage, search in both languages, scan and citation. Other tabs keep their earlier revision until reloaded.
+5. Save the case decision separately. **Private history** shows the signed-in account, time in the viewer’s time zone, affected passages and publication steps. A passage link opens its current reading. A shared sign-in can identify only that account. Use individually approved identities for personal attribution if the editorial team expands.
+
+### Correct a mistake or recover an interrupted publication
+
+- **Undo unsaved edits** returns to the saved working text. **Use published text** restores the current reading. Save again to remove that draft change. If every passage matches the reader, saving clears the draft.
+- To reverse a published correction, enter the earlier wording or choose **Restore base text**. Compare both languages, save and publish again. This preserves the earlier publication record.
+- If two tabs have changed the draft, use **Refresh**. Compare competing readings and choose which to keep. An old tab cannot overwrite a newer draft.
+- If publication stops, use **Refresh**, inspect **Private history**, then review and **Resume publication** if offered. An interrupted change can already be in the public source. Retrying checks the exact saved text and avoids a duplicate commit. If the source has changed independently, ask the maintainer to [reconcile the release](cloudflare.md#publishing-and-recovery).
+- For marked entities, printed locators, structural or alignment changes, use the full editorial build. The editor protects linked references and original line boundaries.
 
 The incremental rebuild covers the interactive edition, basic HTML view, reading-data export, search and citations. Downloadable base TEI files describe the underlying witness and draft. They exclude subsequent corrections. A complete rebuild with new decision evidence is required for revised base TEI, annotation changes or a new volume. Offline copies reflect the package date.
 
 ## Build the next volume
 
-1. Follow the [intake, indexing, bilingual alignment and review checklist](review-3.md). Register the new volume and regenerate the entire private review package. Keep those generated files off the reader. Review all newly encountered task language in `publisher/reader_data.py`. Preserve substantive textual uncertainty and translator notes.
+1. Finish any pending publication. Publish reviewed work or clear the saved draft with the editor’s agreement. Back up private decisions and history. Confirm the checkout includes every approved correction before starting the build. Follow the [intake, indexing, bilingual alignment and review checklist](review-3.md). Register the new volume and regenerate the entire private review package. Keep those generated files off the reader. Review all newly encountered task language in `publisher/reader_data.py`. Preserve substantive textual uncertainty and translator notes.
 2. Use the commands below from the repository root with Python 3.11+ and Node 22+. Each build needs a new output directory. The [Review 3 checks](review-3.md) also apply. For an image-free hosted rebuild, use the documented text-only option. Verify private R2 scans separately.
 3. Extend the volume regressions and verify case counts, stable evidence keys and stale decisions. Keep the editor allowlist separate from any future reader expansion. Confirm that each new volume has a working private image route before packaging. Verify the queue, a correction, its reversal and all reader menus under a test identity.
 4. Update this guide and the release receipts. Use the [protected deployment procedure](cloudflare.md). Preserve the last working version and the editor decision backup.
@@ -43,6 +51,8 @@ npm install --prefix build-private/test-tools --no-save --ignore-scripts jsdom@2
 export NODE_PATH="$PWD/build-private/test-tools/node_modules"
 node tests/editor.cjs build-private/reading/internal/queue.json
 node tests/editor-text.cjs
+node tests/github-app.mjs
+python3 tests/editor-fixture.py
 node tests/reader-edition.cjs
 ```
 

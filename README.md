@@ -20,7 +20,7 @@ The hosted reader and R2 require authorization. This public repository includes 
 
 ## Reading and editing
 
-The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Private decisions and reviewer notes stay out of GitHub.
+The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Editors save drafts privately and confirm publication in the dashboard. The publishing app updates the source and the private reader. The dashboard records the editor account, time and affected passages in private history.
 
 ## Build and review the series
 
@@ -73,7 +73,7 @@ For continuous English, open `build-private/Calov-Volume-I-English.html`. For pa
 - Use **Search** for Latin or English. In **Index**, try *salutem* or *Matt 16:17*. Check the context of proposed links. Browser Find covers the displayed page.
 - Try **Search → Argument role → Objection** with the query empty, or **Index → Implicit faith** to see related concepts. Open **About → Browse translator’s notes** to check difficult passages. About also provides both TEI files and the reading data. **Cite** records the selected passage.
 
-The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and editorial decisions. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. All three image deposits remain in place. The current media routes for I and II can recover missing originals from the recorded commits. Volume III depends on its private R2 objects. Preserve verified backups and restore missing objects before release.
+The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and approved readings. Case decisions and working drafts stay private. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. All three image deposits remain in place. The current media routes for I and II can recover missing originals from the recorded commits. Volume III depends on its private R2 objects. Preserve verified backups and restore missing objects before release.
 
 ## How the edition is made
 

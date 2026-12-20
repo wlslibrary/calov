@@ -48,43 +48,56 @@ async function setup(query, state = {}) {
   w.HTMLDialogElement.prototype.showModal = function(){ this.open=true; };
   w.HTMLDialogElement.prototype.close = function(){ this.open=false; };
   w.TextEncoder = TextEncoder;
-  w.URL.createObjectURL = blob => {
-    state.download = blob;
-    return 'blob:corrections';
-  };
-  w.URL.revokeObjectURL = () => {};
-  w.HTMLAnchorElement.prototype.click = function() {
-    assert.equal(this.href,'blob:corrections');
-    state.filename = this.download;
-  };
-  w.navigator.clipboard = {writeText:async text => {state.clipboard = text;}};
-  w.confirm = () => true;
-  w.showOpenFilePicker = async () => [state.handle];
   const api = Object.assign(state,{
-    live:state.live||edition('reader1'),remote:state.remote||edition('github1'),posts:[]
+    live:state.live||edition('reader1'),posts:[],saves:[],history:[]
   });
+  function latest() {
+    return {version:'',base:api.live.version,source:api.live.source,saved:'',
+      ready:!api.disconnected,pending:false,...api.draft};
+  }
   w.fetch = async (url, init) => {
     assert.equal(init.credentials, 'same-origin');
     assert.equal(init.cache, 'no-store');
     assert.equal(init.mode, 'same-origin');
     assert.equal(init.redirect, 'error');
-    if (url === '/editor/publish') {
+    if (init.body) {
       assert.equal(init.method,'POST');
       assert.equal(init.headers['Content-Type'],'application/json');
       assert.equal(init.headers['X-Calov-Editor'],'1');
       const update = JSON.parse(init.body);
-      api.posts.push(update);
-      if (update.version !== api.live.version || update.github !== api.remote.version)
+      assert.ok(url === '/editor/publish' || url === '/editor/draft');
+      const publishing = url === '/editor/publish';
+      assert.deepEqual(Object.keys(update).sort(),publishing ? ['base','version'] : ['base','source','version']);
+      (publishing ? api.posts : api.saves).push(update);
+      if (api.saveWait && !publishing) await api.saveWait;
+      if (update.version !== latest().version || update.base !== (latest().pending ? latest().base : api.live.version))
         return Response.json({error:'Version changed.'},{status:409});
-      api.live = {...api.remote,version:'reader2'};
+      if (!publishing) {
+        if (api.blockSave) return Response.json({error:'Draft save failed.'},{status:503});
+        api.draft = JSON.stringify(api.live.source) === JSON.stringify(update.source) ? null :
+          {version:'draft'+api.saves.length,base:api.live.version,baseSource:api.live.source,
+           source:update.source, saved:'2026-12-20T10:00:00Z'};
+        return Response.json(latest());
+      }
+      assert.ok(api.draft);
+      if (api.partial) {
+        api.draft.pending = true;
+        return Response.json({error:'Retry publication.'},{status:503});
+      }
+      api.live = {source:api.draft.source,version:'reader2'};
+      api.draft = null;
       return Response.json(api.live);
     }
-    assert.ok(!init.body);
     if (url === '/edition.json') return Response.json(api.live);
     if (url === '/editor/catalog.json') return Response.json(api.catalog || catalog);
-    if (url === '/editor/github') {
-      if (api.offline) return Response.json({error:'GitHub unavailable.'},{status:503});
-      return Response.json(api.remote);
+    if (url === '/editor/draft') return Response.json(latest());
+    if (url.startsWith('/editor/audit')) {
+      api.history.push(url);
+      if (api.auditOffline) return Response.json({error:'Check connection.'},{status:503});
+      const first = url === '/editor/audit';
+      return Response.json({items:[{time:'2026-12-20T10:00:00Z',
+        action:first?'Published':'Saved draft',actor:'<i>editor</i>@example.org',
+        passages:['cal-v1-a','<svg>'],commit:'abcde123456789'}],cursor:first?'a/?x=&':''});
     }
     return Response.json((api.part || section)(url));
   };
@@ -132,63 +145,74 @@ async function test() {
   await click('save');
   assert.ok(!$('invalid').hidden && !$('review').open);
   set('english',proposed);
-  // Someone else added an unrelated correction on main while this tab was open.
-  api.remote = edition('github2',other);
+  assert.equal($('publish').disabled,true);
+  assert.equal(api.saves.length,0);
+  const dirty = new w.Event('beforeunload',{cancelable:true});
+  w.dispatchEvent(dirty);
+  assert.ok(dirty.defaultPrevented);
   await click('save');
-  assert.equal($('review').open,true,$('problem').textContent);
-  await click('copy');
-  const complete = JSON.parse(api.clipboard);
-  assert.deepEqual(complete,{format:1,changes:[other,edited]});
-  await click('download');
-  assert.equal(api.filename,'corrections.json');
-  assert.equal(api.download.type,'application/json');
-  assert.equal(api.download.size,Buffer.byteLength(api.clipboard));
-  assert.equal($('github').href,'https://github.com/wlslibrary/calov/edit/main/editions/calov-systema/corrections.json');
-  let written;
-  const disk = {name:'corrections.json',getFile:async () => ({text:async()=>JSON.stringify(api.remote.source)}),
-    createWritable:async()=>({write:async body=>{written=body;},close:async()=>{}})};
-  api.handle = {...disk,name:'other.json'};
-  await click('checkout');
-  assert.equal(written,undefined);
-  api.handle = {...disk,getFile:async()=>({text:async()=>JSON.stringify(complete)})};
-  await click('checkout');
-  assert.equal(written,undefined);
-  api.handle = disk;
-  api.remote.version='github2-changed';
-  await click('checkout');
-  assert.equal(written,undefined);
-  assert.match($('result').textContent,/GitHub has changed/);
-  api.remote.version='github2';
-  await click('checkout');
-  assert.equal(written,api.clipboard);
-  await click('close');
+  assert.equal($('review').open,false,$('problem').textContent);
+  assert.deepEqual(api.saves,[{version:'',base:'reader1',source:{format:1,changes:[edited]}}]);
+  assert.deepEqual(api.posts,[]);
+  assert.equal(api.live.source.changes.length,0);
+  assert.ok($('save').disabled);
+  assert.ok(!$('publish').disabled);
+  assert.equal($('list').children.length,1);
+  const clean = new w.Event('beforeunload',{cancelable:true});
+  w.dispatchEvent(clean);
+  assert.equal(clean.defaultPrevented,false);
+  // Closing the tab and returning restores the draft, even when visiting another volume.
+  const resumed = await setup('?volume=1&passage=cal-v1-a',{draft:api.draft});
+  resumed.$('list').firstChild.click();
+  await settle();
+  assert.equal(resumed.$('english').value,proposed);
+  assert.match(resumed.$('source').textContent,/saved privately/);
+  assert.equal(resumed.$('publish').disabled,false);
+  await resumed.click('revert');
+  await resumed.click('save');
+  assert.equal(resumed.api.draft,null);
+  assert.equal(resumed.$('publish').disabled,true);
+  assert.match(resumed.$('notice').textContent,/cleared/);
+  resumed.finish();
+  set('english','Another local edit.');
   await click('publish');
   assert.equal($('review').open,false);
-  assert.match($('problem').textContent,/commit/);
-  api.remote = {version:'github3',source:complete};
+  await click('reset');
+  assert.equal($('english').value,proposed);
   await click('publish');
-  assert.equal($('review').open,true);
-  assert.equal($('comparison').children.length,2);
+  assert.equal($('review').open,true,$('problem').textContent);
+  assert.equal($('comparison').children.length,1);
+  assert.match($('confirm').textContent,/public/);
   assert.equal($('send').disabled,true);
   await click('send');
   assert.deepEqual(api.posts,[]);
   await click('agree');
-  api.remote.version='github4';
+  api.draft.version='draft2';
+  api.draft.source.changes.push(other);
   await click('send');
   assert.match($('result').textContent,/Version changed/);
   assert.equal(api.live.version,'reader1');
   await click('close');
   await click('publish');
+  assert.equal($('comparison').children.length,2);
   await click('agree');
   await click('send');
   assert.equal(api.live.version,'reader2');
   assert.equal($('review').open,false);
-  assert.deepEqual(api.posts,[{version:'reader1',github:'github3'},{version:'reader1',github:'github4'}]);
+  assert.deepEqual(api.posts,[{version:'draft1',base:'reader1'},{version:'draft2',base:'reader1'}]);
+  assert.equal($('publish').disabled,true);
+  assert.equal($('list').children.length,0);
+  assert.equal($('readings').children.length,2);
+  assert.match($('notice').textContent,/Published/);
   await click('revert');
   assert.equal($('english').value,english);
   await click('save');
-  assert.deepEqual(JSON.parse($('json').value).changes,[other]);
-  await click('close');
+  assert.deepEqual(api.draft.source.changes,[other]);
+  assert.ok(!$('publish').disabled);
+  await click('restore');
+  assert.equal($('english').value,proposed);
+  await click('save');
+  assert.equal(api.draft,null);
   set('code','cal-v1-pb0001');
   $('jumpId').requestSubmit();
   await settle();
@@ -205,24 +229,29 @@ async function test() {
   finish();
 }
 async function conflict() {
-  const {api,$,click,set,finish} = await setup('#cal-v2-a',{offline:true,live:edition('old',other)});
-  assert.match($('notice').textContent,/could not/);
+  const {api,$,click,set,finish} = await setup('#cal-v2-a',{disconnected:true,live:edition('old',other)});
+  assert.match($('state').textContent,/unavailable/);
   set('english',proposed);
   await click('save');
-  assert.ok($('checkout').hidden && $('github').hidden);
-  assert.deepEqual(JSON.parse($('json').value).changes,[other,edited]);
-  await click('close');
-  api.offline = false;
-  api.remote = edition('changed',other,{...edited,english:'The Word was.'});
+  assert.ok($('publish').disabled);
+  assert.deepEqual(api.draft.source.changes,[other,edited]);
+  api.disconnected = false;
+  await click('refresh');
+  assert.ok(!$('publish').disabled);
+  set('english','The Word existed.');
+  api.draft.version='draft2';
+  api.draft.source.changes[1].english='The Word was.';
   await click('save');
   assert.equal($('review').open,false);
   assert.equal($('conflict').hidden,false);
-  assert.equal($('english').value,proposed);
+  assert.equal($('english').value,'The Word existed.');
+  assert.equal($('publish').disabled,true);
   await click('keep');
   await click('save');
-  assert.deepEqual(JSON.parse($('json').value).changes,[other,edited]);
-  await click('close');
-  api.remote = edition('changedAgain',other);
+  assert.equal(api.draft.source.changes[1].english,'The Word existed.');
+  assert.equal($('conflict').hidden,true);
+  set('english',proposed);
+  api.draft=null;
   await click('refresh');
   assert.equal($('conflict').hidden,false);
   await click('take');
@@ -230,7 +259,103 @@ async function conflict() {
   assert.deepEqual(api.posts,[]);
   finish();
 }
-
+async function stale() {
+  const old = edition('old');
+  const draft = {version:'stale',source:edition('',edited).source,base:old.version,
+    baseSource:old.source,saved:'2026-12-18T10:00:00Z'};
+  const site = await setup('#cal-v2-a',{live:edition('current',other),draft});
+  assert.equal(site.$('publish').disabled,true);
+  assert.equal(site.$('english').value,proposed);
+  assert.ok(site.$('conflict').hidden);
+  assert.match(site.$('state').textContent,/reader changed/);
+  await site.click('save');
+  assert.deepEqual(site.api.draft.source.changes,[other,edited]);
+  assert.equal(site.$('publish').disabled,false);
+  site.finish();
+  const changed = {...edited,english:'This is another reading.'};
+  const competing = await setup('#cal-v2-a',{live:edition('new',changed,other),draft});
+  assert.equal(competing.$('conflict').hidden,false);
+  await competing.click('save');
+  assert.equal(competing.api.saves.length,0);
+  await competing.click('take');
+  await competing.click('refresh');
+  assert.equal(competing.$('english').value,changed.english);
+  await competing.click('save');
+  assert.equal(competing.api.draft,null);
+  assert.equal(competing.$('publish').disabled,true);
+  competing.finish();
+}
+async function failures() {
+  const {api,$,click,set,finish} = await setup('#cal-v2-a',{blockSave:true});
+  set('english',proposed);
+  await click('save');
+  assert.equal($('english').value,proposed);
+  assert.equal($('publish').disabled,true);
+  assert.match($('problem').textContent,/save failed/);
+  api.blockSave = false;
+  let resume;
+  api.saveWait = new Promise(resolve => {resume=resolve;});
+  await click('save');
+  assert.ok($('english').readOnly && $('save').disabled && $('publish').disabled);
+  resume();
+  await settle();
+  assert.equal($('english').readOnly,false);
+  assert.equal($('publish').disabled,false);
+  api.partial = true;
+  await click('publish');
+  await click('agree');
+  await click('send');
+  assert.equal($('confirm').hidden,true);
+  assert.match($('result').textContent,/Retry/);
+  await click('close');
+  assert.equal($('english').readOnly,true);
+  assert.equal($('save').disabled,true);
+  assert.equal($('publish').disabled,false);
+  assert.match($('state').textContent,/unfinished/);
+  api.partial = false;
+  await click('publish');
+  assert.match($('title').textContent,/Resume/);
+  await click('agree');
+  await click('send');
+  assert.equal($('review').open,false);
+  assert.deepEqual(api.live.source.changes,[edited]);
+  assert.equal($('english').readOnly,false);
+  finish();
+  // The swap succeeded but updating private history still needs a retry.
+  const retry = await setup('#cal-v2-a',{live:edition('new',edited),
+    draft:{version:'draft2',base:'old',baseSource:edition('old').source,
+      source:edition('new',edited).source,pending:true,saved:'2026-12-19T19:00:00Z'}});
+  await retry.click('publish');
+  assert.equal(retry.$('comparison').children.length,1);
+  await retry.click('agree');
+  await retry.click('send');
+  assert.deepEqual(retry.api.posts,[{base:'old',version:'draft2'}]);
+  assert.equal(retry.$('english').readOnly,false);
+  retry.finish();
+}
+async function history() {
+  const {api,$,click,finish} = await setup('?view=history');
+  assert.equal($('audit').open,true);
+  assert.equal($('events').children.length,1);
+  assert.equal($('events').querySelector('i,svg'),null);
+  assert.match($('events').textContent,/Published/);
+  await click('more');
+  assert.equal(api.history.at(-1),'/editor/audit?cursor=a%2F%3Fx%3D%26');
+  assert.equal($('events').children.length,2);
+  assert.equal($('more').hidden,true);
+  $('events').querySelector('button').click();
+  await settle();
+  assert.equal($('audit').open,false);
+  assert.equal($('identifier').textContent,'cal-v1-a');
+  api.auditOffline=true;
+  await click('history');
+  assert.match($('auditState').textContent,/connection/);
+  api.auditOffline=false;
+  await click('more');
+  assert.equal($('events').children.length,1);
+  await click('dismiss');
+  finish();
+}
 async function built(root) {
   const json = file => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
   const release = json('internal/catalog.json');
@@ -238,13 +363,12 @@ async function built(root) {
     const v = release.find(v=>url.startsWith(v.base));
     return json('v'+String(v.volume).padStart(2,'0')+'/site/'+url.slice(url.indexOf('data/')));
   };
-  const {$,set,click,finish} = await setup('?volume=2&passage=cal-v2-x0535-04',{catalog:release,part});
+  const {api,$,set,click,finish} = await setup('?volume=2&passage=cal-v2-x0535-04',{catalog:release,part});
   assert.equal($('leaf').value,'535');
   assert.match($('latin').value,/scientia media/);
   set('english',$('english').value.replace('Is there','Is there truly'));
   await click('save');
-  assert.equal(JSON.parse($('json').value).changes[0].passage,'cal-v2-x0535-04');
-  await click('close');
+  assert.equal(api.draft.source.changes[0].passage,'cal-v2-x0535-04');
   for (const v of release) {
     const page = v.pages.find(p => p.blocks.length);
     set('code',page.blocks[0]);
@@ -258,6 +382,9 @@ async function built(root) {
 (async()=>{
   await test();
   await conflict();
+  await stale();
+  await failures();
+  await history();
   if (process.argv[2]) await built(process.argv[2]);
-  console.log('Verified text navigation, correction validation, multi-volume JSON, checkout conflicts and publication confirmation.');
+  console.log('Verified text navigation, correction validation, private drafts, conflict recovery, publication confirmation, resume and private history.');
 })().catch(e => {console.error(e);process.exitCode=1;});

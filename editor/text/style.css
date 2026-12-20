@@ -75,7 +75,7 @@ figcaption button{min-height:34px;padding:5px 10px}
 #viewer[data-zoom="5"] img{width:500%}
 #viewer img{display:block;width:100%}
 #unavailable{padding:16px}
-#caption,#context,#hint,#draftInfo,#translator,#checkoutHint{font-size:14px;color:var(--muted);margin-top:8px}
+#caption,#context,#hint,#draftInfo,#translator{font-size:14px;color:var(--muted);margin-top:8px}
 #caption{text-align:center}
 article>.bar{margin-bottom:10px}
 #reader,#scanLink{font-weight:550;font-size:14px}
@@ -92,9 +92,9 @@ textarea[aria-invalid=true]{border-color:#ae462c}
 #conflict .actions{margin-top:12px}
 #drafts{margin-top:18px}
 #draftCount{color:var(--teal);font-size:14px;font-variant-numeric:tabular-nums}
-#list{display:flex;flex-wrap:wrap;gap:6px}
-#list:not(:empty){margin-top:12px;max-height:244px;overflow:auto;padding:5px}
-#list button[aria-current]{color:var(--navy);background:#f8ebce;border-color:#ca973e}
+#list,#readings{display:flex;flex-wrap:wrap;gap:6px}
+#list:not(:empty),#readings{margin-top:12px;max-height:244px;overflow:auto;padding:5px}
+#list button[aria-current],#readings button[aria-current]{color:var(--navy);background:#f8ebce;border-color:#ca973e}
 #list button[data-level=error]{color:#802614;border-color:#ae462c}
 dialog{width:min(780px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--edge);border-radius:10px;background:white;color:var(--ink);padding:clamp(16px,3vw,30px)}
 dialog::backdrop{background:#00214095}
@@ -109,8 +109,23 @@ del{background:#ffd6cc;color:#772411}
 ins{background:#cce9df;color:#104c3e}
 #confirm{margin-top:18px}
 #confirm input{display:inline;min-height:0;vertical-align:middle;width:18px;height:18px;accent-color:var(--teal)}
-#send,#file label{margin-top:15px}
-#json{font:14px/1.4 ui-monospace,monospace;margin-top:6px}
+#send{margin-top:15px}
+#published{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+#state{font-size:14px}
+#source[data-dirty=true]{color:#77510d}
+#audit>p{color:var(--muted);margin-block:12px;font-size:14px}
+#events{padding:0;list-style:none;margin-top:0}
+#events li{padding:12px 0;border-bottom:1px solid var(--line)}
+#events strong{font-size:16px;color:var(--navy)}
+#events time,#events small{font-size:13px;color:var(--muted)}
+#events p{font-size:14px;margin-top:4px}
+#events .cases{max-height:9em;overflow:auto;color:var(--teal)}
+#events .cases button{display:inline-block;padding:3px 6px;font-size:13px;margin:4px 6px 2px 0;min-height:30px}
+#events small{display:block}
+#more{margin:0 auto}
+#state,#auditState{overflow-wrap:anywhere}
+#list button,#readings button{overflow-wrap:anywhere}
+
 @media(max-width:1050px){
   .browse{grid-template-columns:140px minmax(220px,1fr) minmax(0,2fr)}
   #jumpId{grid-column:1/-1;display:flex;align-items:center;gap:12px}
@@ -138,7 +153,6 @@ ins{background:#cce9df;color:#104c3e}
   .intro button{width:100%}
   #viewer{max-height:60vh}
   #comparison{max-height:36vh}
-  #file .actions>*{width:100%}
   .tools .actions{gap:2px}
   .tools button{padding-inline:8px}
 }

@@ -6,24 +6,24 @@ const decisionsKey='calov/editor/decisions-v1.json';
 const jsonResponse=(x,status=200)=>protect(Response.json(x,{status}));
 const problem=(status,error)=>jsonResponse({error},status);
 
-function isEditor(request){
+function editorIdentity(request){
   // Only called after allowed() verified this same assertion for this issuer, app and host.
   const claims=JSON.parse(utf8.decode(decode(request.headers.get('Cf-Access-Jwt-Assertion').split('.')[1])));
-  return !!settings.REVIEW_EMAIL&&claims.email.toLowerCase()===settings.REVIEW_EMAIL.toLowerCase();
+  return !!settings.REVIEW_EMAIL&&claims.email.toLowerCase()===settings.REVIEW_EMAIL.toLowerCase()?claims.email.toLowerCase():null;
 }
 async function unpack(bucket,path){
   const r=await asset(path,false,bucket);
   if(!r.ok)throw Error('Missing release data');
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip')));
 }
-async function bodyJSON(request){
+async function bodyJSON(request,limit){
   if(!request.body)throw Error();
   const reader=request.body.getReader(),parts=[];
   let bytes=0;
   for(;;){
     const {done,value}=await reader.read();
     if(done)break;
-    if((bytes+=value.byteLength)>18000){await reader.cancel();throw Error()}
+    if((bytes+=value.byteLength)>limit){await reader.cancel();throw Error()}
     parts.push(value);
   }
   return JSON.parse(await new Blob(parts).text());
@@ -40,7 +40,7 @@ async function revise(bucket,key,etag,value){
   await bucket.put(oldKey,bytes,{onlyIf:{etagDoesNotMatch:'*'}});
   return await bucket.put(key,bytes,condition(etag));
 }
-async function decisions(bucket,input){
+async function decisions(bucket,input,actor){
   const {etag,value}=await prior(bucket,decisionsKey);
   const items=value?.items||{};
   if(!input)return jsonResponse({version:etag,items});
@@ -52,52 +52,14 @@ async function decisions(bucket,input){
   const evidence=await (await unpack(bucket,'@evidence')).json();
   if(!Object.hasOwn(evidence,id)||evidence[id]!==fingerprint)
     return problem(409,'Evidence changed. Reopen this case.');
-  items[id]={status,note,fingerprint,updated:new Date().toISOString()};
+  items[id]={status,note,fingerprint,updated:new Date().toISOString(),actor};
   const obj=await revise(bucket,decisionsKey,etag,{items});
   return obj?jsonResponse({version:obj.etag,items}):problem(409,'Another editor saved first. Reload and compare.');
-}
-async function github(){
-  const path='editions/calov-systema/corrections.json';
-  const headers={'User-Agent':'WLS-Calov-Edition','Cache-Control':'no-cache'};
-  const api='https://api.github.com/repos/wlslibrary/calov/contents/'+path+'?ref=main';
-  const response=await fetch(api,{redirect:'manual',headers:{...headers,Accept:'application/vnd.github+json'}}).catch(()=>null);
-  let bytes;
-  if(response?.ok){
-    const file=await response.json();
-    if(file.type!=='file'||file.encoding!=='base64'||!(file.size<=900000)||!/^[0-9a-f]{40}$/.test(file.sha))throw Error();
-    bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
-    if(bytes.length!==file.size)throw Error();
-  }else{
-    // Public API limits may be shared by Workers. Check the same fixed file on main,
-    // using a fresh cache key for each comparison, including the final publish check.
-    if(response&&![403,429].includes(response.status)&&response.status<500)throw Error('GitHub unavailable');
-    const raw='https://raw.githubusercontent.com/wlslibrary/calov/refs/heads/main/'+path;
-    const res=await fetch(raw+'?check='+crypto.randomUUID(),{redirect:'manual',headers});
-    if(!res.ok||Number(res.headers.get('Content-Length'))>900000)throw Error('GitHub unavailable');
-    bytes=new Uint8Array(await res.arrayBuffer());
-  }
-  if(bytes.length>900000)throw Error();
-  const text=utf8.decode(bytes);
-  return {version:await readingDigest(text),source:JSON.parse(text)};
 }
 async function live(bucket){
   const result=await prior(bucket,editionKey);
   if(!result.value)result.value=await (await unpack(bucket,'@edition')).json();
   return result;
-}
-async function publish(bucket,input){
-  const current=await live(bucket);
-  if(current.value.version!==input.version)return problem(409,'Reader changed. Review it again.');
-  const remote=await github();
-  if(remote.version!==input.github)return problem(409,'GitHub changed. Review the differences again.');
-  let next;
-  try{
-    next=await compileReadings(remote.source,volumes,async path=>(await unpack(bucket,path)).json(),current.value);
-  }catch(e){return problem(422,'Rebuild stopped. '+e.message)}
-  if(next.version===current.value.version)return jsonResponse(current.value);
-  next.github=remote.version;
-  const saved=await revise(bucket,editionKey,current.etag,next);
-  return saved?jsonResponse(next):problem(409,'Reader changed during the rebuild. Review it again.');
 }
 async function basic(bucket,path,match){
   const n=Number(match[1]||1),seq=Number(match[2]);
@@ -124,25 +86,40 @@ async function serve(request,bindings){
   try{if(!await allowed(request,settings))return empty(403)}catch{return empty(403)}
   try {
     const editor=path==='/editor'||path.startsWith('/editor/');
-    if(editor&&!isEditor(request))return empty(403);
+    const actor=editor?editorIdentity(request):null;
+    if(editor&&!actor)return empty(403);
+    if(path==='/editor/setup'||path==='/editor/setup/return'){
+      if(!['GET','POST'].includes(request.method))return empty(405);
+      return await connection(request,url,bindings,actor);
+    }
     if(request.method==='POST'){
-      if(!editor||!['/editor/decisions','/editor/publish'].includes(path))return empty(405);
+      if(!editor||!['/editor/decisions','/editor/draft','/editor/publish'].includes(path))return empty(405);
       if(request.headers.get('Origin')!==url.origin||request.headers.get('X-Calov-Editor')!=='1'||
          request.headers.get('Content-Type')!=='application/json'||url.search)return empty(403);
       let input;
-      try{input=await bodyJSON(request)}catch{return empty(400)}
+      try{input=await bodyJSON(request,path==='/editor/draft'?910000:18000)}catch{return empty(400)}
       if(!input||typeof input!=='object'||Array.isArray(input))return empty(400);
-      if(path==='/editor/decisions')return await decisions(bucket,input);
-      return await publish(bucket,input);
+      if(path==='/editor/decisions')return await decisions(bucket,input,actor);
+      if(path==='/editor/draft')return await drafts(bindings,actor,input);
+      return await publish(bindings,actor,input);
     }
     if(!['GET','HEAD'].includes(request.method))return empty(405);
     const head=request.method==='HEAD';
     if(path==='/editor/decisions')return await decisions(bucket,null);
-    if(path==='/editor/github')return jsonResponse(await github());
+    if(path==='/editor/draft')return await drafts(bindings,actor);
+    if(path==='/editor/audit')return await audit(bucket,url);
     if(path==='/edition.json')return jsonResponse((await live(bucket)).value);
     if(!path.endsWith('/')&&Object.hasOwn(directory,path+'/index.html'))
       return protect(new Response(null,{status:307,headers:{Location:path+'/'+url.search}}));
     if(path.endsWith('/'))path+='index.html';
+    if(editor&&Object.hasOwn(inlineEditor,path)){
+      const headers={'Content-Type':(path.endsWith('.js')?'application/javascript':path.endsWith('.css')?'text/css':'text/html')+'; charset=utf-8',
+        'Content-Encoding':'gzip','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow, noarchive',
+        'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin','X-Frame-Options':'DENY',
+        'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
+      const bytes=head?null:Uint8Array.from(atob(inlineEditor[path]),c=>c.charCodeAt(0));
+      return new Response(bytes,{headers,encodeBody:'manual'});
+    }
     if(!Object.hasOwn(directory,path))return empty(404);
     const fallback=/^\/(?:v(\d\d)\/)?read\/(\d{4})\.html$/.exec(path);
     if(!head&&fallback)return await basic(bucket,path,fallback);

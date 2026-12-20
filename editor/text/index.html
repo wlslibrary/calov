@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin">
   <meta name="robots" content="noindex,nofollow">
   <title>Text corrections · Calov · WLS Library</title>
   <link rel="stylesheet" href="./style.css">
@@ -22,36 +22,38 @@
     </div>
     <nav aria-label="Edition">
       <a href="/editor/">← Editorial review</a>
+      <button id="history" aria-haspopup="dialog">Private history</button>
       <a href="/" target="_blank" rel="noopener noreferrer">Reader ↗</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <div class="bar intro">
-    <div><div class="over">Review 3 · Volumes I–III</div><h1>Text corrections</h1></div>
+    <div><div class="over">Editorial workspace</div><h1>Text corrections</h1></div>
     <div class="actions">
-      <button id="save" class="primary" disabled>Save corrections.json…</button>
-      <button id="publish" disabled>Rebuild &amp; publish…</button>
+      <button id="save" class="primary" disabled>Save draft</button>
+      <button id="publish" aria-haspopup="dialog" disabled>Publish…</button>
     </div>
   </div>
   <details id="help">
     <summary>How to save and publish corrections</summary>
     <ol>
-      <li>Check the scan and edit either text. You can move between passages. Your draft stays in this tab until you close or reload it.</li>
-      <li>Choose <b>Save corrections.json</b> to copy or download the complete file for all volumes. Review the changes before committing. The repository is public. Include only corrected text. Keep private notes and secrets out of this file.</li>
-      <li>In GitHub, replace the entire file and commit to <b>main</b>. If you use a local checkout, commit and push to <b>main</b>. Compare any newer changes before replacing the file.</li>
-      <li>Return here and choose <b>Rebuild &amp; publish</b>. Compare the latest commit with the live reader. Confirm only when every change is ready for the private reader.</li>
+      <li>Check the scan and edit the Latin or English. Use <b>Preview changes</b> to compare this passage with the reader.</li>
+      <li>Choose <b>Save draft</b> to keep all your changes privately across volumes. You can close the editor and return later with the same account. Saving leaves the reader unchanged.</li>
+      <li>When the entire draft is ready, choose <b>Publish</b>. Review every difference and confirm. The original and corrected passages enter the public source record. Keep private comments in the editorial review area.</li>
+      <li>Reload the reader and check each published passage. Save any review decisions separately.</li>
     </ol>
-    <p>The base transcription and translation remain available for comparison. The file permits 300 corrections and 900,000 UTF-8 bytes. Publish in smaller batches if the changes span more than 15 reader data files.</p>
+    <p>To undo a correction, restore the base text or edit the passage again. Save the draft and publish the new reading. Ask the edition administrator for help with structural changes or long rewrites.</p>
   </details>
   <noscript>Enable JavaScript to load the editor.</noscript>
   <div id="notice" role="status">Loading the edition…</div>
   <div id="problem" role="alert" hidden></div>
   <button id="retry" hidden>Retry</button>
   <div id="work" hidden>
+    <p id="state" class="warning" hidden></p>
     <div class="bar sync">
-      <p id="source"></p>
-      <button id="refresh" class="plain">Check GitHub</button>
+      <p id="source" role="status"></p>
+      <button id="refresh" class="plain">Refresh</button>
     </div>
     <div class="browse">
       <label>Volume<select id="volume"></select></label>
@@ -96,10 +98,10 @@
         <p id="empty" hidden>This leaf has no editable text. Inspect the scan or choose another leaf.</p>
         <div id="fields" hidden>
           <div id="conflict" class="warning" hidden>
-            <b>Someone changed this passage on GitHub.</b>
-            <p>Compare both versions below. Choose which one to keep in your file.</p>
+            <b>Two readings need your attention.</b>
+            <p>Compare both versions below. Choose which one to keep in your draft.</p>
             <div id="theirs"></div>
-            <div class="actions"><button id="take">Use GitHub</button><button id="keep">Keep my version</button></div>
+            <div class="actions"><button id="take">Use newer text</button><button id="keep">Keep my version</button></div>
           </div>
           <div class="pair">
             <div>
@@ -116,7 +118,8 @@
           <div class="bar tools">
             <button id="preview">Preview changes</button>
             <div class="actions">
-              <button id="reset" class="plain">Reset edits</button>
+              <button id="reset" class="plain">Undo unsaved edits</button>
+              <button id="restore" class="plain" hidden>Use published text</button>
               <button id="revert" class="plain">Restore base text</button>
             </div>
           </div>
@@ -130,11 +133,15 @@
     </section>
     <section id="drafts" aria-labelledby="draftHeading">
       <div class="bar">
-        <h2 id="draftHeading">Working file</h2>
-        <span id="draftCount" role="status"></span>
+        <h2 id="draftHeading">Draft across all volumes</h2>
+        <span id="draftCount"></span>
       </div>
       <p id="draftInfo"></p>
       <div id="list"></div>
+      <details id="published" hidden>
+        <summary>Published corrections</summary>
+        <div id="readings"></div>
+      </details>
     </section>
   </div>
 </main>
@@ -145,28 +152,22 @@
   </div>
   <p id="summary"></p>
   <div id="comparison"></div>
-  <div id="file" hidden>
-    <p class="warning"><strong>GitHub is public.</strong> Check the complete file for all volumes. Never include secrets or private notes.</p>
-    <ol>
-      <li>Copy the file below, or download it as <b>corrections.json</b>.</li>
-      <li>Open GitHub, replace the entire file and commit to <b>main</b>. Check that nobody has changed the file since you copied it.</li>
-      <li>Return to this tab and choose <b>Rebuild &amp; publish</b>.</li>
-    </ol>
-    <div class="actions">
-      <button id="copy" class="primary">Copy JSON</button>
-      <button id="download">Download JSON</button>
-      <button id="checkout" hidden>Save to checkout…</button>
-      <a id="github" target="_blank" rel="noopener noreferrer" href="https://github.com/wlslibrary/calov/edit/main/editions/calov-systema/corrections.json">Edit on GitHub ↗</a>
-    </div>
-    <p id="checkoutHint" hidden>For a local checkout, select the existing editions/calov-systema/corrections.json. Then commit and push the saved file to main.</p>
-    <label for="json">Complete corrections.json</label>
-    <textarea id="json" rows="6" readonly spellcheck="false"></textarea>
-  </div>
   <div id="confirm" hidden>
-    <label><input type="checkbox" id="agree"> I reviewed every change and want to publish this GitHub version to the private reader.</label>
-    <button id="send" class="primary" disabled>Publish to private reader</button>
+    <p class="warning"><strong>Publishing makes the original and corrected passages public.</strong> The reader stays private. Keep personal notes and names of reviewers out of the text.</p>
+    <label><input type="checkbox" id="agree"> I reviewed all changes and approve them for publication.</label>
+    <button id="send" class="primary" disabled>Publish corrections</button>
   </div>
   <p id="result" role="status"></p>
+</dialog>
+<dialog id="audit" aria-labelledby="auditHeading">
+  <div class="bar">
+    <h2 id="auditHeading">Private history</h2>
+    <button id="dismiss" aria-label="Close history">Close</button>
+  </div>
+  <p>Latest activity first. Times are shown in your local time zone.</p>
+  <ol id="events"></ol>
+  <p id="auditState" role="status"></p>
+  <button id="more" hidden>Show older activity</button>
 </dialog>
 </body>
 </html>

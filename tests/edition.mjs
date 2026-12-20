@@ -28,30 +28,22 @@ const stage=await fixture('stage'),final=await fixture('edition');
   const key={...await crypto.subtle.exportKey('jwk',pair.publicKey),kid:'fixture'};
   const enc=data=>Buffer.from(JSON.stringify(data)).toString('base64url');
   async function sign(address){
-    const value=enc({kid:'fixture',alg:'RS256'})+'.'+enc({email:address,iss,aud:[aud],type:'app',exp:Date.now()/1000+100});
+    const value=enc({kid:'fixture',alg:'RS256'})+'.'+enc({email:address,iss,aud:[aud],type:'app',exp:Date.now()/1000+600});
     return value+'.'+Buffer.from(await crypto.subtle.sign(alg,pair.privateKey,new TextEncoder().encode(value))).toString('base64url');
   }
   const token=await sign(email),other=await sign('other@example.org');
-let contents=read('editions/calov-systema/corrections.json'),remoteOK=true;
-const fileId=()=>sha(contents);
-let apiStatus=200,rawRequests=new Set();
-global.fetch=async (url,opts)=>{
+let outbound=0;
+global.fetch=async url=>{
  if(url===iss+'/cdn-cgi/access/certs')return Response.json({keys:[key]});
- assert.equal(opts.redirect,'manual');
- if(url.startsWith('https://raw.githubusercontent.com/')){
-   assert.equal(url.split('?')[0],'https://raw.githubusercontent.com/wlslibrary/calov/refs/heads/main/editions/calov-systema/corrections.json');
-   assert(!rawRequests.has(url));
-   rawRequests.add(url);
-   return remoteOK?new Response(contents):new Response('',{status:503});
- }
- assert.equal(url,'https://api.github.com/repos/wlslibrary/calov/contents/editions/calov-systema/corrections.json?ref=main');
- if(!remoteOK)return new Response('',{status:403});
- if(apiStatus!==200)return new Response('',{status:apiStatus});
- return Response.json({type:'file',encoding:'base64',sha:fileId().slice(0,40),size:Buffer.byteLength(contents),
-   content:Buffer.from(contents).toString('base64')});
+ outbound++;
+ throw Error('Unexpected outbound request while publishing is disconnected');
 };
 const storage=new Map(),origin='https://example.org';
 const env={SCANS:{
+ async head(k){
+   const b=storage.get(k);
+   return b?{size:b.length,etag:sha(b)}:null;
+ },
  async get(k,{range}={}){
    const b=storage.get(k);if(!b)return null;
    return {size:b.length,etag:sha(b),json:async()=>JSON.parse(b),
@@ -62,9 +54,15 @@ const env={SCANS:{
      assert.equal(k,'calov/site/sha256/'+sha(b));
      assert.equal(Buffer.from(opts.sha256).toString('hex'),sha(b));
    }else{
-     assert.match(k,/^calov\/(?:editor\/(?:decisions-v1\.json|history\/[a-f0-9]+\.json)|reading\/active\/[a-f0-9]+)$/);
+     assert.match(k,/^calov\/(?:editor\/[\w.\/-]+|reading\/active\/[a-f0-9]+)$/);
      const old=storage.get(k),etag=old&&sha(old);
-     if(opts.onlyIf.etagMatches!==undefined?opts.onlyIf.etagMatches!==etag:!!old)return null;
+     const {etagMatches,etagDoesNotMatch}=opts.onlyIf;
+     if(etagMatches!==undefined){
+       if(etagMatches!==etag)return null;
+     }else{
+       assert.equal(etagDoesNotMatch,'*');
+       if(old)return null;
+     }
    }
    storage.set(k,Buffer.from(b));return {size:b.length,etag:sha(b)};
  }
@@ -86,11 +84,14 @@ for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.txt')).sort()){
 for(const p of ['/stage','/_import','/stage/001','/editor/history','/editor/evidence.json','/data/obsolete/report.json','/anything'])
  assert.equal((await request(p)).status,404,p);
 for(const p of ['/', '/v02/','/v03/','/edition.json'])assert.equal((await request(p,undefined,'')).status,403);
-for(const p of ['/editor','/editor/','/editor/text/','/editor/catalog.json','/editor/decisions','/editor/publish','/editor/github','/editor/queue.json']){
+for(const p of ['/editor','/editor/','/editor/text/','/editor/catalog.json','/editor/decisions','/editor/publish','/editor/draft','/editor/audit','/editor/queue.json','/editor/setup','/editor/setup/return']){
  for(const user of [other,''])assert.equal((await request(p,undefined,user)).status,403,p);
 }
 assert.equal((await request('/',undefined,other)).status,200);
-assert.equal((await request('/editor/decisions',{},token,final,'https://example.com')).status,403);
+for(const p of ['/editor/draft','/editor/publish','/editor/decisions']){
+ for(const user of [other,''])assert.equal((await request(p,{},user)).status,403,p);
+ assert.equal((await request(p,{},token,final,'https://example.com')).status,403,p);
+}
 for(const p of ['','text/'])for(const file of ['index.html','app.js','style.css']){
  const r=await request('/editor/'+p+file);
  assert.equal(r.status,200);
@@ -120,34 +121,165 @@ for(const v of receipt.volumes){
 }
 const before=await get('/edition.json');
 assert.equal(before.compiled.length,before.source.changes.length);
-assert.equal((await get('/editor/github')).version,fileId());
-for(apiStatus of [403,429,503])assert.equal((await get('/editor/github')).version,fileId());
-for(apiStatus of [301,404])assert.equal((await request('/editor/github')).status,503);
-assert.equal(rawRequests.size,3);
-apiStatus=200;
+const draftPath='/editor/draft',publishPath='/editor/publish';
+const initial=await get(draftPath);
+assert.equal(initial.version,'');
+assert.equal(initial.base,before.version);
+assert.deepEqual(initial.source,before.source);
+assert.equal(initial.pending,false);
+assert.equal(initial.ready,false);
 const v=catalog[0],pkt=JSON.parse(await inflate(v.base+'part-2.json'));
 const b=pkt.items.find(x=>x.id==='cal-v1-x0071-05'),t=pkt.translations.find(x=>x.ids[0]===b.id);
 const change={volume:1,leaf:71,passage:b.id,baseLatin:b.text,baseEnglish:t.text,latin:b.text,english:t.text+' Example.'};
-const set=delta=>{contents=JSON.stringify({format:1,changes:[{...change,...delta}]})};
-const publish=version=>request('/editor/publish',{version,github:fileId()});
-set({baseLatin:'stale'});
-assert.equal((await publish(before.version)).status,422);
-set({});
-assert.equal((await request('/editor/publish',{version:before.version,github:'old'})).status,409);
-remoteOK=false;
-assert.equal((await publish(before.version)).status,503);
-remoteOK=true;
+const source={format:1,changes:[...before.source.changes.filter(c=>c.passage!==b.id),change]};
+const payload={version:initial.version,base:initial.base,source};
+assert.equal((await request(draftPath,{...payload,base:'0'.repeat(64)})).status,409);
+const stale={...payload,source:{format:1,changes:[{...change,baseLatin:'stale'}]}};
+assert.equal((await request(draftPath,stale)).status,422);
+assert.equal((await get(draftPath)).version,'');
+// Two open tabs may both start from the same draft. Only one may save.
+const race=await Promise.all([request(draftPath,payload),request(draftPath,payload)]);
+assert.deepEqual(race.map(r=>r.status).sort(),[200,409]);
+const saved=await race.find(r=>r.ok).json();
+assert.ok(saved.version);
+assert.equal(saved.base,before.version);
+assert.ok(Number.isFinite(Date.parse(saved.saved)));
+assert.deepEqual(saved.source,source);
+assert.deepEqual(await get(draftPath),saved);
+assert.equal((await request(draftPath,payload)).status,409);
+const publish={version:saved.version,base:saved.base};
+assert.equal((await request(publishPath,publish,other)).status,403);
+assert.equal((await request(publishPath,publish)).status,503);
+assert.deepEqual(await get(draftPath),saved);
+const history=await get('/editor/audit');
+const saves=history.items.filter(item=>item.action==='Saved draft');
+assert.equal(saves.length,1);
+assert.equal(saves[0].actor,email);
+assert.ok(Number.isFinite(Date.parse(saves[0].time)));
+assert.deepEqual(saves[0].passages,[change.passage]);
+assert(!history.items.some(item=>item.action==='Published'));
+assert(!JSON.stringify(history).includes(decision.note));
+const reader=await request('/edition.json',undefined,other);
+assert.equal(reader.status,200);
+assert.deepEqual(await reader.json(),before);
+assert.equal(outbound,0);
+console.log('Draft persistence, stale text, racing edits, private audit and disconnected publication passed.');
+
+// Exercise the real manifest, credential encryption, installation checks,
+// two-phase publication and recovery. Every upstream request is simulated.
+const {generateKeyPairSync,randomBytes}=await import('node:crypto');
+env.CALOV_APP_WRAP=randomBytes(32).toString('hex');
+const {privateKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+const pem=privateKey.export({type:'pkcs1',format:'pem'});
+const owner={login:'wlslibrary',id:119974987},permissions={contents:'write',metadata:'read'};
+const registration={owner,permissions,id:81,client_id:'Iv1.test',pem,slug:'fixture',events:[]};
+const repo='/repos/wlslibrary/calov',file='editions/calov-systema/corrections.json';
+const fileURL=repo+'/contents/'+file;
+let upstream=before.source,writes=0,lost=true;
+const blob=()=>sha(JSON.stringify(upstream)).slice(0,40);
+const oldFetch=global.fetch;
+global.fetch=async (url,opts)=>{
+  if(!url.startsWith('https://api.github.com/'))return oldFetch(url,opts);
+  const path=url.slice('https://api.github.com'.length);
+  if(path.startsWith('/app-manifests/'))return Response.json(registration);
+  if(path===repo+'/installation')return Response.json({app_id:81,id:39,account:owner,permissions,repository_selection:'selected'});
+  if(path==='/app/installations/39/access_tokens')return Response.json({
+    token:'example',permissions,expires_at:new Date(Date.now()+3600000).toISOString(),
+    repositories:[{id:1502236079,full_name:'wlslibrary/calov'}],repository_selection:'selected'});
+  if(path===fileURL+'?ref=main'){
+    const bytes=Buffer.from(JSON.stringify(upstream));
+    return Response.json({sha:blob(),path:file,type:'file',content:bytes.toString('base64'),encoding:'base64',size:bytes.length});
+  }
+  assert.equal(path,fileURL);
+  assert.equal(opts.method,'PUT');
+  const body=JSON.parse(opts.body);
+  assert.equal(body.sha,blob());
+  const next=JSON.parse(Buffer.from(body.content,'base64'));
+  assert.deepEqual(next,writes?before.source:source);
+  assert.ok(!JSON.stringify(body).includes(email));
+  upstream=next;writes++;
+  if(lost){lost=false;throw Error('Response lost after commit')}
+  return Response.json({content:{sha:blob(),path:file},commit:{sha:'7'.repeat(40)}});
+};
+const setup='/editor/setup';
+const form=(site=origin)=>final.fetch(new Request(origin+setup,{method:'POST',headers:{Origin:site,
+  'Cf-Access-Jwt-Assertion':token,'Content-Type':'application/x-www-form-urlencoded'}}),env);
+assert.equal((await form('https://other.example')).status,403);
+const html=await (await form()).text(),state=html.match(/apps\/new\?state=([\w-]+)/)[1];
+const manifest=JSON.parse(html.match(/name="manifest" value='([^']+)'/)[1]);
+assert.equal(manifest.public,false);
+assert.deepEqual(manifest.default_permissions,{contents:'write'});
+const callback=setup+'/return?code='+'9'.repeat(40)+'&state=';
+assert.equal((await request(callback+'wrong')).status,403);
+assert.equal((await request(callback+state)).status,303);
+assert(!storage.get('calov/editor/connection-v1.json').toString().includes('PRIVATE KEY'));
+assert.equal((await form()).status,303);
+assert.equal((await get(draftPath)).ready,true);
+assert.equal((await request(publishPath,{...publish,source})).status,409);
+upstream={format:1,changes:[{...change,english:'Different.'}]};
+assert.equal((await request(publishPath,publish)).status,409);
+assert.equal(writes,0);
+upstream=before.source;
+assert.equal((await request(publishPath,publish)).status,503);
+assert.equal(writes,1);
 assert.equal((await get('/edition.json')).version,before.version);
-apiStatus=403;
-const result=await publish(before.version);
-apiStatus=200;
-assert.equal(result.status,200);
-const live=await get('/edition.json');
-assert.equal(live.compiled[0].translation.text,change.english);
-assert(!JSON.stringify(live).includes(decision.note));
-assert.equal((await publish(before.version)).status,409);
-assert.ok((await (await request('/read/0071.html')).text()).includes('Example.'));
-contents=JSON.stringify(before.source);
-assert.equal((await publish(live.version)).status,200);
+assert.equal((await get(draftPath)).pending,true);
+assert.equal((await request(draftPath,{...payload,version:saved.version})).status,409);
+// Also lose the final journal acknowledgment after the reader changes.
+// A retry should finish the journal without a duplicate publish or commit.
+const writeStored=env.SCANS.put;
+let interrupt=true;
+env.SCANS.put=async(k,b,opts)=>{
+ if(k.endsWith('/journal-v1.json')&&interrupt&&JSON.parse(b).items[0].action==='Published'){
+   interrupt=false;
+   throw Error('Simulated interruption after reader activation');
+ }
+ return writeStored(k,b,opts);
+};
+assert.equal((await request(publishPath,publish)).status,503);
+assert.deepEqual((await get('/edition.json')).source,source);
+assert.equal((await get(draftPath)).pending,true);
+const done=await request(publishPath,publish);
+assert.equal(done.status,200);
+const published=await get('/edition.json');
+assert.deepEqual(published.source,source);
+if(!before.source.changes.length){
+ const page=await request('/read/0071.html');
+ assert.equal(page.status,200);
+ assert.ok((await page.text()).includes(' Example.'));
+}
+assert.equal(published.compiled.find(x=>x.block.id===change.passage).translation.text,change.english);
+assert.equal((await request(publishPath,publish)).status,409);
+assert.equal(writes,1);
+assert.equal((await get(draftPath)).version,'');
+assert(!JSON.stringify(published).includes(email));
+const undo=await (await request(draftPath,{version:'',base:published.version,source:before.source})).json();
+assert.equal((await request(publishPath,{version:undo.version,base:undo.base})).status,200);
 assert.equal((await get('/edition.json')).version,before.version);
-console.log('GitHub source check, stale and failed rebuilds, publish and rollback passed.');
+assert.equal(writes,2);
+const entries=(await get('/editor/audit')).items;
+assert.equal(entries.filter(e=>e.action==='Published').length,2);
+assert.equal(entries[0].commit,'7'.repeat(40));
+assert.equal(entries[0].actor,email);
+assert.equal(entries[0].action,'Published');
+assert.deepEqual(entries[0].passages,[change.passage]);
+assert(!JSON.stringify(entries).includes('PRIVATE KEY'));
+console.log('Private registration, connection, publication, lost-response retry and rollback passed.');
+
+assert.equal((await request('/editor/audit?cursor=invalid')).status,400);
+// Force an audit page rollover without issuing any further publications.
+let editVersion='';
+for(let k=0;k<24;k++){
+ const save=await request(draftPath,{version:editVersion,base:before.version,source:k%2?before.source:source});
+ assert.equal(save.status,200);
+ editVersion=(await save.json()).version;
+}
+const recent=await get('/editor/audit');
+assert.match(recent.cursor,/^[a-f0-9]{64}$/);
+assert.equal(recent.items[0].action,'Cleared draft');
+const page=await get('/editor/audit?cursor='+recent.cursor);
+assert.equal(page.items.length,30);
+assert.equal(page.items.filter(x=>x.action==='Published').length,2);
+assert.equal(page.cursor,'');
+assert.equal(writes,2);
+console.log('Private history pagination and draft clearance passed.');

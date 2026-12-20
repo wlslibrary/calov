@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from dashboard import HERE, require, assets
+from editor_bundle import bundle
 import series
 
 ROOT=HERE.parent
@@ -82,6 +83,7 @@ box.oninput=()=>""").replace("out.textContent='Ready '+box.value","payload='';ou
     src=src.replace('  if(head)return',"""  if(path.startsWith('/editor/')){
     headers['Content-Security-Policy']="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
     headers['X-Frame-Options']='DENY';
+    headers['Referrer-Policy']='strict-origin';
   }
   if(head)return""")
     for k,v in [('/* DIRECTORY */{}',directory),('/* PACKETS */[]',checks),('/* CHUNK */0',CHUNK)]:
@@ -91,9 +93,8 @@ box.oninput=()=>""").replace("out.textContent='Ready '+box.value","payload='';ou
     require(guard.count('globalThis.CalovCorrections =')==1,'Review corrections module')
     src+='\nlet CalovCorrections;\n'+guard.replace('globalThis.CalovCorrections =','CalovCorrections =')
     src+='\n'+(HERE/'readings.js').read_text(encoding='utf8').split("if(typeof module")[0]
-    api=(HERE/'editor.mjs').read_text(encoding='utf8')
     release_id=hashlib.sha256(series.encode(volumes).encode()).hexdigest()
-    src+=api.replace('/* VOLUMES */[]',series.encode(volumes)).replace("/* BUILD */''",series.encode(release_id))
+    src+=bundle(volumes,release_id)
     final='// BEGIN CALOV EDITION\nconst calovReading=(()=>{\n'+src+'''
 return serve;
 })();

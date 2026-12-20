@@ -21,11 +21,13 @@
   const at = (v, id) => (v.volume === 1 ? '/' : '/v' + String(v.volume).padStart(2, '0') + '/') + '#' + id;
   const count = (n, term) => n + ' ' + term + (n === 1 ? '' : 's');
   const size = text => new TextEncoder().encode(text).length;
-  const shorten = s => s.slice(0, 10);
-  let live, basis, current, chunk, remoteOK = false, busy = false, loading = false;
-  let file, expected, publishPair;
-
-  // Keep proposals in this tab. A published or fetched source is never mutated.
+  const when = value => {
+    const d = new Date(value);
+    return Number.isFinite(d.getTime()) ? d.toLocaleString(undefined, {dateStyle:'medium',timeStyle:'short'}) : '';
+  };
+  let live, basis, current, chunk, publishPair, busy = false, loading = false;
+  // Unsaved work stays in memory. Store a separate prior value for every edit
+  // so refreshing a revision can't silently replace it.
   const changed = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter(id => !equal(a.get(id), b.get(id)));
   const conflict = id => edits.has(id) && !equal(edits.get(id).prior, basis.rows.get(id));
   function proposed() {
@@ -38,14 +40,14 @@
   }
   function sourceRows(source) {
     if (source?.format !== 1 || !Array.isArray(source.changes) || Object.keys(source).length !== 2)
-      throw Error('Unrecognized corrections file. Check its format before editing.');
+      throw Error('Could not read the saved corrections. Contact the edition administrator.');
     const rows = new Map();
     for (const c of source.changes) {
       const where = locations.get(c?.passage);
       if (!where || where.v.volume !== c.volume || where.page.seq !== c.leaf ||
           !where.page.blocks.includes(c.passage) || rows.has(c.passage) ||
           Object.keys(c).length !== keys.length || keys.slice(3).some(k => typeof c[k] !== 'string'))
-        throw Error('A correction has missing, duplicate or unexpected data. Check the source file.');
+        throw Error('A correction has missing, duplicate or unexpected data. Check the edition with an administrator.');
       rows.set(c.passage, c);
     }
     return rows;
@@ -74,47 +76,76 @@
       clearTimeout(timeout);
     }
   }
-  async function snapshot(path, payload) {
-    const {version, source} = await request(path, payload);
-    if (typeof version !== 'string' || !version) throw Error('Missing source version. Reload before continuing.');
+  async function reader(payload) {
+    const {version, source} = await request(payload ? '/editor/publish' : '/edition.json', payload);
+    if (typeof version !== 'string' || !version) throw Error('Missing reader version. Refresh before continuing.');
     return {version, rows: sourceRows(source)};
+  }
+  async function draft(payload) {
+    const {version, base, source, baseSource, saved, ready, pending} = await request('/editor/draft', payload);
+    if (typeof version !== 'string' || typeof base !== 'string' || !base ||
+        typeof ready !== 'boolean' || typeof pending !== 'boolean')
+      throw Error('Unable to verify the draft. Please refresh before continuing.');
+    return {version, base, rows:sourceRows(source), before:baseSource ? sourceRows(baseSource) : null,
+      saved, ready, pending};
   }
   function updateControls() {
     const waiting = loading || busy || !current;
-    for (const id of ['save', 'publish', 'refresh']) $(id).disabled = waiting;
-    $('preview').disabled = waiting;
-    $('volume').disabled = loading;
-    $('pick').disabled = loading || !current?.page.blocks.length;
-    $('prev').disabled = loading || !current || current.page.seq <= 1;
-    $('next').disabled = loading || !current || current.page.seq >= current.v.pages.length;
+    const locked = waiting || basis?.pending;
+    $('save').disabled = locked || (!edits.size && !basis?.stale);
+    $('publish').disabled = waiting || !!edits.size || !basis?.ready || !basis.version ||
+      basis.stale || (!basis.pending && same(live.rows,basis.rows));
+    $('refresh').disabled = $('preview').disabled = waiting;
+    $('volume').disabled = loading || busy;
+    $('pick').disabled = waiting || !current.page.blocks.length;
+    $('prev').disabled = waiting || current.page.seq <= 1;
+    $('next').disabled = waiting || current.page.seq >= current.v.pages.length;
+    $('latin').readOnly = $('english').readOnly = !!locked;
+    $('reset').disabled = $('take').disabled = waiting || !edits.has(current.id);
+    $('keep').disabled = locked || !conflict(current.id);
+    const published = live?.rows.get(current?.id);
+    $('restore').hidden = !published;
+    $('restore').disabled = locked || !published ||
+      ($('latin').value === published.latin && $('english').value === published.english);
+    $('revert').disabled = locked || !current.block ||
+      ($('latin').value === current.block.text && $('english').value === current.translation.text);
   }
   function setBusy(value) {
     busy = value;
     updateControls();
   }
   function status() {
-    const draft = proposed();
-    const delta = changed(live.rows, basis.rows).length;
-    const origin = basis === live ? 'Live reader' : 'GitHub main';
-    $('source').textContent = origin + ' · ' + shorten(basis.version) +
-      (remoteOK ? (delta ? ' · ' + count(delta, 'passage') + (delta === 1 ? ' differs' : ' differ') + ' from the reader' : ' · Matches live reader')
-                : ' · GitHub comparison pending');
-    $('draftCount').textContent = count(edits.size, 'local edit') + ' · ' + count(draft.size, 'correction') + ' in file';
-    $('draftInfo').textContent = edits.size
-      ? 'Your edits stay in this tab. Save the complete file before leaving the editor.'
-      : 'Choose any corrected passage to inspect or restore its base text.';
-    const list = $('list');
-    list.replaceChildren();
-    for (const id of new Set([...edits.keys(), ...draft.keys()])) {
-      const edit = edits.get(id);
-      const issue = conflict(id) ? 'Conflict' : edit?.error ? 'Check text' : '';
-      const label = issue || (edit ? edit.value ? 'Edited' : 'Restored' : '');
-      const btn = node('button', id + (label ? ' · ' + label : ''));
-      if (issue) btn.dataset.level = 'error';
-      if (id === current?.id) btn.setAttribute('aria-current', 'true');
-      btn.onclick = () => jump(id);
-      list.append(btn);
+    const pending = new Set(changed(basis.pending && basis.before ? basis.before : live.rows,basis.rows));
+    const dirty = edits.size || basis.stale;
+    const origin = basis.saved ? 'Draft saved privately · ' + when(basis.saved) : 'No saved draft';
+    $('source').textContent = (edits.size ? count(edits.size, 'unsaved passage') + ' · ' : '') + origin;
+    $('source').dataset.dirty = String(!!dirty);
+    message('state', basis.pending ?
+      'Publication is unfinished. Choose Publish to review and resume this saved draft. Editing will reopen when it is complete.' :
+      basis.stale ? 'The reader changed since this draft was saved. Compare the draft with the reader, resolve any conflicts and save again.' :
+      !basis.ready ? 'You can save a private draft. Publishing is unavailable until an administrator connects the edition. Refresh to check again.' : '');
+    const ids = new Set([...edits.keys(), ...pending]);
+    $('draftCount').textContent = count(ids.size, 'passage');
+    $('draftInfo').textContent = basis.pending ?
+      'Review this draft and resume publication to finish updating the reader.' : dirty ?
+      'Save your draft before leaving. Choose a passage below to review its wording.' :
+      ids.size ? 'Your draft is private. Publishing will apply every change listed here.' :
+      'Your text matches the live reader. New edits will appear here.';
+    for (const [target, passages] of [['list',ids], ['readings',live.rows.keys()]]) {
+      const list = $(target);
+      list.replaceChildren();
+      for (const id of passages) {
+        const edit = target === 'list' && edits.get(id);
+        const issue = edit && (conflict(id) ? 'Conflict' : edit.error ? 'Check text' : '');
+        const label = target === 'list' ? issue || (edit ? 'Unsaved' : 'Saved') : '';
+        const btn = node('button', id + (label ? ' · ' + label : ''));
+        if (issue) btn.dataset.level = 'error';
+        if (id === current?.id) btn.setAttribute('aria-current', 'true');
+        btn.onclick = () => jump(id);
+        list.append(btn);
+      }
     }
+    $('published').hidden = !live.rows.size;
     updateControls();
   }
 
@@ -170,11 +201,12 @@
       for (const field of ['latin', 'english']) $(field).setAttribute('aria-invalid', String(!!edit?.error));
       $('conflict').hidden = !isConflict;
       $('theirs').replaceChildren();
-      if (isConflict) compare($('theirs'), basis.rows.get(id), edit.value, 'GitHub', 'Your draft');
-      $('reset').disabled = !edit;
-      $('revert').disabled = $('latin').value === block.text && $('english').value === translation.text;
+      const newer = basis.stale ? 'Live reader' : 'Saved draft';
+      $('take').textContent = 'Use ' + newer.toLowerCase();
+      if (isConflict) compare($('theirs'), basis.rows.get(id), edit.value, newer, 'Your version');
       $('hint').textContent = edit ? 'Changes are in this tab. Compare both languages before saving.'
-        : basis.rows.has(id) ? 'This passage has a correction. Restore base text to remove it from the file.'
+        : !equal(live.rows.get(id),basis.rows.get(id)) ? 'This passage is in your saved draft. Preview the difference before publishing.'
+        : basis.rows.has(id) ? 'This reading is published. Restore the base text to propose undoing the correction.'
         : 'Make small wording changes. Preserve line breaks, printed numbers and linked references.';
     }
     status();
@@ -195,6 +227,7 @@
     const value = latin === baseLatin && english === baseEnglish ? null :
       {volume:v.volume, leaf:block.seq, passage:id, baseLatin, baseEnglish, latin, english};
     const prior = edits.has(id) ? edits.get(id).prior : basis.rows.get(id);
+    message('notice', '');
     let error = '';
     if (value) {
       try { window.CalovCorrections.apply(block, translation, value); }
@@ -207,6 +240,12 @@
   $('latin').oninput = $('english').oninput = editPassage;
   $('reset').onclick = $('take').onclick = () => { edits.delete(current.id); fill(); };
   $('keep').onclick = () => { edits.get(current.id).prior = basis.rows.get(current.id); reflect(); };
+  $('restore').onclick = () => {
+    const published = live.rows.get(current.id);
+    $('latin').value = published.latin;
+    $('english').value = published.english;
+    editPassage();
+  };
   $('revert').onclick = () => {
     $('latin').value = current.block.text;
     $('english').value = current.translation.text;
@@ -269,7 +308,7 @@
     fill();
   }
   async function visit(v, page, id) {
-    if (loading) return;
+    if (loading || busy) return;
     if (!page || !v) return message('problem', 'Choose a leaf within the selected volume.');
     loading = true;
     updateControls();
@@ -327,7 +366,7 @@
   function openDialog(title, summary, mode) {
     $('title').textContent = title;
     $('summary').textContent = summary;
-    $('file').hidden = mode !== 'save';
+    if (mode !== 'publish') publishPair = null;
     $('confirm').hidden = mode !== 'publish';
     $('agree').checked = false;
     $('send').disabled = true;
@@ -338,56 +377,87 @@
   $('close').onclick = () => $('review').close();
   $('review').oncancel = e => { if ($('close').disabled) e.preventDefault(); };
   $('preview').onclick = () => {
-    const editsHere = reviewChanges(live.rows, proposed(), 'Live reader', 'Working file', current.id);
+    const editsHere = reviewChanges(live.rows, proposed(), 'Live reader', 'Your draft', current.id);
     openDialog('Preview · ' + current.id, editsHere ? 'Compare the complete readings for this passage.'
-      : 'The working text matches the live reader for this passage.');
+      : 'The text matches the live reader for this passage.');
   };
 
-  // Keep unrelated changes made on main. Never resolve a competing change
-  // to the same passage by time or by the order in which requests finished.
-  function reconcile(next) {
-    const old = basis.rows.get(current?.id);
-    basis = next;
-    for (const [id, item] of edits) {
-      if (equal(item.value, basis.rows.get(id))) edits.delete(id);
+  // For a stale saved draft, replay just its edits onto the new edition.
+  // Overlapping changes require a choice. Freshness is checked again by
+  // the server on save and on publication.
+  function adopt(next, record) {
+    if (!record.version && (record.base !== next.version || !same(next.rows,record.rows)))
+      throw Error('The reader changed while loading. Refresh to compare versions.');
+    const stale = record.base !== next.version && !record.pending;
+    if (stale && (!basis?.stale || record.version !== basis.version || next.version !== live.version)) {
+      const before = record.before || next.rows;
+      for (const id of changed(before, record.rows)) {
+        if (edits.has(id) || equal(next.rows.get(id), record.rows.get(id))) continue;
+        // A missing base snapshot is ambiguous, so require a manual comparison.
+        const prior = record.before ? before.get(id) : {};
+        edits.set(id, {prior, value:record.rows.get(id), error:''});
+      }
     }
-    if (!current) return;
-    if (!edits.has(current.id) && !equal(old, next.rows.get(current.id))) fill();
-    else reflect();
+    live = next;
+    basis = {...record, stale, rows: stale ? live.rows : record.rows};
+    for (const [id,item] of edits) if (equal(item.value,basis.rows.get(id))) edits.delete(id);
+    if (current) fill();
+  }
+  async function refresh() {
+    const [next, record] = await Promise.all([reader(), draft()]);
+    adopt(next, record);
+  }
+  function validate() {
+    for (const [id,entry] of edits) {
+      if (conflict(id) || entry.error)
+        throw Error('Review ' + id + ' in the draft list before saving. ' +
+          (conflict(id) ? 'Choose which reading to keep.' : entry.error));
+    }
+    const rows = proposed();
+    // Restoring a deleted correction can change Map insertion order. Reuse
+    // published rows (and order) so undoing all edits clears the draft.
+    const order = new Set([...live.rows.keys(),...rows.keys()]);
+    const changes = [...order].filter(id => rows.has(id)).map(id =>
+      equal(rows.get(id),live.rows.get(id)) ? live.rows.get(id) : rows.get(id));
+    const source = {format:1, changes};
+    if (rows.size > 300 || size(JSON.stringify(source)) > 900000)
+      throw Error('This draft exceeds the edition limit. Ask the administrator for a full rebuild.');
+    return source;
   }
   async function sync(mode) {
-    if (busy) return;
+    if (busy || loading || !current) return;
     setBusy(true);
     message('problem', '');
-    message('notice', 'Checking GitHub main…');
+    message('notice', mode === 'save' ? 'Saving privately…' : 'Checking the latest draft and reader…');
     try {
-      if (mode === 'publish') live = await snapshot('/edition.json');
-      let latest;
-      try {
-        latest = await snapshot('/editor/github');
-        remoteOK = true;
-      } catch (e) {
-        remoteOK = false;
-        status();
-        if (mode === 'publish') throw e;
-        message('notice', 'GitHub could not be checked. You can keep editing this copy. Compare the complete file with main before committing. ' + e.message, 'warn');
+      if (mode === 'save') {
+        if (basis.pending || (!basis.stale && !edits.size)) throw Error('There are no new edits to save.');
+        const source = validate();
+        let saved;
+        try {
+          saved = await draft({base:live.version, version:basis.version, source});
+          if (saved.base !== live.version || !same(saved.rows,proposed()))
+            throw Error('The returned draft differs from your edits.');
+        } catch (error) {
+          try { await refresh(); } catch { /* Keep this tab's edits. */ }
+          throw Error(error.message + ' Check your draft before trying again.');
+        }
+        adopt(live, saved);
+        message('notice', basis.version ?
+          'Draft saved privately. You can return later or review it for publication.' :
+          'Draft cleared. The reader is unchanged.');
+      } else {
+        const expected = {base:live.version,version:basis.version};
+        await refresh();
+        message('notice','');
+        if (mode === 'publish') {
+          if (live.version !== expected.base || basis.version !== expected.version)
+            throw Error('The draft or reader changed. Check the latest readings before publishing.');
+          presentPublication();
+        }
       }
-      if (latest) {
-        reconcile(latest);
-        message('notice', same(live.rows, latest.rows) ? '' :
-          'This editor shows GitHub main with your local edits. The private reader has a different version.', 'warn');
-      }
-      const flagged = [...edits].find(([id, entry]) => conflict(id) || entry.error);
-      if (flagged) {
-        const id = flagged[0];
-        if (mode !== 'check') await jump(id);
-        throw Error('Review ' + id + ' before continuing. ' + (conflict(id) ?
-          'Choose between the competing versions in that passage.' : flagged[1].error));
-      }
-      if (mode === 'save') presentFile();
-      if (mode === 'publish') presentPublication();
     } catch (e) {
-      if ($('notice').textContent === 'Checking GitHub main…') message('notice', '');
+      message('notice', '');
       message('problem', e.message);
     } finally {
       setBusy(false);
@@ -397,111 +467,46 @@
   $('save').onclick = () => sync('save');
   $('publish').onclick = () => sync('publish');
 
-  function presentFile() {
-    const draft = proposed();
-    const text = JSON.stringify({format:1, changes:[...draft.values()]}, null, 2) + '\n';
-    if (draft.size > 300 || size(text) > 900000)
-      throw Error('This file exceeds 300 corrections or 900,000 UTF-8 bytes. Review the working file before saving.');
-    file = text;
-    expected = basis;
-    const net = reviewChanges(basis.rows, draft, remoteOK ? 'GitHub main' : 'Loaded file', 'Working file');
-    $('json').value = file;
-    $('github').hidden = !remoteOK;
-    $('checkout').hidden = $('checkoutHint').hidden = !remoteOK || !window.showOpenFilePicker;
-    openDialog('Save corrections.json', count(net, 'local edit') + ' · ' + count(draft.size, 'correction') +
-      ' in the complete file. ' + (remoteOK ? 'Compared with GitHub main at ' + shorten(basis.version) + '.'
-      : 'Unverified copy. Check GitHub before replacing a file. Direct saving is unavailable.'), 'save');
-  }
-  $('copy').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(file);
-      message('result', 'Copied the complete file. Commit it on main before publishing.');
-    } catch {
-      $('json').focus();
-      $('json').select();
-      message('result', 'The browser could not copy automatically. Use Copy on the selected JSON.', 'error');
-    }
-  };
-  $('download').onclick = () => {
-    const href = URL.createObjectURL(new Blob([file], {type:'application/json'}));
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = 'corrections.json';
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(href), 30000);
-    message('result', 'Download requested. Compare with GitHub main before replacing corrections.json.');
-  };
-  $('checkout').onclick = async () => {
-    $('checkout').disabled = $('close').disabled = true;
-    try {
-      const [handle] = await window.showOpenFilePicker({multiple:false, types:[
-        {description:'Calov corrections.json', accept:{'application/json':['.json']}}
-      ]});
-      if (handle.name !== 'corrections.json') throw Error('Choose the existing corrections.json in the Calov checkout.');
-      const latest = await snapshot('/editor/github');
-      if (latest.version !== expected.version || !same(latest.rows, expected.rows))
-        throw Error('GitHub has changed. Close this dialog and check GitHub again before saving.');
-      const existing = await handle.getFile();
-      const rows = sourceRows(JSON.parse(await existing.text()));
-      if (!same(rows, latest.rows)) throw Error('This checkout differs from GitHub. Compare the files before replacing anything.');
-      if (!window.confirm('Replace the selected corrections.json in editions/calov-systema with the complete file shown here?')) return;
-      const check = await handle.getFile();
-      if (check.size !== existing.size || check.lastModified !== existing.lastModified ||
-          !same(sourceRows(JSON.parse(await check.text())), latest.rows))
-        throw Error('The selected file changed. Check your local changes before saving.');
-      const stream = await handle.createWritable();
-      try {
-        await stream.write(file);
-        await stream.close();
-      } catch (e) {
-        await stream.abort().catch(() => {});
-        throw e;
-      }
-      message('result', 'Saved the local file. Commit and push to main before rebuilding.');
-    } catch (e) {
-      message('result', e.name === 'AbortError' ? 'Save canceled.' : e.message, 'error');
-    } finally {
-      $('checkout').disabled = $('close').disabled = false;
-    }
-  };
-
   function presentPublication() {
-    if (edits.size)
-      throw Error('Your working file differs from GitHub main. Save, commit and push your edits, or reset them before rebuilding.');
-    const diff = changed(live.rows, basis.rows);
+    if (!basis.ready || !basis.version || basis.stale || edits.size)
+      throw Error('Only a current, saved draft can be published. Check your draft and refresh.');
+    const before = basis.pending && basis.before ? basis.before : live.rows;
+    const ids = changed(before, basis.rows);
+    if (!ids.length && !basis.pending) throw Error('The reader already matches your draft.');
     const files = new Set();
-    for (const id of diff) {
-      const a = live.rows.get(id), b = basis.rows.get(id);
+    for (const id of ids) {
+      const a = before.get(id), b = basis.rows.get(id);
       if (a && b && (a.baseEnglish !== b.baseEnglish || a.baseLatin !== b.baseLatin))
-        throw Error('The base text changed for ' + id + '. Check the source before publishing.');
+        throw Error('The base text changed for ' + id + '. Ask an administrator to review this passage.');
       const {v, page} = locations.get(id);
       if (b) files.add(pagePath(v, page));
     }
-    if (files.size > 15) throw Error('Changes span more than 15 reader data files. Commit and publish in smaller batches.');
-    reviewChanges(live.rows, basis.rows, 'Live reader', 'GitHub main');
-    publishPair = {version:live.version, github:basis.version};
-    openDialog('Rebuild & publish', diff.length ?
-      count(diff.length, 'changed passage') + ' · Reader ' + shorten(live.version) +
-      ' → GitHub main ' + shorten(basis.version) + '. This updates the private reader for every reviewer.' :
-      'The live reader already matches GitHub main. There is nothing to publish.', diff.length ? 'publish' : '');
+    if (files.size > 15) throw Error('The changes span too many sections. Publish in smaller batches.');
+    reviewChanges(before, basis.rows, basis.pending ? 'Before publication' : 'Live reader', 'Saved draft');
+    publishPair = {version:basis.version, base:basis.pending ? basis.base : live.version};
+    $('send').textContent = basis.pending ? 'Resume publication' : 'Publish corrections';
+    openDialog(basis.pending ? 'Resume publication' : 'Publish corrections',
+      (ids.length ? count(ids.length,'changed passage') + ' across the edition. ' : '') +
+      (basis.pending ? 'Review this saved draft to finish publication.' :
+       'Check every change. Publishing saves the corrections to the public source record and updates the private reader.'), 'publish');
   }
   $('agree').onchange = () => { $('send').disabled = !$('agree').checked; };
   $('send').onclick = async () => {
-    if (!publishPair || !$('agree').checked || busy) return;
+    if (!publishPair || !$('agree').checked || busy || edits.size) return;
     setBusy(true);
     $('close').disabled = $('agree').disabled = $('send').disabled = true;
-    message('result', 'Publishing the reviewed version…');
+    message('result', 'Publishing and rebuilding the reader…');
     try {
-      const published = await snapshot('/editor/publish', publishPair);
-      if (!same(published.rows, basis.rows)) throw Error('The returned reader version differs from GitHub. Check both again.');
-      live = published;
-      status();
+      const published = await reader(publishPair);
+      if (!same(published.rows, basis.rows)) throw Error('The updated reader differs from your draft.');
+      adopt(published,{version:'',base:published.version,rows:published.rows,ready:true,pending:false});
       $('review').close();
-      message('notice', 'Published to the private reader. Open or reload the reader to see the corrected text.');
+      message('notice', 'Published. Open or reload the reader to check the corrected text.');
+      try { await refresh(); }
+      catch { message('problem', 'Published successfully. Refresh to check for newer changes before editing.'); }
     } catch (e) {
-      message('result', e.message + ' Close this dialog and compare both versions again.', 'error');
+      try { await refresh(); } catch { /* The saved draft and its identifiers are retained. */ }
+      message('result', e.message + ' Close this dialog and refresh to check publication status.', 'error');
       $('confirm').hidden = true;
     } finally {
       publishPair = null;
@@ -509,6 +514,56 @@
       setBusy(false);
     }
   };
+
+  let historyPage = 0;
+  async function loadHistory(cursor = '') {
+    const page = ++historyPage;
+    $('more').hidden = true;
+    message('auditState','Loading private history…');
+    try {
+      const reply = await request('/editor/audit' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''));
+      if (page !== historyPage) return;
+      const fragment = document.createDocumentFragment();
+      for (const entry of reply.items) {
+        const item = document.createElement('li');
+        const head = document.createElement('div');
+        head.className = 'bar';
+        const time = node('time',when(entry.time));
+        time.dateTime = entry.time;
+        head.append(node('strong',entry.action),time);
+        item.append(head,node('p',entry.actor));
+        const cases = document.createElement('div');
+        cases.className = 'cases';
+        for (const id of entry.passages || []) {
+          if (!locations.has(id)) { cases.append(node('span',id+' ')); continue; }
+          const btn = node('button',id);
+          btn.onclick = () => { $('audit').close(); jump(id); };
+          cases.append(btn);
+        }
+        item.append(cases);
+        if (entry.commit) item.append(node('small','Source revision ' + entry.commit.slice(0,10)));
+        fragment.append(item);
+      }
+      $('events').append(fragment);
+      message('auditState',$('events').children.length ? '' : 'No activity has been recorded yet.');
+      $('more').hidden = !reply.cursor;
+      $('more').textContent = 'Show older activity';
+      $('more').onclick = () => loadHistory(reply.cursor);
+    } catch (error) {
+      if (page !== historyPage) return;
+      message('auditState',error.message);
+      $('more').hidden = false;
+      $('more').textContent = 'Try again';
+      $('more').onclick = () => loadHistory(cursor);
+    }
+  }
+  $('history').onclick = () => {
+    $('events').replaceChildren();
+    $('audit').showModal();
+    $('audit').scrollTop = 0;
+    loadHistory();
+  };
+  $('dismiss').onclick = () => $('audit').close();
 
   async function start() {
     $('retry').hidden = true;
@@ -529,7 +584,7 @@
           for (const id of [page.id, ...page.blocks]) locations.set(id, {v, page});
         }
       }
-      live = basis = await snapshot('/edition.json');
+      await refresh();
       $('work').hidden = false;
       const query = new URLSearchParams(location.search);
       const id = query.get('passage') || location.hash.slice(1);
@@ -539,7 +594,7 @@
       await visit(v, page, id);
       message('notice', '');
       if (current) {
-        await sync('check');
+        if (query.get('view') === 'history') $('history').click();
         if (id && !where) message('problem', 'That passage does not exist. Showing the first available text in this volume.');
       }
     } catch (e) {
