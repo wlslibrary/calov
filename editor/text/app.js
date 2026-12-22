@@ -25,7 +25,8 @@
     const d = new Date(value);
     return Number.isFinite(d.getTime()) ? d.toLocaleString(undefined, {dateStyle:'medium',timeStyle:'short'}) : '';
   };
-  let live, basis, current, chunk, publishPair, busy = false, loading = false;
+  let live, basis, current, chunk, reviewAction, busy = false, loading = false;
+  const roles = {admin:'Administrator', publisher:'Publisher', editor:'Editor'};
   // Unsaved work stays in memory. Store a separate prior value for every edit
   // so refreshing a revision can't silently replace it.
   const changed = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter(id => !equal(a.get(id), b.get(id)));
@@ -57,6 +58,7 @@
     if (payload) {
       options.method = 'POST';
       options.headers = {'Content-Type':'application/json', 'X-Calov-Editor':'1'};
+      if (basis) options.headers['X-Calov-Account'] = basis.email;
       options.body = JSON.stringify(payload);
     }
     const controller = new AbortController();
@@ -81,20 +83,25 @@
     if (typeof version !== 'string' || !version) throw Error('Missing reader version. Refresh before continuing.');
     return {version, rows: sourceRows(source)};
   }
-  async function draft(payload) {
-    const {version, base, source, baseSource, saved, ready, pending} = await request('/editor/draft', payload);
+  async function draft(payload, path = '/editor/draft') {
+    const {version, base, source, baseSource, saved, ready, pending, email, role, submitted} = await request(path, payload);
     if (typeof version !== 'string' || typeof base !== 'string' || !base ||
+        !Object.hasOwn(roles,role) || typeof email !== 'string' || !email || typeof submitted !== 'string' ||
         typeof ready !== 'boolean' || typeof pending !== 'boolean')
       throw Error('Unable to verify the draft. Please refresh before continuing.');
+    if (basis && email !== basis.email)
+      throw Error('The signed-in account changed. Sign back in with your original account before continuing.');
     return {version, base, rows:sourceRows(source), before:baseSource ? sourceRows(baseSource) : null,
-      saved, ready, pending};
+      saved, ready, pending, email, role, submitted};
   }
   function updateControls() {
     const waiting = loading || busy || !current;
     const locked = waiting || basis?.pending;
     $('save').disabled = locked || (!edits.size && !basis?.stale);
-    $('publish').disabled = waiting || !!edits.size || !basis?.ready || !basis.version ||
-      basis.stale || (!basis.pending && same(live.rows,basis.rows));
+    const unavailable = waiting || !!edits.size || !basis?.version || basis.stale ||
+      (!basis.pending && same(live.rows,basis.rows));
+    $('publish').disabled = unavailable || basis.role === 'editor' || !basis.ready;
+    $('submit').disabled = unavailable || basis.role !== 'editor' || basis.pending || !!basis.submitted;
     $('refresh').disabled = $('preview').disabled = waiting;
     $('volume').disabled = loading || busy;
     $('pick').disabled = waiting || !current.page.blocks.length;
@@ -117,18 +124,25 @@
   function status() {
     const pending = new Set(changed(basis.pending && basis.before ? basis.before : live.rows,basis.rows));
     const dirty = edits.size || basis.stale;
-    const origin = basis.saved ? 'Draft saved privately · ' + when(basis.saved) : 'No saved draft';
+    const editor = basis.role === 'editor';
+    const origin = basis.submitted ? 'Submitted for review · ' + when(basis.submitted) :
+      basis.saved ? 'Draft saved privately · ' + when(basis.saved) : 'No saved draft';
     $('source').textContent = (edits.size ? count(edits.size, 'unsaved passage') + ' · ' : '') + origin;
     $('source').dataset.dirty = String(!!dirty);
+    $('source').dataset.submitted = String(!!basis.submitted && !dirty);
     message('state', basis.pending ?
-      'Publication is unfinished. Choose Publish to review and resume this saved draft. Editing will reopen when it is complete.' :
+      (editor ? 'The administrator is publishing this draft. Refresh to check whether publication is complete.' :
+      'Publication is unfinished. Choose Publish to review and resume this saved draft. Editing will reopen when it is complete.') :
       basis.stale ? 'The reader changed since this draft was saved. Compare the draft with the reader, resolve any conflicts and save again.' :
-      !basis.ready ? 'You can save a private draft. Publishing is unavailable until an administrator connects the edition. Refresh to check again.' : '');
+      basis.submitted && dirty ? 'Saving will withdraw the submitted draft. Submit the revised draft again when it is ready.' :
+      !editor && !basis.ready ? 'You can save a private draft. Publishing is unavailable until an administrator connects the edition. Refresh to check again.' : '');
     const ids = new Set([...edits.keys(), ...pending]);
     $('draftCount').textContent = count(ids.size, 'passage');
     $('draftInfo').textContent = basis.pending ?
-      'Review this draft and resume publication to finish updating the reader.' : dirty ?
+      (editor ? 'This draft is locked during publication.' : 'Review this draft and resume publication to finish updating the reader.') : dirty ?
       'Save your draft before leaving. Choose a passage below to review its wording.' :
+      basis.submitted ? 'The administrator can review and publish this draft. Saving changes will withdraw it from review.' :
+      editor && ids.size ? 'Submit the entire draft for review when all listed changes are ready.' :
       ids.size ? 'Your draft is private. Publishing will apply every change listed here.' :
       'Your text matches the live reader. New edits will appear here.';
     for (const [target, passages] of [['list',ids], ['readings',live.rows.keys()]]) {
@@ -205,7 +219,7 @@
       $('take').textContent = 'Use ' + newer.toLowerCase();
       if (isConflict) compare($('theirs'), basis.rows.get(id), edit.value, newer, 'Your version');
       $('hint').textContent = edit ? 'Changes are in this tab. Compare both languages before saving.'
-        : !equal(live.rows.get(id),basis.rows.get(id)) ? 'This passage is in your saved draft. Preview the difference before publishing.'
+        : !equal(live.rows.get(id),basis.rows.get(id)) ? 'This passage is in your saved draft. Preview the difference against the reader.'
         : basis.rows.has(id) ? 'This reading is published. Restore the base text to propose undoing the correction.'
         : 'Make small wording changes. Preserve line breaks, printed numbers and linked references.';
     }
@@ -366,8 +380,8 @@
   function openDialog(title, summary, mode) {
     $('title').textContent = title;
     $('summary').textContent = summary;
-    if (mode !== 'publish') publishPair = null;
-    $('confirm').hidden = mode !== 'publish';
+    if (!mode) reviewAction = null;
+    $('confirm').hidden = !mode;
     $('agree').checked = false;
     $('send').disabled = true;
     message('result', '');
@@ -400,6 +414,10 @@
     }
     live = next;
     basis = {...record, stale, rows: stale ? live.rows : record.rows};
+    $('account').textContent = roles[basis.role] + ' · ' + basis.email;
+    $('team').hidden = basis.role !== 'admin';
+    $('submit').hidden = $('submitHelp').hidden = basis.role !== 'editor';
+    $('publish').hidden = $('publishHelp').hidden = basis.role === 'editor';
     for (const [id,item] of edits) if (equal(item.value,basis.rows.get(id))) edits.delete(id);
     if (current) fill();
   }
@@ -443,17 +461,17 @@
           throw Error(error.message + ' Check your draft before trying again.');
         }
         adopt(live, saved);
-        message('notice', basis.version ?
-          'Draft saved privately. You can return later or review it for publication.' :
-          'Draft cleared. The reader is unchanged.');
+        message('notice', !basis.version ? 'Draft cleared. The reader is unchanged.' :
+          basis.role === 'editor' ? 'Draft saved privately. Submit it for review when all changes are ready.' :
+          'Draft saved privately. You can return later or review it for publication.');
       } else {
         const expected = {base:live.version,version:basis.version};
         await refresh();
         message('notice','');
-        if (mode === 'publish') {
+        if (mode === 'publish' || mode === 'submit') {
           if (live.version !== expected.base || basis.version !== expected.version)
-            throw Error('The draft or reader changed. Check the latest readings before publishing.');
-          presentPublication();
+            throw Error('The draft or reader changed. Check the latest readings before continuing.');
+          presentReview(mode);
         }
       }
     } catch (e) {
@@ -466,10 +484,14 @@
   $('refresh').onclick = () => sync('check');
   $('save').onclick = () => sync('save');
   $('publish').onclick = () => sync('publish');
+  $('submit').onclick = () => sync('submit');
 
-  function presentPublication() {
-    if (!basis.ready || !basis.version || basis.stale || edits.size)
-      throw Error('Only a current, saved draft can be published. Check your draft and refresh.');
+  function presentReview(mode) {
+    const submitting = mode === 'submit';
+    if (!basis.version || basis.stale || edits.size || (submitting ?
+        basis.role !== 'editor' || basis.submitted || basis.pending :
+        basis.role === 'editor' || !basis.ready))
+      throw Error('Check your role and the current saved draft. Refresh before continuing.');
     const before = basis.pending && basis.before ? basis.before : live.rows;
     const ids = changed(before, basis.rows);
     if (!ids.length && !basis.pending) throw Error('The reader already matches your draft.');
@@ -481,41 +503,75 @@
       const {v, page} = locations.get(id);
       if (b) files.add(pagePath(v, page));
     }
-    if (files.size > 15) throw Error('The changes span too many sections. Publish in smaller batches.');
+    if (files.size > 15) throw Error('The changes span too many sections. Save a smaller batch.');
     reviewChanges(before, basis.rows, basis.pending ? 'Before publication' : 'Live reader', 'Saved draft');
-    publishPair = {version:basis.version, base:basis.pending ? basis.base : live.version};
-    $('send').textContent = basis.pending ? 'Resume publication' : 'Publish corrections';
-    openDialog(basis.pending ? 'Resume publication' : 'Publish corrections',
+    reviewAction = {mode, pair:{version:basis.version, base:basis.pending ? basis.base : live.version}};
+    $('send').textContent = submitting ? 'Submit for review' : basis.pending ? 'Resume publication' : 'Publish corrections';
+    $('consequence').textContent = submitting ? 'The administrator can review and publish these changes.' :
+      'Publishing makes the original and corrected passages public.';
+    $('agreement').textContent = submitting ? 'I reviewed all changes and am ready to submit this draft.' :
+      'I reviewed all changes and approve them for publication.';
+    openDialog($('send').textContent,
       (ids.length ? count(ids.length,'changed passage') + ' across the edition. ' : '') +
-      (basis.pending ? 'Review this saved draft to finish publication.' :
-       'Check every change. Publishing saves the corrections to the public source record and updates the private reader.'), 'publish');
+      (submitting ? 'Check every change. Submitting leaves the public reader unchanged.' :
+       basis.pending ? 'Review this saved draft to finish publication.' :
+       'Check every change. Publishing saves the corrections to the public source record and updates the public reader.'), mode);
   }
   $('agree').onchange = () => { $('send').disabled = !$('agree').checked; };
   $('send').onclick = async () => {
-    if (!publishPair || !$('agree').checked || busy || edits.size) return;
+    if (!reviewAction || !$('agree').checked || busy || edits.size) return;
+    const {mode, pair} = reviewAction;
+    const submitting = mode === 'submit';
     setBusy(true);
     $('close').disabled = $('agree').disabled = $('send').disabled = true;
-    message('result', 'Publishing and rebuilding the reader…');
+    message('result', submitting ? 'Submitting for review…' : 'Publishing and rebuilding the reader…');
     try {
-      const published = await reader(publishPair);
+      if (submitting) {
+        const submitted = await draft(pair, '/editor/submit');
+        if (!submitted.submitted || submitted.base !== pair.base || !same(submitted.rows, basis.rows))
+          throw Error('Unable to verify the submitted changes.');
+        adopt(live,submitted);
+        $('review').close();
+        message('notice', 'Submitted for review. The administrator can now review this draft. The reader is unchanged.');
+        return;
+      }
+      const published = await reader(pair);
       if (!same(published.rows, basis.rows)) throw Error('The updated reader differs from your draft.');
-      adopt(published,{version:'',base:published.version,rows:published.rows,ready:true,pending:false});
+      adopt(published,{version:'',base:published.version,rows:published.rows,ready:true,pending:false,
+        email:basis.email,role:basis.role,submitted:''});
       $('review').close();
       message('notice', 'Published. Open or reload the reader to check the corrected text.');
       try { await refresh(); }
       catch { message('problem', 'Published successfully. Refresh to check for newer changes before editing.'); }
     } catch (e) {
       try { await refresh(); } catch { /* The saved draft and its identifiers are retained. */ }
-      message('result', e.message + ' Close this dialog and refresh to check publication status.', 'error');
+      message('result', e.message + ' Close this dialog and refresh to check the draft status.', 'error');
       $('confirm').hidden = true;
     } finally {
-      publishPair = null;
+      reviewAction = null;
       $('close').disabled = $('agree').disabled = false;
       setBusy(false);
     }
   };
 
-  let historyPage = 0;
+  let historyPage = 0, hasOlder = null;
+  const historyItems = [];
+  function filterHistory() {
+    if (hasOlder === null) return;
+    const query = $('historyFilter').value.trim().toLowerCase();
+    let matches = 0;
+    for (const {item, fields} of historyItems) {
+      item.hidden = !fields.includes(query);
+      if (!item.hidden) matches++;
+    }
+    const total = historyItems.length;
+    const result = !total ? (hasOlder ? 'No activity on these pages. Check older activity.' : 'No activity to show.') :
+      !query ? total + (total === 1 ? ' event loaded.' : ' events loaded.') :
+      matches ? 'Showing ' + matches + ' of ' + total + ' loaded.' :
+      'No matches in loaded activity.' + (hasOlder ? ' Check older activity.' : '');
+    message('historyMatches',result);
+  }
+  $('historyFilter').oninput = filterHistory;
   async function loadHistory(cursor = '') {
     const page = ++historyPage;
     $('more').hidden = true;
@@ -524,6 +580,7 @@
       const reply = await request('/editor/audit' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''));
       if (page !== historyPage) return;
       const fragment = document.createDocumentFragment();
+      const batch = [];
       for (const entry of reply.items) {
         const item = document.createElement('li');
         const head = document.createElement('div');
@@ -531,7 +588,13 @@
         const time = node('time',when(entry.time));
         time.dateTime = entry.time;
         head.append(node('strong',entry.action),time);
-        item.append(head,node('p',entry.actor));
+        const publication = ['Started publication','Committed corrections','Published'].includes(entry.action);
+        item.append(head,node('p',entry.owner && entry.actor !== entry.owner
+          ? 'Editor · ' + entry.owner + (publication ? '  /  Publisher · ' : '  /  Reviewer · ') + entry.actor
+          : publication ? 'Editor and publisher · ' + entry.actor : entry.actor));
+        if (entry.startedBy && entry.startedBy !== entry.actor)
+          item.append(node('small','Publication started by ' + entry.startedBy));
+        if (publication && entry.draft) item.append(node('small','Correction reference · ' + entry.draft));
         const cases = document.createElement('div');
         cases.className = 'cases';
         for (const id of entry.passages || []) {
@@ -541,12 +604,26 @@
           cases.append(btn);
         }
         item.append(cases);
-        if (entry.commit) item.append(node('small','Source revision ' + entry.commit.slice(0,10)));
+        if (typeof entry.commit === 'string' && /^[a-f\d]{40}$/.test(entry.commit)) {
+          const link = node('a','GitHub commit ' + entry.commit.slice(0,10) + ' ↗');
+          link.href = 'https://github.com/wlslibrary/calov/commit/' + entry.commit;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const revision = document.createElement('small');
+          revision.append(link);
+          item.append(revision);
+        }
+        const fields = [entry.actor,entry.owner,entry.startedBy,entry.draft,...(entry.passages || [])]
+          .join('\n').toLowerCase();
+        batch.push({item,fields});
         fragment.append(item);
       }
       $('events').append(fragment);
-      message('auditState',$('events').children.length ? '' : 'No activity has been recorded yet.');
-      $('more').hidden = !reply.cursor;
+      historyItems.push(...batch);
+      hasOlder = !!reply.cursor;
+      filterHistory();
+      message('auditState','');
+      $('more').hidden = !hasOlder;
       $('more').textContent = 'Show older activity';
       $('more').onclick = () => loadHistory(reply.cursor);
     } catch (error) {
@@ -558,6 +635,10 @@
     }
   }
   $('history').onclick = () => {
+    historyItems.length = 0;
+    hasOlder = null;
+    $('historyFilter').value = '';
+    message('historyMatches','');
     $('events').replaceChildren();
     $('audit').showModal();
     $('audit').scrollTop = 0;

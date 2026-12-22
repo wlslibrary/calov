@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Team &amp; submissions · Calov · WLS Library</title>
+  <link rel="stylesheet" href="/editor/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M28 6v13m-5-8h10M8 21c7-2 15 1 20 6 6-5 14-8 20-6v22c-7-1-14 1-20 6-6-5-13-7-20-6zM28 27v22M8 25l-5 1v21q12-1 21 4h8q10-5 21-4V26l-5-1M13 27q6 0 11 4m-11 2q6 0 11 4m8-6q5-4 11-4m-11 10q5-4 11-4M19 17l-4-5m1 7-6-3m27 1 4-5m-1 7 6-3"/>
+      </svg>
+      <div><div class="over">WLS Library · Private</div><div class="book">Calov · Systema</div></div>
+    </div>
+    <nav aria-label="Edition">
+      <a href="/editor/">Editorial review</a>
+      <a href="/editor/text/">Edit text</a>
+      <a href="/editor/text/?view=history">Private history</a>
+      <a href="/cdn-cgi/access/logout">Sign out</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="over">Administration · All Calov volumes</div>
+      <h1>Team &amp; submissions</h1>
+      <p id="account"></p>
+    </div>
+    <button id="refresh">Refresh</button>
+  </div>
+  <p id="feedback" role="status">Loading your team…</p>
+  <div id="workspace" hidden>
+    <div class="columns">
+      <div>
+        <section aria-labelledby="subheading">
+          <div class="bar"><h2 id="subheading">Submitted corrections</h2><span id="count"></span></div>
+          <div id="queueList"></div>
+        </section>
+        <section aria-labelledby="teamheading">
+          <h2 id="teamheading">Editorial team</h2>
+          <p>Roles apply to this edition only. Each member signs in with an individual email address.</p>
+          <div id="people"></div>
+          <p class="hint">Removing a member blocks further requests here. Also remove the address from the Calov reviewers policy in Cloudflare.</p>
+        </section>
+      </div>
+      <aside>
+        <section aria-labelledby="addheading">
+          <h2 id="addheading">Add an editor</h2>
+          <ol>
+            <li>In <a id="policy" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare ↗</a>, add the address to <b>Calov reviewers</b> under <b>Include → Emails</b> and save.</li>
+            <li>Assign the same address a role here.</li>
+          </ol>
+          <form id="add">
+            <label>Email address<input type="email" id="email" required maxlength="254" autocomplete="off" placeholder="name@example.edu" spellcheck="false"></label>
+            <label>Role<select id="role"><option value="editor">Editor</option><option value="publisher">Publisher</option></select></label>
+            <p class="hint" id="details">Editors can review cases and submit text corrections for your approval.</p>
+            <button class="primary">Add member</button>
+          </form>
+          <p class="hint">Share the <a href="/editor/">editorial dashboard</a> link with the new member. They can use an emailed PIN. No invitation is sent automatically.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+<dialog id="review" aria-labelledby="title">
+  <div class="bar"><div class="over">Calov · Review submission</div><button id="close">Close</button></div>
+  <h2 id="title">Review changes</h2>
+  <p id="submittedBy"></p>
+  <p id="notice" role="status"></p>
+  <div id="changes"></div>
+  <div id="approve" hidden>
+    <label id="confirm"><input type="checkbox" id="approved">I checked every passage and approve publication on GitHub and in the public reader.</label>
+    <div class="actions">
+      <button class="primary" id="publish" disabled>Publish corrections</button>
+      <button id="sendBack">Return for revision</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

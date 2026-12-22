@@ -6,11 +6,6 @@ const decisionsKey='calov/editor/decisions-v1.json';
 const jsonResponse=(x,status=200)=>protect(Response.json(x,{status}));
 const problem=(status,error)=>jsonResponse({error},status);
 
-function editorIdentity(request){
-  // Only called after allowed() verified this same assertion for this issuer, app and host.
-  const claims=JSON.parse(utf8.decode(decode(request.headers.get('Cf-Access-Jwt-Assertion').split('.')[1])));
-  return !!settings.REVIEW_EMAIL&&claims.email.toLowerCase()===settings.REVIEW_EMAIL.toLowerCase()?claims.email.toLowerCase():null;
-}
 async function unpack(bucket,path){
   const r=await asset(path,false,bucket);
   if(!r.ok)throw Error('Missing release data');
@@ -40,6 +35,13 @@ async function revise(bucket,key,etag,value){
   await bucket.put(oldKey,bytes,{onlyIf:{etagDoesNotMatch:'*'}});
   return await bucket.put(key,bytes,condition(etag));
 }
+async function earlierDecision(bucket,url){
+  const id=url.searchParams.get('case'),key=url.searchParams.get('before');
+  if(!id||!/^[a-f0-9]{64}$/.test(key))return empty(400);
+  const {value}=await prior(bucket,'calov/editor/decisions/'+key+'.json');
+  if(!value||value.id!==id)return empty(404);
+  return jsonResponse({item:value.item});
+}
 async function decisions(bucket,input,actor){
   const {etag,value}=await prior(bucket,decisionsKey);
   const items=value?.items||{};
@@ -52,7 +54,13 @@ async function decisions(bucket,input,actor){
   const evidence=await (await unpack(bucket,'@evidence')).json();
   if(!Object.hasOwn(evidence,id)||evidence[id]!==fingerprint)
     return problem(409,'Evidence changed. Reopen this case.');
-  items[id]={status,note,fingerprint,updated:new Date().toISOString(),actor};
+  const next={status,note,fingerprint,updated:new Date().toISOString(),actor};
+  if(Object.hasOwn(items,id)){
+    const previous=JSON.stringify({id,item:items[id]});
+    next.prior=await readingDigest(previous);
+    await bucket.put('calov/editor/decisions/'+next.prior+'.json',previous,condition(''));
+  }
+  items[id]=next;
   const obj=await revise(bucket,decisionsKey,etag,{items});
   return obj?jsonResponse({version:obj.etag,items}):problem(409,'Another editor saved first. Reload and compare.');
 }
@@ -81,27 +89,42 @@ async function basic(bucket,path,match){
 async function serve(request,bindings){
   const url=new URL(request.url),bucket=bindings.SCANS;
   let path=url.pathname;
-  if(url.protocol!=='https:'||url.host!==settings.REVIEW_HOST)return empty(403);
+  const custom=url.host===customCalovHost&&/^[a-f0-9]{64}$/.test(bindings.CALOV_CUSTOM_AUD);
+  if(url.protocol!=='https:'||(!custom&&url.host!==settings.REVIEW_HOST))return empty(403);
   const editor=path==='/editor'||path.startsWith('/editor/');
+  let actor='';
   if(editor){
-    try{if(!await allowed(request,settings))return empty(403)}catch{return empty(403)}
+    try{actor=await editorIdentity(request,custom?bindings.CALOV_CUSTOM_AUD:settings.ACCESS_AUD)}
+    catch{return empty(403)}
+    if(!actor)return empty(403);
   }
   try {
-    const actor=editor?editorIdentity(request):null;
-    if(editor&&!actor)return empty(403);
+    const role=editor?await roleFor(bucket,actor):null;
+    if(editor&&!role)return empty(403);
+    const account={role,email:actor};
+    const adminOnly=path==='/editor/team'||path.startsWith('/editor/team/')||
+      path==='/editor/review'||path==='/editor/setup'||path.startsWith('/editor/setup/');
+    if(adminOnly&&role!=='admin')return empty(403);
+    if(path==='/editor/publish'&&role==='editor')return empty(403);
+    if(path==='/editor/submit'&&role!=='editor')return empty(403);
     if(path==='/editor/setup'||path==='/editor/setup/return'){
       if(!['GET','POST'].includes(request.method))return empty(405);
       return await connection(request,url,bindings,actor);
     }
     if(request.method==='POST'){
-      if(!editor||!['/editor/decisions','/editor/draft','/editor/publish'].includes(path))return empty(405);
+      if(!editor||!['/editor/decisions','/editor/draft','/editor/publish','/editor/team','/editor/submit','/editor/review'].includes(path))return empty(405);
       if(request.headers.get('Origin')!==url.origin||request.headers.get('X-Calov-Editor')!=='1'||
          request.headers.get('Content-Type')!=='application/json'||url.search)return empty(403);
+      const expected=request.headers.get('X-Calov-Account');
+      if(expected!==null&&expected!==actor)return empty(403);
       let input;
       try{input=await bodyJSON(request,path==='/editor/draft'?910000:18000)}catch{return empty(400)}
       if(!input||typeof input!=='object'||Array.isArray(input))return empty(400);
-      if(path==='/editor/decisions')return await decisions(bucket,input,actor);
-      if(path==='/editor/draft')return await drafts(bindings,actor,input);
+      if(path==='/editor/team')return await team(bucket,actor,input);
+      if(path==='/editor/review')return await reviewDraft(bindings,actor,input);
+      if(path==='/editor/submit')return await withAccount(await submitDraft(bindings,actor,input),account);
+      if(path==='/editor/decisions')return await withAccount(await decisions(bucket,input,actor),account);
+      if(path==='/editor/draft')return await withAccount(await drafts(bindings,actor,input),account);
       return await publish(bindings,actor,input);
     }
     if(!['GET','HEAD'].includes(request.method))return empty(405);
@@ -114,9 +137,11 @@ async function serve(request,bindings){
       }
       if(!publishedPath(path))return empty(404);
     }
-    if(path==='/editor/decisions')return await decisions(bucket,null);
-    if(path==='/editor/draft')return await drafts(bindings,actor);
-    if(path==='/editor/audit')return await audit(bucket,url);
+    if(path==='/editor/team')return await team(bucket,actor);
+    if(path==='/editor/decisions'&&url.search)return await earlierDecision(bucket,url);
+    if(path==='/editor/decisions')return await withAccount(await decisions(bucket,null),account);
+    if(path==='/editor/draft')return await withAccount(await drafts(bindings,actor),account);
+    if(path==='/editor/audit')return await audit(bucket,url,role==='admin'?null:actor);
     if(!path.endsWith('/')&&Object.hasOwn(directory,path+'/index.html'))
       return protect(new Response(null,{status:307,headers:{Location:path+'/'+url.search}}));
     if(path.endsWith('/'))path+='index.html';

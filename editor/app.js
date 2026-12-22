@@ -3,6 +3,10 @@
   'use strict';
   const el = id => document.getElementById(id);
   const names = {open:'Open', 'in-progress':'In progress', resolved:'Resolved', deferred:'Deferred'};
+  const roles = {admin:'Administrator', editor:'Editor', publisher:'Publisher'};
+  const attribution = item => [item.actor ? 'Saved by ' + item.actor : 'Saved without a recorded account',
+    new Date(item.updated).toLocaleString()].join(' · ');
+  const decisionText = item => [names[item.status], attribution(item), item.note].filter(Boolean).join('\n');
   const roman = n => {
     let value = '';
     for (const [amount, digits] of [[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) {
@@ -19,7 +23,7 @@
     row.printed && 'p. ' + row.printed].filter(Boolean).join(' · ');
   const filters = ['scope', 'vol', 'kind', 'status', 'query'];
   let rows = [], matches = [], saved, selected, position = 0;
-  let previous = {}, busy = false, conflict = false;
+  let previous = {}, busy = false, conflict = false, locked = false, history;
   const entry = row => Object.hasOwn(saved.items, row.id) ? saved.items[row.id] : undefined;
   const current = row => entry(row)?.fingerprint === row.fingerprint ? entry(row) : undefined;
   const status = row => current(row)?.status || 'open';
@@ -79,7 +83,46 @@
     const changed = dirty();
     el('dirty').dataset.dirty = String(changed);
     el('dirty').textContent = (changed ? 'Unsaved · ' : '') + count(el('note').value.length) + ' / 2,000';
-    el('save').disabled = !changed || busy || conflict;
+    el('save').disabled = !changed || busy || conflict || locked;
+  }
+  function resetHistory() {
+    const prior = selected && entry(selected)?.prior;
+    history = {id:selected?.id, prior, seen:new Set()};
+    el('caseHistory').hidden = !prior;
+    el('previousDecisions').replaceChildren();
+    el('historyStatus').textContent = '';
+    const button = el('previousDecision');
+    button.disabled = button.hidden = false;
+    button.textContent = 'Show previous decision';
+  }
+  async function previousDecision() {
+    const chain = history, button = el('previousDecision');
+    if (!chain?.prior || button.disabled || locked) return;
+    button.disabled = true;
+    el('historyStatus').textContent = 'Loading earlier decision…';
+    try {
+      const query = new URLSearchParams({case:chain.id, before:chain.prior});
+      const {item} = await getJSON('decisions?' + query);
+      // Ignore a late reply after changing checks or saving a new version.
+      if (chain !== history) return;
+      if (!item || !Object.hasOwn(names,item.status) || typeof item.note !== 'string') throw Error();
+      const row = put(el('previousDecisions'), 'li', '');
+      put(row, 'strong', names[item.status]);
+      put(row, 'span', attribution(item));
+      if (item.fingerprint !== selected.fingerprint) put(row, 'em', 'Based on earlier evidence');
+      if (item.note) put(row, 'p', item.note);
+      chain.seen.add(chain.prior);
+      chain.prior = item.prior;
+      button.hidden = !chain.prior || chain.seen.has(chain.prior);
+      button.textContent = 'Show older decision';
+      el('historyStatus').textContent = button.hidden ? 'Beginning of recorded history' : '';
+    } catch {
+      if (chain !== history) return;
+      el('historyStatus').textContent = 'Could not load the earlier decision. Your note is unchanged.';
+      button.textContent = 'Retry previous decision';
+    } finally {
+      if (chain === history) button.disabled = false;
+    }
   }
   function refreshQueue() {
     const list = el('items');
@@ -115,6 +158,7 @@
     el('conflict').hidden = true;
     el('case').hidden = !selected;
     el('empty').hidden = !!selected;
+    resetHistory();
     refreshQueue();
     if (!selected) return;
     const row = selected;
@@ -137,10 +181,10 @@
     el('changed').hidden = !prior || !!valid;
     el('changed').textContent = prior && !valid
       ? 'The evidence changed. Review again before replacing the earlier decision.\n' +
-        names[prior.status] + ' · ' + prior.updated + '\n' + prior.note : '';
+        decisionText(prior) : '';
     el('state').value = status(row);
     el('note').value = valid?.note || '';
-    el('updated').textContent = valid ? 'Saved ' + new Date(valid.updated).toLocaleString() : '';
+    el('updated').textContent = valid ? attribution(valid) : '';
     draftState();
   }
   function move(index) {
@@ -163,7 +207,8 @@
     kind.value = counts.has(old) ? old : '';
     previous = Object.fromEntries(filters.map(id => [id, el(id).value]));
     matches = base.filter(r => (!kind.value || kind.value === r.kind) &&
-      (!state || status(r) === state) && (!term || r.key.includes(term) || fold(current(r)?.note || '').includes(term)));
+      (!state || status(r) === state) && (!term || r.key.includes(term) ||
+      fold(current(r)?.note || '').includes(term) || fold(entry(r)?.actor || '').includes(term)));
     const index = keep ? matches.indexOf(selected) : 0;
     show(index < 0 ? Math.max(0, Math.min(position, matches.length - 1)) : index);
   }
@@ -179,14 +224,31 @@
     filter();
   }
   async function getJSON(path, init) {
-    const response = await fetch('/editor/' + path, {cache:'no-store', ...init});
+    const response = await fetch('/editor/' + path, {cache:'no-store', credentials:'same-origin',
+      mode:'same-origin', redirect:'error', ...init});
     if (!response.ok) throw new Error('Review service unavailable', {cause:response.status});
     return response.json();
   }
   function decisions(data) {
-    if (typeof data?.version !== 'string' || !data.items || typeof data.items !== 'object' || Array.isArray(data.items))
+    if (typeof data?.version !== 'string' || !data.items || typeof data.items !== 'object' || Array.isArray(data.items) ||
+        typeof data.email !== 'string' || !data.email || !Object.hasOwn(roles,data.role))
       throw new Error('Unexpected decision file');
+    if (saved && saved.email !== data.email) throw new Error('Account changed', {cause:403});
+    el('email').textContent = data.email;
+    el('role').textContent = roles[data.role];
+    el('account').hidden = false;
+    el('team').hidden = data.role !== 'admin';
+    if (data.role === 'admin') el('team').href = '/editor/team/';
+    else el('team').removeAttribute('href');
     return data;
+  }
+  function accountChanged() {
+    locked = true;
+    tell();
+    el('team').hidden = el('account').hidden = true;
+    el('team').removeAttribute('href');
+    el('sessionWarning').hidden = false;
+    el('state').disabled = el('note').readOnly = true;
   }
   async function load() {
     el('retry').hidden = true;
@@ -212,7 +274,7 @@
   }
   async function save(event) {
     event.preventDefault();
-    if (busy || conflict || !dirty()) return;
+    if (locked || busy || conflict || !dirty()) return;
     busy = true;
     el('fields').disabled = el('filters').disabled = el('export').disabled = true;
     const locationLabel = place(selected);
@@ -221,11 +283,11 @@
     tell('Saving decision…', 'ok');
     try {
       const result = await getJSON('decisions', {method:'POST', body:JSON.stringify(body),
-        headers:{'Content-Type':'application/json', 'X-Calov-Editor':'1'}});
+        headers:{'Content-Type':'application/json', 'X-Calov-Editor':'1','X-Calov-Account':saved.email}});
       saved = decisions(result);
       progress();
       filter(true);
-      tell('Decision saved for ' + locationLabel + '.', 'ok');
+      tell('Decision saved by ' + saved.email + ' for ' + locationLabel + '.', 'ok');
     } catch (error) {
       if (error.cause === 409) {
         try {
@@ -233,21 +295,27 @@
           conflict = true;
           progress();
           refreshQueue();
+          resetHistory();
           const latest = entry(selected);
-          el('latest').textContent = latest ? ['Saved ' + latest.updated, names[latest.status], latest.note].join('\n')
+          el('updated').textContent = '';
+          el('changed').hidden = true;
+          el('latest').textContent = latest ? decisionText(latest)
             : 'No decision has been saved for this check.';
           el('conflict').hidden = false;
           tell('Your draft is intact. Compare it with the saved decision below before continuing.');
           el('keep').focus();
-        } catch {
+        } catch (updatedError) {
+          if (updatedError.cause === 403) return accountChanged();
           tell('The review file changed. Your draft is intact. Retry when the connection returns.');
         }
-      } else {
+      } else if (error.cause === 403) accountChanged();
+      else {
         tell('Save failed. Your draft is intact. Check your connection and sign-in, then try again.');
       }
     } finally {
       busy = false;
-      el('fields').disabled = el('filters').disabled = el('export').disabled = false;
+      el('fields').disabled = false;
+      el('filters').disabled = el('export').disabled = locked;
       draftState();
     }
   }
@@ -264,7 +332,7 @@
     tell();
   }
   function download() {
-    const file = new Blob([JSON.stringify(saved, null, 2) + '\n'], {type:'application/json'});
+    const file = new Blob([JSON.stringify({version:saved.version,items:saved.items}, null, 2) + '\n'], {type:'application/json'});
     const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url;
@@ -292,6 +360,7 @@
   el('note').addEventListener('input', draftState);
   el('use').addEventListener('click', () => reconcile(false));
   el('keep').addEventListener('click', () => reconcile(true));
+  el('previousDecision').addEventListener('click', previousDecision);
   el('export').addEventListener('click', download);
   el('retry').addEventListener('click', load);
   window.addEventListener('beforeunload', event => {

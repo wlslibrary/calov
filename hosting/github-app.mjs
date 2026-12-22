@@ -105,12 +105,14 @@ async function appRead(token){
   try{
     const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
     appCheck(bytes.length===file.size);
-    const source=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    const source=JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(bytes));
     appCheck(source?.format===1&&Array.isArray(source.changes));
     return {sha:file.sha,source};
   }catch{throw Error('Cannot read the published corrections.')}
 }
-async function appWrite(token,sha,source){
+async function appWrite(token,sha,source,reference){
+  // Only the random, server-issued draft reference is shared with GitHub.
+  appCheck(typeof reference==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(reference));
   appCheck(typeof token==='string'&&token&&typeof sha==='string'&&appSHA.test(sha));
   // compileReadings has validated the edition. Enforce the public schema
   // at the network boundary too so private review fields cannot be included.
@@ -123,7 +125,7 @@ async function appWrite(token,sha,source){
   appCheck(bytes.length<=900000);
   // Omitting author/committer uses GitHub's app installation identity.
   const result=await appCall('PUT',appPath,token,{branch:'main',sha,
-    message:'Publish reviewed Calov text corrections',content:appBase64(bytes)});
+    message:'Publish reviewed Calov text corrections\n\nCorrection-Ref: '+reference,content:appBase64(bytes)});
   appCheck(result?.content?.path===appFile&&appSHA.test(result.content.sha)&&appSHA.test(result.commit?.sha));
   return {sha:result.content.sha,commit:result.commit.sha};
 }

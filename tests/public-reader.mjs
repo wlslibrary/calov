@@ -36,7 +36,7 @@ const assets=read('dashboard.mjs').split('// BEGIN LIMITED STAGING')[0]
   .replace('/* CHUNK */0',String(packet.length))
   .replace('/* PACKETS */[]',JSON.stringify([['test',packet.length]]));
 const editor=read('editor.mjs').replace('/* VOLUMES */[]',JSON.stringify(volumes)).replace("/* BUILD */''","'test'");
-const script=auth+assets+editor+'\nexport default serve;';
+const script=auth+assets+read('team.mjs')+editor+'\nexport default serve;';
 const {default:serve}=await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'));
 
 const releases=[
@@ -62,7 +62,7 @@ function lookup(key,head,range){
 const SCANS={head:key=>lookup(key,true),get:(key,options)=>lookup(key,false,options?.range)};
 const request=(path,method='GET',host=origin)=>serve(new Request(host+path,{method}),{SCANS});
 for(const path of [...privateFiles,'/editor','/editor/','/editor/draft','/editor/audit','/editor/setup',
-  '/editor/setup/return','/editor/decisions','/editor/publish','/editor/text/']){
+  '/editor/team','/editor/team/','/editor/review','/editor/submit','/editor/setup/return','/editor/decisions','/editor/publish','/editor/text/']){
   for(const method of ['GET','HEAD','POST'])assert.equal((await request(path,method)).status,403,path);
 }
 for(const path of [...hidden,'/private','/stage','/_import','/media/','/media/v04/0001/full.jpg','/media/v01/0000/full.jpg',

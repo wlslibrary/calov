@@ -48,7 +48,7 @@ def generate(root,out):
         blob=gzip.compress(file.read_bytes(),compresslevel=7,mtime=0)
         directory[path]=[len(content),len(blob)]
         content.extend(blob)
-    for view in ('','text/'):
+    for view in ('','text/','team/'):
         for name in ('index.html','app.js','style.css'):
             key='editor/'+view+name
             append('/'+key,ROOT/key)

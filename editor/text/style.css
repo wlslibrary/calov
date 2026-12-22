@@ -35,6 +35,9 @@ header{background:var(--navy);color:white;border-bottom:3px solid var(--gold)}
 main{padding-block:26px 60px}
 h1,h2{font:normal clamp(32px,3.5vw,40px)/1.2 var(--serif);color:var(--navy)}
 .intro{margin-bottom:18px}
+.intro>div{min-width:0}
+#account{font-size:14px;color:var(--muted);margin-top:5px}
+#source[data-submitted=true]{color:var(--teal);font-weight:550}
 summary{font-size:14px;font-weight:600}
 figure,h3{margin:0}
 h2{font-size:25px;overflow-wrap:anywhere}
@@ -122,7 +125,8 @@ ins{background:#cce9df;color:#104c3e}
 #events .cases{max-height:9em;overflow:auto;color:var(--teal)}
 #events .cases button{display:inline-block;padding:3px 6px;font-size:13px;margin:4px 6px 2px 0;min-height:30px}
 #events small{display:block}
-#more{margin:0 auto}
+#historyFilter{margin-top:6px}
+.auditTools{margin-block:10px;font-size:14px;color:var(--muted)}
 #state,#auditState{overflow-wrap:anywhere}
 #list button,#readings button{overflow-wrap:anywhere}
 

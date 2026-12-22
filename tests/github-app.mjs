@@ -69,10 +69,11 @@ const install={method:'GET',path:project+'/installation',jwt:true,data:installat
 const mint={method:'POST',path:'/app/installations/13/access_tokens',jwt:true,status:201,data:grant,
   body:payload=>assert.deepEqual(payload,{repository_ids:[repository.id],permissions:{contents:'write'}})};
 const read={method:'GET',path:endpoint+'?ref=main',auth:true,data:original};
+const reference=crypto.randomUUID();
 const put=expected=>({method:'PUT',path:endpoint,auth:true,data:{content:{path,sha:newSHA},commit:{sha:commit}},
   body:payload=>{
     const {content,...publicFields}=payload;
-    assert.deepEqual(publicFields,{branch:'main',sha,message:'Publish reviewed Calov text corrections'});
+    assert.deepEqual(publicFields,{branch:'main',sha,message:'Publish reviewed Calov text corrections\n\nCorrection-Ref: '+reference});
     const raw=Buffer.from(content,'base64');
     assert.ok(raw.length<=900000);
     assert.deepEqual(JSON.parse(raw),expected);
@@ -118,18 +119,20 @@ for(const delta of [{size:900001},{encoding:'none'},{path:'bad'},{content:''},{s
 queue.push({...read,status:307,data:{message:token}});
 await assert.rejects(api.appRead(token),e=>!e.message.includes(token));
 queue.push(put(source));
-assert.deepEqual(await api.appWrite(token,sha,source),{sha:newSHA,commit});
+assert.deepEqual(await api.appWrite(token,sha,source,reference),{sha:newSHA,commit});
 queue.push({...put(source),status:409,data:{message:token}});
-await assert.rejects(api.appWrite(token,sha,source),e=>e.status===409&&!e.message.includes(token));
-await assert.rejects(api.appWrite(token,'bad',source));
-await assert.rejects(api.appWrite(token,sha,{...source,editor:'private'}));
-await assert.rejects(api.appWrite(token,sha,{format:1,changes:[{...change,note:'private'}]}));
+await assert.rejects(api.appWrite(token,sha,source,reference),e=>e.status===409&&!e.message.includes(token));
+await assert.rejects(api.appWrite(token,'bad',source,reference));
+await assert.rejects(api.appWrite(token,sha,source,'person@example.org'));
+await assert.rejects(api.appWrite(token,sha,source));
+await assert.rejects(api.appWrite(token,sha,{...source,editor:'private'},reference));
+await assert.rejects(api.appWrite(token,sha,{format:1,changes:[{...change,note:'private'}]},reference));
 const many={format:1,changes:Array.from({length:30},(_,i)=>({...change,
   passage:'cal-v2-'+i,baseLatin:'a'.repeat(14920),latin:'b'+'a'.repeat(14919)}))};
 assert.ok(Buffer.byteLength(JSON.stringify(many))<=900000&&Buffer.byteLength(JSON.stringify(many,null,2))>900000);
 queue.push(put(many));
-assert.deepEqual(await api.appWrite(token,sha,many),{sha:newSHA,commit});
+assert.deepEqual(await api.appWrite(token,sha,many,reference),{sha:newSHA,commit});
 many.changes.push(many.changes[0]);
-await assert.rejects(api.appWrite(token,sha,many));
+await assert.rejects(api.appWrite(token,sha,many,reference));
 check();
 console.log('Passed offline app registration, both PEM formats, grant restrictions, private field rejection and optimistic writes.');

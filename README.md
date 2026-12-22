@@ -30,7 +30,7 @@ Provided by: Göttingen State and University Library (SUB Göttingen), the holdi
 
 ## Reading and editing
 
-The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Editors save drafts privately and confirm publication in the dashboard. The publishing app updates the source and the reading edition. The dashboard records the editor account, time and affected passages in private history.
+The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Each editor saves an individual draft and submits it for review. Authorized publishers can release their own corrections. The publishing app updates the source and the reading edition. Its commit reference connects to private history with the editor, approver, time and affected passages. See [individual editor accounts](docs/edition/editor.md#set-up-an-individual-account).
 
 ## Build and review the series
 

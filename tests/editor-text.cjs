@@ -49,11 +49,12 @@ async function setup(query, state = {}) {
   w.HTMLDialogElement.prototype.close = function(){ this.open=false; };
   w.TextEncoder = TextEncoder;
   const api = Object.assign(state,{
-    live:state.live||edition('reader1'),posts:[],saves:[],history:[]
+    live:state.live||edition('reader1'),posts:[],saves:[],submissions:[],history:[]
   });
   function latest() {
     return {version:'',base:api.live.version,source:api.live.source,saved:'',
-      ready:!api.disconnected,pending:false,...api.draft};
+      ready:!api.disconnected,pending:false,email:api.email||'editor@example.org',role:api.role||'admin',
+      submitted:'',...api.draft};
   }
   w.fetch = async (url, init) => {
     assert.equal(init.credentials, 'same-origin');
@@ -65,13 +66,21 @@ async function setup(query, state = {}) {
       assert.equal(init.headers['Content-Type'],'application/json');
       assert.equal(init.headers['X-Calov-Editor'],'1');
       const update = JSON.parse(init.body);
-      assert.ok(url === '/editor/publish' || url === '/editor/draft');
+      assert.equal(init.headers['X-Calov-Account'],latest().email);
+      assert.ok(url === '/editor/publish' || url === '/editor/draft' || url === '/editor/submit');
       const publishing = url === '/editor/publish';
-      assert.deepEqual(Object.keys(update).sort(),publishing ? ['base','version'] : ['base','source','version']);
-      (publishing ? api.posts : api.saves).push(update);
+      const submitting = url === '/editor/submit';
+      assert.deepEqual(Object.keys(update).sort(),publishing || submitting ? ['base','version'] : ['base','source','version']);
+      (publishing ? api.posts : submitting ? api.submissions : api.saves).push(update);
       if (api.saveWait && !publishing) await api.saveWait;
       if (update.version !== latest().version || update.base !== (latest().pending ? latest().base : api.live.version))
         return Response.json({error:'Version changed.'},{status:409});
+      if (submitting) {
+        assert.equal(api.role,'editor');
+        assert.ok(api.draft && !api.draft.submitted);
+        api.draft.submitted = '2026-12-20T10:01:00Z';
+        return Response.json(latest());
+      }
       if (!publishing) {
         if (api.blockSave) return Response.json({error:'Draft save failed.'},{status:503});
         api.draft = JSON.stringify(api.live.source) === JSON.stringify(update.source) ? null :
@@ -95,9 +104,12 @@ async function setup(query, state = {}) {
       api.history.push(url);
       if (api.auditOffline) return Response.json({error:'Check connection.'},{status:503});
       const first = url === '/editor/audit';
+      if (api.emptyHistory || (first && api.sparseHistory))
+        return Response.json({items:[],cursor:api.emptyHistory ? '' : 'older'});
       return Response.json({items:[{time:'2026-12-20T10:00:00Z',
         action:first?'Published':'Saved draft',actor:'<i>editor</i>@example.org',
-        passages:['cal-v1-a','<svg>'],commit:'abcde123456789'}],cursor:first?'a/?x=&':''});
+        passages:[first?'cal-v1-a':'cal-v2-a','<svg>'],owner:'author@example.org',draft:first?'uuid-1':'uuid-2',
+        commit:first ? 'abcde'.repeat(8) : 'not-a-sha'}],cursor:first?'a/?x=&':''});
     }
     return Response.json((api.part || section)(url));
   };
@@ -117,6 +129,10 @@ async function setup(query, state = {}) {
 async function test() {
   const {w,$,set,click,api,finish} = await setup('?volume=2&passage=cal-v2-a');
   assert.equal($('identifier').textContent,'cal-v2-a');
+  assert.equal($('team').hidden,false);
+  assert.equal($('submit').hidden,true);
+  assert.equal($('publish').hidden,false);
+  assert.match($('account').textContent,/Administrator/);
   assert.equal($('scan').getAttribute('src'),'/media/v02/0002/full.jpg');
   assert.equal($('reader').getAttribute('href'),'/v02/#cal-v2-a');
   assert.equal($('context').querySelector('svg'),null);
@@ -333,16 +349,98 @@ async function failures() {
   assert.equal(retry.$('english').readOnly,false);
   retry.finish();
 }
+async function submission() {
+  const {api,$,click,set,finish} = await setup('#cal-v2-a',{role:'editor',disconnected:true});
+  assert.equal($('team').hidden,true);
+  assert.equal($('publish').hidden,true);
+  assert.equal($('submit').hidden,false);
+  assert.match($('account').textContent,/Editor · editor@example.org/);
+  assert.equal($('submit').disabled,true);
+  set('english',proposed);
+  assert.equal($('submit').disabled,true);
+  await click('save');
+  assert.equal($('submit').disabled,false);
+  assert.equal($('publish').disabled,true);
+  await click('submit');
+  assert.equal($('review').open,true,$('problem').textContent);
+  assert.equal($('comparison').children.length,1);
+  assert.match($('agreement').textContent,/submit/);
+  assert.equal($('send').disabled,true);
+  await click('agree');
+  api.draft.version = 'draft-other-tab';
+  await click('send');
+  assert.match($('result').textContent,/Version changed/);
+  await click('close');
+  await click('submit');
+  await click('agree');
+  await click('send');
+  assert.equal($('review').open,false);
+  assert.deepEqual(api.submissions,[{version:'draft1',base:'reader1'},{version:'draft-other-tab',base:'reader1'}]);
+  assert.equal(api.posts.length,0);
+  assert.equal(api.live.source.changes.length,0);
+  await click('refresh');
+  assert.match($('source').textContent,/Submitted for review/);
+  assert.equal($('submit').disabled,true);
+  set('english','And the Word was there.');
+  assert.match($('state').textContent,/withdraw/);
+  await click('save');
+  assert.ok(!api.draft.submitted);
+  assert.equal($('submit').disabled,false);
+  api.live = edition('new',other);
+  await click('refresh');
+  assert.equal($('submit').disabled,true);
+  assert.match($('state').textContent,/reader changed/);
+  await click('save');
+  assert.equal($('submit').disabled,false);
+  await click('submit');
+  assert.equal($('comparison').children.length,1);
+  await click('close');
+  api.email = 'other@example.org';
+  await click('refresh');
+  assert.match($('problem').textContent,/account changed/);
+  finish();
+  const publisher = await setup('#cal-v2-a',{role:'publisher',draft:api.draft,live:api.live});
+  assert.equal(publisher.$('team').hidden,true);
+  assert.equal(publisher.$('submit').hidden,true);
+  assert.equal(publisher.$('publish').disabled,false);
+  await publisher.click('publish');
+  await publisher.click('agree');
+  await publisher.click('send');
+  assert.equal(publisher.api.posts.length,1);
+  assert.equal(publisher.api.submissions.length,0);
+  publisher.finish();
+}
 async function history() {
-  const {api,$,click,finish} = await setup('?view=history');
+  const {api,$,click,set,finish} = await setup('?view=history');
   assert.equal($('audit').open,true);
   assert.equal($('events').children.length,1);
   assert.equal($('events').querySelector('i,svg'),null);
   assert.match($('events').textContent,/Published/);
+  assert.match($('events').textContent,/Editor · author@example.org/);
+  assert.match($('events').textContent,/Correction reference · uuid-1/);
+  assert.equal($('events').querySelector('a').href,'https://github.com/wlslibrary/calov/commit/'+'abcde'.repeat(8));
+  for (const search of [' EdiToR ','AUTHOR@','v1-A','UID-1']) {
+    set('historyFilter',search);
+    assert.equal($('events').firstChild.hidden,false);
+  }
+  set('historyFilter','V2-a');
+  assert.equal($('events').firstChild.hidden,true);
+  assert.match($('historyMatches').textContent,/No matches.*older/);
+  assert.equal($('more').hidden,false);
+  assert.equal(api.history.length,1);
   await click('more');
   assert.equal(api.history.at(-1),'/editor/audit?cursor=a%2F%3Fx%3D%26');
   assert.equal($('events').children.length,2);
+  assert.equal($('events').querySelectorAll('a').length,1);
   assert.equal($('more').hidden,true);
+  assert.equal($('events').firstChild.hidden,true);
+  assert.equal($('events').lastChild.hidden,false);
+  assert.match($('historyMatches').textContent,/1 of 2/);
+  set('historyFilter','unrelated');
+  assert.match($('historyMatches').textContent,/No matches/);
+  assert.doesNotMatch($('historyMatches').textContent,/older/);
+  set('historyFilter','');
+  assert.equal($('events').querySelectorAll('li[hidden]').length,0);
   $('events').querySelector('button').click();
   await settle();
   assert.equal($('audit').open,false);
@@ -353,6 +451,22 @@ async function history() {
   api.auditOffline=false;
   await click('more');
   assert.equal($('events').children.length,1);
+  await click('dismiss');
+  api.sparseHistory=true;
+  await click('history');
+  assert.equal($('events').children.length,0);
+  assert.match($('historyMatches').textContent,/older/);
+  assert.equal($('more').hidden,false);
+  set('historyFilter','uid-2');
+  await click('more');
+  assert.equal($('events').firstChild.hidden,false);
+  assert.equal($('more').hidden,true);
+  await click('dismiss');
+  api.emptyHistory=true;
+  await click('history');
+  assert.equal($('historyFilter').value,'');
+  assert.equal($('more').hidden,true);
+  assert.match($('historyMatches').textContent,/No activity to show/);
   await click('dismiss');
   finish();
 }
@@ -384,7 +498,8 @@ async function built(root) {
   await conflict();
   await stale();
   await failures();
+  await submission();
   await history();
   if (process.argv[2]) await built(process.argv[2]);
-  console.log('Verified text navigation, correction validation, private drafts, conflict recovery, publication confirmation, resume and private history.');
+  console.log('Verified navigation, correction validation, drafts, conflict recovery, editor submission, publisher controls, resume and private history.');
 })().catch(e => {console.error(e);process.exitCode=1;});

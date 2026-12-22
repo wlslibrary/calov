@@ -22,6 +22,7 @@
     </div>
     <nav aria-label="Edition">
       <a href="/editor/">← Editorial review</a>
+      <a id="team" href="/editor/team/" hidden>Team &amp; submissions</a>
       <button id="history" aria-haspopup="dialog">Private history</button>
       <a href="/" target="_blank" rel="noopener noreferrer">Reader ↗</a>
     </nav>
@@ -29,21 +30,23 @@
 </header>
 <main class="wrap">
   <div class="bar intro">
-    <div><div class="over">Editorial workspace</div><h1>Text corrections</h1></div>
+    <div><div class="over">Editorial workspace</div><h1>Text corrections</h1><p id="account"></p></div>
     <div class="actions">
       <button id="save" class="primary" disabled>Save draft</button>
-      <button id="publish" aria-haspopup="dialog" disabled>Publish…</button>
+      <button id="submit" aria-haspopup="dialog" hidden disabled>Submit for review…</button>
+      <button id="publish" aria-haspopup="dialog" hidden disabled>Publish…</button>
     </div>
   </div>
   <details id="help">
-    <summary>How to save and publish corrections</summary>
+    <summary>How to save and review corrections</summary>
     <ol>
       <li>Check the scan and edit the Latin or English. Use <b>Preview changes</b> to compare this passage with the reader.</li>
       <li>Choose <b>Save draft</b> to keep all your changes privately across volumes. You can close the editor and return later with the same account. Saving leaves the reader unchanged.</li>
-      <li>When the entire draft is ready, choose <b>Publish</b>. Review every difference and confirm. The original and corrected passages enter the public source record. Keep private comments in the editorial review area.</li>
+      <li id="submitHelp" hidden>Choose <b>Submit for review</b>. Check all changes across all volumes and confirm. The administrator can then review and publish your draft. Saving new changes withdraws it from review until you submit again.</li>
+      <li id="publishHelp" hidden>When the entire draft is ready, choose <b>Publish</b>. Review every difference and confirm. The original and corrected passages enter the public source record. Keep private comments in the editorial review area.</li>
       <li>Reload the reader and check each published passage. Save any review decisions separately.</li>
     </ol>
-    <p>To undo a correction, restore the base text or edit the passage again. Save the draft and publish the new reading. Ask the edition administrator for help with structural changes or long rewrites.</p>
+    <p>To undo a published correction, restore the base text or edit the passage again. Follow the same steps for the new reading. Ask the edition administrator for help with structural changes or long rewrites.</p>
   </details>
   <noscript>Enable JavaScript to load the editor.</noscript>
   <div id="notice" role="status">Loading the edition…</div>
@@ -153,8 +156,8 @@
   <p id="summary"></p>
   <div id="comparison"></div>
   <div id="confirm" hidden>
-    <p class="warning"><strong>Publishing makes the original and corrected passages public.</strong> The reader stays private. Keep personal notes and names of reviewers out of the text.</p>
-    <label><input type="checkbox" id="agree"> I reviewed all changes and approve them for publication.</label>
+    <p class="warning"><strong id="consequence"></strong> Keep personal notes and names of reviewers out of the text.</p>
+    <label><input type="checkbox" id="agree"> <span id="agreement"></span></label>
     <button id="send" class="primary" disabled>Publish corrections</button>
   </div>
   <p id="result" role="status"></p>
@@ -165,9 +168,14 @@
     <button id="dismiss" aria-label="Close history">Close</button>
   </div>
   <p>Latest activity first. Times are shown in your local time zone.</p>
-  <ol id="events"></ol>
+  <label for="historyFilter">Filter loaded activity by email, passage ID or correction reference</label>
+  <input type="search" id="historyFilter" autocomplete="off" spellcheck="false" aria-controls="events">
+  <div class="bar auditTools">
+    <p id="historyMatches" role="status"></p>
+    <button id="more" hidden>Show older activity</button>
+  </div>
   <p id="auditState" role="status"></p>
-  <button id="more" hidden>Show older activity</button>
+  <ol id="events"></ol>
 </dialog>
 </body>
 </html>

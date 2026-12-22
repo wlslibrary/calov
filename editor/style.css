@@ -32,9 +32,16 @@ header{background:var(--navy);color:white;border-bottom:3px solid var(--gold)}
 .mast button{border-color:#ffffff70}
 .mast .gold{color:var(--gold);border-color:#eec8909c}
 .mast button:not(:disabled):hover,.mast a:hover{color:var(--gold);background:#ffffff12}
+.mast #team{color:var(--navy);background:var(--gold);font-weight:650}
+.mast #team:hover{background:#ffe1aa}
 main{padding-block:26px 60px}
 h1,h2{font:normal clamp(32px,3.5vw,40px)/1.2 var(--serif);color:var(--navy)}
 .intro{margin-bottom:18px}
+.intro>div{min-width:0}
+#account{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:8px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#email{color:var(--navy);font-weight:600}
+#role{border-left:1px solid var(--edge);padding-left:12px}
+#logout{font-weight:600}
 summary{font-size:14px;font-weight:600}
 #help[open]{order:2;flex-basis:100%;max-width:82ch}
 #help p{margin-top:8px}
@@ -96,6 +103,15 @@ form .bar:last-child{margin:12px 0 0}
 #conflict{margin:14px 0 0}
 #latest,#changed{white-space:pre-wrap}
 #conflict button{display:inline-block;margin:8px 6px 0 0}
+#caseHistory{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+#previousDecisions{list-style:none;padding:0;margin:0}
+#previousDecisions li{border-left:3px solid var(--edge);padding:2px 12px;margin-bottom:14px;font-size:14px}
+#previousDecisions strong{color:var(--navy);margin-right:10px}
+#previousDecisions span,#previousDecisions em,#historyStatus{font-size:13px;color:var(--muted)}
+#previousDecisions em{display:block}
+#previousDecisions p{white-space:pre-wrap;margin-top:4px}
+#historyStatus:not(:empty){margin-bottom:8px}
+#previousDecision{color:var(--teal)}
 @media(max-width:1000px){
   #filters{grid-template-columns:1fr 1fr 1.4fr}
   #totals{display:block;margin:6px 0 0}
@@ -113,7 +129,8 @@ form .bar:last-child{margin:12px 0 0}
 @media(max-width:530px){
   .mast a,.mast button,.actions a{padding:8px 9px;font-size:13px}
   .mast nav{width:100%;justify-content:space-between}
-  .mast nav a:first-child{padding-left:0}
+  .mast nav #team{width:100%}
+  .mast nav a[href="/"]{padding-left:0}
   #readiness summary{padding:12px}
   #readiness summary span{margin-right:5px}
   progress{display:block;width:100%;margin:6px 0}

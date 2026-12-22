@@ -20,6 +20,7 @@
       <div><div class="over">WLS Library · Private</div><div class="book">Calov · Systema</div></div>
     </div>
     <nav aria-label="Edition">
+      <a id="team" hidden>Team &amp; submissions</a>
       <a href="/" target="_blank" rel="noopener noreferrer">Reader ↗</a>
       <a href="/editor/text/" class="gold" target="_blank" rel="noopener noreferrer">Edit text ↗</a>
       <a href="/editor/text/?view=history" target="_blank" rel="noopener noreferrer">Private history ↗</a>
@@ -29,18 +30,28 @@
 </header>
 <main class="wrap">
   <div class="intro">
-    <div><div class="over">Review 3 · <span id="range">All volumes</span></div><h1>Editorial review</h1></div>
+    <div>
+      <div class="over">Review 3 · <span id="range">All volumes</span></div>
+      <h1>Editorial review</h1>
+      <div id="account" hidden>
+        <span>Signed in as <strong id="email"></strong></span>
+        <span id="role"></span>
+        <a id="logout" href="/cdn-cgi/access/logout">Sign out</a>
+      </div>
+    </div>
     <details id="help">
       <summary>How to review</summary>
       <div>
         <p>Begin with the two possible gaps in Volume II. Open the reader and choose <b>View → All three</b> to compare the scan with both texts. A leaf number may differ from its printed page.</p>
         <p>Flagged cases need attention. Routine checks cover supplied readings, printer’s corrections, other questions and leaves without text. Reader notes overlap these groups.</p>
-        <p>Each decision belongs to one check. Several checks may share a passage. Record the evidence for your decision, then save. Use <b>Edit text</b> to save a private draft and publish reviewed corrections. <b>Private history</b> records the account, time and affected passages. Saving a decision leaves the reader text unchanged.</p>
-        <p>Source numbers count data rows after the CSV header in the Review 3 editorial archive. Export JSON downloads all saved decisions across volumes, including any earlier entries, without unsaved edits. Keep the file private.</p>
+        <p>The team shares case decisions. Record the evidence for each check and save under your own account. Each save records your email and the time. Search by email to find checks most recently saved by a particular editor. Use <b>Show previous decision</b> to read an earlier note.</p>
+        <p>Saving a decision leaves the reader text unchanged. Use <b>Edit text</b> to save a private draft. Editors submit drafts for review. Publishers can publish their own corrections. Administrators manage access, review submissions and publish corrections. <b>Private history</b> tracks work on text corrections.</p>
+        <p>Source numbers count data rows after the CSV header in the Review 3 editorial archive. Export JSON downloads the latest saved decision for each check across volumes, including checks no longer listed. Keep the file private.</p>
       </div>
     </details>
   </div>
   <noscript>Please enable JavaScript to load the review queue.</noscript>
+  <p id="sessionWarning" class="warning" role="alert" hidden>Your sign-in or permissions changed. Copy any unsaved note, then <a href="/editor/">reload the dashboard</a> to confirm your account before saving.</p>
   <div id="feedback" role="status" aria-live="polite"></div>
   <button id="retry" hidden>Retry</button>
   <div id="work" hidden>
@@ -77,7 +88,7 @@
       </label>
       <label>Subject<select id="kind"><option value="">All subjects</option></select></label>
       <label>Status<select id="status"><option value="">All statuses</option></select></label>
-      <label>Search<input id="query" type="search" placeholder="Text, leaf, file or note"></label>
+      <label>Search<input id="query" type="search" placeholder="Text, leaf, file, note or editor"></label>
       <button id="reset">Reset</button>
     </fieldset>
     <div class="workspace">
@@ -130,6 +141,11 @@
             <button id="use">Use saved version</button>
             <button id="keep">Keep my draft</button>
           </div>
+          <section id="caseHistory" aria-label="Earlier decisions" hidden>
+            <ol id="previousDecisions" aria-live="polite"></ol>
+            <p id="historyStatus" role="status"></p>
+            <button id="previousDecision" type="button">Show previous decision</button>
+          </section>
         </article>
       </div>
     </div>

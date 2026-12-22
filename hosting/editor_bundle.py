@@ -11,8 +11,9 @@ import sys
 from dashboard import HERE, require
 from series import encode
 
-MODULES = ('github-app.mjs', 'connection.mjs', 'publishing.mjs', 'editor.mjs')
-VIEWS = ('editor/text/index.html', 'editor/text/app.js', 'editor/text/style.css', 'editor/index.html')
+MODULES = ('github-app.mjs', 'connection.mjs', 'publishing.mjs', 'team.mjs', 'editor.mjs')
+VIEWS = ('editor/text/index.html', 'editor/text/app.js', 'editor/text/style.css', 'editor/index.html',
+         'editor/app.js', 'editor/style.css', 'editor/team/index.html', 'editor/team/app.js', 'editor/team/style.css')
 VOLUMES = '/* VOLUMES */[]'
 BUILD = "/* BUILD */''"
 

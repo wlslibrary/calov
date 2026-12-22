@@ -7,7 +7,11 @@ import {gunzipSync} from 'node:zlib';
 const root=resolve(process.argv[3]||'build-private/reading'),dir=resolve(process.argv[2]);
 const email='approved@example.org',aud='0'.repeat(64),sha=b=>createHash('sha256').update(b).digest('hex');
 const read=file=>fs.readFileSync(file,'utf8');
-const auth=read(new URL('../hosting/worker.mjs',import.meta.url)).split('export default {')[0];
+// Match dashboard.py's production wrapper. Staging remains bound to the
+// original administrator while the editor checks each verified team member.
+const auth=read(new URL('../hosting/worker.mjs',import.meta.url)).split('export default {')[0]
+  .replace('!!claims.email','claims.email.toLowerCase() === env.REVIEW_EMAIL.toLowerCase()');
+assert.ok(auth.includes('env.REVIEW_EMAIL.toLowerCase()'));
 const base=auth+`
 const settings={ACCESS_TEAM:'fixture',ACCESS_AUD:'${aud}',REVIEW_EMAIL:'${email}',REVIEW_HOST:'example.org'};
 export default {
@@ -27,8 +31,8 @@ const stage=await fixture('stage'),final=await fixture('edition');
   const pair=await crypto.subtle.generateKey({...alg,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['sign','verify']);
   const key={...await crypto.subtle.exportKey('jwk',pair.publicKey),kid:'fixture'};
   const enc=data=>Buffer.from(JSON.stringify(data)).toString('base64url');
-  async function sign(address){
-    const value=enc({kid:'fixture',alg:'RS256'})+'.'+enc({email:address,iss,aud:[aud],type:'app',exp:Date.now()/1000+600});
+  async function sign(address,claims={}){
+    const value=enc({kid:'fixture',alg:'RS256'})+'.'+enc({email:address,iss,aud:[aud],type:'app',exp:Date.now()/1000+600,...claims});
     return value+'.'+Buffer.from(await crypto.subtle.sign(alg,pair.privateKey,new TextEncoder().encode(value))).toString('base64url');
   }
   const token=await sign(email),other=await sign('other@example.org');
@@ -75,6 +79,7 @@ function request(path,body,user=token,worker=final,site=origin){
 const get=async path=>{const r=await request(path);assert.equal(r.status,200,path);return r.json()};
 const inflate=async p=>{const r=await request(p,undefined,p.startsWith('/editor/')?token:'');assert.equal(r.status,200,p);return gunzipSync(Buffer.from(await r.arrayBuffer()))};
 assert.equal(await (await request('/',undefined,token,stage)).text(),'prior reader');
+assert.equal((await request('/',undefined,other,stage)).status,403);
 for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.txt')).sort()){
  const b=Buffer.from(read(join(dir,file)).slice(4),'base64');
  const n=file.slice(0,3);
@@ -92,7 +97,7 @@ for(const p of ['/editor/draft','/editor/publish','/editor/decisions']){
  for(const user of [other,''])assert.equal((await request(p,{},user)).status,403,p);
  assert.equal((await request(p,{},token,final,'https://example.com')).status,403,p);
 }
-for(const p of ['','text/'])for(const file of ['index.html','app.js','style.css']){
+for(const p of ['','text/','team/'])for(const file of ['index.html','app.js','style.css']){
  const r=await request('/editor/'+p+file);
  assert.equal(r.status,200);
  assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);
@@ -195,6 +200,9 @@ global.fetch=async (url,opts)=>{
   assert.equal(opts.method,'PUT');
   const body=JSON.parse(opts.body);
   assert.equal(body.sha,blob());
+  assert.match(body.message,/^Publish reviewed Calov text corrections\n\nCorrection-Ref: [0-9a-f-]{36}$/);
+  const entry=JSON.parse(storage.get('calov/editor/journal-v1.json')).items.find(x=>x.action==='Started publication');
+  assert.equal(body.message.split('Correction-Ref: ')[1],entry.draft);
   const next=JSON.parse(Buffer.from(body.content,'base64'));
   assert.deepEqual(next,writes?before.source:source);
   assert.ok(!JSON.stringify(body).includes(email));
@@ -284,3 +292,123 @@ assert.equal(page.items.filter(x=>x.action==='Published').length,2);
 assert.equal(page.cursor,'');
 assert.equal(writes,2);
 console.log('Private history pagination and draft clearance passed.');
+
+// A fresh two-account exercise with the same real signing and publishing
+// logic. Preserve the preceding fixture for independent role and route tests.
+{
+ const snapshot=new Map(storage),original={writes,lost,upstream};
+ writes=0;lost=true;upstream=before.source;
+ const address='publisher@example.org',publisher=await sign(address);
+ const team='/editor/team',version=(await get(team)).version;
+ assert.equal((await request(team,{version,action:'grant',email:address,role:'publisher'})).status,200);
+ const theirs=async()=>{
+   const response=await request(draftPath,undefined,publisher);
+   assert.equal(response.status,200);
+   return response.json();
+ };
+ const mine={...payload,source:{format:1,changes:source.changes.map(c=>c.passage===change.passage?
+   {...change,english:t.text+' Private.'}:c)}};
+ // Recreate the single-editor journal exactly. Adding a user must not
+ // expose or clear the existing draft, including on that user's first save.
+ const admin=await (await request(draftPath,mine)).json();
+ const key='calov/editor/journal-v1.json',old=JSON.parse(storage.get(key));
+ old.draft=JSON.parse(storage.get('calov/editor/drafts/'+old.drafts[email].ref+'.json'));
+ delete old.drafts;
+ storage.set(key,Buffer.from(JSON.stringify(old)));
+ assert.deepEqual(await get(draftPath),admin);
+ assert.equal((await theirs()).version,'');
+ assert.deepEqual((await theirs()).source,before.source);
+ const pair=record=>({base:record.base,version:record.version});
+ assert.equal((await request(publishPath,pair(admin),publisher)).status,409);
+ assert.equal((await request(draftPath,{...payload,version:admin.version},publisher)).status,409);
+ const concurrent=await Promise.all([
+   request(draftPath,{...mine,version:admin.version}),request(draftPath,payload,publisher)
+ ]);
+ assert.deepEqual(concurrent.map(r=>r.status),[200,200]);
+ let [own,second]=await Promise.all(concurrent.map(r=>r.json()));
+ assert.notEqual(own.version,second.version);
+ assert.deepEqual(await get(draftPath),own);
+ assert.deepEqual(own.source,mine.source);
+ assert.deepEqual(await theirs(),second);
+ assert.deepEqual(second.source,payload.source);
+ assert.equal((await request(publishPath,pair(second))).status,409);
+ assert.equal((await request(publishPath,pair(own),publisher)).status,409);
+ assert.equal(writes,0);
+ // An interrupted commit reserves the shared publication slot without
+ // hijacking the other editor's draft. A retry must not commit twice.
+ assert.equal((await request(publishPath,pair(second),publisher)).status,503);
+ assert.equal(writes,1);
+ assert.equal((await theirs()).pending,true);
+ assert.deepEqual(await get(draftPath),own);
+ const blocked=await request(publishPath,pair(own));
+ assert.equal(blocked.status,409);
+ assert.match((await blocked.json()).error,/unfinished/);
+ // Race another editor's save with the commit checkpoint. The journal must
+ // keep both changes without forcing a second write to GitHub.
+ const put=env.SCANS.put,priorVersion=own.version;
+ env.SCANS.put=async(k,b,opts)=>{
+   if(k===key&&JSON.parse(b).items[0].action==='Committed corrections'&&own.version===priorVersion){
+     const save=await request(draftPath,{...mine,version:priorVersion});
+     assert.equal(save.status,200);
+     own=await save.json();
+   }
+   return put(k,b,opts);
+ };
+ assert.equal((await request(publishPath,pair(second),publisher)).status,200);
+ env.SCANS.put=put;
+ assert.notEqual(own.version,priorVersion);
+ assert.equal(writes,1);
+ assert.equal((await theirs()).version,'');
+ const live=await get('/edition.json');
+ assert.deepEqual(live.source,source);
+ assert.ok(!JSON.stringify(live).includes(address));
+ assert.deepEqual(await get(draftPath),own);
+ assert.equal((await request(publishPath,pair(own))).status,409);
+ assert.equal((await request(draftPath,{...mine,version:own.version})).status,409);
+ const cleared=await request(draftPath,{base:live.version,version:own.version,source:live.source});
+ assert.equal(cleared.status,200);
+ assert.equal((await cleared.json()).version,'');
+ const history=(await get('/editor/audit')).items;
+ assert.equal(history.find(entry=>entry.action==='Published').actor,address);
+ assert.ok(!JSON.stringify(history).includes('Private.'));
+ storage.clear();
+ for(const [key,value] of snapshot)storage.set(key,value);
+ ({writes,lost,upstream}=original);
+ console.log('Legacy draft, isolated concurrent saves, publication lock, recovery and conflict checks passed.');
+}
+
+writes=0; lost=false; upstream=before.source;
+await (await import('./team.mjs')).testTeam({request,sign,token,email,other,decision,payload,before});
+assert.equal(writes,1);
+
+// Future Calov hostname is opt-in and scoped to its own Access audience.
+// A different edition cannot inherit this application's users or session.
+{
+ const site='https://calov.editions.wls.edu',sibling='https://another.editions.wls.edu';
+ const audience='2'.repeat(64),member='colleague@example.org';
+ const local=await sign(member),custom=await sign(member,{aud:[audience]});
+ const visit=(path,identity='',host=site)=>final.fetch(new Request(host+path,{
+   headers:{'Cf-Access-Jwt-Assertion':identity}}),env);
+ assert.equal((await visit('/')).status,403);
+ assert.equal((await visit(draftPath,custom)).status,403);
+ env.CALOV_CUSTOM_AUD=audience;
+ assert.equal((await visit('/')).status,200);
+ assert.equal((await visit(draftPath)).status,403);
+ assert.equal((await visit(draftPath,local)).status,403);
+ assert.equal((await visit(draftPath,custom,sibling)).status,403);
+ assert.equal((await visit(draftPath,custom,origin)).status,403);
+ assert.equal((await visit(draftPath,local,origin)).status,200);
+ const account=await (await visit(draftPath,custom)).json();
+ assert.equal(account.email,member);
+ assert.equal(account.role,'editor');
+ const changedAccount=await final.fetch(new Request(site+draftPath,{method:'POST',headers:{
+   'Cf-Access-Jwt-Assertion':custom,'X-Calov-Editor':'1','X-Calov-Account':email,
+   'Content-Type':'application/json',Origin:site},body:JSON.stringify(payload)}),env);
+ assert.equal(changedAccount.status,403);
+ assert.equal((await visit(setup,custom)).status,403);
+ const connection=await visit(setup,await sign(email,{aud:[audience]}));
+ assert.equal(connection.status,200);
+ assert.match(await connection.text(),/Publishing connected/);
+ delete env.CALOV_CUSTOM_AUD;
+ console.log('Custom hostname, audience isolation and retained publishing connection passed.');
+}
