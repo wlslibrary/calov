@@ -2,7 +2,7 @@
 
 # Volume II · Source audit
 
-Abraham Calov, *Systema locorum theologicorum*, Tomus secundus, *De cognitione, nominibus, natura & attributis Dei*. The title page on leaf 0006 reads Witebergae, Andreas Hartmann, printer Johann Röhner, 1655. The [Göttingen volume](https://gdz.sub.uni-goettingen.de/id/PPN787619213) has shelfmark **8 TH TH I, 476/39:2**, PPN787619213, within work PPN787615226. Preserve the provider notice on 0001 and include this public GitHub deposit in the [image distribution review](volume-01.md#image-distribution-needs-a-decision).
+Abraham Calov, *Systema locorum theologicorum*, Tomus secundus, *De cognitione, nominibus, natura & attributis Dei*. The title page on leaf 0006 reads Witebergae, Andreas Hartmann, printer Johann Röhner, 1655. The [Göttingen volume](https://resolver.sub.uni-goettingen.de/purl?PPN787619213) has shelfmark **8 TH TH I, 476/39:2**, PPN787619213, within work PPN787615226. Preserve the original notice on the first leaf. Credit Göttingen State and University Library (SUB Göttingen) using the shelfmark and permanent link above. See [source credit and reuse](volume-01.md#source-credit-and-reuse).
 
 [Source commit e837f44](https://github.com/wlslibrary/calov/commit/e837f44ed4f7de2e1048d6399f4ae3a293be9a49) contains the [unpacked export](../../sources/Systema-Locorum-Theologicorum-Vol-1-De-N_3926004/Systema-Locorum-Theologicorum-Vol-2-De-C_3978183) for Transkribus document **3978183** inside Volume I’s outer directory. Treat each document as a separate witness. The METS creation timestamp is 19 December 2026 at 02:32 CET, 18 December at 7:32 p.m. in Wisconsin. Retain the original export ZIP independently.
 
@@ -88,7 +88,7 @@ node tests/add-volume.cjs
 
 The expected queue is empty. The full review check requires 5,217 English entries and verifies each source fingerprint and TEI pointer. Use the CSV files in `build-private/v02/tables/` for comparison. Keep corrections in the versioned source responses or decision records. Generated files are replaced on the next build. To produce a text-only build with no embedded examples, omit the source JPEGs. The full audit and image importer require the originals or the appropriate pinned inventory.
 
-### Preserve the protected installation
+### Earlier private installation (Review 2)
 
 The host remains behind the existing Cloudflare Access policy and the Worker checks the host and reviewer identity. No DNS changes, new sharing links or public R2 endpoints are required. All 726 originals were copied into the private bucket and checked against METS during the initial intake. The original Git source commits remain the fallback for missing JPEGs. Replace this recovery path before removing the source history.
 

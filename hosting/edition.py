@@ -80,6 +80,8 @@ box.oninput=()=>""").replace("out.textContent='Ready '+box.value","payload='';ou
     src=src[src.index('const directory = '):]
     src=src.replace("const mime = ", """const mime = path.endsWith('.js')?'application/javascript':path.endsWith('.css')?'text/css':
     """)
+    src=src.replace('  if(head)return',"""  if(path.endsWith('.html')&&!path.startsWith('/editor/'))delete headers['X-Robots-Tag'];
+  if(head)return""")
     src=src.replace('  if(head)return',"""  if(path.startsWith('/editor/')){
     headers['Content-Security-Policy']="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
     headers['X-Frame-Options']='DENY';

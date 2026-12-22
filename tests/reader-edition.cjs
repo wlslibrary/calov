@@ -197,10 +197,18 @@ async function run({site, html, w, mount, affected, edits, examples, links, shar
       assert.equal(doc.querySelector('#panel .image-credit').textContent, 'Provided by: Göttingen State and University Library');
       assert.ok(doc.querySelector('#panel a[href="https://creativecommons.org/publicdomain/mark/1.0/"]'));
       assert.ok(el('panel').textContent.includes(w.shelfmark));
+      const purl = 'https://resolver.sub.uni-goettingen.de/purl?PPN' + ['787615269','787619213','787620203'][w.volume-1];
+      assert.equal(w.shelfmark, '8 TH TH I, 476/39:' + w.volume);
+      assert.equal(el('scanCredit').href, purl);
+      assert.equal(el('scanCredit').textContent, 'SUB Göttingen · ' + w.shelfmark);
+      assert.equal(doc.querySelector('#panel .source-purl').href, purl);
+      assert.ok(el('panel').textContent.includes('public domain'));
+      assert.equal(citation.archive_location, w.shelfmark);
+      assert.ok(citation.archive.includes('SUB Göttingen') && citation.note.includes(w.shelfmark));
       const volumes = all('#panel .gdz-volumes div a');
       assert.deepEqual(volumes.map(a => a.textContent), 'I II III IV V VI VII VIII IX X XI XII'.split(' ').map(r => 'Volume ' + r));
       assert.equal(new Set(volumes.map(a => a.href)).size, 12);
-      assert.ok(volumes.every(a => a.href.startsWith('https://gdz.sub.uni-goettingen.de/de/id/PPN') && a.relList.contains('noopener')));
+      assert.ok(volumes.every((a,i) => a.relList.contains('noopener') && ([4,5].includes(i) || a.href.startsWith('https://resolver.sub.uni-goettingen.de/purl?PPN'))));
       for (const [index, scan] of [[4, 37], [5, 449]]) {
         const url = new URL(volumes[index].href);
         assert.equal(url.pathname, '/de/id/PPN787622354');

@@ -315,6 +315,8 @@ input[type=checkbox]{accent-color:var(--teal);height:16px;width:16px}
 .editorNotes li+li{margin-top:.5em}
 #translated button.xref{display:inline;color:#00565c;font:inherit;min-height:0;padding:0;vertical-align:baseline;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-align:inherit}
 #translated button.xref:hover,#translated button.xref:focus-visible{background:#f9e5b8;color:#4e3509}
+#scanCredit{display:block;flex:none;text-align:center;padding:.4rem .5rem;font:500 .8rem/1.4 system-ui;color:#105f5b;background:#faf9f6;border-top:1px solid var(--line);text-underline-offset:.16em;overflow-wrap:anywhere}
+#panel .source-purl{overflow-wrap:anywhere;font-size:.92em}
 #panel .image-credit{font-weight:600;color:var(--navy);margin-bottom:.35rem}
 #panel .gdz-volumes{margin:0 0 1rem}
 #panel .gdz-volumes div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.8rem,100%),1fr));gap:.4rem;margin-top:.6rem}

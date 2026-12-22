@@ -1,6 +1,6 @@
 # Abraham Calov · Systema locorum theologicorum
 
-**Wisconsin Lutheran Seminary Library · Private editorial review · Reading edition · Reader 0.7.0**
+**Wisconsin Lutheran Seminary Library · Reading edition · Reader 0.7.0**
 
 The reader presents Abraham Calov’s Latin text alongside an aligned English draft and page images. Choose the volume in Contents to switch between the three hosted editions. Use **View → Pane order** or the arrows in a pane heading to rearrange the workspace. Search covers the open volume. In **Index**, use entries marked **Across volumes** to compare linked passages in other volumes. All three volumes await editorial review.
 
@@ -14,19 +14,29 @@ Volume III covers the Trinity, the Father, the Son, the Holy Spirit, creation, p
 
 Volume II includes all twelve chapters and the *Coronis*. Review 2 completes the four indexes and adds the printed errata. **Human verification is needed on leaves 678–720.** The image-based supplement adds 2,831 line segments to the original 24,927 lines. Check the readings, English and proposed links against the scans before citing or applying corrections.
 
-The hosted reader and R2 require authorization. This public repository includes the raw Transkribus deposits and versioned draft text. WLS is reviewing the image conditions with Göttingen. Retain the separate preservation copies and keep generated reading files private.
+## Facsimiles
 
-[Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Volume III inventory](docs/edition/volume-03.md) · [Private hosting](docs/edition/cloudflare.md)
+Provided by: Göttingen State and University Library (SUB Göttingen), the holding library. Göttingen confirmed that Calov’s work is in the public domain and that these scans may be reused. The [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) describes the scans. WLS prepared the transcription, translation and annotations separately.
+
+| Reading edition | SUB Göttingen shelfmark | Permanent source record |
+| --- | --- | --- |
+| [Volume I](https://wls-calov.library-3f3.workers.dev/) | `8 TH TH I, 476/39:1` | [PPN787615269](https://resolver.sub.uni-goettingen.de/purl?PPN787615269) |
+| [Volume II](https://wls-calov.library-3f3.workers.dev/v02/) | `8 TH TH I, 476/39:2` | [PPN787619213](https://resolver.sub.uni-goettingen.de/purl?PPN787619213) |
+| [Volume III](https://wls-calov.library-3f3.workers.dev/v03/) | `8 TH TH I, 476/39:3` | [PPN787620203](https://resolver.sub.uni-goettingen.de/purl?PPN787620203) |
+
+[Göttingen’s complete set](https://resolver.sub.uni-goettingen.de/purl?PPN787615226) includes all twelve volumes. Volumes V and VI share [8 TH TH I, 476/39:5-6](https://resolver.sub.uni-goettingen.de/purl?PPN787622354). When reusing a scan, credit SUB Göttingen with the corresponding shelfmark or permanent link.
+
+[Editorial handbook](docs/edition/README.md) · [Volume I inventory](docs/edition/volume-01.md) · [Volume II inventory](docs/edition/volume-02.md) · [Volume III inventory](docs/edition/volume-03.md) · [Hosting](docs/edition/cloudflare.md)
 
 ## Reading and editing
 
-The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Editors save drafts privately and confirm publication in the dashboard. The publishing app updates the source and the private reader. The dashboard records the editor account, time and affected passages in private history.
+The end-user reader has no task list. Its scholarly apparatus retains the substance of textual uncertainties and translator notes. The separately authorized **editorial dashboard** supports the private case register, comparison with the scans, bilingual text corrections and controlled publication. [Review, correct and publish](docs/edition/editor.md) is the standard workflow for every volume. The [correction source](editions/calov-systema/corrections.json) contains approved readings only. Editors save drafts privately and confirm publication in the dashboard. The publishing app updates the source and the reading edition. The dashboard records the editor account, time and affected passages in private history.
 
 ## Build and review the series
 
 The [Review 3 handbook](docs/edition/review-3.md) defines the workflow for **every subsequent volume**. Its [release record](docs/edition/review-3.json) gives source checks, text fingerprints and coverage. The [decision records](editions/calov-systema/review-3/) and [series builder](publisher/review3.py) preserve the evidence and repeat the checks across all volumes. Editorial approval remains a separate step.
 
-With Python 3.11 or later and the verified deposits, run these commands from the repository root. Use an empty destination for each build. The generated series is private.
+With Python 3.11 or later and the verified deposits, run these commands from the repository root. Use an empty destination for each build. Keep the review material and internal files private.
 
 ```sh
 python3 publisher/review3.py
@@ -73,7 +83,7 @@ For continuous English, open `build-private/Calov-Volume-I-English.html`. For pa
 - Use **Search** for Latin or English. In **Index**, try *salutem* or *Matt 16:17*. Check the context of proposed links. Browser Find covers the displayed page.
 - Try **Search → Argument role → Objection** with the query empty, or **Index → Implicit faith** to see related concepts. Open **About → Browse translator’s notes** to check difficult passages. About also provides both TEI files and the reading data. **Cite** records the selected passage.
 
-The build runs locally. It makes no uploads and triggers no deployment. Keep review copies private while WLS checks Göttingen’s terms. GitHub holds versioned sources, code and approved readings. Case decisions and working drafts stay private. The first private deployment serves the generated site and original scans through a Cloudflare Worker with Access and private R2. The [hosting guide](docs/edition/cloudflare.md) also covers Workers Static Assets and smaller image derivatives. All three image deposits remain in place. The current media routes for I and II can recover missing originals from the recorded commits. Volume III depends on its private R2 objects. Preserve verified backups and restore missing objects before release.
+The build runs locally. GitHub holds versioned sources, code and approved readings. The [production Worker](docs/edition/cloudflare.md) serves a limited set of reading files and scans from private R2 storage. Editorial drafts, decisions, history, connection records and staging files remain restricted. Preserve independent backups of the source images. Restore missing scans to the matching release before publication.
 
 ## How the edition is made
 

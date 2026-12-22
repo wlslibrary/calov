@@ -1,6 +1,6 @@
-[Handbook](README.md) / [Platform](platform.md) / Private review hosting
+[Handbook](README.md) / [Platform](platform.md) / Hosting
 
-# Private review of Volumes I, II and III
+# Public reader and private editorial tools
 
 ## Current reading edition and private tools
 
@@ -9,7 +9,9 @@ Complete the [editorial and reading builds](editor.md) first. The earlier config
 - Readers use `/`, `/v02/` and `/v03/`. Their files contain the curated apparatus, the base texts, and the approved reading data at `/edition.json`. The fallback HTML also uses published corrections. Each loaded tab retains a consistent revision. Reload old tabs after an update.
 - Editorial staff use `/editor/` and `/editor/text/`. All editor files and APIs check the existing signed Access identity and specifically require the designated editor email. No reader link is required. Keeping the editor allowlist restricted remains essential if adding readers in the future. Current code uses a single editor. The Worker requires a matching Access policy and must keep the separate editor check when reader eligibility expands.
 - The dashboard stores its case decisions in private R2 at `calov/editor/decisions-v1.json`. A conditional write protects each update. Historical snapshots include pre-publication attempts and do not themselves indicate approval. Keep exports private. The active reading set is tied to the base release under `calov/reading/active/`. The Worker uses a private GitHub App to publish the fixed corrections file. Editor browsers receive no repository credentials.
-- The R2 binding, original JPEG keys and approved media handler remain unchanged. Deny all other paths, including earlier review JSON and obsolete staging routes. Keep the Access application on the whole hostname. Never expose the R2 bucket or the Worker preview.
+- The public reader serves only GET and HEAD for the three volumes, their current data and basic HTML, published readings and the approved media paths. The editor requires a signed Access identity on `/editor` and its descendants. Keep preview access restricted and the raw R2 bucket private. The separately configured Access application and the Worker must agree on host, audience and editor identity.
+- Check [Göttingen attribution](../../README.md#facsimiles) on each volume. Public scan responses include a source link and shelfmark. For future volumes extend the published route list, verified METS keys, counts, source links and tests together. No legacy R2 import runs on a public request.
+- Run `node tests/public-reader.mjs` before deploying. Test all three readers, their About panels, facsimiles and published data without sign-in. Check that a signed-out request for the editor is challenged and that temporary staging URLs are closed. Keep all Worker configuration, transferred packets, journal and snapshots private.
 
 ### Publishing and recovery
 
@@ -24,7 +26,7 @@ Routine corrections follow the [editor workflow](editor.md). The account used fo
 
 The existing connection persists across releases. Do this only when establishing an installation.
 
-1. Protect the entire hostname with Cloudflare Access and keep preview access disabled. Configure a fresh random 32-byte value, encoded as 64 lowercase hex characters, as the production-only Worker secret `CALOV_APP_WRAP`. Preserve this binding on later releases. Changing it without a migration makes the encrypted key unreadable.
+1. Protect the editor and all descendants with Cloudflare Access and keep preview access disabled. Configure a fresh random 32-byte value, encoded as 64 lowercase hex characters, as the production-only Worker secret `CALOV_APP_WRAP`. Preserve this binding on later releases. Changing it without a migration makes the encrypted key unreadable.
 2. Sign in to the private site as its authorized Library administrator and to GitHub as the repository owner. Visit `/editor/setup`, prepare registration and create the private app. A short-lived registration challenge ties the callback to the administrator. The Worker wraps the app credential using AES-GCM and stores only the sealed credential in private R2 at `calov/editor/connection-v1.json`.
 3. Choose **Only select repositories** and select just `wlslibrary/calov`. Verify metadata read and Contents write access. Leave webhooks disabled. Choose **Verify connection** on return. This checks the installation, token scope and current source against the live reader without publishing an edit. Use the same verification after each release. Never commit or paste credentials into source files.
 
@@ -45,10 +47,14 @@ node tests/edition.mjs "$PRIVATE_STAGE"
 ```
 
 1. Finish pending publications and reconcile open drafts. Freeze publishing while packaging and deploying the release. Confirm that the checked-out correction file agrees with the intended GitHub revision and any already published changes. A full release packages that file. Resolve any discrepancy first. Record and retain the current known-good deployment, including configured media handler and private settings, outside Git.
-2. Assemble the temporary transfer Worker by replacing the single `export default {` of that current production module with `stage.fragment`. Deploy under the existing restrictions. Use the signed-in `/stage` form for every numbered packet, in full. Confirm its Stored receipt. Keep the earlier reader live during the transfer. An interruption calls for restoring the preceding production deployment.
+2. Assemble the temporary transfer Worker by replacing the single `export default {` of that current production module with `stage.fragment`. First restore temporary whole-host Access for staging, including authenticated transfer paths. Deploy under those restrictions. Use the signed-in `/stage` form for every numbered packet, in full. Confirm its Stored receipt. Keep the earlier reader live during the transfer. An interruption calls for restoring the preceding production deployment.
 3. Independently assemble the final Worker from the original known-good production module. Replace the complete section from `// BEGIN CALOV EDITION` through `const previousCalov = {` inclusive with `edition.fragment`. For the first migration only, the old marker is `// BEGIN CALOV SERIES`. Keep the preceding authenticated configuration and following media handler intact. Never embed a transfer Worker in the production bundle.
-4. Check all reading routes, distant references, facsimiles, glossary and cross-volume destinations. Check the dashboard count, a private case and paired text in the editor. Verify the publishing connection and private history. Check that Save draft and Publish remain separate. Exercise publication and conflict handling with the isolated test fixture. Avoid introducing synthetic edits into production. Verify the temporary transfer paths return 404 and unauthorized requests cannot reach the private register.
+4. Restore the public reader only after the production module is active and editor protection is confirmed. Check all reading routes, distant references, facsimiles, glossary and cross-volume destinations. Check the dashboard count, a private case and paired text in the editor. Verify the publishing connection and private history. Check that Save draft and Publish remain separate. Exercise publication and conflict handling with the isolated test fixture. Avoid introducing synthetic edits into production. Verify the temporary transfer paths return 404 and unauthorized requests cannot reach the private register.
 5. Restore the preceding production version if any check fails. Retain earlier R2 objects. Preserve the source commit, version, checks and a separate decision backup privately. For a correction-only rollback, restore the intended reading as a new draft, review and publish through the dashboard.
+
+## Historical configurations
+
+The remaining examples describe previous private releases. Follow the public release instructions above for the current site.
 
 ## Earlier combined Review 3 installation
 

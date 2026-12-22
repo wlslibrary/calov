@@ -82,10 +82,11 @@ async function serve(request,bindings){
   const url=new URL(request.url),bucket=bindings.SCANS;
   let path=url.pathname;
   if(url.protocol!=='https:'||url.host!==settings.REVIEW_HOST)return empty(403);
-  if(path.startsWith('/media/'))return previousCalov.fetch(request,bindings);
-  try{if(!await allowed(request,settings))return empty(403)}catch{return empty(403)}
+  const editor=path==='/editor'||path.startsWith('/editor/');
+  if(editor){
+    try{if(!await allowed(request,settings))return empty(403)}catch{return empty(403)}
+  }
   try {
-    const editor=path==='/editor'||path.startsWith('/editor/');
     const actor=editor?editorIdentity(request):null;
     if(editor&&!actor)return empty(403);
     if(path==='/editor/setup'||path==='/editor/setup/return'){
@@ -105,10 +106,17 @@ async function serve(request,bindings){
     }
     if(!['GET','HEAD'].includes(request.method))return empty(405);
     const head=request.method==='HEAD';
+    if(!editor){
+      if(path.startsWith('/media/'))return await publicScan(bucket,path,head);
+      if(path==='/edition.json'){
+        const response=jsonResponse((await live(bucket)).value);
+        return head?new Response(null,{headers:response.headers}):response;
+      }
+      if(!publishedPath(path))return empty(404);
+    }
     if(path==='/editor/decisions')return await decisions(bucket,null);
     if(path==='/editor/draft')return await drafts(bindings,actor);
     if(path==='/editor/audit')return await audit(bucket,url);
-    if(path==='/edition.json')return jsonResponse((await live(bucket)).value);
     if(!path.endsWith('/')&&Object.hasOwn(directory,path+'/index.html'))
       return protect(new Response(null,{status:307,headers:{Location:path+'/'+url.search}}));
     if(path.endsWith('/'))path+='index.html';
@@ -127,4 +135,37 @@ async function serve(request,bindings){
   }catch{
     return problem(503,'Could not complete this request. Check the connection and source availability before retrying.');
   }
+}
+
+// The packet directory also contains private files. Only named reader assets
+// from the current release can proceed to the directory lookup.
+function publishedPath(path){
+  if(/^\/v0[23]$/.test(path))return true;
+  if(/^\/(?:v0[23]\/)?(?:index\.html|manifest\.json|read\/\d{4}\.html)?$/.test(path))return true;
+  return volumes.some(v=>path.startsWith(v.base)&&
+    /^(?:(?:authorities|report|part-\d+)\.json|source\.xml|translation\.en\.xml)$/.test(path.slice(v.base.length)));
+}
+
+// Only these METS releases are public. No bucket listing or import on a miss.
+async function publicScan(bucket,path,head){
+  const match=/^\/media\/v0([123])\/(\d{4})\/(full\.jpg|reading\.webp|thumb\.webp)$/.exec(path);
+  if(!match)return empty(404);
+  const [,n,seq,name]=match;
+  const [release,count,ppn]={
+    1:['7d6a0abd9f2ed757cc5d97236ee2c4cb6647f519e5c37b3073e5d18e65da5e44',1346,'787615269'],
+    2:['1a449111fd4ae32bb931c75736b3fc4678a08293fe1b54dcbb8c4fe7721f438b',726,'787619213'],
+    3:['31b425a0b8847235c2d0051e3f17cf54a81b3452c233c2a820c8cc0a8e75f3a1',1294,'787620203']
+  }[n];
+  if(Number(seq)<1||Number(seq)>count)return empty(404);
+  const key='calov/'+release+'/v0'+n+'/'+seq+'/'+name;
+  const item=head?await bucket.head(key):await bucket.get(key);
+  const link='<https://resolver.sub.uni-goettingen.de/purl?PPN'+ppn+'>; rel="via"; title="SUB Goettingen, 8 TH TH I, 476/39:'+n+'"';
+  if(!item&&name==='reading.webp')
+    return protect(new Response(null,{status:307,headers:{Location:'/media/v0'+n+'/'+seq+'/full.jpg',Link:link}}));
+  if(!item)return empty(404);
+  const headers={'Content-Type':name==='full.jpg'?'image/jpeg':'image/webp',
+    'Content-Length':String(item.size),Link:link,'X-Content-Type-Options':'nosniff',
+    'Referrer-Policy':'no-referrer','Cache-Control':'public, max-age=3600'};
+  if(item.httpEtag)headers.ETag=item.httpEtag;
+  return new Response(head?null:item.body,{headers});
 }

@@ -1,4 +1,5 @@
 """Reader copies of the base TEI. The private editorial files are never written here."""
+import re
 import xml.etree.ElementTree as ET
 
 NS = 'http://www.tei-c.org/ns/1.0'
@@ -11,7 +12,7 @@ _WORDING = {
     'Transcription for editorial review': 'Provisional transcription',
     'Review 2 with provisional': 'transcription with provisional',
     'Working transcription for editorial review. Publication and reuse terms are under review.':
-        'Private draft transcription. Publication and reuse terms remain unsettled.',
+        'Provisional transcription by Wisconsin Lutheran Seminary Library.',
     'Human reviewers must verify the supplement against the scans.':
         'The supplemental transcription is unverified.',
     'typographic evidence for review.': 'typographic evidence.',
@@ -25,7 +26,7 @@ _WORDING = {
     'AI-generated English translation and notes, pending editorial review':
         'AI-generated English translation and notes, provisional',
     'English working translation': 'English draft translation',
-    'Private editorial review.': 'Private draft edition.',
+    'Private editorial review.': 'Provisional English translation by Wisconsin Lutheran Seminary Library.',
     ' Human review required.': '',
     ' and require verification.': ' and remain provisional.',
     'Only available translations are included. ': '',
@@ -34,7 +35,7 @@ _WORDING = {
 }
 
 
-def _header(root, translation=False):
+def _header(root, work, translation=False):
     header = root.find(T + 'teiHeader')
     if root.tag != T + 'TEI' or header is None:
         raise ValueError('Expected a TEI document with a header')
@@ -45,6 +46,13 @@ def _header(root, translation=False):
             continue
         for old, new in _WORDING.items():
             node.text = node.text.replace(old, new)
+    if work.get('provider') == 'Göttingen':
+        ppn = re.search(r'PPN[0-9]+[0-9X]', work['source']).group()
+        source = header.find(T + 'fileDesc/' + T + 'sourceDesc')
+        credit = ET.SubElement(source, T + 'bibl', {'type': 'facsimile'})
+        credit.text = 'Göttingen State and University Library (SUB Göttingen), '
+        ET.SubElement(credit, T + 'idno', {'type': 'shelfmark'}).text = work['shelfmark']
+        ET.SubElement(credit, T + 'ref', {'target': 'https://resolver.sub.uni-goettingen.de/purl?' + ppn}).text = ppn
     if translation:
         # Workflow snapshot and response hashes describe the internal draft
         # package. Keep the reading digest, passage digests and agent credits.
@@ -69,12 +77,12 @@ def clean(source: bytes, english: bytes, data: dict) -> tuple[bytes, bytes]:
     if not end:
         raise ValueError('Missing base transcription header')
     latin = ET.fromstring(header + end + b'</TEI>')
-    _header(latin)
+    _header(latin, data['work'])
     prefix = ET.tostring(latin, encoding='utf-8', xml_declaration=True)
     source = prefix.removesuffix(b'</TEI>') + rest
 
     en = ET.fromstring(english)
-    _header(en, translation=True)
+    _header(en, data['work'], translation=True)
     translations = data['work']['translations']
     by_passage = {t['ids'][0]: t for t in translations}
     if len(translations) != len(by_passage):

@@ -73,7 +73,7 @@ function request(path,body,user=token,worker=final,site=origin){
  return worker.fetch(new Request(origin+path,{method:body?'POST':'GET',body:worker===stage?body:JSON.stringify(body),headers}),env);
 }
 const get=async path=>{const r=await request(path);assert.equal(r.status,200,path);return r.json()};
-const inflate=async p=>{const r=await request(p);assert.equal(r.status,200,p);return gunzipSync(Buffer.from(await r.arrayBuffer()))};
+const inflate=async p=>{const r=await request(p,undefined,p.startsWith('/editor/')?token:'');assert.equal(r.status,200,p);return gunzipSync(Buffer.from(await r.arrayBuffer()))};
 assert.equal(await (await request('/',undefined,token,stage)).text(),'prior reader');
 for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.txt')).sort()){
  const b=Buffer.from(read(join(dir,file)).slice(4),'base64');
@@ -83,7 +83,7 @@ for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.txt')).sort()){
 }
 for(const p of ['/stage','/_import','/stage/001','/editor/history','/editor/evidence.json','/data/obsolete/report.json','/anything'])
  assert.equal((await request(p)).status,404,p);
-for(const p of ['/', '/v02/','/v03/','/edition.json'])assert.equal((await request(p,undefined,'')).status,403);
+for(const p of ['/', '/v02/','/v03/','/edition.json'])assert.equal((await request(p,undefined,'')).status,200,p);
 for(const p of ['/editor','/editor/','/editor/text/','/editor/catalog.json','/editor/decisions','/editor/publish','/editor/draft','/editor/audit','/editor/queue.json','/editor/setup','/editor/setup/return']){
  for(const user of [other,''])assert.equal((await request(p,undefined,user)).status,403,p);
 }
@@ -162,6 +162,7 @@ assert(!JSON.stringify(history).includes(decision.note));
 const reader=await request('/edition.json',undefined,other);
 assert.equal(reader.status,200);
 assert.deepEqual(await reader.json(),before);
+assert.deepEqual(await (await request('/edition.json',undefined,'')).json(),before);
 assert.equal(outbound,0);
 console.log('Draft persistence, stale text, racing edits, private audit and disconnected publication passed.');
 
@@ -244,7 +245,7 @@ assert.equal(done.status,200);
 const published=await get('/edition.json');
 assert.deepEqual(published.source,source);
 if(!before.source.changes.length){
- const page=await request('/read/0071.html');
+ const page=await request('/read/0071.html',undefined,'');
  assert.equal(page.status,200);
  assert.ok((await page.text()).includes(' Example.'));
 }

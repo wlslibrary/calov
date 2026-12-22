@@ -2,9 +2,9 @@
 
 # Volume III · Review 2
 
-Abraham Calov, *Systema locorum theologicorum*, Tomus tertius, *De personis et operibus divinis, deque salutari Dei fruitione*. Wittenberg, Andreas Hartmann, printed by Michael Werde, 1659. [SUB Göttingen, 8 TH TH I, 476/39:3](https://gdz.sub.uni-goettingen.de/id/PPN787620203) · PPN787620203.
+Abraham Calov, *Systema locorum theologicorum*, Tomus tertius, *De personis et operibus divinis, deque salutari Dei fruitione*. Wittenberg, Andreas Hartmann, printed by Michael Werde, 1659. [SUB Göttingen, 8 TH TH I, 476/39:3](https://resolver.sub.uni-goettingen.de/purl?PPN787620203) · PPN787620203.
 
-The [deposited Transkribus export](../../sources/Systema-Locorum-Theologicorum-Vol-3-Quo_3995343) is document 3995343 at [22bbdbc](https://github.com/wlslibrary/calov/commit/22bbdbc5c37bc35fce687d6679db68ceb6ab2670). METS records 19 December 2026 at 04:51 CET. Keep the original export ZIP independently. Preserve the Göttingen notice on the first image. Include this public deposit in the [image distribution review](volume-01.md#image-distribution-needs-a-decision). Restrict the assembled reader and review files to authorized reviewers.
+The [deposited Transkribus export](../../sources/Systema-Locorum-Theologicorum-Vol-3-Quo_3995343) is document 3995343 at [22bbdbc](https://github.com/wlslibrary/calov/commit/22bbdbc5c37bc35fce687d6679db68ceb6ab2670). METS records 19 December 2026 at 04:51 CET. Keep the original export ZIP independently. Preserve the original notice on the first leaf. Credit Göttingen State and University Library (SUB Göttingen) using the shelfmark and permanent link above. See [source credit and reuse](volume-01.md#source-credit-and-reuse).
 
 ## Evidence and exceptions
 
@@ -74,4 +74,4 @@ node tests/reader-panes.cjs
 node tests/add-volume.cjs
 ```
 
-Expect zero outstanding translation requests. Keep **build-private/v03** out of Git. The standalone reader includes the full text, both TEI files and 31 selected images, including all index leaves. Select the original image directory for other facsimiles. The standalone English reading copy contains the full draft. The hosted edition requests images only from the protected service. Follow the [three-volume hosting instructions](cloudflare.md) for a private update.
+Expect zero outstanding translation requests. Keep **build-private/v03** out of Git. The standalone reader includes the full text, both TEI files and 31 selected images, including all index leaves. Select the original image directory for other facsimiles. The standalone English reading copy contains the full draft. The reader serves images through the Worker. Follow the [hosting instructions](cloudflare.md) for updates.
