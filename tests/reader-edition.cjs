@@ -193,6 +193,20 @@ async function run({site, html, w, mount, affected, edits, examples, links, shar
     const [citation] = JSON.parse(await downloads.pop().blob.text());
     assert.ok(citation.edition.includes(version) && citation.note.includes(version));
     open('about');
+    if (w.provider === 'Göttingen') {
+      assert.equal(doc.querySelector('#panel .image-credit').textContent, 'Provided by: Göttingen State and University Library');
+      assert.ok(doc.querySelector('#panel a[href="https://creativecommons.org/publicdomain/mark/1.0/"]'));
+      assert.ok(el('panel').textContent.includes(w.shelfmark));
+      const volumes = all('#panel .gdz-volumes div a');
+      assert.deepEqual(volumes.map(a => a.textContent), 'I II III IV V VI VII VIII IX X XI XII'.split(' ').map(r => 'Volume ' + r));
+      assert.equal(new Set(volumes.map(a => a.href)).size, 12);
+      assert.ok(volumes.every(a => a.href.startsWith('https://gdz.sub.uni-goettingen.de/de/id/PPN') && a.relList.contains('noopener')));
+      for (const [index, scan] of [[4, 37], [5, 449]]) {
+        const url = new URL(volumes[index].href);
+        assert.equal(url.pathname, '/de/id/PPN787622354');
+        assert.deepEqual(JSON.parse(url.searchParams.get('tify')).pages, [scan]);
+      }
+    }
     for (const [button, file] of [['masterDownload','source.xml'], ['englishXMLDownload','translation.en.xml']]) {
       assert.match(el(button).textContent, /Base/);
       el(button).click();

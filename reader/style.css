@@ -315,6 +315,11 @@ input[type=checkbox]{accent-color:var(--teal);height:16px;width:16px}
 .editorNotes li+li{margin-top:.5em}
 #translated button.xref{display:inline;color:#00565c;font:inherit;min-height:0;padding:0;vertical-align:baseline;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-align:inherit}
 #translated button.xref:hover,#translated button.xref:focus-visible{background:#f9e5b8;color:#4e3509}
+#panel .image-credit{font-weight:600;color:var(--navy);margin-bottom:.35rem}
+#panel .gdz-volumes{margin:0 0 1rem}
+#panel .gdz-volumes div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.8rem,100%),1fr));gap:.4rem;margin-top:.6rem}
+#panel .gdz-volumes div a{padding:.55rem .4rem;background:#f0f5f4;text-align:center;font-weight:600;text-decoration:none;border-radius:4px}
+#panel .gdz-volumes div a:is(:hover,:focus-visible){background:#dfedeb;text-decoration:underline}
 #panel .parallels{margin:1.1rem 0 1.3rem;border-block:1px solid var(--line);padding:.8rem 0}
 #panel .parallels h3{font-size:1rem;margin:0 0 .55rem}
 #panel .parallels div{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}

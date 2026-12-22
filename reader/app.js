@@ -885,6 +885,30 @@ function transcriptionNote(){
   return (ranges.length?' AI transcribed '+ranges.join(', ')+' from the scans. Line positions on these leaves are approximate.':'')+
     (catchwords.length?' AI supplied the catchword on '+catchwords.join(', ')+' from the scan.':'');
 }
+function sourceAndImages(){
+  const shelf='<a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+esc(w.shelfmark)+'</a>';
+  const heading='<h3>Source and images</h3>';
+  if(w.provider!=='Göttingen')return heading+'<p>'+esc(w.imageCredit)+' Shelfmark '+shelf+'</p>';
+  const base='https://gdz.sub.uni-goettingen.de/de/id/PPN';
+  // GDZ binds V and VI together. The two openings are printed pages 1 and 413.
+  const volumes=[
+    ['I','787615269'],['II','787619213'],['III','787620203'],['IV','787621595'],
+    ['V','787622354',37],['VI','787622354',449],['VII','787622982'],['VIII','787624144'],
+    ['IX','787624446'],['X','787625140'],['XI','787625523'],['XII','787626023']
+  ];
+  const links=volumes.map(([roman,ppn,page])=>{
+    const view=page?'?tify='+encodeURIComponent(JSON.stringify({pages:[page],view:'toc'})):'';
+    return '<a href="'+base+ppn+view+'" target="_blank" rel="noopener noreferrer">Volume '+roman+'</a>';
+  });
+  return heading+
+    '<p class="image-credit">Provided by: Göttingen State and University Library</p>'+
+    '<p>Shelfmark for this volume: '+shelf+'<br>Göttingen identifies the scans with the '+
+    '<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Creative Commons Public Domain Mark 1.0</a>.</p>'+
+    '<nav class="gdz-volumes" aria-label="Digitized volumes at Göttingen">'+
+      '<a href="'+base+'787615226" target="_blank" rel="noopener noreferrer">Complete set at Göttingen ↗</a>'+
+      '<div>'+links.join('')+'</div>'+
+    '</nav>';
+}
 function readerOverview(src,downloads){
   return '<p class="latin"><em>'+esc(w.title)+'</em></p>'+
     '<p>'+esc(w.author)+' · '+esc(w.volumeLabel)+'<br>'+esc(w.imprint)+'</p>'+
@@ -896,8 +920,7 @@ function readerOverview(src,downloads){
     '<h3>Using the indexes</h3><p>Follow a printed page reference in either language to compare the passages. The number in the index can differ from the page where the question appears.</p>'+
     '<p>The searchable index uses AI and pattern matching to connect names, concepts and Scripture references. Coverage is selective and identifications can be uncertain. A mention alone does not establish Calov’s position.</p>'+
     (w.counts.discourse?'<p>'+esc(roleGuide)+'</p>':'')+
-    '<h3>Source and images</h3><p>'+esc(w.imageCredit)+' Shelfmark '+esc(w.shelfmark)+'. <a href="'+esc(w.source)+'" target="_blank" rel="noopener">Source record ↗</a></p>'+
-    '<p>The scans are for private use. Retain the provider’s notice and do not redistribute the images.</p>'+
+    sourceAndImages()+
     (src?'<details id="noticePanel"><summary>'+provider+' source notice</summary><img id="notice" alt="Source information and original conditions of use"></details>':'')+
     '<h3>Downloads</h3><p>Reading data includes the Latin, English and references for this volume as displayed, in JSON format.</p>'+
     (w.correctionVersion?'<p class="weak">Digital edition '+esc(w.edition+correctionStamp())+'</p>':'')+
@@ -925,7 +948,7 @@ function volumeAbout(){
     '<h3>Names, terms and references</h3><p>AI-assisted editorial work and automated matching against a curated vocabulary and citation patterns proposed '+count(c.mentions)+' occurrences, '+count(c.topics)+' subject assignments and '+count(c.links)+' printed references. The '+count(c.authorities)+' index entries include unresolved headings. All proposals require review. A match does not establish Calov’s position.</p>'+
     (c.discourse?'<h3>Structure of the argument</h3><p>'+count(c.discourse)+' Latin cues suggest the roles of passages in the argument. '+esc(roleGuide)+' Related concepts in the index are proposed connections. They may differ or stand in opposition.</p>'+
       (c.phrases?'<p>'+count(c.phrases)+' longer phrases include words that already have a link. Search for the phrase in the Index to inspect the full wording.</p>':''):'')+
-    '<h3>Images and rights</h3><p>'+esc(w.imageCredit)+' Shelfmark '+esc(w.shelfmark)+'. <a href="'+esc(w.source)+'" target="_blank" rel="noopener">Source record ↗</a></p><p>For private editorial use. Retain the provider’s notice. Do not redistribute scans while WLS checks the terms.</p>'+
+    sourceAndImages()+'<p>For private editorial use. Retain the provider’s notice. Do not redistribute scans while WLS checks the terms.</p>'+
     (src?'<details id="noticePanel"><summary>'+provider+' source notice</summary><img id="notice" alt="Source information and original conditions of use"></details>':'')+
     '<h3>Reading data</h3><p>Generated from TEI XML. '+(w.offline?'This offline reader uses local files.':'The review site loads text and scans on demand.')+' Following an external link contacts the named provider.</p>'+
     '<div class="options">'+downloads.map(([id,label])=>'<button id="'+id+'Download">'+label+'</button>').join('')+
@@ -964,7 +987,7 @@ function about(){
     '<h3>AI annotations</h3><p>'+esc(run.agent)+' · '+esc(run.date)+'<br>'+esc(run.id)+'</p>'+
     '<p>This view includes '+authorities.length+' index records, '+countBy('mentions')+' marked occurrences, '+countBy('topics')+' subject assignments and '+countBy('links')+' cross-references. '+
     (data.reviewedOnly?'Only accepted annotations are shown.':'Proposals are labeled for review. Use the Index to inspect them.')+' Coverage is selective. Reading data includes the evidence and run identifiers.</p>'+
-    '<h3>Source and images</h3><p>'+esc(w.imageCredit)+' Shelfmark '+esc(w.shelfmark)+'. <a href="'+esc(w.source)+'" target="_blank" rel="noopener">View the source volume ↗</a></p>'+
+    sourceAndImages()+
     (notice?'<p>For private editorial review. Keep this file with the source notice. Do not redistribute the images while WLS confirms the terms.</p><details><summary>'+provider+'’s original notice</summary><img id="notice" alt="'+provider+' source information and original conditions of use"></details>':'<p>The text build contains no page images.</p>')+
     '<h3>Technology and coverage</h3><p>The static reader is generated from TEI P5. All '+passages.reduce((count,b)=>count+b.lines.length,0)+' pilot lines were compared with the PAGE XML export. The export’s PAGE checksums differ from the METS values. This is a provisional edition. Search excludes page furniture. Its linked index is selective.</p>'+
     '<p>Opening an external source sends a request to that site. The reader itself requires no network, analytics or account.</p>'+
